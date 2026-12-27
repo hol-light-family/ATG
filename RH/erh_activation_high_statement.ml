@@ -1,0 +1,62 @@
+(* ========================================================================= *)
+(* High sensor theorem: statement (general number field K).                  *)
+(*                                                                           *)
+(* General version of RH/rh_activation_high_statement.ml (K = Q: no          *)
+(* Galois element, degree 1, integer signals, a model of Q as the number     *)
+(* field of the cold price).                                                 *)
+(*                                                                           *)
+(* This file binds no name: the statement is that of the theorem             *)
+(* ERH_ACTIVATION_HIGH_LAW (RH/erh_activation_high_bridge.ml). The file      *)
+(* loads the files of its Encoding line for the files that need it, and      *)
+(* the notes below are about that statement.                                 *)
+(*                                                                           *)
+(* Given an initial sensor family S with an archimedean budget and           *)
+(* supplying the required tag certificates (for the inverse of the selected  *)
+(* Galois element h) for the signals z at the core band, S extends cheaply   *)
+(* to a family covering those signals at the auxiliary prime ell; for all    *)
+(* large scales with prime excess, uniformly in the labels, the lane count,  *)
+(* the signals within the width bound and the auxiliary prime.               *)
+(*                                                                           *)
+(* Encoding (RH/erh_activation_high_eligible.ml,                             *)
+(* RH/erh_activation_sensor_law.ml, RH/erh_activation_sample.ml,             *)
+(* RH/rh_activation_high_parameters.ml, RH/erh_primes_chebotarev.ml and      *)
+(* RH/erh_primes_excess.ml).                                                 *)
+(*  - The number field is k:K ring for the type variable K of the theorem,   *)
+(*    quantified first (number_field k, erh_primes_chebotarev k), so the     *)
+(*    bound D depends on k. The field of the cold price is a:A ring for the  *)
+(*    type variable A of the theorem; a is quantified after D, its type is   *)
+(*    fixed before D (the same convention as in                              *)
+(*    RH/rh_activation_high_statement.ml). The labels are the FINITE         *)
+(*    nonempty carrier of V:(real^2)view.                                    *)
+(*  - The Galois element is h:K->K with h IN group_carrier (galois_group     *)
+(*    (subfield_generated k {},k) I); the prime excess is                    *)
+(*    erh_primes_scale_excess k q s h; the inverse of h is group_inv         *)
+(*    (galois_group (subfield_generated k {},k) I) h; the degree of K is     *)
+(*    extension_degree (subfield_generated k {},k) I.                        *)
+(*  - For all large scales is rh_primes_scale_large q P; the height and      *)
+(*    the budget are rh_activation_high_height q s d C and                   *)
+(*    rh_activation_high_budget s; the auxiliary prime is ell:num with       *)
+(*    1 < ell, and its logarithm is log(&ell).                               *)
+(*  - The signals are z:num->idx->K, taken at the j < n with ~(n = 0)        *)
+(*    (their typing in the ring of integers is part of                       *)
+(*    erh_width_le (ring_of_integers k)); the sensor families, given and     *)
+(*    produced, are typed by rh_activation_sensors_over                      *)
+(*    (ring_of_integers k) (rh_view_carrier V); that a family T covers a     *)
+(*    signal is rh_activation_sensors_covers_small T z ell v C; the price,   *)
+(*    the budget of S and the tag certificates are                           *)
+(*    erh_cold_price_global a H i, erh_activation_sensors_charged k,         *)
+(*    erh_activation_high_eligible k.                                        *)
+(*                                                                           *)
+(* Overload priority: prioritize_real (stated in the preamble).              *)
+(* ========================================================================= *)
+
+type_invention_error := false;;
+needs "RH/rh_activation_extraction_cover.ml";;
+needs "RH/erh_activation_high_eligible.ml";;
+needs "RH/rh_activation_high_parameters.ml";;
+needs "RH/erh_activation_sensor_law.ml";;
+needs "RH/erh_primes_chebotarev.ml";;
+needs "RH/erh_primes_excess.ml";;
+prioritize_num();;
+prioritize_real();;
+type_invention_error := true;;

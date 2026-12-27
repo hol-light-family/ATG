@@ -1,0 +1,36 @@
+(* ========================================================================= *)
+(* Local embeddings and adelic means: replaced by the places.                *)
+(*                                                                           *)
+(* This file has no definition and no statement. It loads                    *)
+(* Tensor/tr_arith_place_defs.ml, whose head sets out the conventions.       *)
+(*                                                                           *)
+(* A local embedding of a field E is a place of Q (its base: infinity or a   *)
+(* prime p) with a ring homomorphism from E to C, or to an algebraic closure *)
+(* of Q_p, and the absolute value of the image (normalized at p by the value *)
+(* 1 / p). For a number field E the pairs (base, absolute value) of the      *)
+(* local embeddings are exactly the pairs of the places of E: a condition on *)
+(* the base and the absolute value of all local embeddings of E is the same  *)
+(* condition for all places w IN tr_arith_place E on tr_arith_place_base E w *)
+(* and tr_arith_place_abv E w. It is stated in that form. What the tree has  *)
+(* for the places:                                                           *)
+(*   the places, their base and absolute value                               *)
+(*       tr_arith_place, tr_arith_place_base, tr_arith_place_abv             *)
+(*       (Tensor/tr_arith_place_defs.ml)                                     *)
+(*   the absolute value of a place that is not infinite is nonarchimedean    *)
+(*       TR_ARITH_PLACE_IS_NONARCHIMEDEAN                                    *)
+(*   the archimedean cost (c at an infinite place, 0 at a finite one)        *)
+(*       tr_arith_gauge_arch and its lemmas TR_ARITH_GAUGE_ARCH_...          *)
+(*       (Tensor/tr_arith_gauge_defs.ml, Tensor/tr_arith_gauge_basic.ml)     *)
+(*   the restriction of a place along an embedding of number fields          *)
+(*       tr_arith_place_comap, TR_ARITH_PLACE_BASE_COMAP                     *)
+(*       (Tensor/tr_arith_place_defs.ml)                                     *)
+(*   light functions (finite support) and the weighted mean over the places  *)
+(*       tr_arith_gauge_light, tr_arith_gauge_mean                           *)
+(*       (Tensor/tr_arith_gauge_defs.ml)                                     *)
+(* ========================================================================= *)
+
+type_invention_error := false;;
+needs "Tensor/tr_arith_place_defs.ml";;
+prioritize_num();;
+prioritize_real();;
+type_invention_error := true;;

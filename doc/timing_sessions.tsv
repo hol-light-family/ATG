@@ -1,0 +1,20 @@
+kind	load	seconds	peak_memory_GB	phrases	theorems	files_of_the_repository	files_of_hol_light
+load	RH/check.ml	4363	1.6	66738	57227	1206	171
+top file	RH/riemann_hypothesis.ml	2619	-	-	-	-	-
+top file	RH/extended_riemann_hypothesis.ml	4328	-	-	-	-	-
+top file	RH/grh_main.ml	4338	-	-	-	-	-
+top file	RH/grh_lfun.ml	4354	-	-	-	-	-
+top file	RH/grh_strong_erh.ml	4355	-	-	-	-	-
+top file	RH/grh_sharp_zero.ml	4357	-	-	-	-	-
+top file	RH/grh_hecke_rat.ml	4359	-	-	-	-	-
+top file	RH/grh_abelian.ml	4363	-	-	-	-	-
+load	ABC/check.ml	2072	1.1	46109	44297	528	128
+load	H10/check.ml	4546	1.6	63115	57355	895	266
+load	Beal/check.ml	10528	6.7	67262	58269	1050	180
+load	Beal/check_fermat.ml	3369	1.6	62957	56033	902	178
+load	check.ml	17305	5.6	109714	86312	2562	278
+optional load	H10/check_undecidability.ml	4616	1.6	63925	58094	901	267
+stage	H10	4557	-	-	-	-	-
+stage	Logic	58	-	-	-	-	-
+stage	check	0	-	-	-	-	-
+stage	defs	0	-	-	-	-	-

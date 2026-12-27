@@ -1,0 +1,610 @@
+# Arithmetic tensor geometry in HOL Light: the Riemann hypothesis, GRH, abc, Beal's conjecture and Hilbert's tenth problem over Q
+
+Formal proofs in [HOL Light](https://github.com/jrh13/hol-light) of
+
+- the **Riemann hypothesis**, the **extended Riemann hypothesis** for the Dedekind zeta
+  function of every number field, and forms of the **generalized Riemann hypothesis**: for
+  Dirichlet L-functions, for the Hecke characters of finite order of the rationals and for
+  abelian extensions of number fields;
+- the **abc conjecture**;
+- **Beal's conjecture**, with Fermat's Last Theorem as a corollary;
+- **Hilbert's tenth problem over Q**: the integers are a Diophantine subset of the
+  rationals.
+
+The proofs of the Riemann hypothesis and of its extension to number fields, of the abc
+conjecture and of Beal's conjecture are OpenAI's, and so is the theory on which they stand,
+arithmetic tensor geometry: OpenAI published them in 2026 as preprints together with formal
+proofs in Lean 4, in the repository [openai/math](https://github.com/openai/math). This
+repository owes them to that publication. Its proofs of them were made from both sources,
+the preprints and the Lean proofs: in the main they follow the Lean proofs, which follow
+the preprints, and they leave them where HOL Light and its library offer a shorter way;
+for Beal's conjecture, where the preprint and the Lean proof take different routes, both
+were worked on. "Sources", below, and the route documents in `doc/` say which source each
+proof follows where.
+
+A fifth proof gives **Fermat's Last Theorem** without the finite searches of the proof of
+Beal's conjecture: it takes one height bound from that proof and is elementary otherwise.
+The idea of such a proof is D. J. Bernstein's.
+The proofs of the Riemann hypothesis, of abc and of Beal's conjecture stand on one
+foundation, arithmetic tensor geometry (`Tensor/`); the repository, ATG, has its name from
+it.
+
+The proof for Hilbert's tenth problem over Q is of another kind. It follows no formal
+proof: it was formalized from the mathematical papers, above all those of M. Bhargava and
+A. Burungale, whose proof is in their words "inspired by OpenAI's approach to Hilbert's
+tenth problem over Q". It takes a height bound from the abc conjecture, so it too rests on
+the foundation, through the proof of abc.
+
+Every theorem named below has no hypothesis, and each proof assumes nothing beyond the three
+axioms of HOL Light (`ETA_AX`, `SELECT_AX`, `INFINITY_AX`): no axiom is added and no theorem
+is taken on trust.
+
+## The theorems
+
+The statements are shown as HOL Light prints them at the end of a load.
+
+### The Riemann hypothesis and its extensions
+
+```
+RH_MAIN_RIEMANN_ZETA_ZEROS =
+  |- forall s.
+       riemann_zeta s = Cx (&0) /\
+       ~(exists n. s = --Cx (&2) * (Cx (&n) + Cx (&1)))
+       ==> Re s = &1 / &2
+```
+
+Every zero of the Riemann zeta function other than -2, -4, ... has real part 1/2
+(`RH/riemann_hypothesis.ml`). `riemann_zeta` is the zeta function of HOL Light's own library
+(`Multivariate/zeta.ml`), defined on the whole plane. The theorem follows from the form for
+the zeros in the open strip, `RH_MAIN_RIEMANN_HYPOTHESIS`, with the lemma that a zero other
+than -2, -4, ... lies in that strip (`RH_NONTRIVIAL_ZERO_IN_STRIP`, `RH/rh_rational.ml`); the
+statement of that form is the constant
+
+```
+rh_riemann_hypothesis =
+  |- rh_riemann_hypothesis <=>
+   (forall s.
+        riemann_zeta s = Cx (&0) /\ &0 < Re s /\ Re s < &1 ==> Re s = &1 / &2)
+```
+
+For number fields (`RH/extended_riemann_hypothesis.ml`):
+
+```
+ERH_MAIN_DEDEKIND_ZETA_CRITICAL_LINE =
+  |- forall k.
+       number_field k
+       ==> (exists g.
+                g holomorphic_on (:real^2) /\
+                ~(g (Cx (&1)) = Cx (&0)) /\
+                (forall s.
+                     &1 < Re s ==> g s = (s - Cx (&1)) * dedekind_zeta k s) /\
+                (forall s.
+                     &0 < Re s /\ Re s < &1 /\ g s = Cx (&0)
+                     ==> Re s = &1 / &2))
+```
+
+For every number field `k` the function (s - 1) zeta_k(s) has an entire continuation, and
+its zeros with 0 < Re s < 1 lie on the line Re s = 1/2. `number_field` and `dedekind_zeta`
+are those of HOL Light (`ANT/numfield.ml`, `ANT/dedekind_zeta.ml`). The case of the rationals
+is a second proof of the Riemann hypothesis (`ERH_MAIN_RIEMANN_HYPOTHESIS`): this file does
+not load the first.
+
+Forms of the generalized Riemann hypothesis, derived from the theorem for number fields
+(`RH/grh_main.ml`, `RH/grh_lfun.ml`, `RH/grh_strong_erh.ml`, `RH/grh_hecke_rat.ml`,
+`RH/grh_abelian.ml`):
+
+```
+ERH_GRH_DIRICHLET_L_CRITICAL_LINE =
+  |- forall q c s.
+       dirichlet_character q c /\
+       ~(q = 0) /\
+       dirichlet_lfunction q c s = Cx (&0) /\
+       &0 < Re s /\
+       Re s < &1
+       ==> Re s = &1 / &2
+
+ERH_GRH_PRIMITIVE_L_ZEROS =
+  |- forall q c s.
+       primitive_character q c /\
+       ~(q = 0) /\
+       dirichlet_lfunction q c s = Cx (&0)
+       ==> Re s = &1 / &2 \/
+           c (q - 1) = Cx (&1) /\ (exists n. s = --Cx (&(2 * n))) \/
+           c (q - 1) = --Cx (&1) /\ (exists n. s = --Cx (&(2 * n + 1)))
+
+ERH_GRH_DEDEKIND_ZETA_ZEROS =
+  |- forall k g.
+       number_field k /\
+       g holomorphic_on (:real^2) /\
+       (forall s. &1 < Re s ==> g s = (s - Cx (&1)) * dedekind_zeta k s)
+       ==> (forall s.
+                g s = Cx (&0) ==> Re s = &1 / &2 \/ (exists n. s = --Cx (&n)))
+
+ERH_GRH_HECKE_RAT =
+  |- forall om s.
+       finite_order_hecke_character rational_field om /\
+       &0 < Re s /\
+       Re s < &1 /\
+       erh_hecke_l rational_field om {} s = Cx (&0)
+       ==> Re s = &1 / &2
+
+ERH_GRH_ARTIN_ABELIAN =
+  |- forall k l h psi.
+       number_field k /\
+       number_field l /\
+       ring_homomorphism (k,l) h /\
+       galois_extension (k,l) h /\
+       abelian_group (galois_group (k,l) h) /\
+       group_homomorphism (galois_group (k,l) h,unit_group complex_ring) psi
+       ==> (exists f.
+                (forall z. ~(z = Cx (&1)) ==> f analytic_on {z}) /\
+                ((exists g.
+                      g IN group_carrier (galois_group (k,l) h) /\
+                      ~(psi g = Cx (&1)))
+                 ==> f holomorphic_on (:real^2)) /\
+                (forall s.
+                     &1 < Re s ==> f s = artin_abelian_lseries (k,l) h psi s) /\
+                (forall s.
+                     &0 < Re s /\ Re s < &1 /\ f s = Cx (&0)
+                     ==> Re s = &1 / &2))
+```
+
+The zeros in the strip of the L-function of every Dirichlet character lie on the line; all
+zeros of a primitive L-function and of a Dedekind zeta function lie on the line or are the
+trivial ones; the same holds in the strip for the L-functions of the Hecke characters of
+finite order of the rationals and for the L-series of the characters of an abelian extension
+of number fields. `dirichlet_lfunction` is HOL Light's (`Multivariate/zeta.ml`);
+`erh_hecke_l` (`RH/erh_hecke_l.ml`) and `artin_abelian_lseries` (`FLT/artinabelian.ml`) are
+defined in this repository. The top files have more forms; among them
+`ERH_GRH_DEDEKIND_ZETA_TRIVIAL_ZEROS` (`RH/grh_sharp_zero.ml`), which says which of the
+points 0, -1, -2, ... are zeros, and `ERH_GRH_HECKE_ABELIAN` (`RH/grh_abelian.ml`).
+
+### The abc conjecture
+
+```
+ABC_ABC =
+  |- forall e.
+       &0 < e
+       ==> FINITE
+           {a,b,c | 0 < a /\
+                    0 < b /\
+                    0 < c /\
+                    pairwise (\x y. coprime (x,y)) {a, b, c} /\
+                    a + b = c /\
+                    &(abc_radical (a * b * c)) rpow (&1 + e) < &c}
+
+ABC_ABC_VARIANTS_LT_CONSTANT_MUL =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall a b c.
+                    0 < a /\
+                    0 < b /\
+                    0 < c /\
+                    pairwise (\x y. coprime (x,y)) {a, b, c} /\
+                    a + b = c
+                    ==> &c < C * &(abc_radical (a * b * c)) rpow (&1 + e))
+```
+
+For every e > 0 only finitely many triples of pairwise coprime positive integers with
+a + b = c have rad(abc)^(1+e) < c; equivalently c < C rad(abc)^(1+e) with a constant C that
+depends on e (`ABC/abc_conjecture.ml`). The proof gives no value for C. The radical is
+
+```
+abc_prime_factors =
+  |- forall n. abc_prime_factors n = {p | prime p /\ p divides n /\ ~(n = 0)}
+
+abc_radical =
+  |- forall n. abc_radical n = nproduct (abc_prime_factors n) (\p. p)
+```
+
+A third form, `ABC_ABC_VARIANTS_QUALITY`, is stated with the quality log c / log rad(abc).
+
+### Hilbert's tenth problem over Q
+
+```
+H10Q_INTEGERS_DIOPHANTINE =
+  |- diophantine rational_field {a | integer (a one)}
+
+H10Q_INTEGERS_POLYNOMIAL =
+  |- exists ph.
+       forall b.
+           integer b <=>
+           (exists x.
+                (forall j. rational (x j)) /\ x 0 = b /\ zval_real x ph = &0)
+```
+
+The integers are a Diophantine subset of the rationals (`H10/hilbert_tenth_over_q.ml`): by
+the first theorem in the sense of the general definition
+
+```
+diophantine =
+  |- forall s r.
+       diophantine r s <=>
+       (exists n f.
+            (forall i. i < n ==> ring_polyfun r (f i)) /\
+            s =
+            {a | (forall v. a v IN ring_carrier r) /\
+                 (exists x.
+                      (forall j. x j IN ring_carrier r) /\
+                      (forall i. i < n ==> f i (dio_join a x) = ring_0 r))})
+```
+
+and by the second by one polynomial with integer coefficients: a real number b is an
+integer exactly when the polynomial has a rational zero with b as its first coordinate
+(`zval_real x ph` is the value at `x` of a polynomial `ph` given as a term: variables,
+integer constants, sums and products; `Elliptic/h10nonstd.ml`).
+
+The rational points that the construction needs come from a criterion for congruent
+numbers (`Congruent/comparison.ml`):
+
+```
+TYZ7_GENUS_CRITERION =
+  |- forall D.
+       squarefree D /\
+       (D == 7) (mod 8) /\
+       ODD (tyz7_genus_sum genus_class_number D)
+       ==> congruent_number (&D)
+```
+
+The link to logic is an optional part of the repository (`H10/undecidability.ml`, which the
+loads above do not read). With Hilbert's tenth problem over the integers, which this
+repository proves as well (the steps of the theorem of Matiyasevich, Robinson, Davis and
+Putnam in `Elliptic/mrdp.ml`; the theorem, `SIGMA1_NDIOPHANTINE`, and
+`H10Z_NONSOLVABLE_NOT_SIGMA1` in `Elliptic/h10zundec.ml`, a file of the optional part), it
+derives
+
+```
+H10Q_NOT_DELTA1 =
+  |- ~delta1
+    {zcode f | exists x. (forall j. rational (x j)) /\ zval_real x f = &0}
+```
+
+The set of the codes of the polynomials with integer coefficients that have a rational zero
+is not Delta-1, that is, it and its complement are not both Sigma-1 definable in the
+standard model of arithmetic. (That this is undecidability in the usual sense rests on the
+classical characterization of the recursively enumerable sets, which is not formalized.)
+
+### Beal's conjecture and Fermat's Last Theorem
+
+```
+BEAL_CONJECTURE =
+  |- forall a b c x y z.
+       0 < a /\
+       0 < b /\
+       0 < c /\
+       3 <= x /\
+       3 <= y /\
+       3 <= z /\
+       a EXP x + b EXP y = c EXP z
+       ==> (exists p. prime p /\ p divides a /\ p divides b /\ p divides c)
+
+BEAL_FERMAT =
+  |- forall n x y z.
+       3 <= n /\ ~(x = 0) /\ ~(y = 0) /\ ~(z = 0)
+       ==> ~(x EXP n + y EXP n = z EXP n)
+```
+
+If a^x + b^y = c^z with positive integers a, b, c and exponents x, y, z >= 3, then a prime
+divides a, b and c (`Beal/beal_conjecture.ml`); Fermat's Last Theorem is the corollary for
+x = y = z (`Beal/pbeal_fermat.ml`, which that file loads). The two statements use nothing but
+the arithmetic of the natural numbers.
+
+```
+BEAL_FERMAT_DIRECT =
+  |- forall n x y z.
+       3 <= n /\ ~(x = 0) /\ ~(y = 0) /\ ~(z = 0)
+       ==> ~(x EXP n + y EXP n = z EXP n)
+```
+
+The same statement, proved in `Beal/beal_fermat_direct.ml` without the finite searches of
+the proof of Beal's conjecture. From that proof it takes one bound, the first conjunct of
+`BEAL_CYCLIC_RATIONAL_BOUNDS` (`Beal/beal_cyclic_rational.ml`): three pairwise coprime
+4-full numbers of which one is the sum of the other two are below 2^74. The rest is the
+exponents 3 and 4 (`FLT3`, `Baker/flt3.ml`, and `FLT4`, `Library/pythagorean.ml`, of HOL
+Light) and elementary number theory, the relations of Barlow and Abel.
+
+The idea of this proof is D. J. Bernstein's (messages of 23 and 24 December 2026 in the
+[HOL Light Zulip chat](https://hol-light.zulipchat.com/#narrow/channel/473085-Math-challenges/topic/FLT/near/654493393)):
+do Fermat's Last Theorem directly, rather than Beal's conjecture first, and a height bound
+for sums of three pairwise coprime 4-full numbers leaves only small checks, with none of the
+finite computations of the proof of Beal's conjecture. His remarks were for the bound 2^42
+of the preprint on the conjecture, which has no formal proof, and close the small exponents
+by congruences modulo a few primes; the proof here takes the bound 2^74, which has one, and
+the relations of Barlow and Abel.
+
+### What has to be trusted
+
+- HOL Light's kernel and its three axioms.
+- The statements, and the definitions of the constants in them. For the Riemann hypothesis,
+  the theorem for number fields and the forms for Dirichlet L-functions these are definitions
+  of HOL Light's library alone: `riemann_zeta` and `dirichlet_lfunction`
+  (`Multivariate/zeta.ml`), `dirichlet_character` (`100/dirichlet.ml`), `primitive_character`
+  (`Sieve/characters.ml`), `number_field` (`ANT/numfield.ml`) and `dedekind_zeta`
+  (`ANT/dedekind_zeta.ml`). The statements of Beal's conjecture and of Fermat's Last Theorem
+  use only the arithmetic of the natural numbers. The abc conjecture adds the two definitions
+  shown above, and its third form `abc_quality` (`ABC/abc_conjecture.ml`). The forms for Hecke
+  characters and for abelian extensions use HOL Light's `rational_field`
+  (`Library/fieldtheory.ml`) and definitions of this repository
+  (`finite_order_hecke_character`, `FLT/heckechar.ml`; `erh_hecke_l`, `RH/erh_hecke_l.ml`;
+  `artin_abelian_lseries`, `FLT/artinabelian.ml`), and so do the theorems on Diophantine sets
+  (`rational_field`; `diophantine`, `Elliptic/diophantine.ml`; `zval_real`,
+  `Elliptic/h10nonstd.ml`; for the link to logic `zcode` and `delta1`,
+  `Elliptic/h10zundec.ml`) and the criterion for congruent numbers (`congruent_number`,
+  `Elliptic/congruent.ml`; `genus_class_number`, `Elliptic/tyzgenus.ml`; `tyz7_genus_sum`,
+  `Elliptic/tyzgenus7.ml`).
+
+### What the check files print
+
+`check.ml` prints these theorems and the others that the top files of the five proofs
+prove, each with the number of its hypotheses, and then the axioms of the session:
+
+```
+BEAL_CONJECTURE =
+  |- forall a b c x y z.
+       0 < a /\
+       0 < b /\
+       0 < c /\
+       3 <= x /\
+       3 <= y /\
+       3 <= z /\
+       a EXP x + b EXP y = c EXP z
+       ==> (exists p. prime p /\ p divides a /\ p divides b /\ p divides c)
+hypotheses of the theorem: 0
+...
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t
+```
+
+The table in the next section has the number of the theorems that each check file prints.
+
+## Loading the proofs
+
+You need HOL Light at commit `c5a0d88b2` or later,
+built in the usual way so that it has its script `hol.sh`. This repository holds only its own
+files. The files of HOL Light's library that the proofs read are loaded from HOL Light itself:
+HOL Light looks for a file first in the current directory and then in its own, so it must be
+started in the root of this repository. No `.ml` file of this repository stands at the path
+of a file of HOL Light.
+
+The recommended way loads the proofs while HOL Light starts:
+
+```
+cd ATG
+HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+```
+
+`init.ml` loads HOL Light and then `check.ml`, which loads the five proofs (`make.ml`) and
+prints the theorems as above. One proof alone:
+
+```
+HOL_CHECK=RH/check.ml          HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=ABC/check.ml         HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=H10/check.ml         HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Beal/check.ml        HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Beal/check_fermat.ml HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+```
+
+The link of Hilbert's tenth problem over Q to logic is not part of these loads: `make.ml`,
+`check.ml` and `H10/check.ml` do not read its files. `H10/check_undecidability.ml` loads
+`H10/hilbert_tenth_over_q.ml` and then `H10/undecidability.ml` and prints the three theorems
+of that file (`HOL_CHECK=H10/check_undecidability.ml` in the line above).
+
+While a load runs, HOL Light prints the progress lines of its provers but not the theorems.
+At the end you are at the prompt of HOL Light with the proofs loaded: every theorem can be
+used as in any session. If a load fails, the prompt appears as well, with an error in the
+place of the theorems. For a batch run give HOL Light an empty standard input
+(`... /path/to/hol-light/hol.sh < /dev/null`); it then exits when the load has ended.
+
+The loads and the repository in numbers (OCaml 4.14.1, bytecode, one core for each
+load; the machine ran other loads at the same time, so the times are upper bounds; lines
+are counted as they stand, with comments and blank lines):
+
+| | check file | theorems printed | files of the repository | their lines | files of HOL Light | their lines | seconds | peak memory |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| the Riemann hypothesis, ERH and the forms of GRH | `RH/check.ml` | 67 | 1,206 | 583,751 | 171 | 707,013 | 4,546 | 1.5 GB |
+| the abc conjecture | `ABC/check.ml` | 6 | 528 | 252,638 | 128 | 626,598 | 2,225 | 1.0 GB |
+| Hilbert's tenth problem over Q | `H10/check.ml` | 11 | 895 | 452,645 | 266 | 812,682 | 4,766 | 1.4 GB |
+| Beal's conjecture | `Beal/check.ml` | 3 | 1,050 | 546,594 | 180 | 701,262 | 10,947 | 5.0 GB |
+| Fermat's Last Theorem without the searches | `Beal/check_fermat.ml` | 1 | 902 | 493,880 | 178 | 699,611 | 3,566 | 1.4 GB |
+| the five proofs in one session | `check.ml` | 88 | 2,562 | 1,216,423 | 278 | 830,051 | 17,488 | 6.2 GB |
+| the link to logic (optional; after `H10/hilbert_tenth_over_q.ml`, which the load has first) | `H10/check_undecidability.ml` | 3 | 901 | 459,852 | 267 | 813,388 | 4,786 | 1.5 GB |
+| the files of the repository (`doc/LAYOUT.md`) | | | 2,567 | 1,298,213 | | | | |
+| of them cut down | | | 1,244 | | | | | |
+
+HOL Light is kept working back to OCaml 4.05, and the proofs load there as well (OCaml 4.05.0
+with camlp5 7.10): each of the seven loads ends with the theorems printed above and the same
+three axioms. They need more memory there: between 15 and 25 GB for Beal's conjecture alone and
+for all the proofs in one session, and less than 5 GB for each of the other five.
+
+The load of `H10/check.ml` contains the proof of the abc conjecture, and `RH/check.ml` loads
+the Riemann hypothesis first, then the theorem for number fields and the forms of GRH. A
+top file can also be loaded by itself (`needs "RH/riemann_hypothesis.ml";;`), and the
+proofs can be loaded from a running session of HOL Light that was started in the root of
+this repository, by `loadt "check.ml";;` or `loadt "RH/check.ml";;` and so on; that way
+needs more memory, since the toplevel of OCaml keeps the typing information of everything
+that one phrase loads until the phrase has ended. `doc/timing.tsv` has the seconds of every
+file in each load, `doc/timing_sessions.tsv` the totals and the stages of each load.
+
+## The proofs in brief
+
+`doc/ROUTES.md` says in three pages what is proved and how the proofs stand on one another.
+Six route documents follow the proofs from the final statements down to their inputs and
+say, step by step, where the formal proof follows its sources and where it goes its own way.
+
+**The foundation** (`Tensor/`; `doc/ROUTE_TENSOR.md`). Arithmetic tensor geometry: a price
+gives a real number, or minus infinity, to a tensor whose indices are placed at points of
+the plane. The main theorem, `RH_COLD_PRICE_EXISTS_PF` (`Tensor/rh_price_global.ml`), is a
+product formula for tensors: one cold price on the field of the algebraic numbers has the
+product formula for every number field. The proofs of the Riemann hypothesis and of Beal's
+conjecture cite it; the proof of abc uses the product formula over one field at a time.
+
+**The Riemann hypothesis** (`RH/`; `doc/ROUTE_RH.md`). The model is Stepanov's method for
+counting the points of a curve over a finite field: primes are counted in the place of
+points, and a tensor with integer entries is the auxiliary object. A zero off the line gives
+sets on which there are too many primes (`RH_PRIMES_PRIME_TARGET`). Under that excess the
+gain per lane of every admissible family of tensors is bounded, by the product formula
+(`RH_ARITHMETIC_BOUND`), while a geometric construction gives admissible families of
+unbounded gain (`RH_GAIN_LOWER_BOUND`). The two bounds meet in
+`RH_CRITICAL_LINE_OF_COMPARISON` (`RH/rh_comparison_critical_line.ml`).
+
+**The extended and the generalized Riemann hypothesis** (`RH/`; `doc/ROUTE_ERH.md`). The same
+argument for a number field, with most of the files of the first proof and general versions
+of those that depend on the field. Under it is the classical theory that the argument
+needs, above all Hecke L-functions of characters of finite order with their continuation and
+their nonvanishing on Re s >= 1, and class field theory for abelian extensions in a finite
+form, built on the files of `FLT/`. The form for Dirichlet L-functions comes from the
+factorization of the zeta function of a cyclotomic field.
+
+**The abc conjecture** (`ABC/`; `doc/ROUTE_ABC.md`). A failure of the conjecture would give
+arbitrarily long lists of exceptional triples at widely separated heights;
+`ABC_RATIONAL_FORBIDDEN` bounds their length. For such a list an auxiliary polynomial in
+Witt coordinates, integral probes with a saving and certificates are built, and the finite
+obstruction `ABC_FINITE_OBSTRUCTION` rules them out: the certificates give transport data
+(`ABC_ASSEMBLY_ASSEMBLY`), and transport data and a saving exclude each other
+(`ABC_COST_NO_TRANSPORT`), by a price for a number field that comes from the foundation.
+`ABC_RATIONAL_REDUCTION` is the conjecture; the proof is not effective.
+
+**Hilbert's tenth problem over Q** (`H10/`, `Congruent/`; `doc/ROUTE_H10.md`). The route is
+that of Bhargava and Burungale, on the curve of OpenAI's manuscript on the problem (see
+"Sources" below). The integers are
+modelled by the even multiples of a point on a curve y^2 = x^3 - d^2 x over Q(sqrt 2);
+squaring is defined by local tests at primes and the integer behind a point by a congruence. The
+soundness of the tests needs a height bound, which is taken from the abc conjecture
+(`H10_HEIGHT_BOUND`); their completeness needs rational points on two twists for every pair
+of parameters (`CONGRUENT_TWIST_POINTS`), which come from the criterion `TYZ7_GENUS_CRITERION`
+of Tian, Yuan and Zhang for congruent numbers that are 7 modulo 8, and arithmetic
+progressions of every length among the primes of a residue class
+(`GREEN_TAO_CLASS_17_MOD_56`). The criterion is proved with Heegner points of level 64 on
+y^2 = x^3 - x. The optional link to logic carries Hilbert's tenth problem over the integers
+over to the rationals by that Diophantine definition.
+
+**Beal's conjecture** (`Beal/`; `doc/ROUTE_BEAL.md`). The exponents are reduced to 4 and the
+odd primes and sorted into signatures. Height bounds for sums of powerful numbers, all from
+one spectral inequality (`BEAL_SPECTRAL_INEQUALITY`, proved with the product formula of the
+foundation), bound the solutions of every signature but the four smallest. Four searches by
+residue classes then settle the signatures with all exponents at least 4, other than (4,4,4),
+and those with one cube and the other exponents at least 5, other than (3,5,5)
+(`BEAL_PAIR_EXCLUDE`); the signatures (3,5,5), (3,4,5), (3,4,7), (3,4,k) and (3,3,k) are
+treated one by one, each with a finite computation of its own, and the four smallest,
+(3,3,3), (3,3,4), (3,4,4) and (4,4,4), by the classical descents. No checking program is
+used: every search and every check of a certificate is a proof by inference.
+
+**Fermat's Last Theorem without the searches** (`Beal/beal_fermat_direct.ml`). An exponent
+n >= 3 is a multiple of 4 or of an odd prime p; the exponents 4 and 3 are theorems of HOL
+Light. For a prime p >= 5 and a solution with x and y coprime, the height bound for sums of
+4-full numbers gives z^p < 2^74. By the relations of Barlow and Abel each of z - x, z - y
+and x + y is a p-th power or p^(p-1) times a p-th power, so for p >= 11 there is no room
+below that bound, and for p = 5 and p = 7 a short list of triples of such values is left,
+of which none is a solution: this is evaluated (`BEAL_FERMAT_DIRECT_5`,
+`BEAL_FERMAT_DIRECT_7`). No residue class is searched and no certificate is used.
+
+**How the proofs stand on one another.** The Riemann hypothesis, abc and Beal's conjecture
+each stand on the foundation. The theorem for number fields takes the route and most of the
+files of the Riemann hypothesis, and the forms of GRH are derived from it. The proof for
+Hilbert's tenth problem takes the abc conjecture and nothing of the foundation directly, so
+it rests on the foundation through abc alone.
+The proofs of abc and of Beal's conjecture do not rest on the Riemann hypothesis, and that
+of Beal's conjecture does not rest on abc. The fifth proof takes the height bound, and with
+it the spectral inequality and the foundation, from the proof of Beal's conjecture, and
+none of its searches.
+
+**Sources.** The foundation and the proofs of the Riemann hypothesis, of the theorem for
+number fields, of abc and of Beal's conjecture were formalized in December 2026 from the
+preprints of the repository `github.com/openai/math` and from the Lean library that
+accompanies them. In the main the proofs follow the Lean library, which follows the
+preprints with changes of its own: the rule of the work was one file for one Lean file and
+one theorem for one Lean theorem. They leave it where HOL Light and its library offer a
+shorter way. The classical theory under the theorem for number fields (Hecke L-functions,
+class field theory for abelian extensions, a Tauberian theorem) is not ported: it is proved
+from HOL Light's library and from the files of `FLT/`. No checking program of the Lean
+proof of Beal's conjecture is ported: every search and every check of a certificate is a
+proof by inference. For Beal's conjecture the preprint and the Lean proof take different
+routes, and both were worked on: the proof here takes the route of the Lean proof, and 46
+of its files (`Beal/pbeal_*.ml`) were first written for the route of the preprint, whose
+two height bounds have no formal proof, here or in the Lean library. The forms of the
+generalized Riemann hypothesis are derived here from the theorem for number fields, for
+the rationals and for abelian extensions; the Lean library proves them for the Hecke
+characters of every number field and for Artin L-functions. The route documents compare
+each proof, step by step, with its preprint and with the Lean proof.
+
+The proof for Hilbert's tenth problem over Q is not a port of a formal proof: it was
+formalized from the literature. Its architecture is that of M. Bhargava and A. Burungale,
+"A Diophantine definition of Z in Q" (arXiv:2611.16130), a proof that is, in the words of
+its abstract, "inspired by OpenAI's approach to Hilbert's tenth problem over Q, but does
+not rely on the 2-converse or 2-adic Fontaine-Mazur results announced and invoked by
+OpenAI". Several steps have the form that they take in "Hilbert's tenth problem over number
+fields" (arXiv:2612.08971) by the same authors, and the curve is that of OpenAI's manuscript
+"Hilbert's tenth problem over the rational numbers" of 6 October 2026. The height bound is
+taken from the abc conjecture, as in the second paper for general number fields, in the
+place of the height estimate of the first. So the formal proof stands on the proof of abc
+and, through it, on arithmetic tensor geometry, which the published proofs for Q do not
+need. The rational points come from the criterion of Tian, Yuan and Zhang for congruent
+numbers; its proof here keeps their induction and proves the Galois action on the Heegner
+points and their comparison with the trace by other means. `doc/ROUTE_H10.md` compares
+every step with the papers (section 8 has their list).
+
+The proof of Fermat's Last Theorem without the searches is this repository's own, on the
+idea of D. J. Bernstein named above.
+
+The classical number theory
+under the proofs is in HOL Light's library, in `Elliptic/` and `Modular/`, and in the files
+of `FLT/`, which come from the proof of
+[Fermat's Last Theorem in HOL Light](https://github.com/hol-light-family/Fermat).
+The formalization was produced in December 2026 with Claude (Anthropic) through Claude Code,
+as a multi-agent project directed by its initiator.
+
+**Size.** The last rows of the table above have the files and the lines of the repository
+and the number of the files that are cut down to what the theorems that the check files
+print depend on (each says so in a notice at its head); `doc/LAYOUT.md` has the directories
+and the groups of files.
+
+## What is in the repository
+
+- `Tensor/`: the common foundation of the proofs of the Riemann hypothesis, of abc and of
+  Beal's conjecture: arithmetic tensor geometry (layouts of tensors, prices, the places of
+  number fields, the product formula for tensors).
+- `RH/`: the Riemann hypothesis, the extended Riemann hypothesis for number fields and the
+  forms of the generalized Riemann hypothesis. The top files are `RH/riemann_hypothesis.ml`,
+  `RH/extended_riemann_hypothesis.ml` and six files `RH/grh_*.ml`.
+- `ABC/`: the abc conjecture, and the consequences of it that the proof in `H10/` uses. The top
+  file is `ABC/abc_conjecture.ml`.
+- `Beal/`: Beal's conjecture, with Fermat's Last Theorem as a corollary, and Fermat's Last
+  Theorem without the searches. The top files are `Beal/beal_conjecture.ml` and
+  `Beal/beal_fermat_direct.ml`.
+- `H10/`: the integers are a Diophantine subset of the rationals. The top file is
+  `H10/hilbert_tenth_over_q.ml`; `H10/undecidability.ml` is the top file of the optional link
+  to logic.
+- `Congruent/`: the criterion for congruent numbers that the proof in `H10/` uses.
+- `FLT/`: number theory from the proof of Fermat's Last Theorem in HOL Light (adeles and
+  ideles, Hecke characters, class field theory, Witt vectors and more), cut down to what the
+  proofs here use.
+- `Elliptic/`: elliptic curves, Diophantine sets, Hilbert's tenth problem over the integers and
+  the theory under the criterion for congruent numbers, cut down in the same way.
+- `Modular/`: modular forms and theta functions, cut down in the same way.
+- `ANT/`: algebraic number theory that HOL Light's `ANT/` does not have (the field of algebraic
+  numbers, local fields and local reciprocity, quadratic fields and the genera of quadratic
+  forms, Picard groups, discrete subgroups), at the paths that the files would have in HOL
+  Light, cut down in the same way.
+- `Algebra/`: the cohomology of Galois groups and the theorem of Tate and Nakayama: two files
+  beside HOL Light's `Algebra/`, cut down in the same way.
+- `Library/`: matrices over a commutative ring, the modular group and a count of the zeros of
+  polynomials: files beside HOL Light's `Library/`, cut down in the same way.
+- `Multivariate/`: sums of Gaussians, the characters of finite cyclic groups, Euler factors and
+  matrices indexed by sets: files beside HOL Light's `Multivariate/`, cut down in the same way.
+- `Sieve/`: Dirichlet L-functions on the whole plane, the theorem of Green and Tao in a residue
+  class and a lemma on logarithmic derivatives: files beside HOL Light's `Sieve/`.
+- `Baker/`: the theorem of Schneider and Lang and its use for elliptic functions of the third
+  kind: files beside HOL Light's `Baker/`.
+- `make.ml` loads the five proofs; `check.ml` loads them and prints the theorems, their
+  hypotheses and the axioms; `init.ml` does the same while HOL Light starts; `RH/check.ml`,
+  `ABC/check.ml`, `H10/check.ml`, `Beal/check.ml` and `Beal/check_fermat.ml` load one proof
+  each, and `H10/check_undecidability.ml` the optional link to logic.
+- `doc/`: `ROUTES.md` and the six route documents; `LAYOUT.md`, the directories and the
+  groups of files; `timing.tsv` and `timing_sessions.tsv`, the times of the loads.
+
+## Licence
+
+The licence is that of HOL Light: see `LICENSE`.

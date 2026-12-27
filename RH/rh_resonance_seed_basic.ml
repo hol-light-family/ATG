@@ -1,0 +1,87 @@
+(* ========================================================================= *)
+(* Seed payload basics: passing to a larger uniform constant, and pulling    *)
+(* the payload along a projection respecting centered views.                 *)
+(*                                                                           *)
+(*   RH_RESONANCE_SEED_BANK_VALID_AT_MONO  a larger constant C               *)
+(*   RH_RESONANCE_SEED_BANK_VALID_AT_PULL  the pulled bank                   *)
+(*                                                                           *)
+(* Encoding (K = Q): seed banks, rh_resonance_seed_bank_valid_at and         *)
+(* rh_resonance_seed_bank_pull are those of RH/rh_resonance_seed_bank.ml     *)
+(* (n lanes, output signal out, phantom types (kty:K->bool) (bty:B->bool)    *)
+(* for the fields and spectral algebras of the last two conditions). The     *)
+(* logarithm of m is log(&m). In RH_RESONANCE_SEED_BANK_VALID_AT_PULL the    *)
+(* map is f:idx->idx with f mapping the carrier of V' into the carrier of    *)
+(* V, and the output signal of the pulled bank is \i e. out i (f e).         *)
+(* Arithmetic priority: real.                                                *)
+(* ========================================================================= *)
+
+type_invention_error := false;;
+needs "RH/rh_resonance_seed_bank.ml";;
+needs "RH/rh_primes_digit_width.ml";;
+prioritize_num();;
+prioritize_real();;
+type_invention_error := true;;
+
+let RH_RESONANCE_SEED_BANK_VALID_AT_MONO = prove
+ (`!n (S:rh_resonance_seed_bank) q m C C' Z (V:(real^2)view) out
+    (kty:K->bool) (bty:B->bool).
+        rh_resonance_seed_bank_valid_at n S q m C Z V out kty bty /\
+        1 <= m /\ &1 <= log(&m) /\ C <= C'
+        ==> rh_resonance_seed_bank_valid_at n S q m C' Z V out kty bty`,
+  ASM_SMT_TAC[rh_resonance_seed_bank_valid_at; REAL_POW_MONO; LE_EXP;
+    REAL_LE_TRANS; LE_TRANS; RH_WIDTH_LE_MONO]);;
+
+let RH_RESONANCE_SEED_BANK_VALID_AT_PULL = prove
+ (`!n (S:rh_resonance_seed_bank) q m C Z (V:(real^2)view) (V':(real^2)view)
+    (f:idx->idx) out (kty:K->bool) (bty:B->bool).
+        rh_resonance_seed_bank_valid_at n S q m C Z V out kty bty /\
+        (!e. e IN rh_view_carrier V' ==> f e IN rh_view_carrier V) /\
+        rh_view_le (rh_view_comap (rh_view_carrier V') (rh_view_center V) f)
+                   (rh_view_center V')
+        ==> rh_resonance_seed_bank_valid_at n (rh_resonance_seed_bank_pull S f)
+              q m C Z V' (\i e. out i (f e)) kty bty`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  SUBGOAL_THEN
+   `rh_view_le (rh_view_comap (rh_view_carrier (V':(real^2)view)) V f)
+             (rh_view_center V')`
+  ASSUME_TAC THENL
+   [ASM_SMT_TAC[rh_view_le; RH_VIEW_REL_COMAP; RH_VIEW_REL_CENTER];
+  ALL_TAC] THEN
+  UNDISCH_TAC `rh_resonance_seed_bank_valid_at n S q m C Z V out
+               (kty:K->bool) (bty:B->bool)` THEN
+  REWRITE_TAC[rh_resonance_seed_bank_valid_at] THEN STRIP_TAC THEN
+  CONJ_TAC THENL
+   [ASM_SMT_TAC[RH_RESONANCE_SEED_BANK_PULL];
+  ALL_TAC] THEN
+  ASM_REWRITE_TAC[rh_resonance_seed_bank_pull; rh_resonance_seed_bank_big_m;
+    rh_resonance_seed_bank_big_x; rh_resonance_seed_bank_big_w;
+    rh_resonance_seed_bank_key; rh_resonance_seed_bank_ix;
+    rh_resonance_seed_bank_iy; rh_resonance_seed_bank_iw;
+    rh_resonance_seed_bank_ux; rh_resonance_seed_bank_uy;
+    rh_resonance_seed_bank_x; rh_resonance_seed_bank_y;
+    rh_resonance_seed_bank_w; rh_resonance_seed_bank_perm] THEN
+  REPEAT CONJ_TAC THENL
+   [ASM_SIMP_TAC[];
+  ASM_SIMP_TAC[];
+  REPEAT STRIP_TAC THEN MATCH_MP_TAC RH_VIEW_HOLDS_ON_PULL_CENTER THEN
+  EXISTS_TAC `V:(real^2)view` THEN ASM_SIMP_TAC[];
+  REPEAT STRIP_TAC THEN MATCH_MP_TAC RH_VIEW_HOLDS_ON_PULL_CENTER THEN
+  EXISTS_TAC `V:(real^2)view` THEN ASM_SIMP_TAC[];
+  REPEAT STRIP_TAC THEN MATCH_MP_TAC RH_VIEW_HOLDS_PULL_CENTER THEN
+  EXISTS_TAC `V:(real^2)view` THEN ASM_SIMP_TAC[];
+  REPEAT STRIP_TAC THEN MATCH_MP_TAC RH_VIEW_HOLDS_PULL_CENTER THEN
+  EXISTS_TAC `V:(real^2)view` THEN ASM_SIMP_TAC[];
+  ASM_SIMP_TAC[RH_RESONANCE_SCRAMBLE_APPLY];
+  ALL_TAC;
+  ALL_TAC] THEN
+  REPEAT GEN_TAC THEN
+  STRIP_TAC THEN
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  FIRST_X_ASSUM(fun th ->
+    MP_TAC(SPECL [`k:K ring`; `A:B ring`; `alg:K->B`;
+                  `spec:num->B->momentum->bool`; `red:int->K`;
+                  `rh_core_test_project (ph:(idx->K)->B) f`] th) THEN
+    ANTS_TAC THENL
+     [ASM_SMT_TAC[RH_CORE_TEST_PROJECT; RH_CORE_TEST_AVAILABLE_PROJECT];
+      DISCH_THEN(MP_TAC o SPECL [`i:idx`; `j:num`; `P:momentum`]) THEN
+      ASM_REWRITE_TAC[RH_CORE_TEST_PROJECT_EVAL]] THEN NO_TAC));;

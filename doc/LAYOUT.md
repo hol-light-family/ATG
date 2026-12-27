@@ -1,0 +1,187 @@
+# The layout of the repository
+
+This file is made from the tables of the cut that made this repository; its numbers are
+those of the files as they stand here. HOL Light is taken at commit `c5a0d88b2`.
+
+## 1. The top level
+
+- `README.md`, `LICENSE`, `doc/`.
+- `make.ml` loads the five proofs in one session; `check.ml` loads `make.ml` and prints the
+  theorems of the top files, the number of hypotheses of each and the axioms of the
+  session; `init.ml` does the same while HOL Light starts (the heads of the three files say
+  how they are used). HOL Light is started in the root of the repository: it finds a file
+  first here and then in its own directory.
+- `RH/check.ml`, `ABC/check.ml`, `H10/check.ml`, `Beal/check.ml`, `Beal/check_fermat.ml`: each loads one of the
+  proofs alone and prints its theorems in the same way.
+- `H10/check_undecidability.ml` loads an optional part, which `make.ml` and `check.ml` leave out: Hilbert's tenth problem over the rationals: the link to logic.
+
+## 2. The directories
+
+| directory | files | lines | cut down | loaded by | what it holds |
+|---|---:|---:|---:|---|---|
+| `Tensor/` | 284 | 173,541 | 163 | RH ABC H10 Beal Fermat | the common foundation of the proofs of the Riemann hypothesis, of abc and of Beal's conjecture: arithmetic tensor geometry (layouts of tensors, prices, the places of number fields, the product formula for tensors) |
+| `RH/` | 685 | 216,499 | 209 | RH | the Riemann hypothesis, the extended Riemann hypothesis for number fields and the forms of the generalized Riemann hypothesis. The top files are `RH/riemann_hypothesis.ml`, `RH/extended_riemann_hypothesis.ml` and six files `RH/grh_*.ml` |
+| `ABC/` | 248 | 80,207 | 80 | ABC H10 | the abc conjecture, and the consequences of it that the proof in `H10/` uses. The top file is `ABC/abc_conjecture.ml` |
+| `Beal/` | 775 | 444,684 | 335 | Beal Fermat | Beal's conjecture, with Fermat's Last Theorem as a corollary, and Fermat's Last Theorem without the searches. The top files are `Beal/beal_conjecture.ml` and `Beal/beal_fermat_direct.ml` |
+| `H10/` | 27 | 11,686 | 12 | H10 | the integers are a Diophantine subset of the rationals. The top file is `H10/hilbert_tenth_over_q.ml`; `H10/undecidability.ml` is the top file of the optional link to logic |
+| `Congruent/` | 56 | 35,882 | 25 | H10 | the criterion for congruent numbers that the proof in `H10/` uses |
+| `FLT/` | 249 | 177,929 | 230 | RH ABC H10 Beal Fermat | number theory from the proof of Fermat's Last Theorem in HOL Light (adeles and ideles, Hecke characters, class field theory, Witt vectors and more), cut down to what the proofs here use |
+| `ANT/` | 20 | 14,300 | 13 | RH ABC H10 Beal Fermat | algebraic number theory that HOL Light's `ANT/` does not have (the field of algebraic numbers, local fields and local reciprocity, quadratic fields and the genera of quadratic forms, Picard groups, discrete subgroups), at the paths that the files would have in HOL Light, cut down in the same way |
+| `Algebra/` | 2 | 4,305 | 2 | RH | the cohomology of Galois groups and the theorem of Tate and Nakayama: two files beside HOL Light's `Algebra/`, cut down in the same way |
+| `Baker/` | 6 | 3,658 | 4 | H10 | the theorem of Schneider and Lang and its use for elliptic functions of the third kind: files beside HOL Light's `Baker/` |
+| `Elliptic/` | 114 | 79,217 | 101 | H10 | elliptic curves, Diophantine sets, Hilbert's tenth problem over the integers and the theory under the criterion for congruent numbers, cut down in the same way |
+| `Library/` | 7 | 3,260 | 6 | RH ABC H10 Beal Fermat | matrices over a commutative ring, the modular group and a count of the zeros of polynomials: files beside HOL Light's `Library/`, cut down in the same way |
+| `Modular/` | 84 | 50,406 | 56 | RH H10 | modular forms and theta functions, cut down in the same way |
+| `Multivariate/` | 7 | 1,730 | 6 | RH H10 Beal Fermat | sums of Gaussians, the characters of finite cyclic groups, Euler factors and matrices indexed by sets: files beside HOL Light's `Multivariate/`, cut down in the same way |
+| `Sieve/` | 3 | 909 | 2 | RH ABC H10 Beal Fermat | Dirichlet L-functions on the whole plane, the theorem of Green and Tao in a residue class and a lemma on logarithmic derivatives: files beside HOL Light's `Sieve/` |
+| all | 2,567 | 1,298,213 | 1,244 | | |
+
+"Lines" are the lines of the files as they stand here, comments and blank lines included.
+"Cut down" are the files from which definitions and theorems were taken out because no
+theorem that the check files print depends on them (section 5). "Loaded by" names the loads
+of section 3. The data file of `Beal/` is counted as a file.
+
+The repository holds only the files that HOL Light itself lacks: the five loads read
+278 more files from HOL Light's own library.
+
+## 3. The loads
+
+| load | top files, in the order of loading | theorems that the check file prints: of each top file |
+|---|---|---|
+| `RH/check.ml` | `RH/riemann_hypothesis.ml`<br>`RH/extended_riemann_hypothesis.ml`<br>`RH/grh_main.ml`<br>`RH/grh_lfun.ml`<br>`RH/grh_strong_erh.ml`<br>`RH/grh_sharp_zero.ml`<br>`RH/grh_hecke_rat.ml`<br>`RH/grh_abelian.ml` | 2<br>3<br>5<br>12<br>5<br>12<br>15<br>13 |
+| `ABC/check.ml` | `ABC/abc_conjecture.ml` | 6 |
+| `H10/check.ml` | `H10/hilbert_tenth_over_q.ml` | 6 and, below it, `H10_HEIGHT_BOUND` `GREEN_TAO_CLASS_17_MOD_56` `CONGRUENT_TWIST_POINTS` `TYZ7_GENUS_CRITERION` `ABC_RATIONAL_REDUCTION` |
+| `Beal/check.ml` | `Beal/beal_conjecture.ml` | 1 and, below it, `BEAL_FERMAT` `BEAL_SPECTRAL_INEQUALITY` |
+| `Beal/check_fermat.ml` | `Beal/beal_fermat_direct.ml` | 1 |
+| `H10/check_undecidability.ml` (optional) | `H10/hilbert_tenth_over_q.ml`<br>`H10/undecidability.ml` | 3 (of `H10/undecidability.ml`) |
+
+`make.ml` loads the five in this order. A file that an earlier top file has loaded is not
+loaded again. A check file prints every theorem that its top files themselves prove, and
+after them the theorems named in the last column, which stand in files below the top files.
+Of `Beal/beal_fermat_direct.ml` and `H10/undecidability.ml` it prints the theorems that the file names as its results (`BEAL_FERMAT_DIRECT`; `H10Q_REDUCTION`, `H10Q_NOT_SIGMA1`, `H10Q_NOT_DELTA1`), not the lemmas beside them.
+
+## 4. The groups of files
+
+The files of `Tensor/`, `RH/`, `ABC/` and `Beal/` by the beginning of their names.
+
+`Tensor/`: 284 files.
+
+| group | files | lines |
+|---|---:|---:|
+| `tr_tensor_` | 114 | 92,050 |
+| `rh_price_` | 48 | 17,790 |
+| `tr_schanuel_` | 39 | 29,717 |
+| `tr_shared_` | 25 | 13,954 |
+| `rh_tensor_` | 19 | 6,173 |
+| `tr_arith_` | 15 | 5,407 |
+| `tr_matrix_` | 5 | 765 |
+| 15 groups of one or two files | 19 | 7,685 |
+
+`RH/`: 685 files.
+
+| group | files | lines |
+|---|---:|---:|
+| `rh_pressure_` | 118 | 48,527 |
+| `rh_activation_` | 87 | 25,198 |
+| `rh_resonance_` | 66 | 21,693 |
+| `rh_reflection_` | 65 | 20,531 |
+| `rh_clock_` | 53 | 21,857 |
+| `rh_primes_` | 35 | 6,780 |
+| `erh_activation_` | 27 | 7,539 |
+| `erh_primes_` | 26 | 6,104 |
+| `oai_linear_` | 25 | 3,076 |
+| `rh_tensor_` | 20 | 5,180 |
+| `erh_clock_` | 16 | 5,156 |
+| `erh_resonance_` | 16 | 5,725 |
+| `rh_comparison_` | 15 | 2,314 |
+| `rh_read_` | 13 | 4,047 |
+| `rh_price_` | 12 | 2,241 |
+| `rh_label_` | 11 | 3,168 |
+| `erh_comparison_` | 10 | 1,384 |
+| `erh_hecke_` | 9 | 4,697 |
+| `rh_digit_` | 8 | 3,587 |
+| `rh_angular_` | 7 | 1,911 |
+| `rh_marginal_` | 7 | 3,415 |
+| `erh_digit_` | 6 | 2,639 |
+| `erh_reflection_` | 5 | 1,395 |
+| `erh_grh_` | 4 | 885 |
+| `rh_spectral_` | 4 | 1,067 |
+| `erh_tate_` | 3 | 3,338 |
+| 17 groups of one or two files | 17 | 3,045 |
+
+`ABC/`: 248 files.
+
+| group | files | lines |
+|---|---:|---:|
+| `abc_cost_` | 46 | 13,264 |
+| `abc_rational_` | 31 | 7,015 |
+| `abc_decoder_` | 28 | 11,149 |
+| `abc_polar_` | 27 | 12,566 |
+| `abc_transport_` | 24 | 7,774 |
+| `abc_witt_` | 19 | 5,609 |
+| `abc_assembly_` | 10 | 2,554 |
+| `abc_count_` | 8 | 3,101 |
+| `abc_height_` | 7 | 1,703 |
+| `abc_split_` | 7 | 2,788 |
+| `abc_zero_` | 7 | 2,783 |
+| `abc_app_` | 6 | 2,910 |
+| `abc_residual_` | 6 | 1,398 |
+| `abc_vanishing_` | 6 | 3,144 |
+| `abc_scale_` | 3 | 218 |
+| 12 groups of one or two files | 13 | 2,231 |
+
+`Beal/`: 775 files.
+
+| group | files | lines |
+|---|---:|---:|
+| `beal_probe_` | 74 | 37,860 |
+| `beal_calibration_` | 49 | 25,005 |
+| `beal_klein_` | 42 | 20,395 |
+| `beal_cyclic_` | 39 | 13,793 |
+| `beal_sensor_` | 37 | 14,464 |
+| `beal_jet_` | 36 | 26,909 |
+| `beal_gauss_` | 34 | 13,719 |
+| `beal_cone_` | 32 | 14,211 |
+| `beal_pair_` | 32 | 6,547 |
+| `beal_profile_` | 31 | 18,058 |
+| `beal_window_` | 31 | 12,063 |
+| `beal_bose_` | 29 | 17,610 |
+| `beal_degree_` | 25 | 15,490 |
+| `beal_mordell_` | 21 | 6,672 |
+| `beal_jets_` | 20 | 14,575 |
+| `beal_spectral_` | 20 | 9,258 |
+| `beal_lib_` | 19 | 9,594 |
+| `beal_neutral_` | 19 | 8,455 |
+| `beal_sector_` | 18 | 6,839 |
+| `beal_edwards_` | 16 | 7,505 |
+| `beal_segre_` | 16 | 8,996 |
+| `beal_width_` | 16 | 14,060 |
+| `pbeal_m4_` | 11 | 6,334 |
+| `beal_power_` | 8 | 3,102 |
+| `beal_scaled_` | 8 | 2,887 |
+| `beal_twocubes_` | 6 | 2,806 |
+| `pbeal_search_` | 6 | 1,669 |
+| `beal_mean_` | 5 | 1,463 |
+| `beal_rate_` | 5 | 3,343 |
+| `pbeal_m5_` | 5 | 2,368 |
+| `beal_packet_` | 4 | 1,145 |
+| 55 groups of one or two files | 61 | 97,489 |
+
+## 5. What was taken out
+
+The proofs were developed in a larger tree, in which the five loads read 3,062 files: 286 of
+HOL Light (not here) and 2,775 files of the proofs, with 1 data file. Before this repository was cut from it,
+every top-level phrase of those loads was recorded: the names it binds, and the names,
+constants and types it uses. A phrase is kept if a theorem that the check files print
+depends on it, or if it does more than bind names. Of the 136,308 phrases, 26,353 are not kept:
+209 files went whole, and 1,244 files of the repository are cut down, by 18,690 phrases; each of
+them says so in a notice at its head (`Pruned for this repository: ..`).
+The code that is kept is as it was written, but for
+the directories of the files, the names of 10 of the 13 top files, and the paths in the
+lines that load files. The comments of 1,189 files were revised after the cut.
+
+## 6. Files in directories that HOL Light has too
+
+No file of this repository stands at a path that HOL Light has: none hides a file of HOL
+Light. The files here in `ANT/`, `Algebra/`, `Baker/`, `Library/`, `Multivariate/`, `Sieve/` are files of
+these proofs that carry the name of a directory of HOL Light because of what they are about.

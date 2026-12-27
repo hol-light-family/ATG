@@ -1,0 +1,45 @@
+(* ========================================================================= *)
+(* Load the proofs of this repository in one session:                        *)
+(*                                                                           *)
+(*   the Riemann hypothesis                                                  *)
+(*   the extended Riemann hypothesis for number fields                       *)
+(*   forms of the generalized Riemann hypothesis                             *)
+(*   the abc conjecture                                                      *)
+(*   the integers are Diophantine over the rationals                         *)
+(*   Beal's conjecture                                                       *)
+(*   Fermat's last theorem, without the finite checks of Beal's conjecture   *)
+(*                                                                           *)
+(* Start HOL Light in the root directory of this repository and say          *)
+(*                                                                           *)
+(*   loadt "make.ml";;                                                       *)
+(*                                                                           *)
+(* HOL Light looks for a file first in the current directory and then in the *)
+(* HOL Light directory: ABC/..., Beal/..., Congruent/..., Elliptic/...,      *)
+(* FLT/..., H10/..., Modular/..., RH/..., Tensor/..., doc/... and some files *)
+(* of ANT/, Algebra/, Baker/, Library/, Multivariate/ and Sieve/ are found   *)
+(* here, the other library files in HOL Light itself. Every file loads what  *)
+(* it needs, so each top file brings its whole proof.                        *)
+(* ========================================================================= *)
+
+(* The garbage collector keeps the heap closer to the live data (the setting *)
+(* of the Fermat repository): less memory for a little more time. It does    *)
+(* not change what is proved.                                                *)
+
+Gc.set { (Gc.get ()) with Gc.space_overhead = 40 };;
+
+needs "RH/riemann_hypothesis.ml";;
+needs "RH/extended_riemann_hypothesis.ml";;
+needs "RH/grh_main.ml";;
+needs "RH/grh_lfun.ml";;
+needs "RH/grh_strong_erh.ml";;
+needs "RH/grh_sharp_zero.ml";;
+needs "RH/grh_hecke_rat.ml";;
+needs "RH/grh_abelian.ml";;
+
+needs "ABC/abc_conjecture.ml";;
+
+needs "H10/hilbert_tenth_over_q.ml";;
+
+needs "Beal/beal_conjecture.ml";;
+
+needs "Beal/beal_fermat_direct.ml";;

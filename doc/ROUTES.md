@@ -1,0 +1,182 @@
+# The route documents: what is proved, and how the proofs stand on one another
+
+Six documents follow the large proofs of this repository from their final
+statements down to their inputs. Each says, step by step, where the proof in
+HOL Light follows the papers, where the Lean proof from which it was ported
+(doc/ROUTE_H10.md: the literature alone), and where it goes its own way. This
+file says what is proved, how the proofs stand on one another, where the
+sizes of the loads are, where each document is, and how the documents were
+checked.
+
+## 1. What is proved
+
+Each theorem has no hypothesis; each load ends with the three axioms of HOL
+Light. (`check.ml` prints the theorems of the first seven items with the
+number of their hypotheses, and the axioms.)
+
+- The Riemann hypothesis. `RH_MAIN_RIEMANN_HYPOTHESIS`
+  (`RH/riemann_hypothesis.ml`): every zero of the Riemann zeta function with
+  0 < Re s < 1 has Re s = 1/2. `RH_MAIN_RIEMANN_ZETA_ZEROS`, derived from it
+  in the same file, is the form for all zeros: every zero other than -2, -4,
+  ... has Re s = 1/2.
+- The extended Riemann hypothesis. `ERH_MAIN_DEDEKIND_ZETA_CRITICAL_LINE`
+  (`RH/extended_riemann_hypothesis.ml`): for every number field k the
+  function (s - 1) zeta_k(s) has an entire continuation whose zeros in that
+  strip lie on the line. `ERH_MAIN_RIEMANN_HYPOTHESIS` is the case of Q, a
+  second proof of the Riemann hypothesis.
+- Forms of the generalized Riemann hypothesis, derived from that theorem.
+  `ERH_GRH_DIRICHLET_L_CRITICAL_LINE` (`RH/grh_main.ml`): the zeros in the
+  strip of the L-function of every Dirichlet character lie on the line.
+  That file and the five other top files `RH/grh_*.ml` have the forms for
+  all zeros of the zeta function, of primitive L-functions and of Dedekind
+  zeta functions, for the Hecke characters of Q, and for abelian extensions.
+- The abc conjecture. `ABC_ABC` (`ABC/abc_conjecture.ml`): for every e > 0
+  only finitely many triples of pairwise coprime positive integers
+  a + b = c have rad(abc)^(1+e) < c. Two variants are in the same file; the
+  constant of `ABC_ABC_VARIANTS_LT_CONSTANT_MUL` has no value.
+- Hilbert's tenth problem over Q. `H10Q_INTEGERS_DIOPHANTINE`
+  (`H10/hilbert_tenth_over_q.ml`): Z is a Diophantine subset of Q. The
+  rational points of the construction come from a criterion for congruent
+  numbers, `TYZ7_GENUS_CRITERION` (`Congruent/comparison.ml`). An optional
+  file, `H10/undecidability.ml`, which `check.ml` does not load, derives
+  with Hilbert's tenth problem over Z `H10Q_NOT_DELTA1`: the set of the
+  codes of the integer polynomials that have a rational zero is not
+  Delta-1 (`H10/check_undecidability.ml` loads that file and prints it).
+  Unlike the proofs of the Riemann hypothesis and its extensions, of abc
+  and of Beal's conjecture, this one is not a port of a formal proof: it
+  was formalized from the literature, above all from two papers of
+  Bhargava and Burungale (doc/ROUTE_H10.md says in its head and in its
+  section 3 what comes from which source).
+- Beal's conjecture. `BEAL_CONJECTURE` (`Beal/beal_conjecture.ml`): if
+  a^x + b^y = c^z with positive a, b, c and x, y, z >= 3, a prime divides
+  a, b and c. Its corollary `BEAL_FERMAT` is Fermat's Last Theorem.
+- Fermat's Last Theorem without the searches. `BEAL_FERMAT_DIRECT`
+  (`Beal/beal_fermat_direct.ml`): the statement of `BEAL_FERMAT`, from one
+  height bound of the proof of Beal's conjecture and elementary number
+  theory, with none of the finite searches of that proof. The idea of
+  such a proof is D. J. Bernstein's (doc/ROUTE_BEAL.md, section 3).
+- The foundation, arithmetic tensor geometry. `RH_COLD_PRICE_EXISTS_PF`
+  (`Tensor/rh_price_global.ml`): one cold price (a geometric tensor
+  functional) on the algebraic numbers has the product formula for every
+  number field. It stands below the top files and is not printed.
+
+## 2. How the proofs stand on one another
+
+    GRH forms                          H10
+     |  ERH for a cyclotomic field      |  a height bound
+     |  or for the field at hand        |
+    ERH                                abc                    Beal
+     |  the route of RH, and 535        |                      |
+     |  of the 552 files of its proof   |                      |
+    RH                                  |                      |
+    the foundation: 284 files of tensors, prices and places of number fields
+
+The foundation is the directory `Tensor/`. The directory `RH/` has the
+proof of RH (552 files: the top file, 526 files `RH/rh_*.ml` and 25 files
+`RH/oai_*.ml`), of ERH (the top file and 122 of the 126 files
+`RH/erh_*.ml`) and of the GRH forms (the six top files `RH/grh_*.ml` and
+the other four, `RH/erh_grh_*.ml`). What each proof takes from the one
+below:
+
+- RH from the foundation: the product formula `RH_COLD_PRICE_EXISTS_PF`,
+  cited once, in the arithmetic bound, and layouts, views and prices.
+- ERH from RH: the route and most of the files; the files `RH/erh_*.ml`
+  are added, general versions of the files that depend on the field and a
+  classical layer. New under it is theory of the files of `FLT/` and of
+  `ANT/` and `Algebra/`, here and in HOL Light: Hecke L-functions, and
+  class field theory for abelian extensions.
+- The GRH forms from ERH: `ERH_MAIN_DEDEKIND_ZETA_CRITICAL_LINE`.
+- abc from the foundation: `RH_PRICE_HEIGHT_EXISTS_OF_HEIGHT_OBSTRUCTION` and
+  `RH_ENVELOPE_THERMALIZE`, the product formula over one field at a time;
+  the price on the algebraic numbers is not used.
+- H10 from abc: the theorem `ABC_RATIONAL_REDUCTION`, for the height bound
+  `H10_HEIGHT_BOUND` (`H10/squaring.ml`); nothing of the foundation directly,
+  so H10 rests on the foundation through abc alone.
+- Beal from the foundation: `RH_COLD_PRICE_EXISTS_PF`, cited once.
+- Fermat without the searches from Beal: the height bound
+  `BEAL_CYCLIC_RATIONAL_BOUNDS` (`Beal/beal_cyclic_rational.ml`), with the
+  spectral inequality and the foundation under it; none of the files of
+  the finite computations.
+
+The proofs of abc and of Beal's conjecture do not rest on the Riemann
+hypothesis, and that of Beal's conjecture does not rest on abc: the load of
+`ABC/abc_conjecture.ml` has no file of `RH/`, that of
+`Beal/beal_conjecture.ml` none of `RH/` or `ABC/`.
+
+## 3. Sizes and times
+
+The lines, the top-level phrases, the seconds and the memory of the loads
+are made by each build of the repository and are not repeated here:
+`README.md` has the table of the loads; `doc/timing_sessions.tsv` has each
+load, and each stage of the load of the RH family; `doc/timing.tsv` has the
+seconds of every file in each load; `doc/LAYOUT.md` has the files and lines
+of the directories and of the groups of files.
+
+What explains the structure are the files of each load: the top file and
+all that it loads, by the loading lines, from this repository and from the
+library of HOL Light (its core, which is loaded before, is not counted).
+
+    load                                         files   here  HOL Light
+    RH    RH/riemann_hypothesis.ml                 956    828        128
+    ERH   RH/extended_riemann_hypothesis.ml      1,345  1,177        168
+    GRH   the six files RH/grh_*.ml, after ERH     +14    +11         +3
+    abc   ABC/abc_conjecture.ml                    655    527        128
+    H10   H10/hilbert_tenth_over_q.ml            1,160    894        266
+    Beal  Beal/beal_conjecture.ml                1,229  1,049        180
+    FLT   Beal/beal_fermat_direct.ml             1,079    901        178
+
+The load of ERH contains 939 of the 956 files of the load of RH and adds
+406; the load of H10 contains that of abc. The line FLT is Fermat's Last
+Theorem without the searches: its top file and 1,078 of the 1,229 files of
+the load of Beal. Of the 284 files of the foundation the RH family loads
+265, abc and H10 270, Beal and FLT 244. The optional file
+`H10/undecidability.ml` adds 7 files to the load of H10.
+
+## 4. The documents
+
+    doc/ROUTE_H10.md      Hilbert's tenth problem over Q, with the criterion
+                          for congruent numbers: compared with the literature
+    doc/ROUTE_BEAL.md     Beal's conjecture: the paper, the Lean proof, and
+                          the finite computations
+    doc/ROUTE_TENSOR.md   "the foundation document": arithmetic tensor
+                          geometry, and what each proof takes from it
+    doc/ROUTE_RH.md       "the RH document": the Riemann hypothesis
+    doc/ROUTE_ERH.md      "the ERH document": ERH for every number field, the
+                          classical theory under it, and the forms of GRH
+    doc/ROUTE_ABC.md      "the abc document": abc, and what the proof of
+                          H10 takes from it
+
+The documents refer to one another by these names and files. Each has: what
+is proved, the proof in one page, the proof part by part, what it rests on
+and does not use, what is not proved, and its sources. The repository has
+more than these on itself, made at each build: `README.md` (the theorems as
+they are printed, and how to load them) and `doc/LAYOUT.md` (the
+directories).
+
+## 5. How the documents were made and checked
+
+The five documents of proofs that were ported from the Lean library (all but
+doc/ROUTE_H10.md) were written from the working tree from which this
+repository was cut and from the sources, and were then brought to the
+repository: its paths and its names, and nothing that the cut took out.
+They are checked by scripts against the repository: every theorem, constant
+and file that a document names is bound or exists in the repository or in
+HOL Light under that name, and where a document says in which file, in that
+file; every pattern of file names matches files, and a number of files
+given with it is their number; every displayed statement is compared with
+the text of the repository; every count of files is counted again from the
+files of the repository and their loading lines. Of the sources, every
+name and file of the Lean library that a document cites was looked up in
+it. Not checked, and the same in each of them: nothing of the Lean library
+was compiled or run (it was read as text); and that a proof follows the
+Lean proof was checked for the theorems that a document names, while below
+them it is the rule under which the files were written, one file for one
+Lean module. doc/ROUTE_H10.md was written at the proof, from the
+literature, and has the same checks of names, files and statements.
+
+The repository is the working tree cut down to what the theorems that
+`check.ml` prints need: a definition or theorem on which none of them
+depends is not in it (`doc/LAYOUT.md`, section 5, has the rule and its
+exceptions). So a file here may hold less than the Lean module whose name
+it has, and what a document says of a file is said of the file of this
+repository.

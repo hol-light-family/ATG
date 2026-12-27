@@ -1,0 +1,62 @@
+(* ========================================================================= *)
+(* The base-prism data of a prime p (a domain A with theta : A -> C_p,       *)
+(* Teichmuller elements, brackets, Frobenius automorphisms, and the two Witt *)
+(* laws) and the lemmas on them.                                             *)
+(*                                                                           *)
+(* THIS FILE HAS NO STATEMENT OF ITS OWN. The data and the lemmas are        *)
+(* definitions and theorems of the library Beal/beal_lib_fontaine.ml (the    *)
+(* two Witt laws in Beal/beal_lib_fontaine_witt.ml), on the ring             *)
+(* pbeal_ainf p f, for every prime p. The file loads that library.           *)
+(*                                                                           *)
+(* THE DATA have no type and no predicate of their own: they are given by    *)
+(* the pair (p,f) with the hypothesis beal_pabs p f (f the absolute value    *)
+(* above p on the algebraic numbers); C_p is pbeal_cp f (type cp), A is      *)
+(* pbeal_ainf p f (elements int->cp).                                        *)
+(*                                                                           *)
+(*   the domain A               pbeal_ainf p f         BEAL_FONT_DOMAIN      *)
+(*   theta                      pbeal_theta 0          BEAL_FONT_THETA       *)
+(*                              BEAL_FONT_NORM_LE, BEAL_FONT_UNIT (at s = 0) *)
+(*   x is a Teichmuller element pbeal_rootsys p f x    BEAL_FONT_T           *)
+(*   the bracket                beal_font_bracket p f  BEAL_FONT_BRACKET_MEM *)
+(*                              BEAL_FONT_BRACKET_SPEC                       *)
+(*   the Frobenius automorphisms and their inverses                          *)
+(*                              beal_font_frob s, beal_font_frob_symm s      *)
+(*                              BEAL_FONT_FROB_MEM, BEAL_FONT_FROB_TEICH     *)
+(*   the two Witt laws          BEAL_FONT_LIFT, BEAL_FONT_LIFT_ROOT,         *)
+(*                              BEAL_FONT_HOM_EXT                            *)
+(*                              (Beal/beal_lib_fontaine_witt.ml; to finite   *)
+(*                              length n)                                    *)
+(*   theta at the shift s       pbeal_theta s                                *)
+(*                              BEAL_FONT_NORM_LE, BEAL_FONT_UNIT,           *)
+(*                              BEAL_FONT_AT_SHIFT_T_NE, _AT_SHIFT_ADD_T     *)
+(*   the bracket moved by beal_font_frob_symm s                              *)
+(*                              beal_font_br p f s x   BEAL_FONT_BR          *)
+(*                              BEAL_FONT_BR_MEM, _BR_SPEC, _BR_SUCC         *)
+(*   p minus beal_font_br p f s p                                            *)
+(*                              pbeal_xi p f s         BEAL_FONT_XI          *)
+(*                              BEAL_FONT_DVD_OF_AT_SHIFT, _NORM_SUCC_XI,    *)
+(*                              _AT_SHIFT_XI_NE, _XI_NE                      *)
+(*   a further lemma            BEAL_FONT_NORM_P_POS                         *)
+(* The model of the data is pbeal_ainf p f itself. D, with the thickening    *)
+(* that takes the place of the dual numbers, is in                           *)
+(* Beal/beal_lib_fontaine_clear.ml (beal_font_d, beal_font_thk,              *)
+(* beal_font_dual, beal_font_dual_alg, beal_font_dual_fst, BEAL_FONT_D_ZERO, *)
+(* _D_ADD, _D_MUL, _DUAL_XI, _DUAL_TEICH, _CLEAR).                           *)
+(*                                                                           *)
+(* Encoding: that of Beal/beal_lib_fontaine.ml (its header): elements of A   *)
+(* are sequences int->cp; units and divisibility are ring_unit,              *)
+(* ring_divides; BEAL_FONT_NORM_LE and BEAL_FONT_UNIT are stated for every   *)
+(* shift s; typing hypotheses are explicit.                                  *)
+(* Inputs: Beal/beal_lib_fontaine.ml, Beal/beal_jets_prism_lift.ml.          *)
+(* ========================================================================= *)
+
+type_invention_error := false;;
+needs "Beal/pbeal_prelude.ml";;
+needs "Beal/beal_prelude.ml";;
+needs "Beal/beal_lib_fontaine.ml";;
+needs "Beal/beal_jets_prism_lift.ml";;
+prioritize_num();;
+prioritize_real();;
+type_invention_error := true;;
+
+type_invention_error := false;;
