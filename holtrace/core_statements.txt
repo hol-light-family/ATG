@@ -1,0 +1,17 @@
+# core_statements.txt: the statements of headline theorems that use no constant outside HOL
+# Light's core. A line that begins in its first column is the name of a theorem; the lines
+# behind it that begin with a blank are its statement. The replay parses every statement in a
+# session that has loaded the core and nothing else, before it reads a trace, and compares the
+# theorem that it restores under that name with the parsed term.
+BEAL_FERMAT_DIRECT
+  !(n:num) (x:num) (y:num) (z:num).
+     3 <= n /\ ~(x = 0) /\ ~(y = 0) /\ ~(z = 0) ==> ~(x EXP n + y EXP n = z EXP n)
+ABC_MAIN_COPRIME
+  !(a:num) (b:num) (c:num).
+     0 < b /\ pairwise (\(x:num) (y:num). coprime (x,y)) {a, b, c} /\ a + b = c
+     ==> coprime (a,b)
+GREEN_TAO_CLASS_17_MOD_56
+  !(k:num) (n0:num). ?(b:num) (d:num). 0 < d /\
+     !(j:num). j < k
+        ==> prime(b + j * d) /\ n0 < b + j * d /\
+            (b + j * d == 1) (mod 8) /\ (b + j * d == 3) (mod 7)

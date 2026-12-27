@@ -14,6 +14,8 @@ those of the files as they stand here. HOL Light is taken at commit `c5a0d88b2`.
 - `RH/check.ml`, `ABC/check.ml`, `H10/check.ml`, `Beal/check.ml`, `Beal/check_fermat.ml`: each loads one of the
   proofs alone and prints its theorems in the same way.
 - `H10/check_undecidability.ml` loads an optional part, which `make.ml` and `check.ml` leave out: Hilbert's tenth problem over the rationals: the link to logic.
+- `holtrace/`: the re-check of five of the loads with HOLTrace: scripts, their README and the
+  results of our runs. No load reads it, and the tables below do not count its files.
 
 ## 2. The directories
 

@@ -1,0 +1,10 @@
+BEAL_FERMAT_DIRECT =
+  |- forall n x y z.
+       3 <= n /\ ~(x = 0) /\ ~(y = 0) /\ ~(z = 0)
+       ==> ~(x EXP n + y EXP n = z EXP n)
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

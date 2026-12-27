@@ -1,0 +1,745 @@
+RH_MAIN_RIEMANN_HYPOTHESIS =
+  |- rh_riemann_hypothesis
+hypotheses of the theorem: 0
+
+RH_MAIN_RIEMANN_ZETA_ZEROS =
+  |- forall s.
+       riemann_zeta s = Cx (&0) /\
+       ~(exists n. s = --Cx (&2) * (Cx (&n) + Cx (&1)))
+       ==> Re s = &1 / &2
+hypotheses of the theorem: 0
+
+ERH_MAIN_CRITICAL_LINE =
+  |- erh_critical_line
+hypotheses of the theorem: 0
+
+ERH_MAIN_DEDEKIND_ZETA_CRITICAL_LINE =
+  |- forall k.
+       number_field k
+       ==> (exists g.
+                g holomorphic_on (:real^2) /\
+                ~(g (Cx (&1)) = Cx (&0)) /\
+                (forall s.
+                     &1 < Re s ==> g s = (s - Cx (&1)) * dedekind_zeta k s) /\
+                (forall s.
+                     &0 < Re s /\ Re s < &1 /\ g s = Cx (&0)
+                     ==> Re s = &1 / &2))
+hypotheses of the theorem: 0
+
+ERH_MAIN_RIEMANN_HYPOTHESIS =
+  |- rh_riemann_hypothesis
+hypotheses of the theorem: 0
+
+ERH_GRH_DIRICHLET_L_CRITICAL_LINE =
+  |- forall q c s.
+       dirichlet_character q c /\
+       ~(q = 0) /\
+       dirichlet_lfunction q c s = Cx (&0) /\
+       &0 < Re s /\
+       Re s < &1
+       ==> Re s = &1 / &2
+hypotheses of the theorem: 0
+
+ERH_GRH_PRIMITIVE_L_CRITICAL_LINE =
+  |- forall q c s.
+       primitive_character q c /\
+       ~(q = 0) /\
+       dirichlet_lfunction q c s = Cx (&0) /\
+       &0 < Re s /\
+       Re s < &1
+       ==> Re s = &1 / &2
+hypotheses of the theorem: 0
+
+ERH_GRH_RIEMANN_HYPOTHESIS =
+  |- forall s.
+       riemann_zeta s = Cx (&0) /\
+       ~(exists n. s = --Cx (&2) * (Cx (&n) + Cx (&1)))
+       ==> Re s = &1 / &2
+hypotheses of the theorem: 0
+
+ERH_GRH_RIEMANN_ZETA_ZEROS =
+  |- forall s.
+       riemann_zeta s = Cx (&0) /\ ~(exists n. 1 <= n /\ s = --Cx (&(2 * n)))
+       ==> Re s = &1 / &2
+hypotheses of the theorem: 0
+
+ERH_GRH_DEDEKIND_ZETA_CRITICAL_LINE_ALL =
+  |- forall k g.
+       number_field k /\
+       g holomorphic_on (:real^2) /\
+       (forall s. &1 < Re s ==> g s = (s - Cx (&1)) * dedekind_zeta k s)
+       ==> ~(g (Cx (&1)) = Cx (&0)) /\
+           (forall s.
+                &0 < Re s /\ Re s < &1 /\ g s = Cx (&0) ==> Re s = &1 / &2)
+hypotheses of the theorem: 0
+
+ERH_GRH_DIRICHLET_L_NONZERO =
+  |- forall q c s.
+       dirichlet_character q c /\
+       ~(q = 0) /\
+       &1 / &2 < Re s /\
+       (~(c = chi_0 q) \/ ~(s = Cx (&1)))
+       ==> ~(dirichlet_lfunction q c s = Cx (&0))
+hypotheses of the theorem: 0
+
+ERH_GRH_DIRICHLET_SERIES_NONZERO =
+  |- forall q c s.
+       dirichlet_character q c /\ ~(c = chi_0 q) /\ &1 / &2 < Re s
+       ==> (exists z.
+                ((\n. c n / Cx (&n) cpow s) sums z) (from 1) /\
+                ~(z = Cx (&0)))
+hypotheses of the theorem: 0
+
+ERH_GRH_DIRICHLET_SERIES_CRITICAL_LINE =
+  |- forall q c s.
+       dirichlet_character q c /\
+       ~(c = chi_0 q) /\
+       &0 < Re s /\
+       Re s < &1 /\
+       ((\n. c n / Cx (&n) cpow s) sums Cx (&0)) (from 1)
+       ==> Re s = &1 / &2
+hypotheses of the theorem: 0
+
+ERH_GRH_PRIMITIVE_L_ZEROS =
+  |- forall q c s.
+       primitive_character q c /\
+       ~(q = 0) /\
+       dirichlet_lfunction q c s = Cx (&0)
+       ==> Re s = &1 / &2 \/
+           c (q - 1) = Cx (&1) /\ (exists n. s = --Cx (&(2 * n))) \/
+           c (q - 1) = --Cx (&1) /\ (exists n. s = --Cx (&(2 * n + 1)))
+hypotheses of the theorem: 0
+
+ERH_GRH_EULER_FACTOR_NONZERO =
+  |- forall a p s.
+       (a = Cx (&0) \/ norm a = &1) /\ 2 <= p /\ ~(Re s = &0)
+       ==> ~(Cx (&1) - a / Cx (&p) cpow s = Cx (&0))
+hypotheses of the theorem: 0
+
+ERH_GRH_PRINCIPAL_FACTOR_HOLOMORPHIC =
+  |- forall q.
+       ~(q = 0)
+       ==> (\s.
+                cproduct {p | prime p /\ p divides q}
+                (\p. Cx (&1) - inv (Cx (&p) cpow s))) holomorphic_on
+           (:real^2)
+hypotheses of the theorem: 0
+
+ERH_GRH_PRINCIPAL_FACTOR_REAL =
+  |- forall q x.
+       ~(q = 0)
+       ==> cproduct {p | prime p /\ p divides q}
+           (\p. Cx (&1) - inv (Cx (&p) cpow Cx x)) =
+           Cx
+           (product {p | prime p /\ p divides q}
+           (\p. &1 - inv (exp (x * log (&p)))))
+hypotheses of the theorem: 0
+
+ERH_GRH_PRINCIPAL_FACTOR_MONO =
+  |- forall q x.
+       ~(q = 0) /\ &1 <= x
+       ==> &0 <
+           product {p | prime p /\ p divides q}
+           (\p. &1 - inv (exp (&1 * log (&p)))) /\
+           product {p | prime p /\ p divides q}
+           (\p. &1 - inv (exp (&1 * log (&p)))) <=
+           product {p | prime p /\ p divides q}
+           (\p. &1 - inv (exp (x * log (&p))))
+hypotheses of the theorem: 0
+
+ERH_GRH_EULER_MASCHERONI_POS =
+  |- &0 < euler_mascheroni
+hypotheses of the theorem: 0
+
+ERH_GRH_FINITE_PART_POS =
+  |- forall P L A.
+       P continuous at (Cx (&1)) /\
+       (forall s. ~(s = Cx (&1)) ==> L s = P s * riemann_zeta s) /\
+       ((\s. L s - A * inv (s - Cx (&1))) --> L (Cx (&1))) (at (Cx (&1))) /\
+       ((\s. (s - Cx (&1)) * L s) --> A) (at (Cx (&1))) /\
+       real (P (Cx (&1))) /\
+       &0 < Re (P (Cx (&1))) /\
+       (forall x.
+            &1 < x ==> real (P (Cx x)) /\ Re (P (Cx (&1))) <= Re (P (Cx x)))
+       ==> &0 < Re (L (Cx (&1)))
+hypotheses of the theorem: 0
+
+ERH_GRH_PRINCIPAL_L_1_NONZERO =
+  |- forall q.
+       ~(q = 0) ==> ~(dirichlet_lfunction q (chi_0 q) (Cx (&1)) = Cx (&0))
+hypotheses of the theorem: 0
+
+ERH_GRH_DIRICHLET_L_ZEROS =
+  |- forall q c s.
+       dirichlet_character q c /\
+       ~(q = 0) /\
+       dirichlet_lfunction q c s = Cx (&0)
+       ==> Re s = &1 / &2 \/ Re s = &0 \/ (exists n. s = --Cx (&n))
+hypotheses of the theorem: 0
+
+ERH_GRH_GAMMA_ZEROS_LEMMA =
+  |- (forall s n. s / Cx (&2) + Cx (&n) = Cx (&0) <=> s = --Cx (&(2 * n))) /\
+   (forall s n. s + Cx (&n) = Cx (&0) <=> s = --Cx (&n))
+hypotheses of the theorem: 0
+
+ERH_GRH_GAMMA_ZEROS =
+  |- forall k s.
+       number_field k
+       ==> (erh_tate_arch_gamma k {} s = Cx (&0) <=>
+            (exists n.
+                 s = --Cx (&n) /\
+                 (EVEN n \/ ~(complex_infinite_places k = {}))))
+hypotheses of the theorem: 0
+
+ERH_GRH_CONTINUATION_NONZERO_RIGHT =
+  |- forall k g s.
+       number_field k /\ erh_is_continuation k g /\ &1 <= Re s
+       ==> ~(g s = Cx (&0))
+hypotheses of the theorem: 0
+
+ERH_GRH_CONTINUATION_LEFT_ZEROS =
+  |- forall k g s.
+       number_field k /\
+       erh_is_continuation k g /\
+       Re s <= &0 /\
+       ~(s = Cx (&0)) /\
+       g s = Cx (&0)
+       ==> erh_tate_arch_gamma k {} s = Cx (&0)
+hypotheses of the theorem: 0
+
+ERH_GRH_DEDEKIND_ZETA_ZEROS =
+  |- forall k g.
+       number_field k /\
+       g holomorphic_on (:real^2) /\
+       (forall s. &1 < Re s ==> g s = (s - Cx (&1)) * dedekind_zeta k s)
+       ==> (forall s.
+                g s = Cx (&0) ==> Re s = &1 / &2 \/ (exists n. s = --Cx (&n)))
+hypotheses of the theorem: 0
+
+ERH_GRH_SHARP_ALGEBRA =
+  |- forall Ef Eg Zf Zg G V cv c1 c2 f00 g00 c0 cd N fam X.
+       Ef holomorphic_on (:real^2) /\
+       Eg holomorphic_on (:real^2) /\
+       &0 < V /\
+       ~(cv = Cx (&0)) /\
+       &0 < c1 /\
+       Cx c1 * Cx c2 = cv pow 2 /\
+       ~(g00 = Cx (&0)) /\
+       &0 < c0 /\
+       (forall s. cv * Ef (Cx (&1) - s) = Cx c1 * Eg s) /\
+       (forall s.
+            &1 < Re s
+            ==> Zf s =
+                Ef s +
+                Cx V * (Cx c1 * inv cv * g00 / (s - Cx (&1)) - f00 / s) /\
+                Zg s =
+                Eg s +
+                Cx V * (Cx c2 * inv cv * f00 / (s - Cx (&1)) - g00 / s) /\
+                Zg s = cd * Cx N cpow s * Zf s /\
+                (exists w.
+                     (fam s family_products w) X /\ Zf s = Cx c0 * G s * w)) /\
+       (\s. inv (G s)) holomorphic_on (:real^2) /\
+       G (Cx (&0)) = Cx (&0) /\
+       (forall s. &0 < Re s ==> ~(G s = Cx (&0)))
+       ==> (exists h Q Zt cw.
+                h holomorphic_on (:real^2) /\
+                Q holomorphic_on (:real^2) /\
+                Zt holomorphic_on (:real^2) /\
+                (forall s. h s = Q s * Zt s) /\
+                ~(h (Cx (&1)) = Cx (&0)) /\
+                (forall s. &0 < Re s ==> ~(Q s = Cx (&0))) /\
+                (forall s. ~(s = Cx (&0)) ==> Q s = inv (Cx c0 * G s) / s) /\
+                (forall s.
+                     &1 < Re s
+                     ==> (fam s family_products h s / (s - Cx (&1))) X) /\
+                (forall s. cv * Zt (Cx (&1) - s) = cw s * Zt s))
+hypotheses of the theorem: 0
+
+ERH_GRH_SHARP_TRIVIAL_DATA =
+  |- forall k.
+       number_field k
+       ==> (exists h Q Zt cv cw c0.
+                h holomorphic_on (:real^2) /\
+                Q holomorphic_on (:real^2) /\
+                Zt holomorphic_on (:real^2) /\
+                (forall s. h s = Q s * Zt s) /\
+                ~(h (Cx (&1)) = Cx (&0)) /\
+                (forall s. &0 < Re s ==> ~(Q s = Cx (&0))) /\
+                &0 < c0 /\
+                (forall s.
+                     ~(s = Cx (&0))
+                     ==> Q s = inv (Cx c0 * erh_tate_arch_gamma k {} s) / s) /\
+                (forall s.
+                     &1 < Re s
+                     ==> ((\P. inv (erh_hecke_euler_den k (\x. Cx (&1)) P s)) family_products
+                          h s / (s - Cx (&1)))
+                         (tr_arith_fin_place k)) /\
+                ~(cv = Cx (&0)) /\
+                (forall s. cv * Zt (Cx (&1) - s) = cw s * Zt s))
+hypotheses of the theorem: 0
+
+ERH_GRH_SHARP_CARD_PLACES =
+  |- forall k.
+       number_field k
+       ==> CARD (infinite_places k) =
+           CARD (real_embeddings k) + CARD (complex_infinite_places k)
+hypotheses of the theorem: 0
+
+ERH_GRH_SHARP_RECIP_CGAMMA =
+  |- forall z. inv (cgamma z) = z * inv (cgamma (z + Cx (&1)))
+hypotheses of the theorem: 0
+
+ERH_GRH_SHARP_GAMMA_R_INV =
+  |- forall s.
+       inv (Cx pi cpow --(s / Cx (&2)) * cgamma (s / Cx (&2))) =
+       s *
+       Cx pi cpow (s / Cx (&2)) *
+       inv (cgamma (s / Cx (&2) + Cx (&1))) / Cx (&2)
+hypotheses of the theorem: 0
+
+ERH_GRH_SHARP_GAMMA_C_INV =
+  |- forall s.
+       inv (Cx (&2 * pi) cpow --s * cgamma s) =
+       s * Cx (&2 * pi) cpow s * inv (cgamma (s + Cx (&1)))
+hypotheses of the theorem: 0
+
+ERH_GRH_SHARP_RECIP_CGAMMA_HOLOMORPHIC =
+  |- forall f.
+       f holomorphic_on (:real^2)
+       ==> (\s. inv (cgamma (f s))) holomorphic_on (:real^2)
+hypotheses of the theorem: 0
+
+ERH_GRH_SHARP_POW_LEMMA =
+  |- forall s x y m n.
+       (s * x) pow m * (s * y) pow n = s pow (m + n) * x pow m * y pow n
+hypotheses of the theorem: 0
+
+ERH_GRH_SHARP_GAMMA_INV_FACTOR =
+  |- forall k.
+       number_field k
+       ==> (exists U.
+                U holomorphic_on (:real^2) /\
+                ~(U (Cx (&0)) = Cx (&0)) /\
+                (forall s.
+                     inv (erh_tate_arch_gamma k {} s) =
+                     s pow CARD (infinite_places k) * U s))
+hypotheses of the theorem: 0
+
+ERH_GRH_SHARP_Q_AT_0 =
+  |- forall k Q c0.
+       number_field k /\
+       &0 < c0 /\
+       Q continuous at (Cx (&0)) /\
+       (forall s.
+            ~(s = Cx (&0))
+            ==> Q s = inv (Cx c0 * erh_tate_arch_gamma k {} s) / s)
+       ==> (Q (Cx (&0)) = Cx (&0) <=> 2 <= CARD (infinite_places k))
+hypotheses of the theorem: 0
+
+ERH_GRH_DEDEKIND_ZETA_ZERO_AT_0 =
+  |- forall k g.
+       number_field k /\
+       g holomorphic_on (:real^2) /\
+       (forall s. &1 < Re s ==> g s = (s - Cx (&1)) * dedekind_zeta k s)
+       ==> (g (Cx (&0)) = Cx (&0) <=> 2 <= CARD (infinite_places k))
+hypotheses of the theorem: 0
+
+ERH_GRH_DEDEKIND_ZETA_TRIVIAL_ZEROS =
+  |- forall k g.
+       number_field k /\
+       g holomorphic_on (:real^2) /\
+       (forall s. &1 < Re s ==> g s = (s - Cx (&1)) * dedekind_zeta k s)
+       ==> (forall n.
+                1 <= n
+                ==> (g (--Cx (&n)) = Cx (&0) <=>
+                     EVEN n \/ ~(complex_infinite_places k = {}))) /\
+           (g (Cx (&0)) = Cx (&0) <=> 2 <= CARD (infinite_places k))
+hypotheses of the theorem: 0
+
+ERH_GRH_HECKE_RAT_PRIME_PLACE =
+  |- forall p.
+       prime p
+       ==> ideal_generated (ring_of_integers rational_field) {&p} IN
+           tr_arith_fin_place rational_field /\
+           ideal_norm (ring_of_integers rational_field)
+           (ideal_generated (ring_of_integers rational_field) {&p}) =
+           p
+hypotheses of the theorem: 0
+
+ERH_GRH_HECKE_RAT_PLACE_CASES =
+  |- forall P.
+       P IN tr_arith_fin_place rational_field <=>
+       (exists p.
+            prime p /\
+            P = ideal_generated (ring_of_integers rational_field) {&p})
+hypotheses of the theorem: 0
+
+ERH_GRH_HECKE_RAT_PLACE_INJ =
+  |- forall p q.
+       prime p /\
+       prime q /\
+       ideal_generated (ring_of_integers rational_field) {&p} =
+       ideal_generated (ring_of_integers rational_field) {&q}
+       ==> p = q
+hypotheses of the theorem: 0
+
+ERH_GRH_HECKE_RAT_HDET =
+  |- forall k P.
+       number_field k /\
+       prime_ideal (ring_of_integers k) P /\
+       ~(P = {ring_0 k})
+       ==> ring_matrix_det (adele_ring k) (hecke_generator k P) =
+           uniformizer_idele k P
+hypotheses of the theorem: 0
+
+ERH_GRH_HECKE_RAT_CHI_UNIF =
+  |- forall N c p.
+       ~(N = 0) /\ dirichlet_character N c /\ prime p /\ ~(p divides N)
+       ==> dirichlet_idele_char N c
+           (uniformizer_idele rational_field
+           (ideal_generated (ring_of_integers rational_field) {&p})) =
+           c p
+hypotheses of the theorem: 0
+
+ERH_GRH_HECKE_RAT_EULER =
+  |- forall om N c p.
+       ~(N = 0) /\
+       dirichlet_character N c /\
+       (forall x.
+            x IN group_carrier (unit_group (adele_ring rational_field))
+            ==> dirichlet_idele_char N c x = om x) /\
+       prime p /\
+       ~(p divides N) /\
+       hecke_unramified_at rational_field om
+       (ideal_generated (ring_of_integers rational_field) {&p})
+       ==> erh_hecke_euler rational_field om
+           (ideal_generated (ring_of_integers rational_field) {&p}) =
+           c p
+hypotheses of the theorem: 0
+
+ERH_GRH_HECKE_RAT_CPRODUCT_EXCISE =
+  |- forall c s t.
+       FINITE s /\ t SUBSET s /\ (forall x. x IN t ==> ~(c x = Cx (&0)))
+       ==> cproduct s (\x. inv (c x)) * cproduct t c =
+           cproduct s (\x. if x IN t then Cx (&1) else inv (c x))
+hypotheses of the theorem: 0
+
+ERH_GRH_HECKE_RAT_CPRODUCT_COMPARE =
+  |- forall a b s t.
+       FINITE s /\
+       t SUBSET s /\
+       (forall x. x IN s /\ ~(x IN t) ==> a x = b x) /\
+       (forall x. x IN t ==> ~(a x = Cx (&0)) /\ ~(b x = Cx (&0)))
+       ==> cproduct s (\x. inv (a x)) * cproduct t a =
+           cproduct s (\x. inv (b x)) * cproduct t b
+hypotheses of the theorem: 0
+
+ERH_GRH_HECKE_RAT_EXCEPTIONAL_FINITE =
+  |- forall om N.
+       finite_order_hecke_character rational_field om /\ ~(N = 0)
+       ==> FINITE
+           {p | prime p /\
+                (p divides N \/
+                 ~hecke_unramified_at rational_field om
+                  (ideal_generated (ring_of_integers rational_field) {&p}))}
+hypotheses of the theorem: 0
+
+ERH_GRH_HECKE_RAT_EULER_PRIMES =
+  |- forall om s.
+       finite_order_hecke_character rational_field om /\ &1 < Re s
+       ==> ((\n.
+                 cproduct {p | prime p /\ p <= n}
+                 (\p.
+                      inv
+                      (erh_hecke_euler_den rational_field om
+                       (ideal_generated (ring_of_integers rational_field)
+                       {&p})
+                      s))) -->
+            erh_hecke_l rational_field om {} s)
+           sequentially
+hypotheses of the theorem: 0
+
+ERH_GRH_HECKE_RAT_DIR_FACTOR_NONZERO =
+  |- forall N c p s.
+       dirichlet_character N c /\ prime p /\ &0 < Re s
+       ==> ~(Cx (&1) - c p * inv (Cx (&p) cpow s) = Cx (&0))
+hypotheses of the theorem: 0
+
+ERH_GRH_HECKE_RAT_COMPARE =
+  |- forall om N c X s.
+       finite_order_hecke_character rational_field om /\
+       ~(N = 0) /\
+       dirichlet_character N c /\
+       FINITE X /\
+       (forall p. p IN X ==> prime p) /\
+       (forall p.
+            prime p /\ ~(p IN X)
+            ==> erh_hecke_euler rational_field om
+                (ideal_generated (ring_of_integers rational_field) {&p}) =
+                c p) /\
+       &1 < Re s
+       ==> erh_hecke_l rational_field om {} s *
+           cproduct X
+           (\p.
+                erh_hecke_euler_den rational_field om
+                (ideal_generated (ring_of_integers rational_field) {&p})
+                s) =
+           dirichlet_lfunction N c s *
+           cproduct X (\p. Cx (&1) - c p * inv (Cx (&p) cpow s))
+hypotheses of the theorem: 0
+
+ERH_GRH_HECKE_RAT_DIR_FACTOR_HOLOMORPHIC =
+  |- forall c p.
+       prime p
+       ==> (\s. Cx (&1) - c p * inv (Cx (&p) cpow s)) holomorphic_on
+           (:real^2)
+hypotheses of the theorem: 0
+
+ERH_GRH_HECKE_RAT_DIRICHLET_IDENTITY =
+  |- forall om.
+       finite_order_hecke_character rational_field om
+       ==> (exists N c X.
+                ~(N = 0) /\
+                dirichlet_character N c /\
+                FINITE X /\
+                (forall p. p IN X ==> prime p) /\
+                (forall p.
+                     prime p /\ ~(p IN X)
+                     ==> erh_hecke_euler rational_field om
+                         (ideal_generated (ring_of_integers rational_field)
+                         {&p}) =
+                         c p) /\
+                (forall s.
+                     ~(s = Cx (&1))
+                     ==> erh_hecke_l rational_field om {} s *
+                         cproduct X
+                         (\p.
+                              erh_hecke_euler_den rational_field om
+                              (ideal_generated
+                               (ring_of_integers rational_field)
+                              {&p})
+                              s) =
+                         dirichlet_lfunction N c s *
+                         cproduct X
+                         (\p. Cx (&1) - c p * inv (Cx (&p) cpow s))))
+hypotheses of the theorem: 0
+
+ERH_GRH_HECKE_RAT =
+  |- forall om s.
+       finite_order_hecke_character rational_field om /\
+       &0 < Re s /\
+       Re s < &1 /\
+       erh_hecke_l rational_field om {} s = Cx (&0)
+       ==> Re s = &1 / &2
+hypotheses of the theorem: 0
+
+ERH_GRH_FAMILY_PRODUCTS_CPRODUCT =
+  |- forall X s f z.
+       FINITE X /\ (forall x. x IN X ==> (f x family_products z x) s)
+       ==> ((\P. cproduct X (\x. f x P)) family_products cproduct X z) s
+hypotheses of the theorem: 0
+
+ERH_GRH_FAMILY_PRODUCTS_CORRECT =
+  |- forall s S Z C D z c.
+       (Z family_products z) s /\
+       (C family_products c) s /\
+       FINITE S /\
+       S SUBSET s /\
+       (forall P. P IN s /\ ~(P IN S) ==> Z P = C P) /\
+       (forall P. P IN s ==> C P * D P = Cx (&1))
+       ==> z = cproduct S (\P. Z P * D P) * c
+hypotheses of the theorem: 0
+
+ERH_GRH_ABELIAN_MATCH_ALL =
+  |- forall k l h.
+       number_field k /\
+       number_field l /\
+       ring_homomorphism (k,l) h /\
+       galois_extension (k,l) h /\
+       abelian_group (galois_group (k,l) h)
+       ==> (exists OM.
+                forall chi.
+                    chi IN erh_hecke_dual (galois_group (k,l) h)
+                    ==> finite_order_hecke_character k (OM chi) /\
+                        (erh_hecke_trivial k (OM chi) <=>
+                         (forall g.
+                              g IN group_carrier (galois_group (k,l) h)
+                              ==> chi g = Cx (&1))) /\
+                        (forall P.
+                             P IN tr_arith_fin_place k
+                             ==> (hecke_unramified_at k (OM chi) P <=>
+                                  artin_unramified_at (k,l) h chi P) /\
+                                 erh_hecke_euler k (OM chi) P =
+                                 artin_local_value (k,l) h chi P))
+hypotheses of the theorem: 0
+
+ERH_GRH_BAD_FINITE =
+  |- forall k l h OM.
+       number_field k /\
+       FINITE (erh_hecke_dual (galois_group (k,l) h)) /\
+       (forall chi.
+            chi IN erh_hecke_dual (galois_group (k,l) h)
+            ==> finite_order_hecke_character k (OM chi) /\
+                (forall P.
+                     P IN tr_arith_fin_place k
+                     ==> (hecke_unramified_at k (OM chi) P <=>
+                          artin_unramified_at (k,l) h chi P)))
+       ==> FINITE
+           {P | P IN tr_arith_fin_place k /\
+                (exists chi.
+                     chi IN erh_hecke_dual (galois_group (k,l) h) /\
+                     ~artin_unramified_at (k,l) h chi P)}
+hypotheses of the theorem: 0
+
+ERH_GRH_ABELIAN_FACTOR =
+  |- forall k l h OM S s.
+       number_field k /\
+       number_field l /\
+       ring_homomorphism (k,l) h /\
+       galois_extension (k,l) h /\
+       abelian_group (galois_group (k,l) h) /\
+       (forall chi.
+            chi IN erh_hecke_dual (galois_group (k,l) h)
+            ==> finite_order_hecke_character k (OM chi) /\
+                (forall P.
+                     P IN tr_arith_fin_place k
+                     ==> erh_hecke_euler k (OM chi) P =
+                         artin_local_value (k,l) h chi P)) /\
+       FINITE S /\
+       S SUBSET tr_arith_fin_place k /\
+       (forall P chi.
+            P IN tr_arith_fin_place k /\
+            ~(P IN S) /\
+            chi IN erh_hecke_dual (galois_group (k,l) h)
+            ==> artin_unramified_at (k,l) h chi P) /\
+       &1 < Re s
+       ==> dedekind_zeta l s =
+           cproduct S
+           (\P.
+                cproduct (tr_arith_fin_place_above k l h P)
+                (\Q.
+                     inv
+                     (Cx (&1) -
+                      inv (Cx (&(ideal_norm (ring_of_integers l) Q)) cpow s))) *
+                cproduct (erh_hecke_dual (galois_group (k,l) h))
+                (\chi. erh_hecke_euler_den k (OM chi) P s)) *
+           cproduct (erh_hecke_dual (galois_group (k,l) h))
+           (\chi. erh_hecke_l k (OM chi) {} s)
+hypotheses of the theorem: 0
+
+ERH_GRH_ANALYTIC_POINTWISE =
+  |- forall f s.
+       (forall z. z IN s ==> f analytic_on {z}) ==> f holomorphic_on s
+hypotheses of the theorem: 0
+
+ERH_GRH_ABELIAN_CHARS =
+  |- forall k l h OM.
+       number_field k /\
+       number_field l /\
+       ring_homomorphism (k,l) h /\
+       galois_extension (k,l) h /\
+       abelian_group (galois_group (k,l) h) /\
+       (forall chi.
+            chi IN erh_hecke_dual (galois_group (k,l) h)
+            ==> finite_order_hecke_character k (OM chi) /\
+                (forall P.
+                     P IN tr_arith_fin_place k
+                     ==> (hecke_unramified_at k (OM chi) P <=>
+                          artin_unramified_at (k,l) h chi P) /\
+                         erh_hecke_euler k (OM chi) P =
+                         artin_local_value (k,l) h chi P))
+       ==> (forall chi s.
+                chi IN erh_hecke_dual (galois_group (k,l) h) /\
+                &0 < Re s /\
+                Re s < &1 /\
+                erh_hecke_l k (OM chi) {} s = Cx (&0)
+                ==> Re s = &1 / &2)
+hypotheses of the theorem: 0
+
+ERH_GRH_IS_L_EULER_EQ_OFF =
+  |- forall k om1 om2 S.
+       (forall P.
+            P IN tr_arith_fin_place k /\ ~(P IN S)
+            ==> erh_hecke_euler k om1 P = erh_hecke_euler k om2 P)
+       ==> erh_hecke_is_l k om1 S = erh_hecke_is_l k om2 S
+hypotheses of the theorem: 0
+
+ERH_GRH_L_EULER_EQ_OFF =
+  |- forall k om1 om2 S.
+       (forall P.
+            P IN tr_arith_fin_place k /\ ~(P IN S)
+            ==> erh_hecke_euler k om1 P = erh_hecke_euler k om2 P)
+       ==> erh_hecke_l k om1 S = erh_hecke_l k om2 S
+hypotheses of the theorem: 0
+
+ERH_GRH_L_ZERO_OFF =
+  |- forall k om1 om2 S s.
+       number_field k /\
+       finite_order_hecke_character k om1 /\
+       finite_order_hecke_character k om2 /\
+       FINITE S /\
+       S SUBSET tr_arith_fin_place k /\
+       (forall P.
+            P IN tr_arith_fin_place k /\ ~(P IN S)
+            ==> erh_hecke_euler k om1 P = erh_hecke_euler k om2 P) /\
+       ~(Re s = &0) /\
+       erh_hecke_l k om1 {} s = Cx (&0)
+       ==> erh_hecke_l k om2 {} s = Cx (&0)
+hypotheses of the theorem: 0
+
+ERH_GRH_ARTIN_LOCAL_VALUE_RESTRICTION =
+  |- forall k l h psi P.
+       number_field k /\
+       number_field l /\
+       ring_homomorphism (k,l) h /\
+       galois_extension (k,l) h /\
+       P IN tr_arith_fin_place k
+       ==> artin_local_value (k,l) h
+           (RESTRICTION (group_carrier (galois_group (k,l) h)) psi)
+           P =
+           artin_local_value (k,l) h psi P
+hypotheses of the theorem: 0
+
+ERH_GRH_HECKE_ABELIAN =
+  |- forall k l h psi om s.
+       number_field k /\
+       number_field l /\
+       ring_homomorphism (k,l) h /\
+       galois_extension (k,l) h /\
+       abelian_group (galois_group (k,l) h) /\
+       group_homomorphism (galois_group (k,l) h,unit_group complex_ring) psi /\
+       finite_order_hecke_character k om /\
+       FINITE
+       {P | P IN tr_arith_fin_place k /\
+            ~(erh_hecke_euler k om P = artin_local_value (k,l) h psi P)} /\
+       &0 < Re s /\
+       Re s < &1 /\
+       erh_hecke_l k om {} s = Cx (&0)
+       ==> Re s = &1 / &2
+hypotheses of the theorem: 0
+
+ERH_GRH_ARTIN_ABELIAN =
+  |- forall k l h psi.
+       number_field k /\
+       number_field l /\
+       ring_homomorphism (k,l) h /\
+       galois_extension (k,l) h /\
+       abelian_group (galois_group (k,l) h) /\
+       group_homomorphism (galois_group (k,l) h,unit_group complex_ring) psi
+       ==> (exists f.
+                (forall z. ~(z = Cx (&1)) ==> f analytic_on {z}) /\
+                ((exists g.
+                      g IN group_carrier (galois_group (k,l) h) /\
+                      ~(psi g = Cx (&1)))
+                 ==> f holomorphic_on (:real^2)) /\
+                (forall s.
+                     &1 < Re s ==> f s = artin_abelian_lseries (k,l) h psi s) /\
+                (forall s.
+                     &0 < Re s /\ Re s < &1 /\ f s = Cx (&0)
+                     ==> Re s = &1 / &2))
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

@@ -1,0 +1,1527 @@
+TOP H10Q_INTEGERS_DIOPHANTINE hypotheses=0
+  sha256=ef6469aa58c746b2684a2b45103ff115be2e53495697d6f146bd8a802a3aefc8
+  with its definitions: sha256=49a8c08a8029090b5cc0c6b09b4c7b7ec383a18a8baa89324e3273aa7c3300ae (123
+    constants, 9 types)
+|- ((diophantine rational_field) (GSPEC (\GEN%PVAR%0. (? (\a. (((SETSPEC GEN%PVAR%0) (integer (a
+    one))) a))))))
+with types:
+|- ((diophantine:((real)ring->(((1->real)->bool)->bool)) rational_field:(real)ring)
+    (GSPEC:(((1->real)->bool)->((1->real)->bool)) (\GEN%PVAR%0:(1->real).
+    (?:(((1->real)->bool)->bool) (\a:(1->real). (((SETSPEC:((1->real)->(bool->((1->real)->bool)))
+    GEN%PVAR%0:(1->real)) (integer:(real->bool) (a:(1->real) one:1))) a:(1->real)))))))
+
+TOP H10Q_INTEGERS_POLYNOMIAL hypotheses=0
+  sha256=4eee000d345b209da0d8418422b1fd2e178cfc4d532b702d968df43aa564581c
+  with its definitions: sha256=6a856da11038f944c18252dedee614732f19745ac31c227276ae89490dec95d5 (85
+    constants, 8 types)
+|- (? (\ph. (! (\b. ((= (integer b)) (? (\x. ((/\ (! (\j. (rational (x j))))) ((/\ ((= (x (NUMERAL
+    _0))) b)) ((= ((zval_real x) ph)) (real_of_num (NUMERAL _0))))))))))))
+with types:
+|- (?:((zterm->bool)->bool) (\ph:zterm. (!:((real->bool)->bool) (\b:real. ((=:(bool->(bool->bool))
+    (integer:(real->bool) b:real)) (?:(((num->real)->bool)->bool) (\x:(num->real).
+    ((/\:(bool->(bool->bool)) (!:((num->bool)->bool) (\j:num. (rational:(real->bool) (x:(num->real)
+    j:num))))) ((/\:(bool->(bool->bool)) ((=:(real->(real->bool)) (x:(num->real) (NUMERAL:(num->num)
+    _0:num))) b:real)) ((=:(real->(real->bool)) ((zval_real:((num->real)->(zterm->real))
+    x:(num->real)) ph:zterm)) (real_of_num:(num->real) (NUMERAL:(num->num) _0:num))))))))))))
+
+TOP H10Q_SQUARING_RELATION hypotheses=0
+  sha256=aff41ecc6ec5f71f486ae4f97605aa520bc7e3a66dce71499977265e33921620
+  with its definitions: sha256=762e8dd1a3349c110245eba3409f65750482bb702e471ed72f28e4413dd7702d (213
+    constants, 13 types)
+|- (? (\M. (! (\m0. ((==> ((<= M) m0)) ((/\ ((diophantine rational_field) (GSPEC (\GEN%PVAR%0. (?
+    (\a. (((SETSPEC GEN%PVAR%0) (? (\n1. (? (\n2. ((/\ ((= a) ((dio_join (h10_enc n1)) (h10_enc
+    n2)))) ((h10_sq m0) ((, (h10_pt n1)) (h10_pt n2))))))))) a))))))) ((= (GSPEC (\GEN%PVAR%0. (?
+    (\a. (((SETSPEC GEN%PVAR%0) (? (\n1. (? (\n2. ((/\ ((= a) ((dio_join (h10_enc n1)) (h10_enc
+    n2)))) ((h10_sq m0) ((, (h10_pt n1)) (h10_pt n2))))))))) a)))))) (GSPEC (\GEN%PVAR%0. (? (\a.
+    (((SETSPEC GEN%PVAR%0) (? (\n. ((= a) ((dio_join (h10_enc n)) (h10_enc ((int_pow n) (NUMERAL
+    (BIT0 (BIT1 _0)))))))))) a))))))))))))
+with types:
+|- (?:((num->bool)->bool) (\M:num. (!:((num->bool)->bool) (\m0:num. ((==>:(bool->(bool->bool))
+    ((<=:(num->(num->bool)) M:num) m0:num)) ((/\:(bool->(bool->bool))
+    ((diophantine:((real)ring->((((h10coord,h10coord)sum->real)->bool)->bool))
+    rational_field:(real)ring)
+    (GSPEC:((((h10coord,h10coord)sum->real)->bool)->(((h10coord,h10coord)sum->real)->bool))
+    (\GEN%PVAR%0:((h10coord,h10coord)sum->real). (?:((((h10coord,h10coord)sum->real)->bool)->bool)
+    (\a:((h10coord,h10coord)sum->real).
+    (((SETSPEC:(((h10coord,h10coord)sum->real)->(bool->(((h10coord,h10coord)sum->real)->bool)))
+    GEN%PVAR%0:((h10coord,h10coord)sum->real)) (?:((int->bool)->bool) (\n1:int.
+    (?:((int->bool)->bool) (\n2:int. ((/\:(bool->(bool->bool))
+    ((=:(((h10coord,h10coord)sum->real)->(((h10coord,h10coord)sum->real)->bool))
+    a:((h10coord,h10coord)sum->real))
+    ((dio_join:((h10coord->real)->((h10coord->real)->((h10coord,h10coord)sum->real)))
+    (h10_enc:(int->(h10coord->real)) n1:int)) (h10_enc:(int->(h10coord->real)) n2:int)))) ((h10_sq:(
+    num->(((((real,real)prod,(real,real)prod)prod)option,(((real,real)prod,(real,real)prod)prod)opti
+    on)prod->bool)) m0:num) ((,:((((real,real)prod,(real,real)prod)prod)option->((((real,real)prod,(
+    real,real)prod)prod)option->((((real,real)prod,(real,real)prod)prod)option,(((real,real)prod,(re
+    al,real)prod)prod)option)prod)) (h10_pt:(int->(((real,real)prod,(real,real)prod)prod)option)
+    n1:int)) (h10_pt:(int->(((real,real)prod,(real,real)prod)prod)option) n2:int)))))))))
+    a:((h10coord,h10coord)sum->real))))))))
+    ((=:((((h10coord,h10coord)sum->real)->bool)->((((h10coord,h10coord)sum->real)->bool)->bool))
+    (GSPEC:((((h10coord,h10coord)sum->real)->bool)->(((h10coord,h10coord)sum->real)->bool))
+    (\GEN%PVAR%0:((h10coord,h10coord)sum->real). (?:((((h10coord,h10coord)sum->real)->bool)->bool)
+    (\a:((h10coord,h10coord)sum->real).
+    (((SETSPEC:(((h10coord,h10coord)sum->real)->(bool->(((h10coord,h10coord)sum->real)->bool)))
+    GEN%PVAR%0:((h10coord,h10coord)sum->real)) (?:((int->bool)->bool) (\n1:int.
+    (?:((int->bool)->bool) (\n2:int. ((/\:(bool->(bool->bool))
+    ((=:(((h10coord,h10coord)sum->real)->(((h10coord,h10coord)sum->real)->bool))
+    a:((h10coord,h10coord)sum->real))
+    ((dio_join:((h10coord->real)->((h10coord->real)->((h10coord,h10coord)sum->real)))
+    (h10_enc:(int->(h10coord->real)) n1:int)) (h10_enc:(int->(h10coord->real)) n2:int)))) ((h10_sq:(
+    num->(((((real,real)prod,(real,real)prod)prod)option,(((real,real)prod,(real,real)prod)prod)opti
+    on)prod->bool)) m0:num) ((,:((((real,real)prod,(real,real)prod)prod)option->((((real,real)prod,(
+    real,real)prod)prod)option->((((real,real)prod,(real,real)prod)prod)option,(((real,real)prod,(re
+    al,real)prod)prod)option)prod)) (h10_pt:(int->(((real,real)prod,(real,real)prod)prod)option)
+    n1:int)) (h10_pt:(int->(((real,real)prod,(real,real)prod)prod)option) n2:int)))))))))
+    a:((h10coord,h10coord)sum->real)))))))
+    (GSPEC:((((h10coord,h10coord)sum->real)->bool)->(((h10coord,h10coord)sum->real)->bool))
+    (\GEN%PVAR%0:((h10coord,h10coord)sum->real). (?:((((h10coord,h10coord)sum->real)->bool)->bool)
+    (\a:((h10coord,h10coord)sum->real).
+    (((SETSPEC:(((h10coord,h10coord)sum->real)->(bool->(((h10coord,h10coord)sum->real)->bool)))
+    GEN%PVAR%0:((h10coord,h10coord)sum->real)) (?:((int->bool)->bool) (\n:int.
+    ((=:(((h10coord,h10coord)sum->real)->(((h10coord,h10coord)sum->real)->bool))
+    a:((h10coord,h10coord)sum->real))
+    ((dio_join:((h10coord->real)->((h10coord->real)->((h10coord,h10coord)sum->real)))
+    (h10_enc:(int->(h10coord->real)) n:int)) (h10_enc:(int->(h10coord->real))
+    ((int_pow:(int->(num->int)) n:int) (NUMERAL:(num->num) (BIT0:(num->num) (BIT1:(num->num)
+    _0:num)))))))))) a:((h10coord,h10coord)sum->real)))))))))))))
+
+TOP H10Q_INTEGERS_RELATION hypotheses=0
+  sha256=6b7c41a627cf29534391b97553fb9e9e81e70b8bcdc27dea231570a624d1a1c6
+  with its definitions: sha256=3f52841eed9383e5ab1a390d63fb243548be562ff21c2b0105a7f5e90f5a4134 (170
+    constants, 12 types)
+|- (? (\M. (? (\N3. ((/\ ((< (NUMERAL _0)) N3)) (! (\m1. ((==> ((<= M) m1)) ((= (GSPEC (\GEN%PVAR%0.
+    (? (\a. (((SETSPEC GEN%PVAR%0) (? (\n. ((((h10_int m1) N3) (a one)) n)))) a)))))) (GSPEC
+    (\GEN%PVAR%0. (? (\a. (((SETSPEC GEN%PVAR%0) (integer (a one))) a))))))))))))))
+with types:
+|- (?:((num->bool)->bool) (\M:num. (?:((num->bool)->bool) (\N3:num. ((/\:(bool->(bool->bool))
+    ((<:(num->(num->bool)) (NUMERAL:(num->num) _0:num)) N3:num)) (!:((num->bool)->bool) (\m1:num.
+    ((==>:(bool->(bool->bool)) ((<=:(num->(num->bool)) M:num) m1:num))
+    ((=:(((1->real)->bool)->(((1->real)->bool)->bool)) (GSPEC:(((1->real)->bool)->((1->real)->bool))
+    (\GEN%PVAR%0:(1->real). (?:(((1->real)->bool)->bool) (\a:(1->real).
+    (((SETSPEC:((1->real)->(bool->((1->real)->bool))) GEN%PVAR%0:(1->real)) (?:((int->bool)->bool)
+    (\n:int. ((((h10_int:(num->(num->(real->(int->bool)))) m1:num) N3:num) (a:(1->real) one:1))
+    n:int)))) a:(1->real))))))) (GSPEC:(((1->real)->bool)->((1->real)->bool))
+    (\GEN%PVAR%0:(1->real). (?:(((1->real)->bool)->bool) (\a:(1->real).
+    (((SETSPEC:((1->real)->(bool->((1->real)->bool))) GEN%PVAR%0:(1->real)) (integer:(real->bool)
+    (a:(1->real) one:1))) a:(1->real)))))))))))))))
+
+TOP H10Q_INTEGERS_MODEL hypotheses=0
+  sha256=dc3e2b01e84219498ef40986893ff90aa8bacd957adaa9713ed197de77748e44
+  with its definitions: sha256=fdcc32d335db3572302c961401808bdae8c7d7e0684e95302a2d2e361f16068c (172
+    constants, 12 types)
+|- ((dio_model rational_field) h10_enc)
+with types:
+|- ((dio_model:((real)ring->((int->(h10coord->real))->bool)) rational_field:(real)ring)
+    h10_enc:(int->(h10coord->real)))
+
+TOP H10Q_INTEGERS_MODEL_RING hypotheses=0
+  sha256=a5e5d2dcda1bedb5a8c69028355ed9a512a918cb56ad4763b70e883a6d1b5738
+  with its definitions: sha256=45b62599beb12ff94b632ab58f5c880df1a7eab2842342749d4aed8a09bcf2e6 (169
+    constants, 12 types)
+|- ((/\ (FINITE UNIV)) ((/\ (! (\m. (! (\n. ((==> ((= (h10_enc m)) (h10_enc n))) ((= m) n)))))))
+    ((/\ ((diophantine rational_field) (GSPEC (\GEN%PVAR%0. (? (\a. (((SETSPEC GEN%PVAR%0) (? (\n.
+    ((= a) (h10_enc n))))) a))))))) ((/\ ((diophantine rational_field) (GSPEC (\GEN%PVAR%0. (? (\a.
+    (((SETSPEC GEN%PVAR%0) (? (\m. (? (\n. ((= a) ((dio_join ((dio_join (h10_enc m)) (h10_enc n)))
+    (h10_enc ((int_add m) n))))))))) a))))))) ((diophantine rational_field) (GSPEC (\GEN%PVAR%0. (?
+    (\a. (((SETSPEC GEN%PVAR%0) (? (\m. (? (\n. ((= a) ((dio_join ((dio_join (h10_enc m)) (h10_enc
+    n))) (h10_enc ((int_mul m) n))))))))) a))))))))))
+with types:
+|- ((/\:(bool->(bool->bool)) (FINITE:((h10coord->bool)->bool) UNIV:(h10coord->bool)))
+    ((/\:(bool->(bool->bool)) (!:((int->bool)->bool) (\m:int. (!:((int->bool)->bool) (\n:int.
+    ((==>:(bool->(bool->bool)) ((=:((h10coord->real)->((h10coord->real)->bool))
+    (h10_enc:(int->(h10coord->real)) m:int)) (h10_enc:(int->(h10coord->real)) n:int)))
+    ((=:(int->(int->bool)) m:int) n:int))))))) ((/\:(bool->(bool->bool))
+    ((diophantine:((real)ring->(((h10coord->real)->bool)->bool)) rational_field:(real)ring)
+    (GSPEC:(((h10coord->real)->bool)->((h10coord->real)->bool)) (\GEN%PVAR%0:(h10coord->real).
+    (?:(((h10coord->real)->bool)->bool) (\a:(h10coord->real).
+    (((SETSPEC:((h10coord->real)->(bool->((h10coord->real)->bool))) GEN%PVAR%0:(h10coord->real))
+    (?:((int->bool)->bool) (\n:int. ((=:((h10coord->real)->((h10coord->real)->bool))
+    a:(h10coord->real)) (h10_enc:(int->(h10coord->real)) n:int))))) a:(h10coord->real))))))))
+    ((/\:(bool->(bool->bool))
+    ((diophantine:((real)ring->(((((h10coord,h10coord)sum,h10coord)sum->real)->bool)->bool))
+    rational_field:(real)ring) (GSPEC:(((((h10coord,h10coord)sum,h10coord)sum->real)->bool)->((((h10
+    coord,h10coord)sum,h10coord)sum->real)->bool))
+    (\GEN%PVAR%0:(((h10coord,h10coord)sum,h10coord)sum->real).
+    (?:(((((h10coord,h10coord)sum,h10coord)sum->real)->bool)->bool)
+    (\a:(((h10coord,h10coord)sum,h10coord)sum->real). (((SETSPEC:((((h10coord,h10coord)sum,h10coord)
+    sum->real)->(bool->((((h10coord,h10coord)sum,h10coord)sum->real)->bool)))
+    GEN%PVAR%0:(((h10coord,h10coord)sum,h10coord)sum->real)) (?:((int->bool)->bool) (\m:int.
+    (?:((int->bool)->bool) (\n:int. ((=:((((h10coord,h10coord)sum,h10coord)sum->real)->((((h10coord,
+    h10coord)sum,h10coord)sum->real)->bool)) a:(((h10coord,h10coord)sum,h10coord)sum->real)) ((dio_j
+    oin:(((h10coord,h10coord)sum->real)->((h10coord->real)->(((h10coord,h10coord)sum,h10coord)sum->r
+    eal))) ((dio_join:((h10coord->real)->((h10coord->real)->((h10coord,h10coord)sum->real)))
+    (h10_enc:(int->(h10coord->real)) m:int)) (h10_enc:(int->(h10coord->real)) n:int)))
+    (h10_enc:(int->(h10coord->real)) ((int_add:(int->(int->int)) m:int) n:int)))))))))
+    a:(((h10coord,h10coord)sum,h10coord)sum->real))))))))
+    ((diophantine:((real)ring->(((((h10coord,h10coord)sum,h10coord)sum->real)->bool)->bool))
+    rational_field:(real)ring) (GSPEC:(((((h10coord,h10coord)sum,h10coord)sum->real)->bool)->((((h10
+    coord,h10coord)sum,h10coord)sum->real)->bool))
+    (\GEN%PVAR%0:(((h10coord,h10coord)sum,h10coord)sum->real).
+    (?:(((((h10coord,h10coord)sum,h10coord)sum->real)->bool)->bool)
+    (\a:(((h10coord,h10coord)sum,h10coord)sum->real). (((SETSPEC:((((h10coord,h10coord)sum,h10coord)
+    sum->real)->(bool->((((h10coord,h10coord)sum,h10coord)sum->real)->bool)))
+    GEN%PVAR%0:(((h10coord,h10coord)sum,h10coord)sum->real)) (?:((int->bool)->bool) (\m:int.
+    (?:((int->bool)->bool) (\n:int. ((=:((((h10coord,h10coord)sum,h10coord)sum->real)->((((h10coord,
+    h10coord)sum,h10coord)sum->real)->bool)) a:(((h10coord,h10coord)sum,h10coord)sum->real)) ((dio_j
+    oin:(((h10coord,h10coord)sum->real)->((h10coord->real)->(((h10coord,h10coord)sum,h10coord)sum->r
+    eal))) ((dio_join:((h10coord->real)->((h10coord->real)->((h10coord,h10coord)sum->real)))
+    (h10_enc:(int->(h10coord->real)) m:int)) (h10_enc:(int->(h10coord->real)) n:int)))
+    (h10_enc:(int->(h10coord->real)) ((int_mul:(int->(int->int)) m:int) n:int)))))))))
+    a:(((h10coord,h10coord)sum,h10coord)sum->real)))))))))))
+
+TOP H10_HEIGHT_BOUND hypotheses=0
+  sha256=221bede25fda5dc39f17403df89be943f5c7e42b57546861e64077e062fa872e
+  with its definitions: sha256=0398721e39d2b7c73fd45f054611f13028ea1b5b8247fb84414ac2629fcabc8f (74
+    constants, 6 types)
+|- (? (\C. (h10_height_bound C)))
+with types:
+|- (?:((real->bool)->bool) (\C:real. (h10_height_bound:(real->bool) C:real)))
+
+TOP GREEN_TAO_CLASS_17_MOD_56 hypotheses=0
+  sha256=bc3b686a0145d56beeb815f94ae110ffff8cac03b67ee0b1186be1b80aa1b431
+  with its definitions: sha256=0db9e6a7a9d874057179681a3deedc34fff12ba8963bfc928046d675065b7b88 (61
+    constants, 6 types)
+|- (! (\k. (! (\n0. (? (\b. (? (\d. ((/\ ((< (NUMERAL _0)) d)) (! (\j. ((==> ((< j) k)) ((/\ (prime
+    ((+ b) ((* j) d)))) ((/\ ((< n0) ((+ b) ((* j) d)))) ((/\ (((== ((+ b) ((* j) d))) (NUMERAL
+    (BIT1 _0))) (num_mod (NUMERAL (BIT0 (BIT0 (BIT0 (BIT1 _0)))))))) (((== ((+ b) ((* j) d)))
+    (NUMERAL (BIT1 (BIT1 _0)))) (num_mod (NUMERAL (BIT1 (BIT1 (BIT1 _0)))))))))))))))))))))
+with types:
+|- (!:((num->bool)->bool) (\k:num. (!:((num->bool)->bool) (\n0:num. (?:((num->bool)->bool) (\b:num.
+    (?:((num->bool)->bool) (\d:num. ((/\:(bool->(bool->bool)) ((<:(num->(num->bool))
+    (NUMERAL:(num->num) _0:num)) d:num)) (!:((num->bool)->bool) (\j:num. ((==>:(bool->(bool->bool))
+    ((<:(num->(num->bool)) j:num) k:num)) ((/\:(bool->(bool->bool)) (prime:(num->bool)
+    ((+:(num->(num->num)) b:num) ((*:(num->(num->num)) j:num) d:num)))) ((/\:(bool->(bool->bool))
+    ((<:(num->(num->bool)) n0:num) ((+:(num->(num->num)) b:num) ((*:(num->(num->num)) j:num)
+    d:num)))) ((/\:(bool->(bool->bool)) (((==:(num->(num->((num->(num->bool))->bool)))
+    ((+:(num->(num->num)) b:num) ((*:(num->(num->num)) j:num) d:num))) (NUMERAL:(num->num)
+    (BIT1:(num->num) _0:num))) (num_mod:(num->(num->(num->bool))) (NUMERAL:(num->num)
+    (BIT0:(num->num) (BIT0:(num->num) (BIT0:(num->num) (BIT1:(num->num) _0:num))))))))
+    (((==:(num->(num->((num->(num->bool))->bool))) ((+:(num->(num->num)) b:num)
+    ((*:(num->(num->num)) j:num) d:num))) (NUMERAL:(num->num) (BIT1:(num->num) (BIT1:(num->num)
+    _0:num)))) (num_mod:(num->(num->(num->bool))) (NUMERAL:(num->num) (BIT1:(num->num)
+    (BIT1:(num->num) (BIT1:(num->num) _0:num)))))))))))))))))))))
+
+TOP CONGRUENT_TWIST_POINTS hypotheses=0
+  sha256=af187e1ab4974cc5ca5c04f3e5fe57612a961796982979d5f0bd3906d57153a8
+  with its definitions: sha256=c49e9db614f1f00c0cc80181a46851aecbe714f818da2578a9be99bed49e9359 (75
+    constants, 6 types)
+|- (! (\j. (! (\k. ((==> ((/\ (squarefree j)) ((/\ (squarefree k)) ((/\ (num_coprime ((, j) k)))
+    ((/\ (((== j) (NUMERAL (BIT1 (BIT1 (BIT1 _0))))) (num_mod (NUMERAL (BIT0 (BIT0 (BIT0 (BIT1
+    _0)))))))) ((/\ (((== k) (NUMERAL (BIT1 _0))) (num_mod (NUMERAL (BIT0 (BIT0 (BIT0 (BIT1
+    _0)))))))) ((/\ (! (\p. ((==> ((/\ (prime p)) ((num_divides p) j))) (? (\x. (((== ((EXP x)
+    (NUMERAL (BIT0 (BIT1 _0))))) k) (num_mod p)))))))) (! (\p. ((==> ((/\ (prime p)) ((num_divides
+    p) k))) (? (\x. (((== ((EXP x) (NUMERAL (BIT0 (BIT1 _0))))) j) (num_mod p)))))))))))))) (? (\n.
+    (? (\x1. (? (\y1. (? (\r1. (? (\x2. (? (\y2. (? (\r2. ((/\ ((< (NUMERAL _0)) n)) ((/\ (rational
+    x1)) ((/\ (rational y1)) ((/\ (rational r1)) ((/\ (rational x2)) ((/\ (rational y2)) ((/\
+    (rational r2)) ((/\ ((= ((real_pow y1) (NUMERAL (BIT0 (BIT1 _0))))) ((real_sub ((real_pow x1)
+    (NUMERAL (BIT1 (BIT1 _0))))) ((real_mul ((real_pow (real_of_num n)) (NUMERAL (BIT0 (BIT1 _0)))))
+    x1)))) ((/\ (~ ((= y1) (real_of_num (NUMERAL _0))))) ((/\ ((= x1) ((real_mul (real_of_num j))
+    ((real_pow r1) (NUMERAL (BIT0 (BIT1 _0))))))) ((/\ ((= ((real_pow y2) (NUMERAL (BIT0 (BIT1
+    _0))))) ((real_sub ((real_pow x2) (NUMERAL (BIT1 (BIT1 _0))))) ((real_mul ((real_pow ((real_mul
+    (real_of_num n)) (real_of_num k))) (NUMERAL (BIT0 (BIT1 _0))))) x2)))) ((/\ (~ ((= y2)
+    (real_of_num (NUMERAL _0))))) ((= x2) ((real_mul (real_of_num j)) ((real_pow r2) (NUMERAL (BIT0
+    (BIT1 _0)))))))))))))))))))))))))))))))))))))
+with types:
+|- (!:((num->bool)->bool) (\j:num. (!:((num->bool)->bool) (\k:num. ((==>:(bool->(bool->bool))
+    ((/\:(bool->(bool->bool)) (squarefree:(num->bool) j:num)) ((/\:(bool->(bool->bool))
+    (squarefree:(num->bool) k:num)) ((/\:(bool->(bool->bool)) (num_coprime:((num,num)prod->bool)
+    ((,:(num->(num->(num,num)prod)) j:num) k:num))) ((/\:(bool->(bool->bool))
+    (((==:(num->(num->((num->(num->bool))->bool))) j:num) (NUMERAL:(num->num) (BIT1:(num->num)
+    (BIT1:(num->num) (BIT1:(num->num) _0:num))))) (num_mod:(num->(num->(num->bool)))
+    (NUMERAL:(num->num) (BIT0:(num->num) (BIT0:(num->num) (BIT0:(num->num) (BIT1:(num->num)
+    _0:num)))))))) ((/\:(bool->(bool->bool)) (((==:(num->(num->((num->(num->bool))->bool))) k:num)
+    (NUMERAL:(num->num) (BIT1:(num->num) _0:num))) (num_mod:(num->(num->(num->bool)))
+    (NUMERAL:(num->num) (BIT0:(num->num) (BIT0:(num->num) (BIT0:(num->num) (BIT1:(num->num)
+    _0:num)))))))) ((/\:(bool->(bool->bool)) (!:((num->bool)->bool) (\p:num.
+    ((==>:(bool->(bool->bool)) ((/\:(bool->(bool->bool)) (prime:(num->bool) p:num))
+    ((num_divides:(num->(num->bool)) p:num) j:num))) (?:((num->bool)->bool) (\x:num.
+    (((==:(num->(num->((num->(num->bool))->bool))) ((EXP:(num->(num->num)) x:num)
+    (NUMERAL:(num->num) (BIT0:(num->num) (BIT1:(num->num) _0:num))))) k:num)
+    (num_mod:(num->(num->(num->bool))) p:num)))))))) (!:((num->bool)->bool) (\p:num.
+    ((==>:(bool->(bool->bool)) ((/\:(bool->(bool->bool)) (prime:(num->bool) p:num))
+    ((num_divides:(num->(num->bool)) p:num) k:num))) (?:((num->bool)->bool) (\x:num.
+    (((==:(num->(num->((num->(num->bool))->bool))) ((EXP:(num->(num->num)) x:num)
+    (NUMERAL:(num->num) (BIT0:(num->num) (BIT1:(num->num) _0:num))))) j:num)
+    (num_mod:(num->(num->(num->bool))) p:num)))))))))))))) (?:((num->bool)->bool) (\n:num.
+    (?:((real->bool)->bool) (\x1:real. (?:((real->bool)->bool) (\y1:real. (?:((real->bool)->bool)
+    (\r1:real. (?:((real->bool)->bool) (\x2:real. (?:((real->bool)->bool) (\y2:real.
+    (?:((real->bool)->bool) (\r2:real. ((/\:(bool->(bool->bool)) ((<:(num->(num->bool))
+    (NUMERAL:(num->num) _0:num)) n:num)) ((/\:(bool->(bool->bool)) (rational:(real->bool) x1:real))
+    ((/\:(bool->(bool->bool)) (rational:(real->bool) y1:real)) ((/\:(bool->(bool->bool))
+    (rational:(real->bool) r1:real)) ((/\:(bool->(bool->bool)) (rational:(real->bool) x2:real))
+    ((/\:(bool->(bool->bool)) (rational:(real->bool) y2:real)) ((/\:(bool->(bool->bool))
+    (rational:(real->bool) r2:real)) ((/\:(bool->(bool->bool)) ((=:(real->(real->bool))
+    ((real_pow:(real->(num->real)) y1:real) (NUMERAL:(num->num) (BIT0:(num->num) (BIT1:(num->num)
+    _0:num))))) ((real_sub:(real->(real->real)) ((real_pow:(real->(num->real)) x1:real)
+    (NUMERAL:(num->num) (BIT1:(num->num) (BIT1:(num->num) _0:num)))))
+    ((real_mul:(real->(real->real)) ((real_pow:(real->(num->real)) (real_of_num:(num->real) n:num))
+    (NUMERAL:(num->num) (BIT0:(num->num) (BIT1:(num->num) _0:num))))) x1:real))))
+    ((/\:(bool->(bool->bool)) (~:(bool->bool) ((=:(real->(real->bool)) y1:real)
+    (real_of_num:(num->real) (NUMERAL:(num->num) _0:num))))) ((/\:(bool->(bool->bool))
+    ((=:(real->(real->bool)) x1:real) ((real_mul:(real->(real->real)) (real_of_num:(num->real)
+    j:num)) ((real_pow:(real->(num->real)) r1:real) (NUMERAL:(num->num) (BIT0:(num->num)
+    (BIT1:(num->num) _0:num))))))) ((/\:(bool->(bool->bool)) ((=:(real->(real->bool))
+    ((real_pow:(real->(num->real)) y2:real) (NUMERAL:(num->num) (BIT0:(num->num) (BIT1:(num->num)
+    _0:num))))) ((real_sub:(real->(real->real)) ((real_pow:(real->(num->real)) x2:real)
+    (NUMERAL:(num->num) (BIT1:(num->num) (BIT1:(num->num) _0:num)))))
+    ((real_mul:(real->(real->real)) ((real_pow:(real->(num->real)) ((real_mul:(real->(real->real))
+    (real_of_num:(num->real) n:num)) (real_of_num:(num->real) k:num))) (NUMERAL:(num->num)
+    (BIT0:(num->num) (BIT1:(num->num) _0:num))))) x2:real)))) ((/\:(bool->(bool->bool))
+    (~:(bool->bool) ((=:(real->(real->bool)) y2:real) (real_of_num:(num->real) (NUMERAL:(num->num)
+    _0:num))))) ((=:(real->(real->bool)) x2:real) ((real_mul:(real->(real->real))
+    (real_of_num:(num->real) j:num)) ((real_pow:(real->(num->real)) r2:real) (NUMERAL:(num->num)
+    (BIT0:(num->num) (BIT1:(num->num) _0:num)))))))))))))))))))))))))))))))))))))
+
+TOP TYZ7_GENUS_CRITERION hypotheses=0
+  sha256=46f9c33653adb30701743509afd06ccab02a105ae857ddaf44cbdf8f370d8315
+  with its definitions: sha256=9c24dfcebdeabc3cb7662a03e3c52090b6b3ac873b52bf2f39ed2225d20851d3 (155
+    constants, 9 types)
+|- (! (\D. ((==> ((/\ (squarefree D)) ((/\ (((== D) (NUMERAL (BIT1 (BIT1 (BIT1 _0))))) (num_mod
+    (NUMERAL (BIT0 (BIT0 (BIT0 (BIT1 _0)))))))) (ODD ((tyz7_genus_sum genus_class_number) D)))))
+    (congruent_number (real_of_num D)))))
+with types:
+|- (!:((num->bool)->bool) (\D:num. ((==>:(bool->(bool->bool)) ((/\:(bool->(bool->bool))
+    (squarefree:(num->bool) D:num)) ((/\:(bool->(bool->bool))
+    (((==:(num->(num->((num->(num->bool))->bool))) D:num) (NUMERAL:(num->num) (BIT1:(num->num)
+    (BIT1:(num->num) (BIT1:(num->num) _0:num))))) (num_mod:(num->(num->(num->bool)))
+    (NUMERAL:(num->num) (BIT0:(num->num) (BIT0:(num->num) (BIT0:(num->num) (BIT1:(num->num)
+    _0:num)))))))) (ODD:(num->bool) ((tyz7_genus_sum:((num->num)->(num->num))
+    genus_class_number:(num->num)) D:num))))) (congruent_number:(real->bool)
+    (real_of_num:(num->real) D:num)))))
+
+TOP ABC_RATIONAL_REDUCTION hypotheses=0
+  sha256=0e5dd6137183f048f498239554a8506706e370216913702d43f1e195e82eba9b
+  with its definitions: sha256=5be35966032323ecc6c61bb3a6cb446fafef4e6829086f8afdb8f053ca0121b3 (144
+    constants, 14 types)
+|- abc_conjecture
+with types:
+|- abc_conjecture:bool
+
+TOP H10Q_REDUCTION hypotheses=0
+  sha256=45f625e37de7bbc948a5831389aa96242f1f9f95973c6210edf81d587e0c2007
+  with its definitions: sha256=9adf132e361d829ad370228c0d5cc8f3f131f80e01c4920963a1481c961fb9d1 (142
+    constants, 10 types)
+|- (? (\G. (? (\g. ((/\ (sigma1v (\v. ((= (v (NUMERAL (BIT1 _0)))) (g (v (NUMERAL _0))))))) ((/\ (!
+    (\f. ((= (zcode (G f))) (g (zcode f)))))) (! (\f. ((= (? (\y. ((= ((zval_int y) f)) (int_of_num
+    (NUMERAL _0)))))) (? (\x. ((/\ (! (\j. (rational (x j))))) ((= ((zval_real x) (G f)))
+    (real_of_num (NUMERAL _0)))))))))))))))
+with types:
+|- (?:(((zterm->zterm)->bool)->bool) (\G:(zterm->zterm). (?:(((num->num)->bool)->bool)
+    (\g:(num->num). ((/\:(bool->(bool->bool)) (sigma1v:(((num->num)->bool)->bool) (\v:(num->num).
+    ((=:(num->(num->bool)) (v:(num->num) (NUMERAL:(num->num) (BIT1:(num->num) _0:num))))
+    (g:(num->num) (v:(num->num) (NUMERAL:(num->num) _0:num))))))) ((/\:(bool->(bool->bool))
+    (!:((zterm->bool)->bool) (\f:zterm. ((=:(num->(num->bool)) (zcode:(zterm->num) (G:(zterm->zterm)
+    f:zterm))) (g:(num->num) (zcode:(zterm->num) f:zterm)))))) (!:((zterm->bool)->bool) (\f:zterm.
+    ((=:(bool->(bool->bool)) (?:(((num->int)->bool)->bool) (\y:(num->int). ((=:(int->(int->bool))
+    ((zval_int:((num->int)->(zterm->int)) y:(num->int)) f:zterm)) (int_of_num:(num->int)
+    (NUMERAL:(num->num) _0:num)))))) (?:(((num->real)->bool)->bool) (\x:(num->real).
+    ((/\:(bool->(bool->bool)) (!:((num->bool)->bool) (\j:num. (rational:(real->bool) (x:(num->real)
+    j:num))))) ((=:(real->(real->bool)) ((zval_real:((num->real)->(zterm->real)) x:(num->real))
+    (G:(zterm->zterm) f:zterm))) (real_of_num:(num->real) (NUMERAL:(num->num) _0:num)))))))))))))))
+
+TOP H10Q_NOT_SIGMA1 hypotheses=0
+  sha256=54247f7cf766d87d7b95c463fca411fa4ba81485edad92ee8066704263f1b59d
+  with its definitions: sha256=34b25345d2fce0caa62916a78d8d61567cb6388647dd189d9b4d97786c060a9a (139
+    constants, 10 types)
+|- (~ (? (\d. ((/\ ((definable_by (SIGMA (NUMERAL (BIT1 _0)))) d)) (! (\f. ((= ((IN (zcode f)) d))
+    (~ (? (\x. ((/\ (! (\j. (rational (x j))))) ((= ((zval_real x) f)) (real_of_num (NUMERAL
+    _0))))))))))))))
+with types:
+|- (~:(bool->bool) (?:(((num->bool)->bool)->bool) (\d:(num->bool). ((/\:(bool->(bool->bool))
+    ((definable_by:((form->bool)->((num->bool)->bool)) (SIGMA:(num->(form->bool))
+    (NUMERAL:(num->num) (BIT1:(num->num) _0:num)))) d:(num->bool))) (!:((zterm->bool)->bool)
+    (\f:zterm. ((=:(bool->(bool->bool)) ((IN:(num->((num->bool)->bool)) (zcode:(zterm->num)
+    f:zterm)) d:(num->bool))) (~:(bool->bool) (?:(((num->real)->bool)->bool) (\x:(num->real).
+    ((/\:(bool->(bool->bool)) (!:((num->bool)->bool) (\j:num. (rational:(real->bool) (x:(num->real)
+    j:num))))) ((=:(real->(real->bool)) ((zval_real:((num->real)->(zterm->real)) x:(num->real))
+    f:zterm)) (real_of_num:(num->real) (NUMERAL:(num->num) _0:num))))))))))))))
+
+TOP H10Q_NOT_DELTA1 hypotheses=0
+  sha256=f20e057c6eab0427efc69022aee5ef9f482792bb5e16dbf72ef5e39ba0afc3ad
+  with its definitions: sha256=121ad195f010552507783e1b2da6adc90dad204c759108e34f0ba37a893394a1 (142
+    constants, 10 types)
+|- (~ (delta1 (GSPEC (\GEN%PVAR%0. (? (\f. (((SETSPEC GEN%PVAR%0) (? (\x. ((/\ (! (\j. (rational (x
+    j))))) ((= ((zval_real x) f)) (real_of_num (NUMERAL _0))))))) (zcode f))))))))
+with types:
+|- (~:(bool->bool) (delta1:((num->bool)->bool) (GSPEC:((num->bool)->(num->bool)) (\GEN%PVAR%0:num.
+    (?:((zterm->bool)->bool) (\f:zterm. (((SETSPEC:(num->(bool->(num->bool))) GEN%PVAR%0:num)
+    (?:(((num->real)->bool)->bool) (\x:(num->real). ((/\:(bool->(bool->bool)) (!:((num->bool)->bool)
+    (\j:num. (rational:(real->bool) (x:(num->real) j:num))))) ((=:(real->(real->bool))
+    ((zval_real:((num->real)->(zterm->real)) x:(num->real)) f:zterm)) (real_of_num:(num->real)
+    (NUMERAL:(num->num) _0:num))))))) (zcode:(zterm->num) f:zterm))))))))
+
+the 376 definitions under these 14 statements, as the last segment gives them:
+DEFINITION !!: ((= !!) _!!)
+DEFINITION !: ((= !) (\P. ((= P) (\x. T))))
+DEFINITION $: ((= $) (\x. (\i. ((dest_cart x) (finite_index i)))))
+DEFINITION &&: ((= &&) _&&)
+DEFINITION ***: ((= ***) _***)
+DEFINITION *: ((= *) ((@ (\*. (! (\tag. ((/\ (! (\n. ((= (((* tag) (NUMERAL _0)) n)) (NUMERAL
+    _0))))) (! (\m. (! (\n. ((= (((* tag) (SUC m)) n)) ((+ (((* tag) m) n)) n))))))))))) (NUMERAL
+    (BIT0 (BIT1 (BIT0 (BIT1 (BIT0 (BIT1 _0)))))))))
+DEFINITION ++++: ((= ++++) _++++)
+DEFINITION +: ((= +) ((@ (\+. (! (\tag. ((/\ (! (\n. ((= (((+ tag) (NUMERAL _0)) n)) n)))) (! (\m.
+    (! (\n. ((= (((+ tag) (SUC m)) n)) (SUC (((+ tag) m) n)))))))))))) (NUMERAL (BIT1 (BIT1 (BIT0
+    (BIT1 (BIT0 (BIT1 _0)))))))))
+DEFINITION ,: ((= ,) (\x. (\y. (ABS_prod ((mk_pair x) y)))))
+DEFINITION -->: ((= -->) (\f. (\l. (\net. (! (\e. ((==> ((real_lt (real_of_num (NUMERAL _0))) e))
+    ((eventually (\x. ((real_lt (distance ((, (f x)) l))) e))) net))))))))
+DEFINITION -: ((= -) ((@ (\-. (! (\tag. ((/\ (! (\m. ((= (((- tag) m) (NUMERAL _0))) m)))) (! (\m.
+    (! (\n. ((= (((- tag) m) (SUC n))) (PRE (((- tag) m) n)))))))))))) (NUMERAL (BIT1 (BIT0 (BIT1
+    (BIT1 (BIT0 (BIT1 _0)))))))))
+DEFINITION ->>: ((= ->>) _->>)
+DEFINITION ..: ((= ..) (\m. (\n. (GSPEC (\GEN%PVAR%0. (? (\x. (((SETSPEC GEN%PVAR%0) ((/\ ((<= m)
+    x)) ((<= x) n))) x))))))))
+DEFINITION /\: ((= /\) (\p. (\q. ((= (\f. ((f p) q))) (\f. ((f T) T))))))
+DEFINITION <->: ((= <->) _<->)
+DEFINITION <: ((= <) ((@ (\<. (! (\tag. ((/\ (! (\m. ((= (((< tag) m) (NUMERAL _0))) F)))) (! (\m.
+    (! (\n. ((= (((< tag) m) (SUC n))) ((\/ ((= m) n)) (((< tag) m) n)))))))))))) (NUMERAL (BIT0
+    (BIT0 (BIT1 (BIT1 (BIT1 (BIT1 _0)))))))))
+DEFINITION <<: ((= <<) _<<)
+DEFINITION <<=: ((= <<=) _<<=)
+DEFINITION <=: ((= <=) ((@ (\<=. (! (\tag. ((/\ (! (\m. ((= (((<= tag) m) (NUMERAL _0))) ((= m)
+    (NUMERAL _0)))))) (! (\m. (! (\n. ((= (((<= tag) m) (SUC n))) ((\/ ((= m) (SUC n))) (((<= tag)
+    m) n)))))))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT1 (BIT1 (BIT1 (BIT1 _0)))))))) (NUMERAL (BIT1
+    (BIT0 (BIT1 (BIT1 (BIT1 (BIT1 _0))))))))))
+DEFINITION ==: ((= ==) (\x. (\y. (\rel. ((rel x) y)))))
+DEFINITION ===: ((= ===) _===)
+DEFINITION ==>: ((= ==>) (\p. (\q. ((= ((/\ p) q)) p))))
+DEFINITION ?: ((= ?) (\P. (! (\q. ((==> (! (\x. ((==> (P x)) q)))) q)))))
+DEFINITION ??: ((= ??) _??)
+DEFINITION BIT0: ((= BIT0) (@ (\fn. ((/\ ((= (fn (NUMERAL _0))) (NUMERAL _0))) (! (\n. ((= (fn (SUC
+    n))) (SUC (SUC (fn n))))))))))
+DEFINITION BIT1: ((= BIT1) (\n. (SUC (BIT0 n))))
+DEFINITION BOTTOM: ((= BOTTOM) (_mk_rec ZBOT))
+DEFINITION CARD: ((= CARD) (\s. (((ITSET (\x. (\n. (SUC n)))) s) (NUMERAL _0))))
+DEFINITION COND: ((= COND) (\t. (\t1. (\t2. (@ (\x. ((/\ ((==> ((= t) T)) ((= x) t1))) ((==> ((= t)
+    F)) ((= x) t2)))))))))
+DEFINITION CONS: ((= CONS) (\a0. (\a1. (_mk_list (((\a0. (\a1. (((CONSTR (NUMERAL (BIT1 _0))) a0)
+    ((FCONS a1) (\n. BOTTOM))))) a0) (_dest_list a1))))))
+DEFINITION CONSTR: ((= CONSTR) (\c. (\i. (\r. (_mk_rec (((ZCONSTR c) i) (\n. (_dest_rec (r
+    n)))))))))
+DEFINITION CROSS: ((= CROSS) (\s. (\t. (GSPEC (\GEN%PVAR%0. (? (\x. (? (\y. (((SETSPEC GEN%PVAR%0)
+    ((/\ ((IN x) s)) ((IN y) t))) ((, x) y)))))))))))
+DEFINITION Cx: ((= Cx) (\a. (complex ((, a) (real_of_num (NUMERAL _0))))))
+DEFINITION DIFF: ((= DIFF) (\s. (\t. (GSPEC (\GEN%PVAR%0. (? (\x. (((SETSPEC GEN%PVAR%0) ((/\ ((IN
+    x) s)) (~ ((IN x) t)))) x))))))))
+DEFINITION DIV: ((= DIV) ((@ (\q. (! (\tag. (? (\r. (! (\m. (! (\n. (((COND ((= n) (NUMERAL _0)))
+    ((/\ ((= (((q tag) m) n)) (NUMERAL _0))) ((= ((r m) n)) m))) ((/\ ((= m) ((+ ((* (((q tag) m)
+    n)) n)) ((r m) n)))) ((< ((r m) n)) n))))))))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT1 (BIT0 (BIT0
+    (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 _0)))))))))
+    (NUMERAL (BIT0 (BIT1 (BIT1 (BIT0 (BIT1 (BIT0 (BIT1 _0))))))))))))
+DEFINITION EL: ((= EL) ((@ (\EL. (! (\tag. ((/\ (! (\l. ((= (((EL tag) (NUMERAL _0)) l)) (HD l)))))
+    (! (\n. (! (\l. ((= (((EL tag) (SUC n)) l)) (((EL tag) n) (TL l)))))))))))) ((, (NUMERAL (BIT1
+    (BIT0 (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 _0))))))))) (NUMERAL (BIT0 (BIT0 (BIT1 (BIT1 (BIT0 (BIT0
+    (BIT1 _0)))))))))))
+DEFINITION EMPTY: ((= EMPTY) (\x. F))
+DEFINITION EXP: ((= EXP) ((@ (\EXP. (! (\tag. ((/\ (! (\m. ((= (((EXP tag) m) (NUMERAL _0)))
+    (NUMERAL (BIT1 _0)))))) (! (\m. (! (\n. ((= (((EXP tag) m) (SUC n))) ((* m) (((EXP tag) m)
+    n)))))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL
+    (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 (BIT0 (BIT1 _0))))))))) (NUMERAL (BIT0 (BIT0 (BIT0 (BIT0 (BIT1
+    (BIT0 (BIT1 _0))))))))))))
+DEFINITION F: ((= F) (! (\p. p)))
+DEFINITION FACT: ((= FACT) ((@ (\FACT. (! (\tag. ((/\ ((= ((FACT tag) (NUMERAL _0))) (NUMERAL (BIT1
+    _0)))) (! (\n. ((= ((FACT tag) (SUC n))) ((* (SUC n)) ((FACT tag) n)))))))))) ((, (NUMERAL (BIT0
+    (BIT1 (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT0 (BIT0 (BIT0 (BIT0
+    (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT0 (BIT0 (BIT0 (BIT0 (BIT1 _0))))))))) (NUMERAL
+    (BIT0 (BIT0 (BIT1 (BIT0 (BIT1 (BIT0 (BIT1 _0)))))))))))))
+DEFINITION FCONS: ((= FCONS) ((@ (\FCONS. (! (\tag. ((/\ (! (\a. (! (\f. ((= ((((FCONS tag) a) f)
+    (NUMERAL _0))) a)))))) (! (\a. (! (\f. (! (\n. ((= ((((FCONS tag) a) f) (SUC n))) (f
+    n))))))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL
+    (BIT1 (BIT1 (BIT0 (BIT0 (BIT0 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT0
+    (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT1 (BIT1 (BIT0 (BIT0 (BIT1 _0)))))))))
+    (NUMERAL (BIT1 (BIT1 (BIT0 (BIT0 (BIT1 (BIT0 (BIT1 _0))))))))))))))
+DEFINITION FINITE: ((= FINITE) (\a. (! (\FINITE'. ((==> (! (\a. ((==> ((\/ ((= a) EMPTY)) (? (\x. (?
+    (\s. ((/\ ((= a) ((INSERT x) s))) (FINITE' s)))))))) (FINITE' a))))) (FINITE' a))))))
+DEFINITION FST: ((= FST) (\p. (@ (\x. (? (\y. ((= p) ((, x) y))))))))
+DEFINITION FVT: ((= FVT) ((@ (\FVT. (! (\tag. ((/\ ((= ((FVT tag) ar_Z)) EMPTY)) ((/\ (! (\n. ((=
+    ((FVT tag) (ar_V n))) ((INSERT n) EMPTY))))) ((/\ (! (\t. ((= ((FVT tag) (Suc t))) ((FVT tag)
+    t))))) ((/\ (! (\s. (! (\t. ((= ((FVT tag) ((++++ s) t))) ((UNION ((FVT tag) s)) ((FVT tag)
+    t)))))))) (! (\s. (! (\t. ((= ((FVT tag) ((*** s) t))) ((UNION ((FVT tag) s)) ((FVT tag)
+    t))))))))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL
+    (BIT0 (BIT1 (BIT1 (BIT0 (BIT1 (BIT0 (BIT1 _0))))))))) (NUMERAL (BIT0 (BIT0 (BIT1 (BIT0 (BIT1
+    (BIT0 (BIT1 _0))))))))))))
+DEFINITION False: ((= False) _False)
+DEFINITION GABS: ((= GABS) (\P. (@ P)))
+DEFINITION GEQ: ((= GEQ) (\a. (\b. ((= a) b))))
+DEFINITION GSPEC: ((= GSPEC) (\p. p))
+DEFINITION H10_V: ((= H10_V) _H10_V)
+DEFINITION H10_X0: ((= H10_X0) _H10_X0)
+DEFINITION H10_X1: ((= H10_X1) _H10_X1)
+DEFINITION H10_Y0: ((= H10_Y0) _H10_Y0)
+DEFINITION H10_Y1: ((= H10_Y1) _H10_Y1)
+DEFINITION HD: ((= HD) ((@ (\HD. (! (\tag. (! (\t. (! (\h. ((= ((HD tag) ((CONS h) t))) h)))))))))
+    ((, (NUMERAL (BIT0 (BIT0 (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 _0))))))))) (NUMERAL (BIT0 (BIT0 (BIT1
+    (BIT0 (BIT0 (BIT0 (BIT1 _0)))))))))))
+DEFINITION I: ((= I) (\x. x))
+DEFINITION IMAGE: ((= IMAGE) (\f. (\s. (GSPEC (\GEN%PVAR%0. (? (\y. (((SETSPEC GEN%PVAR%0) (? (\x.
+    ((/\ ((IN x) s)) ((= y) (f x)))))) y))))))))
+DEFINITION IN: ((= IN) (\x. (\P. (P x))))
+DEFINITION IND_0: ((= IND_0) (@ (\z. ((/\ (! (\x1. (! (\x2. ((= ((= (IND_SUC x1)) (IND_SUC x2))) ((=
+    x1) x2))))))) (! (\x. (~ ((= (IND_SUC x)) z))))))))
+DEFINITION IND_SUC: ((= IND_SUC) (@ (\f. (? (\z. ((/\ (! (\x1. (! (\x2. ((= ((= (f x1)) (f x2))) ((=
+    x1) x2))))))) (! (\x. (~ ((= (f x)) z))))))))))
+DEFINITION INFINITE: ((= INFINITE) (\s. (~ (FINITE s))))
+DEFINITION INJA: ((= INJA) (\a. (\n. (\b. ((= b) a)))))
+DEFINITION INJF: ((= INJF) (\f. (\n. ((f (NUMFST n)) (NUMSND n)))))
+DEFINITION INJN: ((= INJN) (\m. (\n. (\a. ((= n) m)))))
+DEFINITION INJP: ((= INJP) (\f1. (\f2. (\n. (\a. (((COND (NUMLEFT n)) ((f1 (NUMRIGHT n)) a)) ((f2
+    (NUMRIGHT n)) a)))))))
+DEFINITION INL: ((= INL) (\a. (_mk_sum ((\a. (((CONSTR (NUMERAL _0)) ((, a) (@ (\v. T)))) (\n.
+    BOTTOM))) a))))
+DEFINITION INR: ((= INR) (\a. (_mk_sum ((\a. (((CONSTR (NUMERAL (BIT1 _0))) ((, (@ (\v. T))) a))
+    (\n. BOTTOM))) a))))
+DEFINITION INSERT: ((= INSERT) (\x. (\s. (\y. ((\/ ((IN y) s)) ((= y) x))))))
+DEFINITION INTER: ((= INTER) (\s. (\t. (GSPEC (\GEN%PVAR%0. (? (\x. (((SETSPEC GEN%PVAR%0) ((/\ ((IN
+    x) s)) ((IN x) t))) x))))))))
+DEFINITION INTERS: ((= INTERS) (\s. (GSPEC (\GEN%PVAR%0. (? (\x. (((SETSPEC GEN%PVAR%0) (! (\u.
+    ((==> ((IN u) s)) ((IN x) u))))) x)))))))
+DEFINITION ITLIST: ((= ITLIST) ((@ (\ITLIST. (! (\tag. ((/\ (! (\f. (! (\b. ((= ((((ITLIST tag) f)
+    NIL) b)) b)))))) (! (\h. (! (\f. (! (\t. (! (\b. ((= ((((ITLIST tag) f) ((CONS h) t)) b)) ((f h)
+    ((((ITLIST tag) f) t) b)))))))))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT0 (BIT1 (BIT0 (BIT0 (BIT1
+    _0))))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT1 (BIT0 (BIT1 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL
+    (BIT0 (BIT0 (BIT1 (BIT1 (BIT0 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT0 (BIT1 (BIT0
+    (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT0 (BIT0 (BIT1 (BIT0 (BIT1 _0)))))))))
+    (NUMERAL (BIT0 (BIT0 (BIT1 (BIT0 (BIT1 (BIT0 (BIT1 _0)))))))))))))))
+DEFINITION ITSET: ((= ITSET) (\f. (\s. (\b. ((@ (\g. ((/\ ((= (g EMPTY)) b)) (! (\x. (! (\s. ((==>
+    (FINITE s)) ((= (g ((INSERT x) s))) (((COND ((IN x) s)) (g s)) ((f x) (g s)))))))))))) s)))))
+DEFINITION Im: ((= Im) (\z. (($ z) (NUMERAL (BIT0 (BIT1 _0))))))
+DEFINITION LENGTH: ((= LENGTH) ((@ (\LENGTH. (! (\tag. ((/\ ((= ((LENGTH tag) NIL)) (NUMERAL _0)))
+    (! (\h. (! (\t. ((= ((LENGTH tag) ((CONS h) t))) (SUC ((LENGTH tag) t)))))))))))) ((, (NUMERAL
+    (BIT0 (BIT0 (BIT1 (BIT1 (BIT0 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT1 (BIT0 (BIT0
+    (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT1 (BIT1 (BIT0 (BIT0 (BIT1 _0))))))))) ((,
+    (NUMERAL (BIT1 (BIT1 (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT1
+    (BIT0 (BIT1 (BIT0 (BIT1 _0))))))))) (NUMERAL (BIT0 (BIT0 (BIT0 (BIT1 (BIT0 (BIT0 (BIT1
+    _0)))))))))))))))
+DEFINITION LET: ((= LET) (\f. (\x. (f x))))
+DEFINITION LET_END: ((= LET_END) (\t. t))
+DEFINITION MEM: ((= MEM) ((@ (\MEM. (! (\tag. ((/\ (! (\x. ((= (((MEM tag) x) NIL)) F)))) (! (\h. (!
+    (\x. (! (\t. ((= (((MEM tag) x) ((CONS h) t))) ((\/ ((= x) h)) (((MEM tag) x) t))))))))))))))
+    ((, (NUMERAL (BIT1 (BIT0 (BIT1 (BIT1 (BIT0 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0
+    (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 _0))))))))) (NUMERAL (BIT1 (BIT0 (BIT1 (BIT1 (BIT0 (BIT0 (BIT1
+    _0))))))))))))
+DEFINITION NIL: ((= NIL) (_mk_list (((CONSTR (NUMERAL _0)) (@ (\v. T))) (\n. BOTTOM))))
+DEFINITION NONE: ((= NONE) (_mk_option (((CONSTR (NUMERAL _0)) (@ (\v. T))) (\n. BOTTOM))))
+DEFINITION NPAIR: ((= NPAIR) (\x. (\y. ((+ ((EXP ((+ x) y)) (NUMERAL (BIT0 (BIT1 _0))))) ((+ x)
+    (NUMERAL (BIT1 _0)))))))
+DEFINITION NUMERAL: ((= NUMERAL) (\n. n))
+DEFINITION NUMFST: ((= NUMFST) ((@ (\X. (! (\tag. (? (\Y. (! (\x. (! (\y. ((/\ ((= ((X tag)
+    ((NUMPAIR x) y))) x)) ((= (Y ((NUMPAIR x) y))) y)))))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT1
+    (BIT1 (BIT0 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT1 (BIT0 (BIT1 (BIT0 (BIT1
+    _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT1 (BIT1 (BIT0 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL
+    (BIT0 (BIT1 (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT0 (BIT0 (BIT1
+    (BIT0 (BIT1 _0))))))))) (NUMERAL (BIT0 (BIT0 (BIT1 (BIT0 (BIT1 (BIT0 (BIT1 _0)))))))))))))))
+DEFINITION NUMLEFT: ((= NUMLEFT) ((@ (\X. (! (\tag. (? (\Y. (! (\x. (! (\y. ((/\ ((= ((X tag)
+    ((NUMSUM x) y))) x)) ((= (Y ((NUMSUM x) y))) y)))))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT1 (BIT1
+    (BIT0 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT1 (BIT0 (BIT1 (BIT0 (BIT1 _0)))))))))
+    ((, (NUMERAL (BIT1 (BIT0 (BIT1 (BIT1 (BIT0 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT0
+    (BIT1 (BIT1 (BIT0 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT1 (BIT0 (BIT0 (BIT0 (BIT1
+    _0))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 _0))))))))) (NUMERAL (BIT0
+    (BIT0 (BIT1 (BIT0 (BIT1 (BIT0 (BIT1 _0))))))))))))))))
+DEFINITION NUMPAIR: ((= NUMPAIR) (\x. (\y. ((* ((EXP (NUMERAL (BIT0 (BIT1 _0)))) x)) ((+ ((*
+    (NUMERAL (BIT0 (BIT1 _0)))) y)) (NUMERAL (BIT1 _0)))))))
+DEFINITION NUMRIGHT: ((= NUMRIGHT) ((@ (\Y. (! (\tag. (! (\x. (! (\y. ((/\ ((= (NUMLEFT ((NUMSUM x)
+    y))) x)) ((= ((Y tag) ((NUMSUM x) y))) y)))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT1 (BIT1 (BIT0
+    (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT1 (BIT0 (BIT1 (BIT0 (BIT1 _0))))))))) ((,
+    (NUMERAL (BIT1 (BIT0 (BIT1 (BIT1 (BIT0 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT0
+    (BIT0 (BIT1 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT0 (BIT1 (BIT0 (BIT0 (BIT1
+    _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL
+    (BIT0 (BIT0 (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 _0))))))))) (NUMERAL (BIT0 (BIT0 (BIT1 (BIT0 (BIT1
+    (BIT0 (BIT1 _0)))))))))))))))))
+DEFINITION NUMSND: ((= NUMSND) ((@ (\Y. (! (\tag. (! (\x. (! (\y. ((/\ ((= (NUMFST ((NUMPAIR x) y)))
+    x)) ((= ((Y tag) ((NUMPAIR x) y))) y)))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT1 (BIT1 (BIT0 (BIT0
+    (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT1 (BIT0 (BIT1 (BIT0 (BIT1 _0))))))))) ((,
+    (NUMERAL (BIT1 (BIT0 (BIT1 (BIT1 (BIT0 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT0
+    (BIT0 (BIT1 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT1 (BIT1 (BIT0 (BIT0 (BIT1
+    _0))))))))) (NUMERAL (BIT0 (BIT0 (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 _0)))))))))))))))
+DEFINITION NUMSUM: ((= NUMSUM) (\b. (\x. (((COND b) (SUC ((* (NUMERAL (BIT0 (BIT1 _0)))) x))) ((*
+    (NUMERAL (BIT0 (BIT1 _0)))) x)))))
+DEFINITION NUM_REP: ((= NUM_REP) (\a. (! (\NUM_REP'. ((==> (! (\a. ((==> ((\/ ((= a) IND_0)) (? (\i.
+    ((/\ ((= a) (IND_SUC i))) (NUM_REP' i)))))) (NUM_REP' a))))) (NUM_REP' a))))))
+DEFINITION Not: ((= Not) _Not)
+DEFINITION ODD: ((= ODD) ((@ (\ODD. (! (\tag. ((/\ ((= ((ODD tag) (NUMERAL _0))) F)) (! (\n. ((=
+    ((ODD tag) (SUC n))) (~ ((ODD tag) n)))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT0
+    (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 _0))))))))) (NUMERAL
+    (BIT0 (BIT0 (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 _0))))))))))))
+DEFINITION PRE: ((= PRE) ((@ (\PRE. (! (\tag. ((/\ ((= ((PRE tag) (NUMERAL _0))) (NUMERAL _0))) (!
+    (\n. ((= ((PRE tag) (SUC n))) n)))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT0 (BIT0 (BIT1 (BIT0 (BIT1
+    _0))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 (BIT0 (BIT1 _0))))))))) (NUMERAL (BIT1
+    (BIT0 (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 _0))))))))))))
+DEFINITION Re: ((= Re) (\z. (($ z) (NUMERAL (BIT1 _0)))))
+DEFINITION SETSPEC: ((= SETSPEC) (\v. (\P. (\t. ((/\ P) ((= v) t))))))
+DEFINITION SIGMA: ((= SIGMA) (sigmapi T))
+DEFINITION SND: ((= SND) (\p. (@ (\y. (? (\x. ((= p) ((, x) y))))))))
+DEFINITION SOME: ((= SOME) (\a. (_mk_option ((\a. (((CONSTR (NUMERAL (BIT1 _0))) a) (\n. BOTTOM)))
+    a))))
+DEFINITION SUBSET: ((= SUBSET) (\s. (\t. (! (\x. ((==> ((IN x) s)) ((IN x) t)))))))
+DEFINITION SUC: ((= SUC) (\n. (mk_num (IND_SUC (dest_num n)))))
+DEFINITION Suc: ((= Suc) _Suc)
+DEFINITION T: ((= T) ((= (\p. p)) (\p. p)))
+DEFINITION TL: ((= TL) ((@ (\TL. (! (\tag. (! (\h. (! (\t. ((= ((TL tag) ((CONS h) t))) t)))))))))
+    ((, (NUMERAL (BIT0 (BIT0 (BIT1 (BIT0 (BIT1 (BIT0 (BIT1 _0))))))))) (NUMERAL (BIT0 (BIT0 (BIT1
+    (BIT1 (BIT0 (BIT0 (BIT1 _0)))))))))))
+DEFINITION True: ((= True) _True)
+DEFINITION UNION: ((= UNION) (\s. (\t. (GSPEC (\GEN%PVAR%0. (? (\x. (((SETSPEC GEN%PVAR%0) ((\/ ((IN
+    x) s)) ((IN x) t))) x))))))))
+DEFINITION UNIONS: ((= UNIONS) (\s. (GSPEC (\GEN%PVAR%0. (? (\x. (((SETSPEC GEN%PVAR%0) (? (\u. ((/\
+    ((IN u) s)) ((IN x) u))))) x)))))))
+DEFINITION UNIV: ((= UNIV) (\x. T))
+DEFINITION ZAdd: ((= ZAdd) _ZAdd)
+DEFINITION ZBOT: ((= ZBOT) ((INJP (INJN (NUMERAL _0))) (@ (\z. T))))
+DEFINITION ZCONSTR: ((= ZCONSTR) (\c. (\i. (\r. ((INJP (INJN (SUC c))) ((INJP (INJA i)) (INJF
+    r)))))))
+DEFINITION ZConst: ((= ZConst) _ZConst)
+DEFINITION ZMul: ((= ZMul) _ZMul)
+DEFINITION ZRECSPACE: ((= ZRECSPACE) (\a. (! (\ZRECSPACE'. ((==> (! (\a. ((==> ((\/ ((= a) ZBOT)) (?
+    (\c. (? (\i. (? (\r. ((/\ ((= a) (((ZCONSTR c) i) r))) (! (\n. (ZRECSPACE' (r n)))))))))))))
+    (ZRECSPACE' a))))) (ZRECSPACE' a))))))
+DEFINITION ZVar: ((= ZVar) _ZVar)
+DEFINITION \/: ((= \/) (\p. (\q. (! (\r. ((==> ((==> p) r)) ((==> ((==> q) r)) r)))))))
+DEFINITION _!!: ((= _!!) (\a0. (\a1. (_mk_form (((\a0. (\a1. (((CONSTR (NUMERAL (BIT0 (BIT1 (BIT0
+    (BIT1 _0)))))) ((, (@ (\v. T))) ((, (@ (\v. T))) a0))) ((FCONS a1) (\n. BOTTOM))))) a0)
+    (_dest_form a1))))))
+DEFINITION _&&: ((= _&&) (\a0. (\a1. (_mk_form (((\a0. (\a1. (((CONSTR (NUMERAL (BIT0 (BIT1 (BIT1
+    _0))))) ((, (@ (\v. T))) ((, (@ (\v. T))) (@ (\v. T))))) ((FCONS a0) ((FCONS a1) (\n.
+    BOTTOM)))))) (_dest_form a0)) (_dest_form a1))))))
+DEFINITION _***: ((= _***) (\a0. (\a1. (_mk_term (((\a0. (\a1. (((CONSTR (NUMERAL (BIT0 (BIT0 (BIT1
+    _0))))) (@ (\v. T))) ((FCONS a0) ((FCONS a1) (\n. BOTTOM)))))) (_dest_term a0)) (_dest_term
+    a1))))))
+DEFINITION _++++: ((= _++++) (\a0. (\a1. (_mk_term (((\a0. (\a1. (((CONSTR (NUMERAL (BIT1 (BIT1
+    _0)))) (@ (\v. T))) ((FCONS a0) ((FCONS a1) (\n. BOTTOM)))))) (_dest_term a0)) (_dest_term
+    a1))))))
+DEFINITION _->>: ((= _->>) (\a0. (\a1. (_mk_form (((\a0. (\a1. (((CONSTR (NUMERAL (BIT0 (BIT0 (BIT0
+    (BIT1 _0)))))) ((, (@ (\v. T))) ((, (@ (\v. T))) (@ (\v. T))))) ((FCONS a0) ((FCONS a1) (\n.
+    BOTTOM)))))) (_dest_form a0)) (_dest_form a1))))))
+DEFINITION _0: ((= _0) (mk_num IND_0))
+DEFINITION _<->: ((= _<->) (\a0. (\a1. (_mk_form (((\a0. (\a1. (((CONSTR (NUMERAL (BIT1 (BIT0 (BIT0
+    (BIT1 _0)))))) ((, (@ (\v. T))) ((, (@ (\v. T))) (@ (\v. T))))) ((FCONS a0) ((FCONS a1) (\n.
+    BOTTOM)))))) (_dest_form a0)) (_dest_form a1))))))
+DEFINITION _<<: ((= _<<) (\a0. (\a1. (_mk_form (((\a0. (\a1. (((CONSTR (NUMERAL (BIT1 (BIT1 _0))))
+    ((, a0) ((, a1) (@ (\v. T))))) (\n. BOTTOM)))) a0) a1)))))
+DEFINITION _<<=: ((= _<<=) (\a0. (\a1. (_mk_form (((\a0. (\a1. (((CONSTR (NUMERAL (BIT0 (BIT0 (BIT1
+    _0))))) ((, a0) ((, a1) (@ (\v. T))))) (\n. BOTTOM)))) a0) a1)))))
+DEFINITION _===: ((= _===) (\a0. (\a1. (_mk_form (((\a0. (\a1. (((CONSTR (NUMERAL (BIT0 (BIT1 _0))))
+    ((, a0) ((, a1) (@ (\v. T))))) (\n. BOTTOM)))) a0) a1)))))
+DEFINITION _??: ((= _??) (\a0. (\a1. (_mk_form (((\a0. (\a1. (((CONSTR (NUMERAL (BIT1 (BIT1 (BIT0
+    (BIT1 _0)))))) ((, (@ (\v. T))) ((, (@ (\v. T))) a0))) ((FCONS a1) (\n. BOTTOM))))) a0)
+    (_dest_form a1))))))
+DEFINITION _False: ((= _False) (_mk_form (((CONSTR (NUMERAL _0)) ((, (@ (\v. T))) ((, (@ (\v. T)))
+    (@ (\v. T))))) (\n. BOTTOM))))
+DEFINITION _H10_V: ((= _H10_V) (_mk_h10coord (((CONSTR (NUMERAL _0)) (@ (\x. T))) (\n. BOTTOM))))
+DEFINITION _H10_X0: ((= _H10_X0) (_mk_h10coord (((CONSTR (NUMERAL (BIT1 _0))) (@ (\x. T))) (\n.
+    BOTTOM))))
+DEFINITION _H10_X1: ((= _H10_X1) (_mk_h10coord (((CONSTR (NUMERAL (BIT0 (BIT1 _0)))) (@ (\x. T)))
+    (\n. BOTTOM))))
+DEFINITION _H10_Y0: ((= _H10_Y0) (_mk_h10coord (((CONSTR (NUMERAL (BIT1 (BIT1 _0)))) (@ (\x. T)))
+    (\n. BOTTOM))))
+DEFINITION _H10_Y1: ((= _H10_Y1) (_mk_h10coord (((CONSTR (NUMERAL (BIT0 (BIT0 (BIT1 _0))))) (@ (\x.
+    T))) (\n. BOTTOM))))
+DEFINITION _Not: ((= _Not) (\a. (_mk_form ((\a. (((CONSTR (NUMERAL (BIT1 (BIT0 (BIT1 _0))))) ((, (@
+    (\v. T))) ((, (@ (\v. T))) (@ (\v. T))))) ((FCONS a) (\n. BOTTOM)))) (_dest_form a)))))
+DEFINITION _Suc: ((= _Suc) (\a. (_mk_term ((\a. (((CONSTR (NUMERAL (BIT0 (BIT1 _0)))) (@ (\v. T)))
+    ((FCONS a) (\n. BOTTOM)))) (_dest_term a)))))
+DEFINITION _True: ((= _True) (_mk_form (((CONSTR (NUMERAL (BIT1 _0))) ((, (@ (\v. T))) ((, (@ (\v.
+    T))) (@ (\v. T))))) (\n. BOTTOM))))
+DEFINITION _ZAdd: ((= _ZAdd) (\a0. (\a1. (_mk_zterm (((\a0. (\a1. (((CONSTR (NUMERAL (BIT0 (BIT1
+    _0)))) ((, (@ (\v. T))) (@ (\v. T)))) ((FCONS a0) ((FCONS a1) (\n. BOTTOM)))))) (_dest_zterm
+    a0)) (_dest_zterm a1))))))
+DEFINITION _ZConst: ((= _ZConst) (\a. (_mk_zterm ((\a. (((CONSTR (NUMERAL (BIT1 _0))) ((, (@ (\v.
+    T))) a)) (\n. BOTTOM))) a))))
+DEFINITION _ZMul: ((= _ZMul) (\a0. (\a1. (_mk_zterm (((\a0. (\a1. (((CONSTR (NUMERAL (BIT1 (BIT1
+    _0)))) ((, (@ (\v. T))) (@ (\v. T)))) ((FCONS a0) ((FCONS a1) (\n. BOTTOM)))))) (_dest_zterm
+    a0)) (_dest_zterm a1))))))
+DEFINITION _ZVar: ((= _ZVar) (\a. (_mk_zterm ((\a. (((CONSTR (NUMERAL _0)) ((, a) (@ (\v. T)))) (\n.
+    BOTTOM))) a))))
+DEFINITION _ar_V: ((= _ar_V) (\a. (_mk_term ((\a. (((CONSTR (NUMERAL (BIT1 _0))) a) (\n. BOTTOM)))
+    a))))
+DEFINITION _ar_Z: ((= _ar_Z) (_mk_term (((CONSTR (NUMERAL _0)) (@ (\v. T))) (\n. BOTTOM))))
+DEFINITION _||: ((= _||) (\a0. (\a1. (_mk_form (((\a0. (\a1. (((CONSTR (NUMERAL (BIT1 (BIT1 (BIT1
+    _0))))) ((, (@ (\v. T))) ((, (@ (\v. T))) (@ (\v. T))))) ((FCONS a0) ((FCONS a1) (\n.
+    BOTTOM)))))) (_dest_form a0)) (_dest_form a1))))))
+DEFINITION abc_conjecture: ((= abc_conjecture) (! (\e. ((==> ((real_lt (real_of_num (NUMERAL _0)))
+    e)) (? (\K. ((/\ ((real_lt (real_of_num (NUMERAL _0))) K)) (! (\a. (! (\b. (! (\c. ((==> ((/\
+    ((< (NUMERAL _0)) a)) ((/\ ((< (NUMERAL _0)) b)) ((/\ ((< (NUMERAL _0)) c)) ((/\ ((= ((+ a) b))
+    c)) (num_coprime ((, a) b))))))) ((real_le (real_of_num c)) ((real_mul K) ((rpow (real_of_num
+    (abc_radical ((* a) ((* b) c))))) ((real_add (real_of_num (NUMERAL (BIT1 _0))))
+    e))))))))))))))))))
+DEFINITION abc_prime_factors: ((= abc_prime_factors) (\n. (GSPEC (\GEN%PVAR%0. (? (\p. (((SETSPEC
+    GEN%PVAR%0) ((/\ (prime p)) ((/\ ((num_divides p) n)) (~ ((= n) (NUMERAL _0)))))) p)))))))
+DEFINITION abc_radical: ((= abc_radical) (\n. ((nproduct (abc_prime_factors n)) (\p. p))))
+DEFINITION ar_V: ((= ar_V) _ar_V)
+DEFINITION ar_Z: ((= ar_Z) _ar_Z)
+DEFINITION cexp: ((= cexp) (\z. ((infsum (from (NUMERAL _0))) (\n. ((complex_div ((complex_pow z)
+    n)) (Cx (real_of_num (FACT n))))))))
+DEFINITION class_group: ((= class_group) (\r. (group ((, (ideal_classes r)) ((, ((ideal_class r)
+    (ring_carrier r))) ((, (\c. (GSPEC (\GEN%PVAR%0. (? (\k. (((SETSPEC GEN%PVAR%0) ((/\
+    ((ring_ideal r) k)) (? (\j. ((/\ ((IN j) c)) ((IN (ring_carrier r)) ((ideal_class r)
+    (((ideal_prod r) j) k)))))))) k))))))) (\c. (\d. (GSPEC (\GEN%PVAR%0. (? (\l. (((SETSPEC
+    GEN%PVAR%0) (? (\j. (? (\k. ((/\ ((IN j) c)) ((/\ ((IN k) d)) ((IN l) ((ideal_class r)
+    (((ideal_prod r) j) k)))))))))) l)))))))))))))
+DEFINITION coeff: ((= coeff) (\i. (\p. (p (\v. i)))))
+DEFINITION complex: ((= complex) (\p. (vector ((CONS (FST p)) ((CONS (SND p)) NIL)))))
+DEFINITION complex_div: ((= complex_div) (\w. (\z. ((complex_mul w) (complex_inv z)))))
+DEFINITION complex_inv: ((= complex_inv) (\z. (complex ((, ((real_div (Re z)) ((real_add ((real_pow
+    (Re z)) (NUMERAL (BIT0 (BIT1 _0))))) ((real_pow (Im z)) (NUMERAL (BIT0 (BIT1 _0)))))))
+    ((real_div (real_neg (Im z))) ((real_add ((real_pow (Re z)) (NUMERAL (BIT0 (BIT1 _0)))))
+    ((real_pow (Im z)) (NUMERAL (BIT0 (BIT1 _0))))))))))
+DEFINITION complex_mul: ((= complex_mul) (\w. (\z. (complex ((, ((real_sub ((real_mul (Re w)) (Re
+    z))) ((real_mul (Im w)) (Im z)))) ((real_add ((real_mul (Re w)) (Im z))) ((real_mul (Im w)) (Re
+    z))))))))
+DEFINITION complex_pow: ((= complex_pow) ((@ (\complex_pow. (! (\tag. ((/\ (! (\x. ((=
+    (((complex_pow tag) x) (NUMERAL _0))) (Cx (real_of_num (NUMERAL (BIT1 _0)))))))) (! (\x. (! (\n.
+    ((= (((complex_pow tag) x) (SUC n))) ((complex_mul x) (((complex_pow tag) x) n)))))))))))) ((,
+    (NUMERAL (BIT1 (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1
+    (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1
+    _0))))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL
+    (BIT0 (BIT0 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT1 (BIT0 (BIT0
+    (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 (BIT1 (BIT1 _0))))))))) ((,
+    (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT0
+    (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1
+    _0))))))))) (NUMERAL (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))))))))))))))
+DEFINITION congruent_number: ((= congruent_number) (\n. (? (\a. (? (\b. (? (\c. ((/\ (rational a))
+    ((/\ (rational b)) ((/\ (rational c)) ((/\ ((real_lt (real_of_num (NUMERAL _0))) a)) ((/\
+    ((real_lt (real_of_num (NUMERAL _0))) b)) ((/\ ((= ((real_add ((real_pow a) (NUMERAL (BIT0 (BIT1
+    _0))))) ((real_pow b) (NUMERAL (BIT0 (BIT1 _0)))))) ((real_pow c) (NUMERAL (BIT0 (BIT1 _0))))))
+    ((= ((real_mul a) ((real_div b) (real_of_num (NUMERAL (BIT0 (BIT1 _0))))))) n)))))))))))))))
+DEFINITION definable_by: ((= definable_by) (\P. (\s. (? (\p. (? (\x. ((/\ (P p)) (! (\v. ((= ((holds
+    v) p)) ((IN (v x)) s))))))))))))
+DEFINITION delta1: ((= delta1) (\s. ((/\ ((definable_by (SIGMA (NUMERAL (BIT1 _0)))) s))
+    ((definable_by (SIGMA (NUMERAL (BIT1 _0)))) ((DIFF UNIV) s)))))
+DEFINITION dimindex: ((= dimindex) (\s. (((COND (FINITE UNIV)) (CARD UNIV)) (NUMERAL (BIT1 _0)))))
+DEFINITION dio_join: ((= dio_join) ((@ (\dio_join. (! (\tag. ((/\ (! (\a. (! (\x. (! (\v. ((=
+    ((((dio_join tag) a) x) (INL v))) (a v))))))))) (! (\a. (! (\x. (! (\w. ((= ((((dio_join tag) a)
+    x) (INR w))) (x w))))))))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1
+    _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT0 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL
+    (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT1
+    (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT0 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) ((,
+    (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT0
+    (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) (NUMERAL (BIT0 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1
+    _0)))))))))))))))))
+DEFINITION dio_model: ((= dio_model) (\r. (\enc. ((/\ (FINITE UNIV)) ((/\ (! (\m. (! (\n. ((==> ((=
+    (enc m)) (enc n))) ((= m) n))))))) ((/\ ((diophantine r) (GSPEC (\GEN%PVAR%0. (? (\a. (((SETSPEC
+    GEN%PVAR%0) (? (\n. ((= a) (enc n))))) a))))))) ((/\ ((diophantine r) (GSPEC (\GEN%PVAR%0. (?
+    (\a. (((SETSPEC GEN%PVAR%0) (? (\m. (? (\n. ((= a) ((dio_join ((dio_join (enc m)) (enc n))) (enc
+    ((int_add m) n))))))))) a))))))) ((diophantine r) (GSPEC (\GEN%PVAR%0. (? (\a. (((SETSPEC
+    GEN%PVAR%0) (? (\n. ((= a) ((dio_join (enc n)) (enc ((int_pow n) (NUMERAL (BIT0 (BIT1
+    _0)))))))))) a)))))))))))))
+DEFINITION diophantine: ((= diophantine) (\r. (\s. (? (\n. (? (\f. ((/\ (! (\i. ((==> ((< i) n))
+    ((ring_polyfun r) (f i)))))) ((= s) (GSPEC (\GEN%PVAR%0. (? (\a. (((SETSPEC GEN%PVAR%0) ((/\ (!
+    (\v. ((IN (a v)) (ring_carrier r))))) (? (\x. ((/\ (! (\j. ((IN (x j)) (ring_carrier r))))) (!
+    (\i. ((==> ((< i) n)) ((= ((f i) ((dio_join a) x))) (ring_0 r)))))))))) a))))))))))))))
+DEFINITION dist: ((= dist) (\p. ((+ ((- (FST p)) (SND p))) ((- (SND p)) (FST p)))))
+DEFINITION distance: ((= distance) (\p. (vector_norm ((vector_sub (FST p)) (SND p)))))
+DEFINITION dot: ((= dot) (\x. (\y. ((sum ((.. (NUMERAL (BIT1 _0))) (dimindex UNIV))) (\i. ((real_mul
+    (($ x) i)) (($ y) i)))))))
+DEFINITION ec_add: ((= ec_add) ((@ (\ec_add. (! (\tag. ((/\ (! (\f. (! (\a1. (! (\a2. (! (\a3. (!
+    (\a4. (! (\a6. (! (\q. ((= ((((ec_add tag) ((, f) ((, a1) ((, a2) ((, a3) ((, a4) a6)))))) NONE)
+    q)) q)))))))))))))))) ((/\ (! (\f. (! (\a1. (! (\a2. (! (\a3. (! (\a4. (! (\a6. (! (\p. ((=
+    ((((ec_add tag) ((, f) ((, a1) ((, a2) ((, a3) ((, a4) a6)))))) p) NONE)) p)))))))))))))))) (!
+    (\f. (! (\a1. (! (\a2. (! (\a3. (! (\a4. (! (\a6. (! (\x1. (! (\y1. (! (\x2. (! (\y2. ((=
+    ((((ec_add tag) ((, f) ((, a1) ((, a2) ((, a3) ((, a4) a6)))))) (SOME ((, x1) y1))) (SOME ((,
+    x2) y2)))) (((COND ((/\ ((= x1) x2)) ((= (((ring_add f) y1) (((ring_add f) y2) (((ring_add f)
+    (((ring_mul f) a1) x2)) a3)))) (ring_0 f)))) NONE) ((LET (\l. (LET_END ((LET (\x3. (LET_END
+    ((LET (\y3. (LET_END (SOME ((, x3) y3))))) (((ring_sub f) ((ring_neg f) (((ring_add f)
+    (((ring_mul f) (((ring_add f) l) a1)) x3)) (((ring_sub f) y1) (((ring_mul f) l) x1))))) a3)))))
+    (((ring_sub f) (((ring_add f) (((ring_pow f) l) (NUMERAL (BIT0 (BIT1 _0))))) (((ring_mul f) a1)
+    l))) (((ring_add f) a2) (((ring_add f) x1) x2))))))) (((COND ((= x1) x2)) (((ring_div f)
+    (((ring_sub f) (((ring_add f) (((ring_mul f) ((ring_of_num f) (NUMERAL (BIT1 (BIT1 _0)))))
+    (((ring_pow f) x1) (NUMERAL (BIT0 (BIT1 _0)))))) (((ring_add f) (((ring_mul f) ((ring_of_num f)
+    (NUMERAL (BIT0 (BIT1 _0))))) (((ring_mul f) a2) x1))) a4))) (((ring_mul f) a1) y1))) (((ring_add
+    f) (((ring_mul f) ((ring_of_num f) (NUMERAL (BIT0 (BIT1 _0))))) y1)) (((ring_add f) (((ring_mul
+    f) a1) x1)) a3)))) (((ring_div f) (((ring_sub f) y2) y1)) (((ring_sub f) x2)
+    x1)))))))))))))))))))))))))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1
+    _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL
+    (BIT1 (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT0 (BIT0 (BIT0
+    (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 _0)))))))))
+    (NUMERAL (BIT0 (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 _0)))))))))))))))
+DEFINITION ec_aut_comb: ((= ec_aut_comb) ((@ (\ec_aut_comb. (! (\tag. (! (\k. (! (\a1. (! (\a2. (!
+    (\a3. (! (\a4. (! (\a6. (! (\g. (! (\m. (! (\n. (! (\Q. ((= (((((ec_aut_comb tag) ((, k) ((, a1)
+    ((, a2) ((, a3) ((, a4) a6)))))) g) ((, m) n)) Q)) (((ec_add ((, k) ((, a1) ((, a2) ((, a3) ((,
+    a4) a6)))))) (((group_zpow (ec_group ((, k) ((, a1) ((, a2) ((, a3) ((, a4) a6))))))) Q) m))
+    (((group_zpow (ec_group ((, k) ((, a1) ((, a2) ((, a3) ((, a4) a6))))))) (((ec_cov_point k) g)
+    Q)) n))))))))))))))))))))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1
+    _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL
+    (BIT1 (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT0 (BIT0 (BIT0
+    (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT1 (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))) ((,
+    (NUMERAL (BIT0 (BIT0 (BIT1 (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1
+    (BIT1 (BIT1 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1
+    _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL
+    (BIT1 (BIT0 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) (NUMERAL (BIT0 (BIT1 (BIT0 (BIT0 (BIT0
+    (BIT1 (BIT1 _0))))))))))))))))))))
+DEFINITION ec_cov_point: ((= ec_cov_point) ((@ (\ec_cov_point. (! (\tag. ((/\ (! (\f. (! (\u. (!
+    (\r. (! (\s. (! (\t. ((= ((((ec_cov_point tag) f) ((, u) ((, r) ((, s) t)))) NONE))
+    NONE)))))))))))) (! (\f. (! (\u. (! (\r. (! (\s. (! (\t. (! (\x. (! (\y. ((= ((((ec_cov_point
+    tag) f) ((, u) ((, r) ((, s) t)))) (SOME ((, x) y)))) (SOME ((, (((ring_div f) (((ring_sub f) x)
+    r)) (((ring_pow f) u) (NUMERAL (BIT0 (BIT1 _0)))))) (((ring_div f) (((ring_sub f) (((ring_sub f)
+    y) (((ring_mul f) s) (((ring_sub f) x) r)))) t)) (((ring_pow f) u) (NUMERAL (BIT1 (BIT1
+    _0))))))))))))))))))))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 _0)))))))))
+    ((, (NUMERAL (BIT1 (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1
+    (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1
+    _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL
+    (BIT0 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT1
+    (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))) ((,
+    (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT0
+    (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1
+    _0))))))))) (NUMERAL (BIT0 (BIT0 (BIT1 (BIT0 (BIT1 (BIT1 (BIT1 _0)))))))))))))))))))))
+DEFINITION ec_curve: ((= ec_curve) ((@ (\ec_curve. (! (\tag. ((/\ (! (\f. (! (\a1. (! (\a2. (! (\a3.
+    (! (\a4. (! (\a6. ((= (((ec_curve tag) ((, f) ((, a1) ((, a2) ((, a3) ((, a4) a6)))))) NONE))
+    T)))))))))))))) (! (\f. (! (\a1. (! (\a2. (! (\a3. (! (\a4. (! (\a6. (! (\x. (! (\y. ((=
+    (((ec_curve tag) ((, f) ((, a1) ((, a2) ((, a3) ((, a4) a6)))))) (SOME ((, x) y)))) ((/\ ((IN x)
+    (ring_carrier f))) ((/\ ((IN y) (ring_carrier f))) ((= (((ring_add f) (((ring_pow f) y) (NUMERAL
+    (BIT0 (BIT1 _0))))) (((ring_add f) (((ring_mul f) a1) (((ring_mul f) x) y))) (((ring_mul f) a3)
+    y)))) (((ring_add f) (((ring_pow f) x) (NUMERAL (BIT1 (BIT1 _0))))) (((ring_add f) (((ring_mul
+    f) a2) (((ring_pow f) x) (NUMERAL (BIT0 (BIT1 _0)))))) (((ring_add f) (((ring_mul f) a4) x))
+    a6)))))))))))))))))))))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1
+    _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL
+    (BIT1 (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT0 (BIT0 (BIT0
+    (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT1 (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))) ((,
+    (NUMERAL (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT1
+    (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))) (NUMERAL (BIT1 (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1
+    _0)))))))))))))))))
+DEFINITION ec_group: ((= ec_group) ((@ (\ec_group. (! (\tag. (! (\f. (! (\a1. (! (\a2. (! (\a3. (!
+    (\a4. (! (\a6. ((= ((ec_group tag) ((, f) ((, a1) ((, a2) ((, a3) ((, a4) a6))))))) (group ((,
+    (ec_points ((, f) ((, a1) ((, a2) ((, a3) ((, a4) a6))))))) ((, NONE) ((, (ec_neg ((, f) ((, a1)
+    ((, a2) ((, a3) ((, a4) a6))))))) (ec_add ((, f) ((, a1) ((, a2) ((, a3) ((, a4)
+    a6))))))))))))))))))))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 _0)))))))))
+    ((, (NUMERAL (BIT1 (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1
+    (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1
+    _0))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL
+    (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT1 (BIT0 (BIT1
+    (BIT1 (BIT1 _0))))))))) (NUMERAL (BIT0 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 (BIT1 _0)))))))))))))))))
+DEFINITION ec_map: ((= ec_map) ((@ (\ec_map. (! (\tag. ((/\ (! (\h. ((= (((ec_map tag) h) NONE))
+    NONE)))) (! (\h. (! (\x. (! (\y. ((= (((ec_map tag) h) (SOME ((, x) y)))) (SOME ((, (h x)) (h
+    y))))))))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL
+    (BIT1 (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT1
+    (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) ((,
+    (NUMERAL (BIT1 (BIT0 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))) (NUMERAL (BIT0 (BIT0 (BIT0 (BIT0
+    (BIT1 (BIT1 (BIT1 _0)))))))))))))))
+DEFINITION ec_neg: ((= ec_neg) ((@ (\ec_neg. (! (\tag. ((/\ (! (\f. (! (\a1. (! (\a2. (! (\a3. (!
+    (\a4. (! (\a6. ((= (((ec_neg tag) ((, f) ((, a1) ((, a2) ((, a3) ((, a4) a6)))))) NONE))
+    NONE)))))))))))))) (! (\f. (! (\a1. (! (\a2. (! (\a3. (! (\a4. (! (\a6. (! (\x. (! (\y. ((=
+    (((ec_neg tag) ((, f) ((, a1) ((, a2) ((, a3) ((, a4) a6)))))) (SOME ((, x) y)))) (SOME ((, x)
+    ((ring_neg f) (((ring_add f) y) (((ring_add f) (((ring_mul f) a1) x))
+    a3))))))))))))))))))))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 _0)))))))))
+    ((, (NUMERAL (BIT1 (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1
+    (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1
+    _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))) (NUMERAL (BIT1
+    (BIT1 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 _0)))))))))))))))
+DEFINITION ec_points: ((= ec_points) ((@ (\ec_points. (! (\tag. ((/\ (! (\f. (! (\a1. (! (\a2. (!
+    (\a3. (! (\a4. (! (\a6. ((= (((ec_points tag) ((, f) ((, a1) ((, a2) ((, a3) ((, a4) a6))))))
+    NONE)) T)))))))))))))) (! (\f. (! (\a1. (! (\a2. (! (\a3. (! (\a4. (! (\a6. (! (\x. (! (\y. ((=
+    (((ec_points tag) ((, f) ((, a1) ((, a2) ((, a3) ((, a4) a6)))))) (SOME ((, x) y)))) ((/\
+    ((ec_curve ((, f) ((, a1) ((, a2) ((, a3) ((, a4) a6)))))) (SOME ((, x) y)))) (~ ((/\ ((=
+    (((ring_add f) (((ring_mul f) ((ring_of_num f) (NUMERAL (BIT0 (BIT1 _0))))) y)) (((ring_add f)
+    (((ring_mul f) a1) x)) a3))) (ring_0 f))) ((= (((ring_mul f) a1) y)) (((ring_add f) (((ring_mul
+    f) ((ring_of_num f) (NUMERAL (BIT1 (BIT1 _0))))) (((ring_pow f) x) (NUMERAL (BIT0 (BIT1 _0))))))
+    (((ring_add f) (((ring_mul f) ((ring_of_num f) (NUMERAL (BIT0 (BIT1 _0))))) (((ring_mul f) a2)
+    x))) a4)))))))))))))))))))))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1
+    _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL
+    (BIT1 (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT0 (BIT0 (BIT1
+    (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) ((,
+    (NUMERAL (BIT1 (BIT0 (BIT0 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT1
+    (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT1 (BIT0 (BIT1 (BIT1 (BIT1
+    _0))))))))) (NUMERAL (BIT1 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))))))))))))
+DEFINITION eventually: ((= eventually) (\P. (\net. ((\/ ((= (netfilter net)) EMPTY)) (? (\u. ((/\
+    ((IN u) (netfilter net))) (! (\x. ((==> ((IN x) ((DIFF u) (netlimits net)))) (P x)))))))))))
+DEFINITION exp: ((= exp) (\x. (Re (cexp (Cx x)))))
+DEFINITION field: ((= field) (\r. ((/\ (~ ((= (ring_1 r)) (ring_0 r)))) (! (\x. ((==> ((/\ ((IN x)
+    (ring_carrier r))) (~ ((= x) (ring_0 r))))) (? (\y. ((/\ ((IN y) (ring_carrier r))) ((=
+    (((ring_mul r) x) y)) (ring_1 r)))))))))))
+DEFINITION from: ((= from) (\n. (GSPEC (\GEN%PVAR%0. (? (\m. (((SETSPEC GEN%PVAR%0) ((<= n) m))
+    m)))))))
+DEFINITION genus_class_number: ((= genus_class_number) (\d. (CARD (GSPEC (\GEN%PVAR%0. (? (\c.
+    (((SETSPEC GEN%PVAR%0) ((IN c) (group_carrier (class_group (ring_of_integers ((quadratic_ring
+    rational_field) ((, (real_of_num (NUMERAL _0))) (real_neg (real_of_num d))))))))) (((group_pow
+    (class_group (ring_of_integers ((quadratic_ring rational_field) ((, (real_of_num (NUMERAL _0)))
+    (real_neg (real_of_num d))))))) c) (NUMERAL (BIT0 (BIT1 _0))))))))))))
+DEFINITION group_carrier: ((= group_carrier) (\g. (FST (group_operations g))))
+DEFINITION group_id: ((= group_id) (\g. (FST (SND (group_operations g)))))
+DEFINITION group_inv: ((= group_inv) (\g. (FST (SND (SND (group_operations g))))))
+DEFINITION group_mul: ((= group_mul) (\g. (SND (SND (SND (group_operations g))))))
+DEFINITION group_pow: ((= group_pow) ((@ (\group_pow. (! (\tag. ((/\ (! (\x. (! (\G. ((=
+    ((((group_pow tag) G) x) (NUMERAL _0))) (group_id G))))))) (! (\G. (! (\x. (! (\n. ((=
+    ((((group_pow tag) G) x) (SUC n))) (((group_mul G) x) ((((group_pow tag) G) x) n))))))))))))))
+    ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT1
+    (BIT0 (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1
+    _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT1 (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL
+    (BIT0 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT1
+    (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))) ((,
+    (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) (NUMERAL (BIT1 (BIT1 (BIT1 (BIT0
+    (BIT1 (BIT1 (BIT1 _0))))))))))))))))))
+DEFINITION group_zpow: ((= group_zpow) (\G. (\x. (\n. (((COND ((int_le (int_of_num (NUMERAL _0)))
+    n)) (((group_pow G) x) (num_of_int n))) ((group_inv G) (((group_pow G) x) (num_of_int (int_neg
+    n)))))))))
+DEFINITION h10_aux: ((= h10_aux) (\c. ((((ec_aut_comb h10q_lcurve) h10q_liota) c) (h10_lift (h10_pt
+    (int_of_num (NUMERAL (BIT1 _0))))))))
+DEFINITION h10_base: ((= h10_base) (@ (\B. (? (\m. ((h10q_rankdata m) B))))))
+DEFINITION h10_code: ((= h10_code) ((@ (\h10_code. (! (\tag. ((/\ ((= ((h10_code tag) NONE)) (\k.
+    (real_of_num (NUMERAL _0))))) (! (\p. ((= ((h10_code tag) (SOME p))) (\k. ((h10_coord k)
+    p)))))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT0 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL
+    (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 _0)))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1
+    _0)))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT1
+    (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1
+    (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))) (NUMERAL
+    (BIT1 (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 _0)))))))))))))))))
+DEFINITION h10_cond: ((= h10_cond) (\p. (\xi. ((/\ (rational xi)) ((/\ (~ ((= (h10_sextic xi))
+    (real_of_num (NUMERAL _0))))) (? (\us. (? (\c. (? (\s. (? (\t. (? (\z. ((/\ ((= (LENGTH us))
+    (NUMERAL (BIT0 (BIT1 (BIT1 _0)))))) ((/\ (! (\u. ((==> ((MEM u) us)) ((/\ (h10_triple u)) (!
+    (\X. ((==> ((MEM X) ((h10_tvals ((, (FST p)) (SND p))) u))) (~ ((= (((ring_add sqrt2i_field) ((,
+    ((, (h10_r xi)) (real_of_num (NUMERAL _0)))) ((, (real_of_num (NUMERAL _0))) (real_of_num
+    (NUMERAL _0))))) (((ring_pow sqrt2i_field) X) (NUMERAL (BIT0 (BIT1 _0)))))) (ring_0
+    sqrt2i_field))))))))))) ((/\ (rational c)) ((/\ (rational s)) ((/\ (rational t)) ((/\ (rational
+    z)) ((/\ ((= ((real_mul c) ((real_pow ((real_add (h10_r xi)) ((real_pow (((h10_w0 (h10_r xi))
+    ((, (FST p)) (SND p))) us)) (NUMERAL (BIT0 (BIT1 _0)))))) (NUMERAL (BIT0 (BIT1 _0))))))
+    ((real_mul (real_of_num (NUMERAL (BIT0 (BIT1 _0))))) (h10_r xi)))) ((= ((real_mul ((real_sub
+    (real_of_num (NUMERAL (BIT1 _0)))) c)) ((real_mul ((real_sub ((real_pow s) (NUMERAL (BIT0 (BIT0
+    (BIT1 _0)))))) ((real_pow c) (NUMERAL (BIT0 (BIT1 _0)))))) ((real_sub ((real_pow t) (NUMERAL
+    (BIT0 (BIT0 (BIT1 _0)))))) ((real_pow c) (NUMERAL (BIT0 (BIT1 _0)))))))) ((real_pow z) (NUMERAL
+    (BIT0 (BIT1 _0)))))))))))))))))))))))))))
+DEFINITION h10_coord: ((= h10_coord) ((@ (\h10_coord. (! (\tag. ((/\ (! (\p. ((= (((h10_coord tag)
+    H10_V) p)) (real_of_num (NUMERAL (BIT1 _0))))))) ((/\ (! (\p. ((= (((h10_coord tag) H10_X0) p))
+    (FST (FST p)))))) ((/\ (! (\p. ((= (((h10_coord tag) H10_X1) p)) (SND (FST p)))))) ((/\ (! (\p.
+    ((= (((h10_coord tag) H10_Y0) p)) (FST (SND p)))))) (! (\p. ((= (((h10_coord tag) H10_Y1) p))
+    (SND (SND p))))))))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT0 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) ((,
+    (NUMERAL (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 _0)))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT0 (BIT0
+    (BIT1 (BIT1 _0)))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 _0))))))))) ((,
+    (NUMERAL (BIT1 (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1
+    (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1
+    _0))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))) (NUMERAL (BIT0
+    (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))))))))))))
+DEFINITION h10_cpt: ((= h10_cpt) (\Q. (\U. ((ec_map sqrt2i_sigma) (((ec_add h10q_lcurve) (h10_lift
+    Q)) ((ec_neg h10q_lcurve) U))))))
+DEFINITION h10_enc: ((= h10_enc) (\n. (h10_code (h10_pt n))))
+DEFINITION h10_height_bound: ((= h10_height_bound) (\C. ((/\ ((real_lt (real_of_num (NUMERAL _0)))
+    C)) (! (\x. (! (\y. (! (\m. (! (\D. ((==> ((/\ (int_coprime ((, x) y))) ((/\ ((= (real_of_num
+    m)) (real_abs ((real_mul ((real_sub ((real_pow (real_of_int x)) (NUMERAL (BIT0 (BIT1 _0)))))
+    ((real_pow (real_of_int y)) (NUMERAL (BIT0 (BIT1 _0)))))) ((real_mul ((real_sub ((real_pow
+    (real_of_int x)) (NUMERAL (BIT0 (BIT1 _0))))) ((real_mul (real_of_num (NUMERAL (BIT1 (BIT0 (BIT0
+    (BIT1 _0))))))) ((real_pow (real_of_int y)) (NUMERAL (BIT0 (BIT1 _0))))))) ((real_sub ((real_pow
+    (real_of_int x)) (NUMERAL (BIT0 (BIT1 _0))))) ((real_mul (real_of_num (NUMERAL (BIT1 (BIT0 (BIT0
+    (BIT1 (BIT1 _0)))))))) ((real_pow (real_of_int y)) (NUMERAL (BIT0 (BIT1 _0))))))))))) ((/\ (~
+    ((= m) (NUMERAL _0)))) ((/\ (~ ((= D) (int_of_num (NUMERAL _0))))) (! (\p. ((==> ((/\ (prime p))
+    ((/\ (~ ((num_divides p) (NUMERAL (BIT0 (BIT1 (BIT1 (BIT1 _0)))))))) (ODD ((index p) m)))))
+    ((int_divides (int_of_num p)) D))))))))) ((real_le ((real_max (real_of_int (int_abs x)))
+    (real_of_int (int_abs y)))) ((real_mul C) (real_of_int (int_abs D))))))))))))))))
+DEFINITION h10_hr: ((= h10_hr) (\R. (\X. (((ring_div sqrt2i_field) ((, ((, R) (real_of_num (NUMERAL
+    _0)))) ((, (real_of_num (NUMERAL _0))) (real_of_num (NUMERAL _0))))) (((ring_add sqrt2i_field)
+    ((, ((, R) (real_of_num (NUMERAL _0)))) ((, (real_of_num (NUMERAL _0))) (real_of_num (NUMERAL
+    _0))))) (((ring_pow sqrt2i_field) X) (NUMERAL (BIT0 (BIT1 _0)))))))))
+DEFINITION h10_int: ((= h10_int) (\m1. (\N3. (\b. (\n. ((/\ (rational b)) (? (\m. ((/\ ((<= m1) m))
+    ((/\ ((int_le (int_abs n)) (int_of_num m))) ((/\ ((h10_test ((, NONE) (h10_pt (int_of_num m))))
+    ((CONS b) NIL))) (? (\y1. (? (\y2. ((/\ ((rat_pint (NUMERAL (BIT1 (BIT1 _0)))) y1)) ((/\
+    ((rat_pint (NUMERAL (BIT1 (BIT1 _0)))) y2)) ((= (((ring_sub sqrt2_field) ((nf_ec_tcoord
+    sqrt2_field) (h10_pt ((int_mul n) (int_of_num ((* ((EXP (NUMERAL (BIT1 (BIT1 _0)))) m)) N3))))))
+    (((ring_mul sqrt2_field) ((, b) (real_of_num (NUMERAL _0)))) ((nf_ec_tcoord sqrt2_field) (h10_pt
+    (int_of_num ((* ((EXP (NUMERAL (BIT1 (BIT1 _0)))) m)) N3))))))) (((ring_mul sqrt2_field)
+    (((ring_pow sqrt2_field) ((nf_ec_tcoord sqrt2_field) (h10_pt (int_of_num ((* ((EXP (NUMERAL
+    (BIT1 (BIT1 _0)))) m)) N3))))) (NUMERAL (BIT0 (BIT1 _0))))) ((, y1) y2))))))))))))))))))))
+DEFINITION h10_lift: ((= h10_lift) (\Q. ((ec_map (\x. ((, x) ((, (real_of_num (NUMERAL _0)))
+    (real_of_num (NUMERAL _0)))))) Q)))
+DEFINITION h10_pt: ((= h10_pt) (\n. (((group_zpow (ec_group h10q_curve)) h10_base) ((int_mul
+    (int_of_num (NUMERAL (BIT0 (BIT1 _0))))) n))))
+DEFINITION h10_r: ((= h10_r) (\xi. ((real_mul (real_of_num (NUMERAL (BIT0 (BIT1 (BIT1 (BIT1
+    _0))))))) (h10_sextic xi))))
+DEFINITION h10_rho: ((= h10_rho) ((@ (\h10_rho. (! (\tag. ((/\ ((= ((h10_rho tag) NONE)) (ring_0
+    sqrt2i_field))) (! (\x. (! (\y. ((= ((h10_rho tag) (SOME ((, x) y)))) ((ring_inv sqrt2i_field)
+    x))))))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT0 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL
+    (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 _0)))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1
+    _0)))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT0
+    (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT0 (BIT1 (BIT0 (BIT1
+    (BIT1 _0))))))))) (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))))))))))
+DEFINITION h10_sextic: ((= h10_sextic) (\x. ((real_mul ((real_sub ((real_pow x) (NUMERAL (BIT0 (BIT1
+    _0))))) (real_of_num (NUMERAL (BIT1 _0))))) ((real_mul ((real_sub ((real_pow x) (NUMERAL (BIT0
+    (BIT1 _0))))) (real_of_num (NUMERAL (BIT1 (BIT0 (BIT0 (BIT1 _0)))))))) ((real_sub ((real_pow x)
+    (NUMERAL (BIT0 (BIT1 _0))))) (real_of_num (NUMERAL (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))))))
+DEFINITION h10_sq: ((= h10_sq) (\m0. (\p. ((h10_test ((, (FST p)) (SND p))) ((CONS (h10_x0
+    (((group_pow (ec_group h10q_curve)) (FST p)) m0))) ((CONS (h10_x1 (((group_pow (ec_group
+    h10q_curve)) (FST p)) m0))) ((CONS (h10_x0 (((group_pow (ec_group h10q_curve)) (SND p)) m0)))
+    ((CONS (h10_x1 (((group_pow (ec_group h10q_curve)) (SND p)) m0))) NIL))))))))
+DEFINITION h10_test: ((= h10_test) (\p. (\bs. (? (\s. ((/\ (rational s)) ((/\ ((h10_cond ((, (FST
+    p)) (SND p))) s)) (! (\b. ((==> ((MEM b) bs)) ((h10_cond ((, (FST p)) (SND p))) ((real_add s)
+    b))))))))))))
+DEFINITION h10_tq: ((= h10_tq) (\U. (\U0. (((ring_div sqrt2i_field) ((nf_ec_tcoord sqrt2i_field) U))
+    ((nf_ec_tcoord sqrt2i_field) U0)))))
+DEFINITION h10_triple: ((= h10_triple) (\p. ((/\ (? (\c. ((= (FST p)) (h10_aux c))))) ((/\ (? (\c.
+    ((= (FST (SND p))) (h10_aux c))))) ((/\ (? (\c. ((= (SND (SND p))) (h10_aux c))))) ((/\ (~ ((=
+    (FST p)) NONE))) (~ ((= ((h10_cpt (h10_pt (int_of_num (NUMERAL (BIT1 _0))))) (FST p)))
+    NONE))))))))
+DEFINITION h10_tvals: ((= h10_tvals) (\p0. (\p1. ((CONS (h10_rho (FST p1))) ((CONS (h10_rho (FST
+    (SND p1)))) ((CONS (h10_rho (SND (SND p1)))) ((CONS (h10_rho ((h10_cpt (h10_pt (int_of_num
+    (NUMERAL (BIT1 _0))))) (FST p1)))) ((CONS (h10_rho ((h10_cpt (FST p0)) (FST (SND p1))))) ((CONS
+    (h10_rho ((h10_cpt (SND p0)) (SND (SND p1))))) ((CONS (((ring_sub sqrt2i_field) ((h10_tq (FST
+    (SND p1))) (FST p1))) ((h10_tq ((h10_cpt (FST p0)) (FST (SND p1)))) ((h10_cpt (h10_pt
+    (int_of_num (NUMERAL (BIT1 _0))))) (FST p1))))) ((CONS (((ring_sub sqrt2i_field) ((h10_tq (SND
+    (SND p1))) (FST p1))) ((h10_tq ((h10_cpt (SND p0)) (SND (SND p1)))) ((h10_cpt (h10_pt
+    (int_of_num (NUMERAL (BIT1 _0))))) (FST p1))))) ((CONS (((ring_sub sqrt2i_field) (((ring_pow
+    sqrt2i_field) ((h10_tq (FST (SND p1))) (FST p1))) (NUMERAL (BIT0 (BIT1 _0))))) ((h10_tq (SND
+    (SND p1))) (FST p1)))) NIL))))))))))))
+DEFINITION h10_w0: ((= h10_w0) (\R. (\p. (\us. ((real_sub (real_of_num (NUMERAL (BIT1 _0))))
+    (sqrt2i_norm (((ITLIST (\u. (\a. (((ring_mul sqrt2i_field) (((ring_sub sqrt2i_field) (ring_1
+    sqrt2i_field)) ((h10_w R) ((h10_tvals ((, (FST p)) (SND p))) u)))) a)))) us) (ring_1
+    sqrt2i_field))))))))
+DEFINITION h10_w: ((= h10_w) (\R. (\vals. (((ITLIST (\X. (\w. (((ring_mul sqrt2i_field) ((h10_hr R)
+    X)) w)))) vals) (ring_1 sqrt2i_field)))))
+DEFINITION h10_x0: ((= h10_x0) ((@ (\h10_x0. (! (\tag. ((/\ ((= ((h10_x0 tag) NONE)) (real_of_num
+    (NUMERAL _0)))) (! (\a. (! (\b. (! (\y. ((= ((h10_x0 tag) (SOME ((, ((, a) b)) y))))
+    a)))))))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT0 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL
+    (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 _0)))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1
+    _0)))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT0
+    (BIT0 (BIT0 (BIT1 (BIT1 (BIT1 (BIT1 _0))))))))) (NUMERAL (BIT0 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1
+    _0))))))))))))))
+DEFINITION h10_x1: ((= h10_x1) ((@ (\h10_x1. (! (\tag. ((/\ ((= ((h10_x1 tag) NONE)) (real_of_num
+    (NUMERAL _0)))) (! (\a. (! (\b. (! (\y. ((= ((h10_x1 tag) (SOME ((, ((, a) b)) y))))
+    b)))))))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT0 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL
+    (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 _0)))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1
+    _0)))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT0
+    (BIT0 (BIT0 (BIT1 (BIT1 (BIT1 (BIT1 _0))))))))) (NUMERAL (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1
+    _0))))))))))))))
+DEFINITION h10q_curve: ((= h10q_curve) ((, sqrt2_field) ((, ((, (real_of_num (NUMERAL _0)))
+    (real_of_num (NUMERAL _0)))) ((, ((, (real_of_num (NUMERAL _0))) (real_of_num (NUMERAL _0))))
+    ((, ((, (real_of_num (NUMERAL _0))) (real_of_num (NUMERAL _0)))) ((, ((, (real_neg (real_of_num
+    (NUMERAL (BIT1 (BIT1 (BIT0 (BIT1 (BIT0 (BIT1 (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 (BIT0 (BIT1
+    _0)))))))))))))))))) (real_of_num (NUMERAL (BIT0 (BIT1 (BIT1 (BIT1 (BIT0 (BIT0 (BIT0 (BIT0 (BIT1
+    (BIT1 (BIT1 (BIT1 (BIT1 _0))))))))))))))))) ((, (real_of_num (NUMERAL _0))) (real_of_num
+    (NUMERAL _0)))))))))
+DEFINITION h10q_lcurve: ((= h10q_lcurve) ((, sqrt2i_field) ((, ((, ((, (real_of_num (NUMERAL _0)))
+    (real_of_num (NUMERAL _0)))) ((, (real_of_num (NUMERAL _0))) (real_of_num (NUMERAL _0))))) ((,
+    ((, ((, (real_of_num (NUMERAL _0))) (real_of_num (NUMERAL _0)))) ((, (real_of_num (NUMERAL _0)))
+    (real_of_num (NUMERAL _0))))) ((, ((, ((, (real_of_num (NUMERAL _0))) (real_of_num (NUMERAL
+    _0)))) ((, (real_of_num (NUMERAL _0))) (real_of_num (NUMERAL _0))))) ((, ((, ((, (real_neg
+    (real_of_num (NUMERAL (BIT1 (BIT1 (BIT0 (BIT1 (BIT0 (BIT1 (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1
+    (BIT0 (BIT1 _0)))))))))))))))))) (real_of_num (NUMERAL (BIT0 (BIT1 (BIT1 (BIT1 (BIT0 (BIT0 (BIT0
+    (BIT0 (BIT1 (BIT1 (BIT1 (BIT1 (BIT1 _0))))))))))))))))) ((, (real_of_num (NUMERAL _0)))
+    (real_of_num (NUMERAL _0))))) ((, ((, (real_of_num (NUMERAL _0))) (real_of_num (NUMERAL _0))))
+    ((, (real_of_num (NUMERAL _0))) (real_of_num (NUMERAL _0))))))))))
+DEFINITION h10q_liota: ((= h10q_liota) ((, ((, ((, (real_of_num (NUMERAL _0))) (real_of_num (NUMERAL
+    _0)))) ((, (real_of_num (NUMERAL (BIT1 _0)))) (real_of_num (NUMERAL _0))))) ((, ((, ((,
+    (real_of_num (NUMERAL _0))) (real_of_num (NUMERAL _0)))) ((, (real_of_num (NUMERAL _0)))
+    (real_of_num (NUMERAL _0))))) ((, ((, ((, (real_of_num (NUMERAL _0))) (real_of_num (NUMERAL
+    _0)))) ((, (real_of_num (NUMERAL _0))) (real_of_num (NUMERAL _0))))) ((, ((, (real_of_num
+    (NUMERAL _0))) (real_of_num (NUMERAL _0)))) ((, (real_of_num (NUMERAL _0))) (real_of_num
+    (NUMERAL _0))))))))
+DEFINITION h10q_rankdata: ((= h10q_rankdata) (\m. (\P0. ((/\ ((< (NUMERAL _0)) m)) ((/\ ((IN P0)
+    (group_carrier (ec_group h10q_curve)))) ((/\ (! (\n. ((==> (~ ((= n) (int_of_num (NUMERAL
+    _0))))) (~ ((= (((group_zpow (ec_group h10q_curve)) P0) n)) NONE)))))) ((= ((IMAGE (\Q.
+    (((group_pow (ec_group h10q_curve)) Q) m))) (group_carrier (ec_group h10q_curve)))) ((IMAGE
+    ((group_zpow (ec_group h10q_curve)) P0)) UNIV))))))))
+DEFINITION holds: ((= holds) ((@ (\holds. (! (\tag. ((/\ (! (\v. ((= (((holds tag) v) False)) F))))
+    ((/\ (! (\v. ((= (((holds tag) v) True)) T)))) ((/\ (! (\s. (! (\v. (! (\t. ((= (((holds tag) v)
+    ((=== s) t))) ((= ((termval v) s)) ((termval v) t)))))))))) ((/\ (! (\s. (! (\v. (! (\t. ((=
+    (((holds tag) v) ((<< s) t))) ((< ((termval v) s)) ((termval v) t)))))))))) ((/\ (! (\s. (! (\v.
+    (! (\t. ((= (((holds tag) v) ((<<= s) t))) ((<= ((termval v) s)) ((termval v) t)))))))))) ((/\
+    (! (\v. (! (\p. ((= (((holds tag) v) (Not p))) (~ (((holds tag) v) p)))))))) ((/\ (! (\p. (!
+    (\v. (! (\q. ((= (((holds tag) v) ((&& p) q))) ((/\ (((holds tag) v) p)) (((holds tag) v)
+    q)))))))))) ((/\ (! (\p. (! (\v. (! (\q. ((= (((holds tag) v) ((|| p) q))) ((\/ (((holds tag) v)
+    p)) (((holds tag) v) q)))))))))) ((/\ (! (\p. (! (\v. (! (\q. ((= (((holds tag) v) ((->> p) q)))
+    ((==> (((holds tag) v) p)) (((holds tag) v) q)))))))))) ((/\ (! (\p. (! (\v. (! (\q. ((=
+    (((holds tag) v) ((<-> p) q))) ((= (((holds tag) v) p)) (((holds tag) v) q)))))))))) ((/\ (!
+    (\x. (! (\v. (! (\p. ((= (((holds tag) v) ((!! x) p))) (! (\a. (((holds tag) (((|-> x) a) v))
+    p))))))))))) (! (\x. (! (\v. (! (\p. ((= (((holds tag) v) ((?? x) p))) (? (\a. (((holds tag)
+    (((|-> x) a) v)) p))))))))))))))))))))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT0 (BIT1 (BIT0 (BIT1
+    (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) ((,
+    (NUMERAL (BIT0 (BIT0 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT1
+    (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))) (NUMERAL (BIT1 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 (BIT1
+    _0))))))))))))))
+DEFINITION hreal_add: ((= hreal_add) (\x. (\y. (mk_hreal (\u. (? (\x. (? (\y. ((/\ ((nadd_eq
+    ((nadd_add x) y)) u)) ((/\ ((dest_hreal x) x)) ((dest_hreal y) y))))))))))))
+DEFINITION hreal_inv: ((= hreal_inv) (\x. (mk_hreal (\u. (? (\x. ((/\ ((nadd_eq (nadd_inv x)) u))
+    ((dest_hreal x) x))))))))
+DEFINITION hreal_le: ((= hreal_le) (\x. (\y. (@ (\u. (? (\x. (? (\y. ((/\ ((= ((nadd_le x) y)) u))
+    ((/\ ((dest_hreal x) x)) ((dest_hreal y) y))))))))))))
+DEFINITION hreal_mul: ((= hreal_mul) (\x. (\y. (mk_hreal (\u. (? (\x. (? (\y. ((/\ ((nadd_eq
+    ((nadd_mul x) y)) u)) ((/\ ((dest_hreal x) x)) ((dest_hreal y) y))))))))))))
+DEFINITION hreal_of_num: ((= hreal_of_num) (\m. (mk_hreal (\u. ((nadd_eq (nadd_of_num m)) u)))))
+DEFINITION ideal_class: ((= ideal_class) (\r. (\j. (GSPEC (\GEN%PVAR%0. (? (\k. (((SETSPEC
+    GEN%PVAR%0) ((/\ ((ring_ideal r) j)) ((/\ ((ring_ideal r) k)) ((/\ (~ ((= j) ((INSERT (ring_0
+    r)) EMPTY)))) ((/\ (~ ((= k) ((INSERT (ring_0 r)) EMPTY)))) (? (\a. (? (\b. ((/\ ((IN a)
+    (ring_carrier r))) ((/\ ((IN b) (ring_carrier r))) ((/\ (~ ((= a) (ring_0 r)))) ((/\ (~ ((= b)
+    (ring_0 r)))) ((= (((ideal_prod r) ((ideal_generated r) ((INSERT a) EMPTY))) j)) (((ideal_prod
+    r) ((ideal_generated r) ((INSERT b) EMPTY))) k))))))))))))))) k))))))))
+DEFINITION ideal_classes: ((= ideal_classes) (\r. (GSPEC (\GEN%PVAR%0. (? (\j. (((SETSPEC
+    GEN%PVAR%0) ((/\ ((ring_ideal r) j)) (~ ((= j) ((INSERT (ring_0 r)) EMPTY))))) ((ideal_class r)
+    j))))))))
+DEFINITION ideal_generated: ((= ideal_generated) (\r. (\s. (INTERS (GSPEC (\GEN%PVAR%0. (? (\j.
+    (((SETSPEC GEN%PVAR%0) ((/\ ((ring_ideal r) j)) ((SUBSET ((INTER (ring_carrier r)) s)) j)))
+    j)))))))))
+DEFINITION ideal_prod: ((= ideal_prod) (\r. (\j. (\k. ((ideal_generated r) (((ring_setmul r) j)
+    k))))))
+DEFINITION index: ((= index) (\p. (\n. (((COND ((\/ ((<= p) (NUMERAL (BIT1 _0)))) ((= n) (NUMERAL
+    _0)))) (NUMERAL _0)) (CARD (GSPEC (\GEN%PVAR%0. (? (\j. (((SETSPEC GEN%PVAR%0) ((/\ ((<=
+    (NUMERAL (BIT1 _0))) j)) ((num_divides ((EXP p) j)) n))) j))))))))))
+DEFINITION infsum: ((= infsum) (\s. (\f. (@ (\l. (((sums f) l) s))))))
+DEFINITION int_abs: ((= int_abs) (\x. (int_of_real (real_abs (real_of_int x)))))
+DEFINITION int_add: ((= int_add) (\x. (\y. (int_of_real ((real_add (real_of_int x)) (real_of_int
+    y))))))
+DEFINITION int_coprime: ((= int_coprime) (\p. (? (\x. (? (\y. ((= ((int_add ((int_mul (FST p)) x))
+    ((int_mul (SND p)) y))) (int_of_num (NUMERAL (BIT1 _0))))))))))
+DEFINITION int_divides: ((= int_divides) (\a. (\b. (? (\x. ((= b) ((int_mul a) x)))))))
+DEFINITION int_le: ((= int_le) (\x. (\y. ((real_le (real_of_int x)) (real_of_int y)))))
+DEFINITION int_mod: ((= int_mod) (\n. (\x. (\y. ((int_divides n) ((int_sub x) y))))))
+DEFINITION int_mul: ((= int_mul) (\x. (\y. (int_of_real ((real_mul (real_of_int x)) (real_of_int
+    y))))))
+DEFINITION int_neg: ((= int_neg) (\i. (int_of_real (real_neg (real_of_int i)))))
+DEFINITION int_of_num: ((= int_of_num) (\n. (int_of_real (real_of_num n))))
+DEFINITION int_pow: ((= int_pow) (\x. (\n. (int_of_real ((real_pow (real_of_int x)) n)))))
+DEFINITION int_sub: ((= int_sub) (\x. (\y. (int_of_real ((real_sub (real_of_int x)) (real_of_int
+    y))))))
+DEFINITION integer: ((= integer) (\x. (? (\n. ((= (real_abs x)) (real_of_num n))))))
+DEFINITION integer_ring: ((= integer_ring) (ring ((, UNIV) ((, (int_of_num (NUMERAL _0))) ((,
+    (int_of_num (NUMERAL (BIT1 _0)))) ((, int_neg) ((, int_add) int_mul)))))))
+DEFINITION integral_element: ((= integral_element) (\p. (\h. (\x. ((/\ ((IN x) (ring_carrier (SND
+    p)))) (? (\p. ((/\ ((IN p) (ring_carrier ((poly_ring (FST p)) UNIV)))) ((/\ ((monic (FST p)) p))
+    ((= ((((poly_extend ((, (FST p)) (SND p))) h) (\v. x)) p)) (ring_0 (SND p))))))))))))
+DEFINITION is_nadd: ((= is_nadd) (\x. (? (\B. (! (\m. (! (\n. ((<= (dist ((, ((* m) (x n))) ((* n)
+    (x m))))) ((* B) ((+ m) n)))))))))))
+DEFINITION iterate: ((= iterate) (\op. (\s. (\f. (((COND (FINITE (((support op) f) s))) (((ITSET
+    (\x. (\a. ((op (f x)) a)))) (((support op) f) s)) (neutral op))) (neutral op))))))
+DEFINITION lambda: ((= lambda) (\g. (@ (\f. (! (\i. ((==> ((/\ ((<= (NUMERAL (BIT1 _0))) i)) ((<= i)
+    (dimindex UNIV)))) ((= (($ f) i)) (g i)))))))))
+DEFINITION log: ((= log) (\y. (@ (\x. ((= (exp x)) y)))))
+DEFINITION minimal: ((= minimal) (\P. (@ (\n. ((/\ (P n)) (! (\m. ((==> ((< m) n)) (~ (P m))))))))))
+DEFINITION mk_pair: ((= mk_pair) (\x. (\y. (\a. (\b. ((/\ ((= a) x)) ((= b) y)))))))
+DEFINITION monic: ((= monic) (\r. (\p. ((= ((coeff ((poly_deg r) p)) p)) (ring_1 r)))))
+DEFINITION monomial_1: ((= monomial_1) (\i. (NUMERAL _0)))
+DEFINITION monomial_deg: ((= monomial_deg) (\m. ((nsum (monomial_vars m)) m)))
+DEFINITION monomial_mul: ((= monomial_mul) (\m1. (\m2. (\i. ((+ (m1 i)) (m2 i))))))
+DEFINITION monomial_vars: ((= monomial_vars) (\m. (GSPEC (\GEN%PVAR%0. (? (\i. (((SETSPEC
+    GEN%PVAR%0) (~ ((= (m i)) (NUMERAL _0)))) i)))))))
+DEFINITION nadd_add: ((= nadd_add) (\x. (\y. (mk_nadd (\n. ((+ ((dest_nadd x) n)) ((dest_nadd y)
+    n)))))))
+DEFINITION nadd_eq: ((= nadd_eq) (\x. (\y. (? (\B. (! (\n. ((<= (dist ((, ((dest_nadd x) n))
+    ((dest_nadd y) n)))) B))))))))
+DEFINITION nadd_inv: ((= nadd_inv) (\x. (((COND ((nadd_eq x) (nadd_of_num (NUMERAL _0))))
+    (nadd_of_num (NUMERAL _0))) (mk_nadd (nadd_rinv x)))))
+DEFINITION nadd_le: ((= nadd_le) (\x. (\y. (? (\B. (! (\n. ((<= ((dest_nadd x) n)) ((+ ((dest_nadd
+    y) n)) B)))))))))
+DEFINITION nadd_mul: ((= nadd_mul) (\x. (\y. (mk_nadd (\n. ((dest_nadd x) ((dest_nadd y) n)))))))
+DEFINITION nadd_of_num: ((= nadd_of_num) (\k. (mk_nadd (\n. ((* k) n)))))
+DEFINITION nadd_rinv: ((= nadd_rinv) (\x. (\n. ((DIV ((* n) n)) ((dest_nadd x) n)))))
+DEFINITION netfilter: ((= netfilter) (\n. (FST (dest_net n))))
+DEFINITION netlimits: ((= netlimits) (\n. (SND (dest_net n))))
+DEFINITION neutral: ((= neutral) (\op. (@ (\x. (! (\y. ((/\ ((= ((op x) y)) y)) ((= ((op y) x))
+    y))))))))
+DEFINITION nf_ec_tcoord: ((= nf_ec_tcoord) ((@ (\nf_ec_tcoord. (! (\tag. ((/\ (! (\k. ((=
+    (((nf_ec_tcoord tag) k) NONE)) (ring_0 k))))) (! (\k. (! (\x. (! (\y. ((= (((nf_ec_tcoord tag)
+    k) (SOME ((, x) y)))) (((ring_div k) x) y))))))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT1 (BIT1
+    (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 _0)))))))))
+    ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0
+    (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1
+    _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL
+    (BIT0 (BIT0 (BIT1 (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT0 (BIT0 (BIT0
+    (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) ((,
+    (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT0
+    (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))) (NUMERAL (BIT0 (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1
+    _0)))))))))))))))))))))
+DEFINITION nproduct: ((= nproduct) (iterate *))
+DEFINITION nsum: ((= nsum) (iterate +))
+DEFINITION num_coprime: ((= num_coprime) (\p. (int_coprime ((, (int_of_num (FST p))) (int_of_num
+    (SND p))))))
+DEFINITION num_divides: ((= num_divides) (\a. (\b. ((int_divides (int_of_num a)) (int_of_num b)))))
+DEFINITION num_mod: ((= num_mod) (\n. (\x. (\y. (((int_mod (int_of_num n)) (int_of_num x))
+    (int_of_num y))))))
+DEFINITION num_of_int: ((= num_of_int) (\x. (@ (\n. ((= (int_of_num n)) x)))))
+DEFINITION one: ((= one) (@ (\x. T)))
+DEFINITION poly_0: ((= poly_0) (\r. ((poly_const r) (ring_0 r))))
+DEFINITION poly_1: ((= poly_1) (\r. ((poly_const r) (ring_1 r))))
+DEFINITION poly_add: ((= poly_add) (\r. (\p1. (\p2. (\m. (((ring_add r) (p1 m)) (p2 m)))))))
+DEFINITION poly_const: ((= poly_const) (\r. (\c. (\m. (((COND ((= m) monomial_1)) c) (ring_0 r))))))
+DEFINITION poly_deg: ((= poly_deg) (\r. (\p. (minimal (\d. (! (\m. ((==> (~ ((= (p m)) (ring_0 r))))
+    ((<= (monomial_deg m)) d)))))))))
+DEFINITION poly_evaluate: ((= poly_evaluate) (\r. (\p. (\x. ((((poly_extend ((, r) r)) I) x) p)))))
+DEFINITION poly_extend: ((= poly_extend) (\p. (\h. (\x. (\p. (((ring_sum (SND p)) (GSPEC
+    (\GEN%PVAR%0. (? (\m. (((SETSPEC GEN%PVAR%0) (~ ((= (p m)) (ring_0 (FST p))))) m)))))) (\m.
+    (((ring_mul (SND p)) (h (p m))) (((ring_product (SND p)) (monomial_vars m)) (\i. (((ring_pow
+    (SND p)) (x i)) (m i))))))))))))
+DEFINITION poly_mul: ((= poly_mul) (\r. (\p1. (\p2. (\m. (((ring_sum r) (GSPEC (\GEN%PVAR%0. (?
+    (\m1. (? (\m2. (((SETSPEC GEN%PVAR%0) ((= ((monomial_mul m1) m2)) m)) ((, m1) m2))))))))) (GABS
+    (\f. (! (\m1. (! (\m2. ((GEQ (f ((, m1) m2))) (((ring_mul r) (p1 m1)) (p2 m2)))))))))))))))
+DEFINITION poly_neg: ((= poly_neg) (\r. (\p. (\m. ((ring_neg r) (p m))))))
+DEFINITION poly_ring: ((= poly_ring) (\r. (\s. (ring ((, (GSPEC (\GEN%PVAR%0. (? (\p. (((SETSPEC
+    GEN%PVAR%0) ((/\ ((ring_polynomial r) p)) ((SUBSET ((poly_vars r) p)) s))) p)))))) ((, (poly_0
+    r)) ((, (poly_1 r)) ((, (poly_neg r)) ((, (poly_add r)) (poly_mul r))))))))))
+DEFINITION poly_vars: ((= poly_vars) (\r. (\p. (UNIONS (GSPEC (\GEN%PVAR%0. (? (\m. (((SETSPEC
+    GEN%PVAR%0) (~ ((= (p m)) (ring_0 r)))) (monomial_vars m))))))))))
+DEFINITION prime: ((= prime) (\p. ((/\ (~ ((= p) (NUMERAL (BIT1 _0))))) (! (\x. ((==> ((num_divides
+    x) p)) ((\/ ((= x) (NUMERAL (BIT1 _0)))) ((= x) p))))))))
+DEFINITION quadratic_norm: ((= quadratic_norm) ((@ (\quadratic_norm. (! (\tag. (! (\r. (! (\p. (!
+    (\q. (! (\x. (! (\y. ((= ((((quadratic_norm tag) r) ((, p) q)) ((, x) y))) (((ring_sub r)
+    (((ring_sub r) (((ring_pow r) x) (NUMERAL (BIT0 (BIT1 _0))))) (((ring_mul r) p) (((ring_mul r)
+    x) y)))) (((ring_mul r) q) (((ring_pow r) y) (NUMERAL (BIT0 (BIT1 _0))))))))))))))))))))) ((,
+    (NUMERAL (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT1
+    (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1
+    _0))))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL
+    (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT0 (BIT0 (BIT0
+    (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT1 (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))) ((,
+    (NUMERAL (BIT1 (BIT0 (BIT0 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT0
+    (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1
+    _0))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL
+    (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT0 (BIT0 (BIT1
+    (BIT1 (BIT1 _0))))))))) (NUMERAL (BIT1 (BIT0 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1
+    _0)))))))))))))))))))))))
+DEFINITION quadratic_ring: ((= quadratic_ring) (\r. (\p. (ring ((, ((CROSS (ring_carrier r))
+    (ring_carrier r))) ((, ((, (ring_0 r)) (ring_0 r))) ((, ((, (ring_1 r)) (ring_0 r))) ((, (GABS
+    (\f. (! (\x. (! (\y. ((GEQ (f ((, x) y))) ((, ((ring_neg r) x)) ((ring_neg r) y)))))))))) ((,
+    (GABS (\f. (! (\x1. (! (\y1. ((GEQ (f ((, x1) y1))) (GABS (\f. (! (\x2. (! (\y2. ((GEQ (f ((,
+    x2) y2))) ((, (((ring_add r) x1) x2)) (((ring_add r) y1) y2))))))))))))))))) (GABS (\f. (! (\x1.
+    (! (\y1. ((GEQ (f ((, x1) y1))) (GABS (\f. (! (\x2. (! (\y2. ((GEQ (f ((, x2) y2))) ((,
+    (((ring_add r) (((ring_mul r) x1) x2)) (((ring_mul r) (SND p)) (((ring_mul r) y1) y2))))
+    (((ring_sub r) (((ring_add r) (((ring_mul r) x1) y2)) (((ring_mul r) x2) y1))) (((ring_mul r)
+    (FST p)) (((ring_mul r) y1) y2)))))))))))))))))))))))))))
+DEFINITION rat_pint: ((= rat_pint) (\p. (\x. (? (\m. (? (\n. ((/\ (~ ((int_divides (int_of_num p))
+    n))) ((= x) ((real_div (real_of_int m)) (real_of_int n)))))))))))
+DEFINITION rational: ((= rational) (\x. (? (\m. (? (\n. ((/\ (integer m)) ((/\ (integer n)) ((/\ (~
+    ((= n) (real_of_num (NUMERAL _0))))) ((= x) ((real_div m) n)))))))))))
+DEFINITION rational_field: ((= rational_field) ((subfield_generated real_ring) EMPTY))
+DEFINITION real_abs: ((= real_abs) (\x. (((COND ((real_le (real_of_num (NUMERAL _0))) x)) x)
+    (real_neg x))))
+DEFINITION real_add: ((= real_add) (\x1. (\y1. (mk_real (\u. (? (\x1. (? (\y1. ((/\ ((treal_eq
+    ((treal_add x1) y1)) u)) ((/\ ((dest_real x1) x1)) ((dest_real y1) y1))))))))))))
+DEFINITION real_div: ((= real_div) (\x. (\y. ((real_mul x) (real_inv y)))))
+DEFINITION real_inv: ((= real_inv) (\x. (mk_real (\u. (? (\x. ((/\ ((treal_eq (treal_inv x)) u))
+    ((dest_real x) x))))))))
+DEFINITION real_le: ((= real_le) (\x1. (\y1. (@ (\u. (? (\x1. (? (\y1. ((/\ ((= ((treal_le x1) y1))
+    u)) ((/\ ((dest_real x1) x1)) ((dest_real y1) y1))))))))))))
+DEFINITION real_lt: ((= real_lt) (\x. (\y. (~ ((real_le y) x)))))
+DEFINITION real_max: ((= real_max) (\m. (\n. (((COND ((real_le m) n)) n) m))))
+DEFINITION real_mul: ((= real_mul) (\x1. (\y1. (mk_real (\u. (? (\x1. (? (\y1. ((/\ ((treal_eq
+    ((treal_mul x1) y1)) u)) ((/\ ((dest_real x1) x1)) ((dest_real y1) y1))))))))))))
+DEFINITION real_neg: ((= real_neg) (\x1. (mk_real (\u. (? (\x1. ((/\ ((treal_eq (treal_neg x1)) u))
+    ((dest_real x1) x1))))))))
+DEFINITION real_of_num: ((= real_of_num) (\m. (mk_real (\u. ((treal_eq (treal_of_num m)) u)))))
+DEFINITION real_pow: ((= real_pow) ((@ (\real_pow. (! (\tag. ((/\ (! (\x. ((= (((real_pow tag) x)
+    (NUMERAL _0))) (real_of_num (NUMERAL (BIT1 _0))))))) (! (\x. (! (\n. ((= (((real_pow tag) x)
+    (SUC n))) ((real_mul x) (((real_pow tag) x) n)))))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT0 (BIT0
+    (BIT1 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 _0)))))))))
+    ((, (NUMERAL (BIT1 (BIT0 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT0
+    (BIT1 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1
+    _0))))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL
+    (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) (NUMERAL (BIT1 (BIT1 (BIT1 (BIT0 (BIT1
+    (BIT1 (BIT1 _0)))))))))))))))))
+DEFINITION real_ring: ((= real_ring) (ring ((, UNIV) ((, (real_of_num (NUMERAL _0))) ((,
+    (real_of_num (NUMERAL (BIT1 _0)))) ((, real_neg) ((, real_add) real_mul)))))))
+DEFINITION real_sgn: ((= real_sgn) (\x. (((COND ((real_lt (real_of_num (NUMERAL _0))) x))
+    (real_of_num (NUMERAL (BIT1 _0)))) (((COND ((real_lt x) (real_of_num (NUMERAL _0)))) (real_neg
+    (real_of_num (NUMERAL (BIT1 _0))))) (real_of_num (NUMERAL _0))))))
+DEFINITION real_sub: ((= real_sub) (\x. (\y. ((real_add x) (real_neg y)))))
+DEFINITION ring_0: ((= ring_0) (\r. (FST (SND (ring_operations r)))))
+DEFINITION ring_1: ((= ring_1) (\r. (FST (SND (SND (ring_operations r))))))
+DEFINITION ring_add: ((= ring_add) (\r. (FST (SND (SND (SND (SND (ring_operations r))))))))
+DEFINITION ring_carrier: ((= ring_carrier) (\r. (FST (ring_operations r))))
+DEFINITION ring_div: ((= ring_div) (\r. (\a. (\b. (((ring_mul r) a) ((ring_inv r) b))))))
+DEFINITION ring_ideal: ((= ring_ideal) (\r. (\j. ((/\ ((SUBSET j) (ring_carrier r))) ((/\ ((IN
+    (ring_0 r)) j)) ((/\ (! (\x. ((==> ((IN x) j)) ((IN ((ring_neg r) x)) j))))) ((/\ (! (\x. (!
+    (\y. ((==> ((/\ ((IN x) j)) ((IN y) j))) ((IN (((ring_add r) x) y)) j))))))) (! (\x. (! (\y.
+    ((==> ((/\ ((IN x) (ring_carrier r))) ((IN y) j))) ((IN (((ring_mul r) x) y)) j)))))))))))))
+DEFINITION ring_inv: ((= ring_inv) (\r. (\a. (((COND ((ring_unit r) a)) (@ (\x. ((/\ ((IN x)
+    (ring_carrier r))) ((= (((ring_mul r) a) x)) (ring_1 r)))))) (ring_0 r)))))
+DEFINITION ring_mul: ((= ring_mul) (\r. (SND (SND (SND (SND (SND (ring_operations r))))))))
+DEFINITION ring_neg: ((= ring_neg) (\r. (FST (SND (SND (SND (ring_operations r)))))))
+DEFINITION ring_of_int: ((= ring_of_int) (\r. (\n. (((COND ((int_le (int_of_num (NUMERAL _0))) n))
+    ((ring_of_num r) (num_of_int n))) ((ring_neg r) ((ring_of_num r) (num_of_int (int_neg n))))))))
+DEFINITION ring_of_integers: ((= ring_of_integers) (\k. ((subring_generated k) (GSPEC (\GEN%PVAR%0.
+    (? (\x. (((SETSPEC GEN%PVAR%0) (((integral_element ((, integer_ring) k)) (ring_of_int k)) x))
+    x))))))))
+DEFINITION ring_of_num: ((= ring_of_num) ((@ (\ring_of_num. (! (\tag. ((/\ (! (\r. ((=
+    (((ring_of_num tag) r) (NUMERAL _0))) (ring_0 r))))) (! (\n. (! (\r. ((= (((ring_of_num tag) r)
+    (SUC n))) (((ring_add r) (((ring_of_num tag) r) n)) (ring_1 r)))))))))))) ((, (NUMERAL (BIT0
+    (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT0 (BIT1 (BIT0 (BIT1
+    (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) ((,
+    (NUMERAL (BIT1 (BIT1 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1
+    (BIT1 (BIT1 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1
+    _0))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL
+    (BIT1 (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT1 (BIT1 (BIT0
+    (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT1 (BIT0 (BIT1 (BIT1 (BIT1 _0)))))))))
+    (NUMERAL (BIT1 (BIT0 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))))))))))))))
+DEFINITION ring_polyfun: ((= ring_polyfun) (\r. (\f. (? (\p. ((/\ ((IN p) (ring_carrier ((poly_ring
+    r) UNIV)))) (! (\x. ((==> (! (\v. ((IN (x v)) (ring_carrier r))))) ((= (f x)) (((poly_evaluate
+    r) p) x)))))))))))
+DEFINITION ring_polynomial: ((= ring_polynomial) (\r. (\p. ((/\ ((ring_powerseries r) p)) (FINITE
+    (GSPEC (\GEN%PVAR%0. (? (\m. (((SETSPEC GEN%PVAR%0) (~ ((= (p m)) (ring_0 r)))) m))))))))))
+DEFINITION ring_pow: ((= ring_pow) ((@ (\ring_pow. (! (\tag. ((/\ (! (\x. (! (\r. ((= ((((ring_pow
+    tag) r) x) (NUMERAL _0))) (ring_1 r))))))) (! (\r. (! (\x. (! (\n. ((= ((((ring_pow tag) r) x)
+    (SUC n))) (((ring_mul r) x) ((((ring_pow tag) r) x) n)))))))))))))) ((, (NUMERAL (BIT0 (BIT1
+    (BIT0 (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT0 (BIT1 (BIT0 (BIT1 (BIT1
+    _0))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL
+    (BIT1 (BIT1 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT1
+    (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))) ((,
+    (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) (NUMERAL (BIT1 (BIT1 (BIT1 (BIT0
+    (BIT1 (BIT1 (BIT1 _0)))))))))))))))))
+DEFINITION ring_powerseries: ((= ring_powerseries) (\r. (\p. ((/\ (! (\m. ((IN (p m)) (ring_carrier
+    r))))) (! (\m. ((==> (INFINITE (monomial_vars m))) ((= (p m)) (ring_0 r)))))))))
+DEFINITION ring_product: ((= ring_product) (\r. (\s. (\f. (((iterate (\x. (\y. (((COND ((/\ ((IN x)
+    (ring_carrier r))) ((IN y) (ring_carrier r)))) (((ring_mul r) x) y)) (((COND ((IN x)
+    (ring_carrier r))) y) (((COND ((IN y) (ring_carrier r))) x) (@ (\z. (~ ((IN z) (ring_carrier
+    r))))))))))) (GSPEC (\GEN%PVAR%0. (? (\x. (((SETSPEC GEN%PVAR%0) ((/\ ((IN x) s)) ((IN (f x))
+    (ring_carrier r)))) x)))))) f)))))
+DEFINITION ring_setmul: ((= ring_setmul) (\r. (\s. (\t. (GSPEC (\GEN%PVAR%0. (? (\x. (? (\y.
+    (((SETSPEC GEN%PVAR%0) ((/\ ((IN x) s)) ((IN y) t))) (((ring_mul r) x) y))))))))))))
+DEFINITION ring_sub: ((= ring_sub) (\r. (\x. (\y. (((ring_add r) x) ((ring_neg r) y))))))
+DEFINITION ring_sum: ((= ring_sum) (\r. (\s. (\f. (((iterate (\x. (\y. (((COND ((/\ ((IN x)
+    (ring_carrier r))) ((IN y) (ring_carrier r)))) (((ring_add r) x) y)) (((COND ((IN x)
+    (ring_carrier r))) y) (((COND ((IN y) (ring_carrier r))) x) (@ (\z. (~ ((IN z) (ring_carrier
+    r))))))))))) (GSPEC (\GEN%PVAR%0. (? (\x. (((SETSPEC GEN%PVAR%0) ((/\ ((IN x) s)) ((IN (f x))
+    (ring_carrier r)))) x)))))) f)))))
+DEFINITION ring_unit: ((= ring_unit) (\r. (\a. ((/\ ((IN a) (ring_carrier r))) (? (\x. ((/\ ((IN x)
+    (ring_carrier r))) ((= (((ring_mul r) a) x)) (ring_1 r)))))))))
+DEFINITION rpow: ((= rpow) (\x. (\y. (((COND ((real_lt (real_of_num (NUMERAL _0))) x)) (exp
+    ((real_mul y) (log x)))) (((COND ((= x) (real_of_num (NUMERAL _0)))) (((COND ((= y) (real_of_num
+    (NUMERAL _0)))) (real_of_num (NUMERAL (BIT1 _0)))) (real_of_num (NUMERAL _0)))) (((COND (? (\m.
+    (? (\n. ((/\ (ODD m)) ((/\ (ODD n)) ((= (real_abs y)) ((real_div (real_of_num m)) (real_of_num
+    n)))))))))) (real_neg (exp ((real_mul y) (log (real_neg x)))))) (exp ((real_mul y) (log
+    (real_neg x))))))))))
+DEFINITION sequentially: ((= sequentially) (mk_net ((, (GSPEC (\GEN%PVAR%0. (? (\n. (((SETSPEC
+    GEN%PVAR%0) ((IN n) UNIV)) (from n))))))) EMPTY)))
+DEFINITION sigma1v: ((= sigma1v) (\R. (? (\p. ((/\ ((SIGMA (NUMERAL (BIT1 _0))) p)) (! (\v. ((=
+    ((holds v) p)) (R v)))))))))
+DEFINITION sigmapi: ((= sigmapi) (\a0. (\a1. (\a2. (! (\sigmapi'. ((==> (! (\a0. (! (\a1. (! (\a2.
+    ((==> ((\/ ((= a2) False)) ((\/ ((= a2) True)) ((\/ (? (\s. (? (\t. ((= a2) ((=== s) t)))))))
+    ((\/ (? (\s. (? (\t. ((= a2) ((<< s) t))))))) ((\/ (? (\s. (? (\t. ((= a2) ((<<= s) t)))))))
+    ((\/ (? (\p. ((/\ ((= a2) (Not p))) (((sigmapi' (~ a0)) a1) p))))) ((\/ (? (\p. (? (\q. ((/\ ((=
+    a2) ((&& p) q))) ((/\ (((sigmapi' a0) a1) p)) (((sigmapi' a0) a1) q)))))))) ((\/ (? (\p. (? (\q.
+    ((/\ ((= a2) ((|| p) q))) ((/\ (((sigmapi' a0) a1) p)) (((sigmapi' a0) a1) q)))))))) ((\/ (?
+    (\p. (? (\q. ((/\ ((= a2) ((->> p) q))) ((/\ (((sigmapi' (~ a0)) a1) p)) (((sigmapi' a0) a1)
+    q)))))))) ((\/ (? (\p. (? (\q. ((/\ ((= a2) ((<-> p) q))) ((/\ (! (\b. (((sigmapi' b) a1) p))))
+    (! (\b. (((sigmapi' b) a1) q)))))))))) ((\/ (? (\x. (? (\p. ((/\ ((= a0) T)) ((/\ ((= a2) ((??
+    x) p))) ((/\ (((sigmapi' T) a1) p)) (~ ((= a1) (NUMERAL _0))))))))))) ((\/ (? (\x. (? (\p. ((/\
+    ((= a0) F)) ((/\ ((= a2) ((!! x) p))) ((/\ (((sigmapi' F) a1) p)) (~ ((= a1) (NUMERAL
+    _0))))))))))) ((\/ (? (\x. (? (\p. (? (\t. ((/\ ((= a2) ((?? x) ((&& ((<< (ar_V x)) t)) p))))
+    ((/\ (((sigmapi' a0) a1) p)) (~ ((IN x) (FVT t)))))))))))) ((\/ (? (\x. (? (\p. (? (\t. ((/\ ((=
+    a2) ((?? x) ((&& ((<<= (ar_V x)) t)) p)))) ((/\ (((sigmapi' a0) a1) p)) (~ ((IN x) (FVT
+    t)))))))))))) ((\/ (? (\x. (? (\p. (? (\t. ((/\ ((= a2) ((!! x) ((->> ((<< (ar_V x)) t)) p))))
+    ((/\ (((sigmapi' a0) a1) p)) (~ ((IN x) (FVT t)))))))))))) ((\/ (? (\x. (? (\p. (? (\t. ((/\ ((=
+    a2) ((!! x) ((->> ((<<= (ar_V x)) t)) p)))) ((/\ (((sigmapi' a0) a1) p)) (~ ((IN x) (FVT
+    t)))))))))))) (? (\b. (? (\n. ((/\ ((= a1) ((+ n) (NUMERAL (BIT1 _0))))) (((sigmapi' b) n)
+    a2))))))))))))))))))))))) (((sigmapi' a0) a1) a2))))))))) (((sigmapi' a0) a1) a2))))))))
+DEFINITION sqrt2_conj: ((= sqrt2_conj) ((@ (\sqrt2_conj. (! (\tag. (! (\x. (! (\y. ((= ((sqrt2_conj
+    tag) ((, x) y))) ((, x) (real_neg y))))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1
+    (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))) ((,
+    (NUMERAL (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT1
+    (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))
+    ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1
+    (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1
+    _0))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) (NUMERAL (BIT0
+    (BIT1 (BIT0 (BIT1 (BIT0 (BIT1 (BIT1 _0)))))))))))))))))))
+DEFINITION sqrt2_field: ((= sqrt2_field) ((quadratic_ring rational_field) ((, (real_of_num (NUMERAL
+    _0))) (real_of_num (NUMERAL (BIT0 (BIT1 _0)))))))
+DEFINITION sqrt2i_field: ((= sqrt2i_field) ((quadratic_ring sqrt2_field) ((, ((, (real_of_num
+    (NUMERAL _0))) (real_of_num (NUMERAL _0)))) ((, (real_neg (real_of_num (NUMERAL (BIT1 _0)))))
+    (real_of_num (NUMERAL _0))))))
+DEFINITION sqrt2i_norm: ((= sqrt2i_norm) (\z. (((quadratic_norm rational_field) ((, (real_of_num
+    (NUMERAL _0))) (real_of_num (NUMERAL (BIT0 (BIT1 _0)))))) (((quadratic_norm sqrt2_field) ((, ((,
+    (real_of_num (NUMERAL _0))) (real_of_num (NUMERAL _0)))) ((, (real_neg (real_of_num (NUMERAL
+    (BIT1 _0))))) (real_of_num (NUMERAL _0))))) z))))
+DEFINITION sqrt2i_sigma: ((= sqrt2i_sigma) (\p. ((, (sqrt2_conj (FST p))) (sqrt2_conj (SND p)))))
+DEFINITION sqrt: ((= sqrt) (\x. (@ (\y. ((/\ ((= (real_sgn y)) (real_sgn x))) ((= ((real_pow y)
+    (NUMERAL (BIT0 (BIT1 _0))))) (real_abs x)))))))
+DEFINITION squarefree: ((= squarefree) (\n. (! (\m. ((==> ((num_divides ((EXP m) (NUMERAL (BIT0
+    (BIT1 _0))))) n)) ((= m) (NUMERAL (BIT1 _0))))))))
+DEFINITION subfield_generated: ((= subfield_generated) (\r. (\s. (ring ((, (((COND (? (\h. ((/\
+    ((subfield_of h) r)) ((SUBSET ((INTER (ring_carrier r)) s)) h))))) (INTERS (GSPEC (\GEN%PVAR%0.
+    (? (\h. (((SETSPEC GEN%PVAR%0) ((/\ ((subfield_of h) r)) ((SUBSET ((INTER (ring_carrier r)) s))
+    h))) h))))))) (ring_carrier r))) ((, (ring_0 r)) ((, (ring_1 r)) ((, (ring_neg r)) ((, (ring_add
+    r)) (ring_mul r))))))))))
+DEFINITION subfield_of: ((= subfield_of) (\s. (\r. ((/\ ((subring_of s) r)) (field
+    ((subring_generated r) s))))))
+DEFINITION subring_generated: ((= subring_generated) (\r. (\s. (ring ((, (INTERS (GSPEC
+    (\GEN%PVAR%0. (? (\h. (((SETSPEC GEN%PVAR%0) ((/\ ((subring_of h) r)) ((SUBSET ((INTER
+    (ring_carrier r)) s)) h))) h))))))) ((, (ring_0 r)) ((, (ring_1 r)) ((, (ring_neg r)) ((,
+    (ring_add r)) (ring_mul r))))))))))
+DEFINITION subring_of: ((= subring_of) (\s. (\r. ((/\ ((SUBSET s) (ring_carrier r))) ((/\ ((IN
+    (ring_0 r)) s)) ((/\ ((IN (ring_1 r)) s)) ((/\ (! (\x. ((==> ((IN x) s)) ((IN ((ring_neg r) x))
+    s))))) ((/\ (! (\x. (! (\y. ((==> ((/\ ((IN x) s)) ((IN y) s))) ((IN (((ring_add r) x) y))
+    s))))))) (! (\x. (! (\y. ((==> ((/\ ((IN x) s)) ((IN y) s))) ((IN (((ring_mul r) x) y))
+    s))))))))))))))
+DEFINITION sum: ((= sum) (iterate real_add))
+DEFINITION sums: ((= sums) (\f. (\l. (\s. (((--> (\n. ((vsum ((INTER s) ((.. (NUMERAL _0)) n))) f)))
+    l) sequentially)))))
+DEFINITION support: ((= support) (\op. (\f. (\s. (GSPEC (\GEN%PVAR%0. (? (\x. (((SETSPEC GEN%PVAR%0)
+    ((/\ ((IN x) s)) (~ ((= (f x)) (neutral op))))) x)))))))))
+DEFINITION termval: ((= termval) ((@ (\termval. (! (\tag. ((/\ (! (\v. ((= (((termval tag) v) ar_Z))
+    (NUMERAL _0))))) ((/\ (! (\v. (! (\n. ((= (((termval tag) v) (ar_V n))) (v n))))))) ((/\ (! (\v.
+    (! (\t. ((= (((termval tag) v) (Suc t))) (SUC (((termval tag) v) t)))))))) ((/\ (! (\s. (! (\v.
+    (! (\t. ((= (((termval tag) v) ((++++ s) t))) ((+ (((termval tag) v) s)) (((termval tag) v)
+    t)))))))))) (! (\s. (! (\v. (! (\t. ((= (((termval tag) v) ((*** s) t))) ((* (((termval tag) v)
+    s)) (((termval tag) v) t))))))))))))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT1 (BIT0 (BIT1 (BIT1 (BIT1
+    _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL
+    (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT1 (BIT1 (BIT0
+    (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))) ((,
+    (NUMERAL (BIT1 (BIT0 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))) (NUMERAL (BIT0 (BIT0 (BIT1 (BIT1
+    (BIT0 (BIT1 (BIT1 _0))))))))))))))))
+DEFINITION treal_add: ((= treal_add) (\p0. (\p1. ((, ((hreal_add (FST p0)) (FST p1))) ((hreal_add
+    (SND p0)) (SND p1))))))
+DEFINITION treal_eq: ((= treal_eq) (\p0. (\p1. ((= ((hreal_add (FST p0)) (SND p1))) ((hreal_add (FST
+    p1)) (SND p0))))))
+DEFINITION treal_inv: ((= treal_inv) (\p. (((COND ((= (FST p)) (SND p))) ((, (hreal_of_num (NUMERAL
+    _0))) (hreal_of_num (NUMERAL _0)))) (((COND ((hreal_le (SND p)) (FST p))) ((, (hreal_inv (@ (\d.
+    ((= (FST p)) ((hreal_add (SND p)) d)))))) (hreal_of_num (NUMERAL _0)))) ((, (hreal_of_num
+    (NUMERAL _0))) (hreal_inv (@ (\d. ((= (SND p)) ((hreal_add (FST p)) d))))))))))
+DEFINITION treal_le: ((= treal_le) (\p0. (\p1. ((hreal_le ((hreal_add (FST p0)) (SND p1)))
+    ((hreal_add (FST p1)) (SND p0))))))
+DEFINITION treal_mul: ((= treal_mul) (\p0. (\p1. ((, ((hreal_add ((hreal_mul (FST p0)) (FST p1)))
+    ((hreal_mul (SND p0)) (SND p1)))) ((hreal_add ((hreal_mul (FST p0)) (SND p1))) ((hreal_mul (SND
+    p0)) (FST p1)))))))
+DEFINITION treal_neg: ((= treal_neg) (\p. ((, (SND p)) (FST p))))
+DEFINITION treal_of_num: ((= treal_of_num) (\n. ((, (hreal_of_num n)) (hreal_of_num (NUMERAL _0)))))
+DEFINITION tyz7_genus_sum: ((= tyz7_genus_sum) (\g. (\D. ((nsum (GSPEC (\GEN%PVAR%0. (? (\d0. (?
+    (\s. (((SETSPEC GEN%PVAR%0) ((/\ (((== d0) (NUMERAL (BIT1 (BIT1 (BIT1 _0))))) (num_mod (NUMERAL
+    (BIT0 (BIT0 (BIT0 (BIT1 _0)))))))) ((/\ (FINITE s)) ((/\ (! (\d. ((==> ((IN d) s)) ((/\ ((<
+    (NUMERAL (BIT1 _0))) d)) (((== d) (NUMERAL (BIT1 _0))) (num_mod (NUMERAL (BIT0 (BIT0 (BIT0 (BIT1
+    _0)))))))))))) ((= ((* d0) ((nproduct s) (\d. d)))) D))))) ((, d0) s))))))))) (GABS (\f. (!
+    (\d0. (! (\s. ((GEQ (f ((, d0) s))) ((* (g d0)) ((nproduct s) g)))))))))))))
+DEFINITION vector: ((= vector) (\l. (lambda (\i. ((EL ((- i) (NUMERAL (BIT1 _0)))) l)))))
+DEFINITION vector_norm: ((= vector_norm) (\x. (sqrt ((dot x) x))))
+DEFINITION vector_sub: ((= vector_sub) (\x. (\y. (lambda (\i. ((real_sub (($ x) i)) (($ y) i)))))))
+DEFINITION vsum: ((= vsum) (\s. (\f. (lambda (\i. ((sum s) (\x. (($ (f x)) i))))))))
+DEFINITION zcode: ((= zcode) ((@ (\zcode. (! (\tag. ((/\ (! (\j. ((= ((zcode tag) (ZVar j))) ((NPAIR
+    (NUMERAL _0)) j))))) ((/\ (! (\c. ((= ((zcode tag) (ZConst c))) ((NPAIR (NUMERAL (BIT1 _0)))
+    (zicode c)))))) ((/\ (! (\s. (! (\t. ((= ((zcode tag) ((ZAdd s) t))) ((NPAIR (NUMERAL (BIT0
+    (BIT1 _0)))) ((NPAIR ((zcode tag) s)) ((zcode tag) t))))))))) (! (\s. (! (\t. ((= ((zcode tag)
+    ((ZMul s) t))) ((NPAIR (NUMERAL (BIT1 (BIT1 _0)))) ((NPAIR ((zcode tag) s)) ((zcode tag)
+    t))))))))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT0 (BIT1 (BIT1 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL
+    (BIT1 (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT0
+    (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 _0)))))))))
+    (NUMERAL (BIT1 (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))))))))
+DEFINITION zicode: ((= zicode) (\c. (((COND ((int_le (int_of_num (NUMERAL _0))) c)) ((* (NUMERAL
+    (BIT0 (BIT1 _0)))) (num_of_int c))) ((- ((* (NUMERAL (BIT0 (BIT1 _0)))) (num_of_int (int_neg
+    c)))) (NUMERAL (BIT1 _0))))))
+DEFINITION zval_int: ((= zval_int) ((@ (\zval_int. (! (\tag. ((/\ (! (\x. (! (\j. ((= (((zval_int
+    tag) x) (ZVar j))) (x j))))))) ((/\ (! (\x. (! (\c. ((= (((zval_int tag) x) (ZConst c))) c))))))
+    ((/\ (! (\x. (! (\s. (! (\t. ((= (((zval_int tag) x) ((ZAdd s) t))) ((int_add (((zval_int tag)
+    x) s)) (((zval_int tag) x) t)))))))))) (! (\x. (! (\s. (! (\t. ((= (((zval_int tag) x) ((ZMul s)
+    t))) ((int_mul (((zval_int tag) x) s)) (((zval_int tag) x) t)))))))))))))))) ((, (NUMERAL (BIT0
+    (BIT1 (BIT0 (BIT1 (BIT1 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1
+    (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))) ((,
+    (NUMERAL (BIT0 (BIT0 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1
+    (BIT1 (BIT1 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT0 (BIT1 (BIT0 (BIT1 (BIT1
+    _0))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) (NUMERAL (BIT0
+    (BIT0 (BIT1 (BIT0 (BIT1 (BIT1 (BIT1 _0)))))))))))))))))
+DEFINITION zval_real: ((= zval_real) ((@ (\zval_real. (! (\tag. ((/\ (! (\a. (! (\j. ((=
+    (((zval_real tag) a) (ZVar j))) (a j))))))) ((/\ (! (\a. (! (\c. ((= (((zval_real tag) a)
+    (ZConst c))) (real_of_int c))))))) ((/\ (! (\a. (! (\s. (! (\t. ((= (((zval_real tag) a) ((ZAdd
+    s) t))) ((real_add (((zval_real tag) a) s)) (((zval_real tag) a) t)))))))))) (! (\a. (! (\s. (!
+    (\t. ((= (((zval_real tag) a) ((ZMul s) t))) ((real_mul (((zval_real tag) a) s)) (((zval_real
+    tag) a) t)))))))))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT0 (BIT1 (BIT1 (BIT1 (BIT1 _0))))))))) ((,
+    (NUMERAL (BIT0 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT0
+    (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1
+    _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL
+    (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT1 (BIT0 (BIT0
+    (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 _0)))))))))
+    (NUMERAL (BIT0 (BIT0 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))))))))))))
+DEFINITION |->: ((= |->) (\x. (\a. (\v. (\y. (((COND ((= y) x)) a) (v y)))))))
+DEFINITION ||: ((= ||) _||)
+DEFINITION ~: ((= ~) (\p. ((==> p) F)))
+TYPE 1 (abs one_ABS, rep one_REP, type variables none): the terms that satisfy (\b. b)
+TYPE cart (abs mk_cart, rep dest_cart, type variables A,B): the terms that satisfy (\f. T)
+TYPE finite_image (abs finite_index, rep dest_finite_image, type variables A): the terms that
+    satisfy (\x. ((IN x) ((.. (NUMERAL (BIT1 _0))) (dimindex UNIV))))
+TYPE finite_sum (abs mk_finite_sum, rep dest_finite_sum, type variables A,B): the terms that satisfy
+    (\x. ((IN x) ((.. (NUMERAL (BIT1 _0))) ((+ (dimindex UNIV)) (dimindex UNIV)))))
+TYPE form (abs _mk_form, rep _dest_form, type variables none): the terms that satisfy (\a'. (!
+    (\form'. ((==> (! (\a'. ((==> ((\/ ((= a') (((CONSTR (NUMERAL _0)) ((, (@ (\v. T))) ((, (@ (\v.
+    T))) (@ (\v. T))))) (\n. BOTTOM)))) ((\/ ((= a') (((CONSTR (NUMERAL (BIT1 _0))) ((, (@ (\v. T)))
+    ((, (@ (\v. T))) (@ (\v. T))))) (\n. BOTTOM)))) ((\/ (? (\a0. (? (\a1. ((= a') (((\a0. (\a1.
+    (((CONSTR (NUMERAL (BIT0 (BIT1 _0)))) ((, a0) ((, a1) (@ (\v. T))))) (\n. BOTTOM)))) a0)
+    a1))))))) ((\/ (? (\a0. (? (\a1. ((= a') (((\a0. (\a1. (((CONSTR (NUMERAL (BIT1 (BIT1 _0)))) ((,
+    a0) ((, a1) (@ (\v. T))))) (\n. BOTTOM)))) a0) a1))))))) ((\/ (? (\a0. (? (\a1. ((= a') (((\a0.
+    (\a1. (((CONSTR (NUMERAL (BIT0 (BIT0 (BIT1 _0))))) ((, a0) ((, a1) (@ (\v. T))))) (\n.
+    BOTTOM)))) a0) a1))))))) ((\/ (? (\a. ((/\ ((= a') ((\a. (((CONSTR (NUMERAL (BIT1 (BIT0 (BIT1
+    _0))))) ((, (@ (\v. T))) ((, (@ (\v. T))) (@ (\v. T))))) ((FCONS a) (\n. BOTTOM)))) a))) (form'
+    a))))) ((\/ (? (\a0. (? (\a1. ((/\ ((= a') (((\a0. (\a1. (((CONSTR (NUMERAL (BIT0 (BIT1 (BIT1
+    _0))))) ((, (@ (\v. T))) ((, (@ (\v. T))) (@ (\v. T))))) ((FCONS a0) ((FCONS a1) (\n.
+    BOTTOM)))))) a0) a1))) ((/\ (form' a0)) (form' a1)))))))) ((\/ (? (\a0. (? (\a1. ((/\ ((= a')
+    (((\a0. (\a1. (((CONSTR (NUMERAL (BIT1 (BIT1 (BIT1 _0))))) ((, (@ (\v. T))) ((, (@ (\v. T))) (@
+    (\v. T))))) ((FCONS a0) ((FCONS a1) (\n. BOTTOM)))))) a0) a1))) ((/\ (form' a0)) (form'
+    a1)))))))) ((\/ (? (\a0. (? (\a1. ((/\ ((= a') (((\a0. (\a1. (((CONSTR (NUMERAL (BIT0 (BIT0
+    (BIT0 (BIT1 _0)))))) ((, (@ (\v. T))) ((, (@ (\v. T))) (@ (\v. T))))) ((FCONS a0) ((FCONS a1)
+    (\n. BOTTOM)))))) a0) a1))) ((/\ (form' a0)) (form' a1)))))))) ((\/ (? (\a0. (? (\a1. ((/\ ((=
+    a') (((\a0. (\a1. (((CONSTR (NUMERAL (BIT1 (BIT0 (BIT0 (BIT1 _0)))))) ((, (@ (\v. T))) ((, (@
+    (\v. T))) (@ (\v. T))))) ((FCONS a0) ((FCONS a1) (\n. BOTTOM)))))) a0) a1))) ((/\ (form' a0))
+    (form' a1)))))))) ((\/ (? (\a0. (? (\a1. ((/\ ((= a') (((\a0. (\a1. (((CONSTR (NUMERAL (BIT0
+    (BIT1 (BIT0 (BIT1 _0)))))) ((, (@ (\v. T))) ((, (@ (\v. T))) a0))) ((FCONS a1) (\n. BOTTOM)))))
+    a0) a1))) (form' a1))))))) (? (\a0. (? (\a1. ((/\ ((= a') (((\a0. (\a1. (((CONSTR (NUMERAL (BIT1
+    (BIT1 (BIT0 (BIT1 _0)))))) ((, (@ (\v. T))) ((, (@ (\v. T))) a0))) ((FCONS a1) (\n. BOTTOM)))))
+    a0) a1))) (form' a1)))))))))))))))))) (form' a'))))) (form' a')))))
+TYPE group (abs group, rep group_operations, type variables A): the terms that satisfy (\z. ((/\
+    ((IN (FST (SND z))) (FST z))) ((/\ (! (\x. ((==> ((IN x) (FST z))) ((IN ((FST (SND (SND z))) x))
+    (FST z)))))) ((/\ (! (\x. (! (\y. ((==> ((/\ ((IN x) (FST z))) ((IN y) (FST z)))) ((IN (((SND
+    (SND (SND z))) x) y)) (FST z)))))))) ((/\ (! (\x. (! (\y. (! (\z. ((==> ((/\ ((IN x) (FST z)))
+    ((/\ ((IN y) (FST z))) ((IN z) (FST z))))) ((= (((SND (SND (SND z))) x) (((SND (SND (SND z))) y)
+    z))) (((SND (SND (SND z))) (((SND (SND (SND z))) x) y)) z)))))))))) ((/\ (! (\x. ((==> ((IN x)
+    (FST z))) ((/\ ((= (((SND (SND (SND z))) (FST (SND z))) x)) x)) ((= (((SND (SND (SND z))) x)
+    (FST (SND z)))) x)))))) (! (\x. ((==> ((IN x) (FST z))) ((/\ ((= (((SND (SND (SND z))) ((FST
+    (SND (SND z))) x)) x)) (FST (SND z)))) ((= (((SND (SND (SND z))) x) ((FST (SND (SND z))) x)))
+    (FST (SND z)))))))))))))
+TYPE h10coord (abs _mk_h10coord, rep _dest_h10coord, type variables none): the terms that satisfy
+    (\a. (! (\h10coord'. ((==> (! (\a. ((==> ((\/ ((= a) (((CONSTR (NUMERAL _0)) (@ (\x. T))) (\n.
+    BOTTOM)))) ((\/ ((= a) (((CONSTR (NUMERAL (BIT1 _0))) (@ (\x. T))) (\n. BOTTOM)))) ((\/ ((= a)
+    (((CONSTR (NUMERAL (BIT0 (BIT1 _0)))) (@ (\x. T))) (\n. BOTTOM)))) ((\/ ((= a) (((CONSTR
+    (NUMERAL (BIT1 (BIT1 _0)))) (@ (\x. T))) (\n. BOTTOM)))) ((= a) (((CONSTR (NUMERAL (BIT0 (BIT0
+    (BIT1 _0))))) (@ (\x. T))) (\n. BOTTOM)))))))) (h10coord' a))))) (h10coord' a)))))
+TYPE hreal (abs mk_hreal, rep dest_hreal, type variables none): the terms that satisfy (\s. (? (\x.
+    ((= s) (nadd_eq x)))))
+TYPE int (abs int_of_real, rep real_of_int, type variables none): the terms that satisfy (\x.
+    (integer x))
+TYPE list (abs _mk_list, rep _dest_list, type variables A): the terms that satisfy (\a. (! (\list'.
+    ((==> (! (\a. ((==> ((\/ ((= a) (((CONSTR (NUMERAL _0)) (@ (\v. T))) (\n. BOTTOM)))) (? (\a0. (?
+    (\a1. ((/\ ((= a) (((\a0. (\a1. (((CONSTR (NUMERAL (BIT1 _0))) a0) ((FCONS a1) (\n. BOTTOM)))))
+    a0) a1))) (list' a1)))))))) (list' a))))) (list' a)))))
+TYPE nadd (abs mk_nadd, rep dest_nadd, type variables none): the terms that satisfy is_nadd
+TYPE net (abs mk_net, rep dest_net, type variables A): the terms that satisfy (\g. (! (\s. (! (\t.
+    ((==> ((/\ ((IN s) (FST g))) ((IN t) (FST g)))) ((IN ((INTER s) t)) (FST g))))))))
+TYPE num (abs mk_num, rep dest_num, type variables none): the terms that satisfy NUM_REP
+TYPE option (abs _mk_option, rep _dest_option, type variables A): the terms that satisfy (\a. (!
+    (\option'. ((==> (! (\a. ((==> ((\/ ((= a) (((CONSTR (NUMERAL _0)) (@ (\v. T))) (\n. BOTTOM))))
+    (? (\a. ((= a) ((\a. (((CONSTR (NUMERAL (BIT1 _0))) a) (\n. BOTTOM))) a)))))) (option' a)))))
+    (option' a)))))
+TYPE prod (abs ABS_prod, rep REP_prod, type variables A,B): the terms that satisfy (\x. (? (\a. (?
+    (\b. ((= x) ((mk_pair a) b)))))))
+TYPE real (abs mk_real, rep dest_real, type variables none): the terms that satisfy (\s. (? (\x. ((=
+    s) (treal_eq x)))))
+TYPE recspace (abs _mk_rec, rep _dest_rec, type variables A): the terms that satisfy ZRECSPACE
+TYPE ring (abs ring, rep ring_operations, type variables A): the terms that satisfy (\z. ((/\ ((IN
+    (FST (SND z))) (FST z))) ((/\ ((IN (FST (SND (SND z)))) (FST z))) ((/\ (! (\x. ((==> ((IN x)
+    (FST z))) ((IN ((FST (SND (SND (SND z)))) x)) (FST z)))))) ((/\ (! (\x. (! (\y. ((==> ((/\ ((IN
+    x) (FST z))) ((IN y) (FST z)))) ((IN (((FST (SND (SND (SND (SND z))))) x) y)) (FST z))))))))
+    ((/\ (! (\x. (! (\y. ((==> ((/\ ((IN x) (FST z))) ((IN y) (FST z)))) ((IN (((SND (SND (SND (SND
+    (SND z))))) x) y)) (FST z)))))))) ((/\ (! (\x. (! (\y. ((==> ((/\ ((IN x) (FST z))) ((IN y) (FST
+    z)))) ((= (((FST (SND (SND (SND (SND z))))) x) y)) (((FST (SND (SND (SND (SND z))))) y)
+    x)))))))) ((/\ (! (\x. (! (\y. (! (\z. ((==> ((/\ ((IN x) (FST z))) ((/\ ((IN y) (FST z))) ((IN
+    z) (FST z))))) ((= (((FST (SND (SND (SND (SND z))))) x) (((FST (SND (SND (SND (SND z))))) y)
+    z))) (((FST (SND (SND (SND (SND z))))) (((FST (SND (SND (SND (SND z))))) x) y)) z)))))))))) ((/\
+    (! (\x. ((==> ((IN x) (FST z))) ((= (((FST (SND (SND (SND (SND z))))) (FST (SND z))) x)) x)))))
+    ((/\ (! (\x. ((==> ((IN x) (FST z))) ((= (((FST (SND (SND (SND (SND z))))) ((FST (SND (SND (SND
+    z)))) x)) x)) (FST (SND z))))))) ((/\ (! (\x. (! (\y. ((==> ((/\ ((IN x) (FST z))) ((IN y) (FST
+    z)))) ((= (((SND (SND (SND (SND (SND z))))) x) y)) (((SND (SND (SND (SND (SND z))))) y)
+    x)))))))) ((/\ (! (\x. (! (\y. (! (\z. ((==> ((/\ ((IN x) (FST z))) ((/\ ((IN y) (FST z))) ((IN
+    z) (FST z))))) ((= (((SND (SND (SND (SND (SND z))))) x) (((SND (SND (SND (SND (SND z))))) y)
+    z))) (((SND (SND (SND (SND (SND z))))) (((SND (SND (SND (SND (SND z))))) x) y)) z)))))))))) ((/\
+    (! (\x. ((==> ((IN x) (FST z))) ((= (((SND (SND (SND (SND (SND z))))) (FST (SND (SND z)))) x))
+    x))))) (! (\x. (! (\y. (! (\z. ((==> ((/\ ((IN x) (FST z))) ((/\ ((IN y) (FST z))) ((IN z) (FST
+    z))))) ((= (((SND (SND (SND (SND (SND z))))) x) (((FST (SND (SND (SND (SND z))))) y) z))) (((FST
+    (SND (SND (SND (SND z))))) (((SND (SND (SND (SND (SND z))))) x) y)) (((SND (SND (SND (SND (SND
+    z))))) x) z)))))))))))))))))))))))
+TYPE sum (abs _mk_sum, rep _dest_sum, type variables A,B): the terms that satisfy (\a. (! (\sum'.
+    ((==> (! (\a. ((==> ((\/ (? (\a. ((= a) ((\a. (((CONSTR (NUMERAL _0)) ((, a) (@ (\v. T)))) (\n.
+    BOTTOM))) a))))) (? (\a. ((= a) ((\a. (((CONSTR (NUMERAL (BIT1 _0))) ((, (@ (\v. T))) a)) (\n.
+    BOTTOM))) a)))))) (sum' a))))) (sum' a)))))
+TYPE term (abs _mk_term, rep _dest_term, type variables none): the terms that satisfy (\a'. (!
+    (\term'. ((==> (! (\a'. ((==> ((\/ ((= a') (((CONSTR (NUMERAL _0)) (@ (\v. T))) (\n. BOTTOM))))
+    ((\/ (? (\a. ((= a') ((\a. (((CONSTR (NUMERAL (BIT1 _0))) a) (\n. BOTTOM))) a))))) ((\/ (? (\a.
+    ((/\ ((= a') ((\a. (((CONSTR (NUMERAL (BIT0 (BIT1 _0)))) (@ (\v. T))) ((FCONS a) (\n. BOTTOM))))
+    a))) (term' a))))) ((\/ (? (\a0. (? (\a1. ((/\ ((= a') (((\a0. (\a1. (((CONSTR (NUMERAL (BIT1
+    (BIT1 _0)))) (@ (\v. T))) ((FCONS a0) ((FCONS a1) (\n. BOTTOM)))))) a0) a1))) ((/\ (term' a0))
+    (term' a1)))))))) (? (\a0. (? (\a1. ((/\ ((= a') (((\a0. (\a1. (((CONSTR (NUMERAL (BIT0 (BIT0
+    (BIT1 _0))))) (@ (\v. T))) ((FCONS a0) ((FCONS a1) (\n. BOTTOM)))))) a0) a1))) ((/\ (term' a0))
+    (term' a1)))))))))))) (term' a'))))) (term' a')))))
+TYPE tybit0 (abs _mk_tybit0, rep _dest_tybit0, type variables A): the terms that satisfy (\a. (!
+    (\tybit0'. ((==> (! (\a. ((==> (? (\a. ((= a) ((\a. (((CONSTR (NUMERAL _0)) a) (\n. BOTTOM)))
+    a))))) (tybit0' a))))) (tybit0' a)))))
+TYPE zterm (abs _mk_zterm, rep _dest_zterm, type variables none): the terms that satisfy (\a. (!
+    (\zterm'. ((==> (! (\a. ((==> ((\/ (? (\a. ((= a) ((\a. (((CONSTR (NUMERAL _0)) ((, a) (@ (\v.
+    T)))) (\n. BOTTOM))) a))))) ((\/ (? (\a. ((= a) ((\a. (((CONSTR (NUMERAL (BIT1 _0))) ((, (@ (\v.
+    T))) a)) (\n. BOTTOM))) a))))) ((\/ (? (\a0. (? (\a1. ((/\ ((= a) (((\a0. (\a1. (((CONSTR
+    (NUMERAL (BIT0 (BIT1 _0)))) ((, (@ (\v. T))) (@ (\v. T)))) ((FCONS a0) ((FCONS a1) (\n.
+    BOTTOM)))))) a0) a1))) ((/\ (zterm' a0)) (zterm' a1)))))))) (? (\a0. (? (\a1. ((/\ ((= a)
+    (((\a0. (\a1. (((CONSTR (NUMERAL (BIT1 (BIT1 _0)))) ((, (@ (\v. T))) (@ (\v. T)))) ((FCONS a0)
+    ((FCONS a1) (\n. BOTTOM)))))) a0) a1))) ((/\ (zterm' a0)) (zterm' a1))))))))))) (zterm' a)))))
+    (zterm' a)))))

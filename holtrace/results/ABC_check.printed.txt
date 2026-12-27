@@ -1,0 +1,64 @@
+ABC_MAIN_COPRIME =
+  |- forall a b c.
+       0 < b /\ pairwise (\x y. coprime (x,y)) {a, b, c} /\ a + b = c
+       ==> coprime (a,b)
+hypotheses of the theorem: 0
+
+ABC_ABC_VARIANTS_LT_CONSTANT_MUL =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall a b c.
+                    0 < a /\
+                    0 < b /\
+                    0 < c /\
+                    pairwise (\x y. coprime (x,y)) {a, b, c} /\
+                    a + b = c
+                    ==> &c < C * &(abc_radical (a * b * c)) rpow (&1 + e))
+hypotheses of the theorem: 0
+
+ABC_MAIN_BOUND =
+  |- forall K e R c N.
+       &0 < e /\
+       &0 < R /\
+       &0 < c /\
+       c < K * R rpow (&1 + e / &2) /\
+       R rpow (&1 + e) < c /\
+       K * K rpow inv (e / &2) rpow (&1 + e / &2) < N
+       ==> c < N
+hypotheses of the theorem: 0
+
+ABC_ABC =
+  |- forall e.
+       &0 < e
+       ==> FINITE
+           {a,b,c | 0 < a /\
+                    0 < b /\
+                    0 < c /\
+                    pairwise (\x y. coprime (x,y)) {a, b, c} /\
+                    a + b = c /\
+                    &(abc_radical (a * b * c)) rpow (&1 + e) < &c}
+hypotheses of the theorem: 0
+
+ABC_MAIN_QUALITY_BOUND =
+  |- forall e R c.
+       &0 < e /\ &1 <= R /\ &1 < c /\ lib_rlog c / lib_rlog R > &1 + e
+       ==> R rpow (&1 + e) < c
+hypotheses of the theorem: 0
+
+ABC_ABC_VARIANTS_QUALITY =
+  |- forall e.
+       &0 < e
+       ==> FINITE
+           {a,b,c | 0 < a /\
+                    0 < b /\
+                    0 < c /\
+                    pairwise (\x y. coprime (x,y)) {a, b, c} /\
+                    a + b = c /\
+                    abc_quality a b c > &1 + e}
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

@@ -1,0 +1,112 @@
+H10Q_INTEGERS_DIOPHANTINE =
+  |- diophantine rational_field {a | integer (a one)}
+hypotheses of the theorem: 0
+
+H10Q_INTEGERS_POLYNOMIAL =
+  |- exists ph.
+       forall b.
+           integer b <=>
+           (exists x.
+                (forall j. rational (x j)) /\ x 0 = b /\ zval_real x ph = &0)
+hypotheses of the theorem: 0
+
+H10Q_SQUARING_RELATION =
+  |- exists M.
+       forall m0.
+           M <= m0
+           ==> diophantine rational_field
+               {a | exists n1 n2.
+                        a = dio_join (h10_enc n1) (h10_enc n2) /\
+                        h10_sq m0 (h10_pt n1,h10_pt n2)} /\
+               {a | exists n1 n2.
+                        a = dio_join (h10_enc n1) (h10_enc n2) /\
+                        h10_sq m0 (h10_pt n1,h10_pt n2)} =
+               {a | exists n. a = dio_join (h10_enc n) (h10_enc (n pow 2))}
+hypotheses of the theorem: 0
+
+H10Q_INTEGERS_RELATION =
+  |- exists M N3.
+       0 < N3 /\
+       (forall m1.
+            M <= m1
+            ==> {a | exists n. h10_int m1 N3 (a one) n} =
+                {a | integer (a one)})
+hypotheses of the theorem: 0
+
+H10Q_INTEGERS_MODEL =
+  |- dio_model rational_field h10_enc
+hypotheses of the theorem: 0
+
+H10Q_INTEGERS_MODEL_RING =
+  |- FINITE (:h10coord) /\
+   (forall m n. h10_enc m = h10_enc n ==> m = n) /\
+   diophantine rational_field {a | exists n. a = h10_enc n} /\
+   diophantine rational_field
+   {a | exists m n.
+            a = dio_join (dio_join (h10_enc m) (h10_enc n)) (h10_enc (m + n))} /\
+   diophantine rational_field
+   {a | exists m n.
+            a = dio_join (dio_join (h10_enc m) (h10_enc n)) (h10_enc (m * n))}
+hypotheses of the theorem: 0
+
+Headline theorems of files below the top files:
+
+H10_HEIGHT_BOUND =
+  |- exists C. h10_height_bound C
+hypotheses of the theorem: 0
+
+GREEN_TAO_CLASS_17_MOD_56 =
+  |- forall k n0.
+       exists b d.
+           0 < d /\
+           (forall j.
+                j < k
+                ==> prime (b + j * d) /\
+                    n0 < b + j * d /\
+                    (b + j * d == 1) (mod 8) /\
+                    (b + j * d == 3) (mod 7))
+hypotheses of the theorem: 0
+
+CONGRUENT_TWIST_POINTS =
+  |- forall j k.
+       squarefree j /\
+       squarefree k /\
+       coprime (j,k) /\
+       (j == 7) (mod 8) /\
+       (k == 1) (mod 8) /\
+       (forall p.
+            prime p /\ p divides j ==> (exists x. (x EXP 2 == k) (mod p))) /\
+       (forall p.
+            prime p /\ p divides k ==> (exists x. (x EXP 2 == j) (mod p)))
+       ==> (exists n x1 y1 r1 x2 y2 r2.
+                0 < n /\
+                rational x1 /\
+                rational y1 /\
+                rational r1 /\
+                rational x2 /\
+                rational y2 /\
+                rational r2 /\
+                y1 pow 2 = x1 pow 3 - &n pow 2 * x1 /\
+                ~(y1 = &0) /\
+                x1 = &j * r1 pow 2 /\
+                y2 pow 2 = x2 pow 3 - (&n * &k) pow 2 * x2 /\
+                ~(y2 = &0) /\
+                x2 = &j * r2 pow 2)
+hypotheses of the theorem: 0
+
+TYZ7_GENUS_CRITERION =
+  |- forall D.
+       squarefree D /\
+       (D == 7) (mod 8) /\
+       ODD (tyz7_genus_sum genus_class_number D)
+       ==> congruent_number (&D)
+hypotheses of the theorem: 0
+
+ABC_RATIONAL_REDUCTION =
+  |- abc_conjecture
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

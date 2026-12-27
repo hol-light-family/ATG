@@ -418,6 +418,8 @@ HOL Light is kept working back to OCaml 4.05, and the proofs load there as well 
 with camlp5 7.10): each of the seven loads ends with the theorems printed above and the same
 three axioms. They need more memory there: between 15 and 25 GB for Beal's conjecture alone and
 for all the proofs in one session, and less than 5 GB for each of the other five.
+The seven loads have also been made on OCaml 5.4.0, the OCaml of the re-check with HOLTrace
+(below): the same theorems and axioms, in about the same time.
 
 The load of `H10/check.ml` contains the proof of the abc conjecture, and `RH/check.ml` loads
 the Riemann hypothesis first, then the theorem for number fields and the forms of GRH. A
@@ -561,6 +563,26 @@ and the number of the files that are cut down to what the theorems that the chec
 print depend on (each says so in a notice at its head); `doc/LAYOUT.md` has the directories
 and the groups of files.
 
+## Independent re-checking
+
+`holtrace/` re-checks five of the loads with [HOLTrace](https://holtrace.cr.yp.to/) (D. J.
+Bernstein): `RH/check.ml`, `ABC/check.ml`, `H10/check.ml`, `H10/check_undecidability.ml` and
+`Beal/check_fermat.ml`, that is 85 of the 88 theorems that `check.ml` prints and the three of
+the link to logic. For each load one session of HOL Light loads the proof while a tracer
+records the inferences of the kernel, cut into segments: in all 322 segments, 17.5 GB,
+580,733,764 inferences, 11 h 17 min of tracing (OCaml 5.4.0). HOLTrace's C checker, which is
+independent of HOL Light, verified every segment; one fresh session of HOL Light with its
+kernel unchanged replayed the segments of each run through that kernel and restored the
+theorems without hypotheses, with the three axioms only and with the statements of the traced
+load (compared by digests that reach down through every definition); a link check without HOL
+Light joined the segments. Method, results and the commands to repeat it:
+`holtrace/README.md`.
+
+**Not re-checked:** `Beal/check.ml`, that is `BEAL_CONJECTURE`, `BEAL_FERMAT` and
+`BEAL_SPECTRAL_INEQUALITY`. These three have the check of HOL Light's kernel in the ordinary
+load and no check by HOLTrace: the trace of the finite searches of that proof would be 1.3 to
+2 TB. Fermat's Last Theorem is re-checked, through its direct proof (`BEAL_FERMAT_DIRECT`).
+
 ## What is in the repository
 
 - `Tensor/`: the common foundation of the proofs of the Riemann hypothesis, of abc and of
@@ -604,6 +626,8 @@ and the groups of files.
   each, and `H10/check_undecidability.ml` the optional link to logic.
 - `doc/`: `ROUTES.md` and the six route documents; `LAYOUT.md`, the directories and the
   groups of files; `timing.tsv` and `timing_sessions.tsv`, the times of the loads.
+- `holtrace/`: the scripts that re-check five of the loads with HOLTrace, and the results of
+  our runs; see `holtrace/README.md`.
 
 ## Licence
 

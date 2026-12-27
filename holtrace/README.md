@@ -1,0 +1,676 @@
+# Re-checking the proofs with HOLTrace
+
+[HOLTrace](https://holtrace.cr.yp.to/) (D. J. Bernstein) records a trace of every primitive
+inference of a HOL Light session and checks traces independently. This directory re-checks a
+load of this repository, from HOL Light's core through the files of its library that the load
+reads to the theorems that its check file prints: its *headline theorems* here.
+
+## What is re-checked and what is not
+
+RE-CHECKED, each load by itself: `RH/check.ml` (67 headline theorems), `ABC/check.ml` (6),
+`H10/check.ml` (11), `H10/check_undecidability.ml` (the 11 and 3 more) and
+`Beal/check_fermat.ml` (1: Fermat's Last Theorem). These are 85 of the 88 headline theorems
+that the joint load `check.ml` of the main README prints.
+
+NOT RE-CHECKED: `Beal/check.ml`, that is `BEAL_CONJECTURE`, `BEAL_FERMAT` and
+`BEAL_SPECTRAL_INEQUALITY`, and with it the joint load `check.ml`. These three theorems have
+the check of HOL Light's kernel in the ordinary load, as the main README tells, and no check
+by HOLTrace. The reason is size, not a check that failed. The load of `Beal/check.ml` traces
+like the others up to its finite searches (`Beal/beal_pair_search_*.ml`). The searches are
+proofs by inference with about 1.4 billion leaves, on theorems that carry 10 to 40 hypotheses
+and more, and a trace writes every one of them with its hypotheses. We traced a part of the
+first of the twelve large pieces: by that measurement the whole trace would be 1.3 to 2 TB,
+the traced load would take 9 to 17 days, and the replay as it is would not finish (it keeps
+every theorem that a segment names for later ones). `run_holtrace.sh` refuses these two check
+files, so that nobody starts such a job without meaning to.
+
+Fermat's Last Theorem IS re-checked, through `Beal/check_fermat.ml` (`BEAL_FERMAT_DIRECT`,
+which has the statement of `BEAL_FERMAT`): the direct proof, which takes one height bound
+from the proof of Beal's conjecture and loads none of its searches.
+
+## The three checks
+
+Three tools check a load:
+
+1. **HOLTrace's C checker** (`holtrace-verify`). It is written independently of HOL Light and
+   verifies every inference of a trace.
+2. **A replay through HOL Light's own kernel**, in one fresh session that has loaded HOL
+   Light's core and nothing else. The replay *matches* every constant of a trace that the
+   session has: the kernel checks that the trace's definition is alpha-equivalent to the
+   session's. A constant that the session does not have is defined as the trace defines it.
+   No axiom is made. At the end every headline theorem must have been restored, without
+   hypotheses, and the session must hold the three axioms of HOL Light and no other.
+3. **A link check without HOL Light** (`seglink.py`). With the C checker it makes a second
+   complete route, which uses neither HOL Light's kernel nor OCaml.
+
+The load is traced in ONE session of HOL Light whose trace is *cut into segments*. Every
+segment is a HOLTrace file. The C checker judges each segment by itself; the replay restores
+all segments in order in one session; the link check reads what joins them.
+
+The statements of most headline theorems use constants of HOL Light's library and of this
+repository (`riemann_zeta`, `dedekind_zeta`, `number_field`, `rational_field`, `diophantine`,
+...). A session that has only the core cannot parse them. So the theorems that the checks
+reach are tied to the theorems that the check file prints by *digests of the statement and of
+every definition under it*, computed three times: see "Which statements were re-checked".
+
+The method and the tracer with cuts are those of the directory `holtrace/` of the repository
+[Fermat](https://github.com/hol-light-family/Fermat) of this family. New here: one work
+directory serves all the loads; a load has many headline theorems, and their statements are
+compared by digests that reach down through the definitions; the traced session leaves HOL
+Light's kernel file unchanged; and the segments of a run can be pruned to its headline
+theorems.
+
+## Why segments
+
+HOLTrace's tracer keeps every type, term and theorem of a session in its tables until the
+session ends, and so do the C checker and the replay while they read a trace: memory grows
+with the trace. The loads of this repository write from 2.5 GB of trace (the abc conjecture)
+upward (the tables of the results have them). The README of the Fermat repository tells what
+one file of 6.27 GB needed there: 129 GiB for the tracing session, 38 GiB for the C checker, 35
+GiB for the replay of the pruned trace. With segments the memory no longer grows with the
+trace: the three processes of the run of `RH/check.ml`, which wrote 3.7 GB, needed 2.9, 2.0
+and 0.9 GiB at their peaks.
+
+The files of a load call one another through `needs`, to a great depth and between their own
+proofs, so a load cannot be split into parts that are traced each in a session of its own. One
+session is traced, and its trace is cut.
+
+## What a cut does
+
+The tracer `holtrace_save_cut.ml` is HOLTrace's `holtrace_save.ml` with one addition, the cut.
+A cut falls between two phrases of a file: the loader `holtrace_loader.ml` asks behind every
+phrase whether the open segment has reached its size (`HT_SEGMENT_MB`, 50 MB). A segment that
+reaches three times that size inside one phrase is cut there, at the entry of a rule
+(`HT_HARD_MB`). No phrase of the five loads writes so much: none of our runs was cut so, but
+our trials of the method were. A cut closes the file of the segment, opens the next and
+empties the tables of the tracer, so the memory of the tracing session is bounded by one
+segment and by what the session itself holds. Every segment is a HOLTrace file of its own:
+
+1. **Types and terms again.** Behind a cut a type or a term is written again when it is met:
+   the numbers in a HOLTrace file count from its start.
+2. **Definitions again.** A constant or a type is defined again, by the line of its first
+   definition, before its first use in a segment: a checker of one file knows the definitions
+   of that file only. That all segments define a name in the same way is checked by the replay
+   and by the link check.
+3. **Theorems of earlier segments.** A theorem of an earlier segment that a rule is given
+   enters the segment as an *axiom line* with its statement. So that such a line can be
+   answered, every theorem of a segment that is still alive in the session at its cut (a weak
+   array and a full garbage collection tell which) gets a name `HTL_1`, `HTL_2`, ... in the
+   segment before its file is closed. A closed segment is final, so the C checker and the
+   replay can run behind the tracer.
+4. **Hypotheses.** An axiom line has no hypotheses. A theorem `a1, ..., an |- c` that is alive
+   at a cut is named in a discharged form that is built from equality and lambda alone,
+
+   ```
+   D(a, c) = (((\f. f a c) = (\f. f TT TT)) = a)      TT = ((\x:bool. x) = (\x:bool. x))
+   ```
+
+   derived in the segment by the primitive rules. A later segment that needs the theorem gets
+   the axiom line of that form and takes it apart again by the primitive rules. No defined
+   constant is used, so a cut may fall anywhere, also in the files that define the logical
+   constants.
+
+The tracer is not trusted for any inference: the checks of the inferences take nothing from
+the traced session but the segments.
+
+## The kernel of the traced session
+
+HOLTrace installs its tracer in two ways. `install+hashtt` also patches the kernel: every
+type, term and theorem gets a field with a hash, so that the tracer finds in its tables at
+once what it has written before. `install` leaves the kernel file as it is; the tracer then
+uses OCaml's generic hash tables and is slower.
+
+The patch changes no rule of inference, but it changes what OCaml's generic functions see of
+a term: `Hashtbl.hash` of a term is another number. A hash table of terms is then walked in
+another order, and so is every finite partial function of HOL Light with terms as its keys
+(`|->`, `apply`, `graph` of `lib.ml`: trees over that hash). The procedures that fold over
+them make their inferences in another order: the traces of the two kernels differ from the
+arithmetic of `real.ml` in HOL Light's core onward (the same theorems by other steps). A proof
+SEARCH that takes its candidates from such a structure can take another course altogether.
+HOL Light's `smt.ml` does (its tactics `SMT_TAC` and `ASM_SMT_TAC` are called 44,142 times in
+this repository), and two loads met it when we traced them with the patched kernel:
+
+- `RH/check.ml`: in `RH/rh_pressure_pl_cvx.ml` the proof of `RH_PL_IS_REC_SUP` (one call of
+  `ASM_SMT_TAC`) takes 0.1 s with the unchanged kernel and had not ended after 77 minutes
+  with the patched one, with tracing and without;
+- `H10/check.ml`: in `Modular/weierstrass.ml` a call ends with `SMT: no proof found`.
+
+The load of `ABC/check.ml` met no such case; `Beal/check_fermat.ml` met a third (a search in
+`Beal/beal_profile_support_lsc.ml` that goes on and on). Nothing is wrong in either kernel:
+the rules are the same, and every proof of this repository goes through in HOL Light as it
+is. What depends on the order is how some automatic proofs are FOUND. A traced session
+should be the load that a reader knows, so the script traces in a copy of HOL Light whose
+KERNEL FILE IS UNCHANGED, where every proof runs exactly as in a load without HOLTrace.
+
+Without the hash in the kernel's terms the tracer needs another way to find what it has
+written. OCaml's generic hash tables, which HOLTrace's plain install falls back on, hash a
+value by its first 10 leaves: on a trial they made the tracer 2.75 times slower than the
+patched kernel, and worse as a segment grew. `plain_tracer.py` makes from
+`holtrace_save_cut.ml` a tracer whose tables are keyed by the NUMBERS of the parts of a type,
+term or theorem, with a cache from the address of an object to its number as a hint. It
+writes the segments that HOLTrace's plain install writes, byte for byte (compared on a short
+trial). Against the tracer of the patched kernel it is 5 to 20 per cent slower on HOL Light's
+library and two to four times faster on files that repeat inferences on large terms
+(`Tensor/tr_tensor_diagonal_*.ml`): the load of `ABC/check.ml` took 1 h 30 min with it and 1 h
+38 min with the patched kernel.
+`HT_HASHTT=1` selects the patched kernel for a load that is known to go through with it.
+
+## Who checks what, and what each cannot see
+
+- **`holtrace-verify`** (HOLTrace's C checker, unchanged) reads ONE segment and checks every
+  inference in it, given the axiom lines and the definitions of that segment. It cannot see
+  what joins the segments: it takes an axiom line as given, whether it states an axiom of HOL
+  Light, a theorem of an earlier segment or anything else, and it does not know how another
+  segment defines a name. It accepts all five controls below.
+- **The replay** (`replay_segments.ml`, with HOLTrace's restore function `holtrace_restore.ml`,
+  unchanged, in a copy of HOL Light whose kernel file is unchanged) restores all segments in
+  order in ONE session: every inference is made again by the kernel of HOL Light, and every
+  theorem line is compared with the theorem that the kernel made. New axioms are forbidden. An
+  axiom line that is not an axiom of the session is answered only by a theorem that an EARLIER
+  segment named `HTL_n` and that has exactly the statement of the line; otherwise the restore
+  fails. A definition of a constant or a type that the session has, from HOL Light's core or
+  from an earlier segment, must agree with the session's, or the restore fails (for a constant
+  the kernel compares the two definitions up to the names of bound variables; for a type the
+  two theorems of the definition must be the session's); what the session does not have is
+  defined. At the end the theorems that the last segment names with the names of the headline
+  theorems are printed, their digests are computed from the kernel of this session, and the
+  axioms of the session are printed. This route is complete by itself. It trusts the kernel of
+  HOL Light, OCaml, and the restore function and the replay script for what they do with the
+  kernel's answers. It reads no file of the proofs: what it shows is that the restored
+  statements have a derivation from the three axioms by the rules of the kernel.
+- **The link check** (`seglink.py`, Python, without HOL Light) reads all segments in order
+  and checks only what joins them: (1) every axiom line states one of the three axioms of HOL
+  Light, which are built into the script, or the statement of a theorem without hypotheses
+  that an EARLIER segment names (statements are compared for equality, by SHA-256 of their
+  structure); (2) a constant has one definition over all segments, and so has a type, and a
+  segment gives a name to one theorem only; (3) the last segment names every headline theorem,
+  without hypotheses. With `holtrace-verify` accepting every segment, the segments are then
+  one proof from the three axioms. What it cannot see: it checks no inference, and it trusts
+  SHA-256. It computes the digests of the headline statements from the lines of the last
+  segment, and it writes the statements and all definitions under them out for reading
+  (`top.txt` of a run).
+
+## Which statements were re-checked
+
+A check that accepts says that SOME statement has a derivation. Which one, is settled in three
+ways, each for what it can do.
+
+**Statements over the core: parsed.** Three headline statements use no constant outside HOL
+Light's core: `BEAL_FERMAT_DIRECT` of `Beal/check_fermat.ml`, Fermat's Last Theorem;
+`GREEN_TAO_CLASS_17_MOD_56` of `H10/check.ml`; and `ABC_MAIN_COPRIME`, a lemma among the
+headline theorems of the abc conjecture. The replay parses them (`core_statements.txt`) in the
+session that has the core alone, before it reads a trace, and compares the restored theorem
+with the parsed term. The kernel has matched the trace's definitions of the constants with the
+core's own. For these statements the replay shows by itself that the statement of the main
+README has a derivation. (The replay says of every headline theorem whether its statement is
+over the core: a line `@@OVER-CORE` of its log.)
+
+**All headline statements: digests down through the definitions.** For every headline theorem
+a line is computed:
+
+```
+name   hypotheses   D1   D2   constants   types   names without a definition
+```
+
+`D1` is the SHA-256 of the structure of the statement: the names and the types of its
+constants and variables, bound variables by their names. `D2` is the SHA-256 of `D1` together
+with the definition of every constant and every type that the statement uses, that those
+definitions use, and so on down to the primitives of the logic (`=`, `@`; `bool`, `fun`, `ind`):
+for a constant the digest of the term `c = t` of its definition, for a type its name, the names
+of its two bijections and of its type variables, and the digests of the representing type and
+of the predicate. The last columns count those constants and types and list a name that has
+no definition (there must be none).
+
+Two kinds of names in HOL Light come from a counter and so depend on everything that a session
+did before: the type variables `?n` that the parser invents where a quotation leaves a type
+open, and the variables `_n` of `genvar`. HOL Light's library has definitions with such type
+variables (`ITER`, `ring_pow`, `permutes`, ...); a session that reads the same files in
+another order gives them other numbers. So before a statement or a definition is digested,
+its names of these two forms are numbered `?1`, `?2`, ... and `_1`, `_2`, ... in the order in
+which the term has them (`statement_digest.ml` says exactly how). All names of these forms are
+renamed and no others, so two terms get the same digest only if they are the same up to a
+one-to-one renaming of generated names. A statement without such names has the digest of its
+structure as it is. The lines then depend on the statement and its definitions and on nothing
+else of the session: a theorem that two check files both print has the same line in both loads.
+(We laid the 88 lines of a load of `check.ml` without tracing, the five proofs in one session,
+beside the lines of the loads of the single check files: the same, byte for byte.)
+
+The line is computed three times, from three sources:
+
+- by the **traced session** at the end of its load, from its own kernel (`statement_digest.ml`:
+  the kernel's list of definitions and HOLTrace's list of type definitions). This is the
+  session in which the check file printed the theorems, as in every load;
+- by the **replay**, from the kernel of the session that restored the segments: for the
+  theorem that the last segment names, and the definitions that the restore made or matched;
+- by the **link check**, in Python, from the lines of the last segment, which the C checker
+  verified; the link check has made sure that all segments define a name in the same way.
+
+The three files must be equal, byte for byte, and `run_holtrace.sh` ends well only if they
+are. Then the theorem that the kernel derived again, and the theorem that the C checker
+verified, is the theorem of the traced session: the same statement about constants and types
+with the same definitions, all the way down. What the traced session printed for these
+theorems is kept (`printed.txt` of a run) and can be laid beside the main README.
+
+An optional fourth computation, `untraced_statements.sh`, takes the tracer out of this tie:
+one more session loads the check file WITHOUT tracing, in the copy of HOL Light whose kernel
+file is unchanged and from the files of the repository as they are, and writes the same lines.
+
+**For reading.** The replay prints every restored headline theorem (lines `@@THM` of
+`replay.log`): the printer is that of a session that has only the core, so a constant of the
+library appears under its own name (`complex_mul`, `vector_add`) and not as `*` or `+`. The
+link check writes every headline statement, with all types, and every definition under them
+to `top.txt`.
+
+What a reader has to trust here, and what not, is in the last section.
+
+## Pruned segments
+
+A traced load proves much that its headline theorems do not use: lemmas of the library that
+the proof never calls, and the many proofs that an automatic prover makes and throws away.
+HOLTrace has a pruner, `holtrace-prune`: it takes one trace file and the names of the theorems
+to keep, and writes the lines that those theorems depend on. `prune_segments.sh WORK_DIR
+RUN_NAME` applies it to the segments of a finished run. A segment depends on earlier segments
+through its axiom lines, so the segments are pruned from the last one backwards:
+
+1. the last segment is pruned to the headline theorems;
+2. every axiom line that a pruned segment still has, and that is not one of the three axioms
+   of HOL Light, states a theorem that an earlier segment names `HTL_n`; that name is then
+   *wanted* in that segment;
+3. a segment is pruned to its wanted names when all later segments are pruned.
+
+This is the pruning of the whole trace to the headline theorems, done through the cuts. The
+pruned segments are HOLTrace files like the others, and the script checks them as the others
+were checked: the C checker on every pruned segment, a replay of all of them in one fresh
+session, the link check, and the comparison of the headline lines with those of the traced
+session. So nothing has to be trusted about the pruner or about the script that drives it: if
+either dropped a line that is needed, a check would refuse. What a pruned trace no longer has
+is the rest of the session: it is a derivation of the headline theorems, not a record of the
+load.
+
+Measured on our runs, the segments as traced against the pruned segments (the inferences are
+the count of the C checker):
+
+| check file | trace | pruned | of it | inferences | pruned | of them |
+| --- | --- | --- | --- | --- | --- | --- |
+| `RH/check.ml` | 3.70 GB | 1.49 GB | 40 % | 122,908,274 | 44,990,966 | 37 % |
+| `ABC/check.ml` | 2.68 GB | 0.98 GB | 37 % | 87,911,940 | 28,424,901 | 32 % |
+| `H10/check.ml` | 3.85 GB | 1.58 GB | 41 % | 128,107,886 | 47,486,046 | 37 % |
+| `H10/check_undecidability.ml` | 3.89 GB | 1.59 GB | 41 % | 129,344,467 | 47,981,368 | 37 % |
+| `Beal/check_fermat.ml` | 3.39 GB | 1.30 GB | 38 % | 112,461,197 | 38,459,656 | 34 % |
+| all | 17.50 GB | 6.93 GB | 40 % | 580,733,764 | 207,342,937 | 36 % |
+
+The pruning itself (cpu time of `holtrace-prune` over all segments and its peak memory) and the
+three checks of the pruned segments (cpu time, peak memory):
+
+| check file | pruning | C checker | replay | link check |
+| --- | --- | --- | --- | --- |
+| `RH/check.ml` | 49 s, 0.3 GiB | 23 s, 0.6 GiB | 16 min, 1.4 GiB | 201 s, 0.3 GiB |
+| `ABC/check.ml` | 30 s, 0.3 GiB | 14 s, 0.6 GiB | 11 min, 1.3 GiB | 136 s, 0.3 GiB |
+| `H10/check.ml` | 46 s, 0.2 GiB | 24 s, 0.6 GiB | 31 min, 1.2 GiB | 216 s, 0.3 GiB |
+| `H10/check_undecidability.ml` | 48 s, 0.2 GiB | 25 s, 0.6 GiB | 31 min, 1.2 GiB | 218 s, 0.3 GiB |
+| `Beal/check_fermat.ml` | 40 s, 0.3 GiB | 19 s, 0.6 GiB | 14 min, 1.4 GiB | 177 s, 0.3 GiB |
+
+Of the segments that hold HOL Light's library a quarter to a third is kept, of the segments
+of the proofs themselves a half to two thirds. In every run the replay and the link check of
+the pruned segments gave the headline lines of the traced session, and the five controls, made
+from the pruned segments, were refused as before. Pruned twice, the segments are the same,
+byte for byte (tried on `ABC/check.ml`).
+
+Pruning through the cuts keeps what pruning a whole trace keeps. On a load that is small
+enough for one trace file (HOL Light's core and one file of its library, pruned to six
+theorems) one file of 50.7 MB was pruned to 2.45 MB; the same load in 28 segments (56.8 MB) to
+2.82 MB; and in 59 segments, 58 of them cut inside a phrase (61.0 MB), to 2.99 MB: 4.8 to 5.0
+per cent each time, and the same six headline lines from the three pruned forms.
+
+Compressed with `zstd -19`, the pruned segments of `ABC/check.ml` are 171 MB and those of
+`RH/check.ml` 277 MB (the segments as traced: 481 and 684 MB). No trace, pruned or not, comes
+with this repository: the re-check is something that a reader runs, and pruning is an option
+for the segments of that run.
+
+## How to run it
+
+From the root of this repository, in the environment in which your HOL Light runs (OCaml 5.2
+or later; we used 5.4.0):
+
+```
+holtrace/run_holtrace.sh /path/to/hol-light /path/to/work ABC/check.ml
+holtrace/prune_segments.sh /path/to/work ABC_check
+```
+
+The first command re-checks one load and must end with the line `GOOD END`. `ABC/check.ml` is
+the shortest: 1 h 36 min here, the tracing session 2.5 GiB at its peak, 2.7 GB of segments
+under `/path/to/work/run/ABC_check`. The second command is optional: it prunes the segments
+of that run to its headline theorems and checks the pruned segments in the same three ways
+(15 minutes and 1.0 GB more). The other loads are `RH/check.ml`, `H10/check.ml`,
+`H10/check_undecidability.ml` and `Beal/check_fermat.ml`, each 2 h 15 min to 3 h. A check file
+must be named; `Beal/check.ml` and `check.ml` are refused (above).
+
+## Files
+
+- `run_holtrace.sh HOL_LIGHT_DIR WORK_DIR CHECK_FILE` (run from the repository root) does
+  everything for one load. `CHECK_FILE` is one of `RH/check.ml`, `ABC/check.ml`,
+  `H10/check.ml`, `H10/check_undecidability.ml` and `Beal/check_fermat.ml`; there is no
+  default. `Beal/check.ml` and `check.ml` are refused with a message (the variable
+  `HT_BEAL_SEARCHES=yes` lifts the refusal for whoever means to try). The script:
+  1. downloads HOLTrace 20261122, checks its SHA-256 and builds the C checker;
+  2. makes two copies of your HOL Light under `WORK_DIR` and installs HOLTrace into them: one
+     with the tracer with cuts and the loader, for tracing; one plain, for the replay (your
+     HOL Light is not modified). The kernel file is unchanged in both;
+  3. only with `HT_HASHTT=1`: installs the tracing copy with HOLTrace's `hashtt` patch of the
+     kernel, and makes a copy of the files of this repository in which the patterns on the
+     constructors of types, terms and theorems are rewritten as that patch rewrites them in
+     HOL Light (485 lines in 49 files; the repository is not modified);
+  4. reads the names of the headline theorems off the check file, starts the traced load,
+     and beside it the C checker and the replay, which follow the tracer segment by segment;
+  5. runs the link check;
+  6. compares the three files of the headline lines, prints the results and ends with the
+     line `GOOD END` and exit status 0 if every check accepted.
+
+  Steps 1 to 3 are done once for a `WORK_DIR`; every load has its segments and logs in
+  `WORK_DIR/run/NAME` (`ABC_check` for `ABC/check.ml`, and so on). To run several loads at the
+  same time, set the directory up first (`SETUP_ONLY=1`) and then start them. Variables:
+  `HT_SEGMENT_MB` (50), `HT_HARD_MB` (three times that), `HT_HASHTT` (1: the patched kernel),
+  `HT_JOBS` (processes of the link check, 4), `HOLTRACE_TARBALL` (a local copy of the HOLTrace
+  package), `HT_HEADLINES` (other names than those of the check file), `HT_RUN_NAME`,
+  `SETUP_ONLY`, and for a short trial
+  `HT_FILES=N`: the load ends when N files behind HOL Light's core are done. A trial does not
+  reach the headline theorems; its replay compares every named theorem of the traced session
+  with the restored one.
+- `holtrace_save_cut.ml`: the tracer with cuts, the file of the Fermat repository, unchanged.
+  Its head lists what is changed in HOLTrace's tracer and why.
+- `holtrace_loader.ml`: the file loader of the tracing session, with the cut check behind
+  every phrase. It prints no values of the phrases, as a load from `init.ml` prints none.
+- `trace_load.ml`: the tracing session. It loads the check file itself, as `init.ml` of this
+  repository does, so the session prints what every load prints.
+- `statement_digest.ml`: the digests (SHA-256 in OCaml; the digest of a term as `seglink.py`
+  defines it; the digest with the definitions), read by both sessions.
+- `replay_segments.ml`: the replay session. `core_statements.txt`: the statements that it
+  parses in the plain core.
+- `seglink.py`: the link check.
+- `plain_tracer.py`: makes the tracer for the unchanged kernel from `holtrace_save_cut.ml`.
+  `hashtt_copy.py`: the copy of step 3.
+- `untraced_statements.sh WORK_DIR CHECK_FILE`, `untraced_statements.ml`: the headline lines
+  from a load without the tracer (optional; an ordinary load in time and memory).
+- `prune_segments.sh WORK_DIR RUN_NAME`, `prune_segments.py`: the segments of a finished run
+  pruned to its headline theorems, and the three checks on the pruned segments (optional;
+  above). The pruned segments and their logs are in `WORK_DIR/run/RUN_NAME/pruned`.
+- `results_table.py RUN_DIR`: the tables below, for any run.
+- `controls.sh WORK_DIR RUN_NAME`, `make_controls.py`: the five controls (below) on the
+  segments of a finished run.
+
+The replay, the C checker and the link check can also be run by hand on any list of segments,
+in order (`RUN` is `WORK_DIR/run/NAME`):
+
+```
+cd RUN/empty
+HOLLIGHT_DIR=WORK_DIR/hol-light-replay HT_TRACES="SEGMENT1 SEGMENT2 ..." \
+  HT_HEADLINES="NAME1 NAME2 ..." HT_STATEMENTS_OUT=FILE \
+  WORK_DIR/hol-light-replay/ocaml-hol -init RUN/replay_init.ml \
+  -I WORK_DIR/hol-light-replay < /dev/null
+WORK_DIR/holtrace-20261122/holtrace-verify < SEGMENT
+python3 -I holtrace/seglink.py --headlines "NAME1 NAME2 ..." --statements FILE \
+  --top-file FILE SEGMENT1 SEGMENT2 ...
+```
+
+## Requirements and resources
+
+- A built HOL Light at commit `c5a0d88b2` or later, with its toplevel `ocaml-hol`, and OCaml
+  5.2 or later (the tracer with cuts uses `Dynarray` and `Weak` of its standard library). THE
+  RE-CHECK WAS MADE WITH OCaml 5.4.0 (HOL Light `c5a0d88b2`, camlp5 8.04.00, zarith 1.14); the
+  loads of the main README were timed with OCaml 4.14.1. With 5.4.0 every check file prints,
+  with tracing and without, the lines that it prints with 4.14.1. Run the script in the
+  environment in which your HOL Light runs (its opam switch).
+- gcc, make, python3, tar, curl and sha256sum (we used gcc 13.3 and Python 3.12). The scripts
+  read `/proc` for their memory figures and for a compaction alarm of the tracing session; we
+  ran them on Linux only.
+- If the C checker does not build as it is, the script builds it with `-std=gnu17` (newer
+  compilers), and without libseccomp it builds it without its sandbox; the sandbox changes no
+  verdict. (Our runs had no libseccomp: the checker ran without its sandbox.)
+- Each session starts HOL Light with `ocaml-hol -init`, not through `hol.sh`: the file that
+  `-init` names reads `hol.ml` and then the script of the session, as `init.ml` of this
+  repository does, so the load is no phrase of the toplevel's loop and needs much less memory.
+  `HOLLIGHT_USE_MODULE` is unset for the sessions, so that the sources of the copies are
+  loaded. The scripts that a session reads are copied into its run directory first.
+- Tracing cannot be combined with checkpointing: the tracing session starts from HOL Light's
+  sources and must run to its end. A run cannot be resumed.
+- Measured in our runs (each session uses one core; the traced load, the replay and the C
+  checker of a run work at the same time; the load without tracing is the one that
+  `untraced_statements.sh` makes). The cpu time:
+
+| check file | load without tracing | traced load | replay | C checker | link check |
+| --- | --- | --- | --- | --- | --- |
+| `RH/check.ml` | 1 h 13 min | 2 h 27 min | 36 min | 58 s | 489 s |
+| `ABC/check.ml` | 35 min | 1 h 30 min | 25 min | 42 s | 363 s |
+| `H10/check.ml` | 1 h 15 min | 2 h 33 min | 1 h 08 min | 60 s | 509 s |
+| `H10/check_undecidability.ml` | 1 h 16 min | 2 h 38 min | 1 h 07 min | 61 s | 515 s |
+| `Beal/check_fermat.ml` | 57 min | 2 h 07 min | 34 min | 53 s | 452 s |
+| all 5 | 5 h 19 min | 11 h 17 min | 3 h 52 min | 275 s | 38 min |
+| `Beal/check.ml` | 2 h 58 min | NOT RE-CHECKED | | | |
+
+  The peak memory:
+
+| check file | load without tracing | traced load | replay | C checker | link check |
+| --- | --- | --- | --- | --- | --- |
+| `RH/check.ml` | 1.5 GiB | 2.9 GiB | 2.0 GiB | 0.9 GiB | 0.4 GiB |
+| `ABC/check.ml` | 1.1 GiB | 2.5 GiB | 1.8 GiB | 0.7 GiB | 0.4 GiB |
+| `H10/check.ml` | 1.5 GiB | 2.4 GiB | 1.6 GiB | 0.6 GiB | 0.3 GiB |
+| `H10/check_undecidability.ml` | 1.5 GiB | 2.4 GiB | 1.6 GiB | 0.6 GiB | 0.3 GiB |
+| `Beal/check_fermat.ml` | 1.5 GiB | 3.0 GiB | 2.0 GiB | 0.9 GiB | 0.4 GiB |
+| `Beal/check.ml` | 6.7 GiB | NOT RE-CHECKED | | | |
+
+- The memory of a run does not grow with the length of the load. The tracing session needs
+  what the load needs by itself and the tracer's tables of one segment; the replay holds the
+  objects of two segments and every theorem that the segments so far have named for later
+  ones; the C checker reads one segment. Larger segments need more in all three. We first ran
+  `ABC/check.ml` as the Fermat repository runs its load, in segments of 300 MB and with the
+  patched kernel: the three processes peaked at 6.5, 6.0 and 2.1 GiB. With segments of 50 MB
+  (and the unchanged kernel) they peak at 2.6, 1.8 and 0.7 GiB, for 8 per cent more bytes of
+  trace and 13 per cent more time in the replay.
+- Tracing costs the load about once more: the traced load takes 2.0 to 2.5 times the cpu time
+  of the load without tracing; the replay takes a quarter to a half of the traced load.
+- Disk: the segments of a run stay in its run directory (their sizes are in the next
+  section); the pruned segments, if they are made, add 40 per cent. `WORK_DIR` itself
+  (HOLTrace and two copies of HOL Light) has 220 MB.
+- A trial before a whole run, HOL Light's core and the first 33 files of a load,
+  `HT_FILES=33 holtrace/run_holtrace.sh HOL_LIGHT_DIR WORK_DIR ABC/check.ml`, took 31 minutes
+  here (with `HT_SEGMENT_MB=150`: 6 segments, 885 MB; the three processes peaked at 3.8, 3.1
+  and 1.0 GiB).
+
+## Results of our runs
+
+HOL Light commit `c5a0d88b2`, OCaml 5.4.0, HOLTrace 20261122, on 2026-12-27; the kernel file
+unchanged; segments of 50 MB. Each line is one run of `run_holtrace.sh` with its check file;
+the five runs ended with `GOOD END`. No run cut a segment inside a phrase: the largest
+segment of any run has 131 MB. (Three of the runs were made while the limit for such a cut
+stood at 600 MB in the script instead of 150; neither limit was reached.) The inferences are
+the count of the C checker. The run of `H10/check_undecidability.ml` had the eleven headline
+theorems of `H10/check.ml` among its names (`HT_HEADLINES`): its load contains that load.
+A second run of `ABC/check.ml`, in a new work directory and from a fresh copy of the
+repository with the scripts as they are here, wrote the same 49 segments, byte for byte, and
+ended with `GOOD END`; so did the pruning of its segments, with the same pruned segments.
+
+| check file | headline theorems | segments | trace | inferences |
+| --- | --- | --- | --- | --- |
+| `RH/check.ml` | 67 | 67 | 3.70 GB | 122,908,274 |
+| `ABC/check.ml` | 6 | 49 | 2.68 GB | 87,911,940 |
+| `H10/check.ml` | 11 | 72 | 3.85 GB | 128,107,886 |
+| `H10/check_undecidability.ml` | 14 | 72 | 3.89 GB | 129,344,467 |
+| `Beal/check_fermat.ml` | 1 | 62 | 3.39 GB | 112,461,197 |
+| all 5 | 99 | 322 | 17.50 GB | 580,733,764 |
+| `Beal/check.ml` | 3 | NOT RE-CHECKED | | |
+
+The 99 lines of the five runs are 88 different theorems (the 11 of `H10/check.ml` are among
+the 14 of `H10/check_undecidability.ml`): 85 of the 88 that the joint load `check.ml` prints,
+and the 3 that `H10/check_undecidability.ml` alone prints. The joint load is not traced: it
+loads `Beal/check.ml`.
+
+The directory `results/` has for every run: `NAME.md`, the tables of `results_table.py`
+(the segments with the counts of the C checker, the links between them, the headline
+theorems, the last lines of the replay); `NAME.statements.tsv`, the lines of the headline
+theorems with their two digests in full; `NAME.printed.txt`, what the check file printed in
+the traced session; `NAME.top.txt`, the headline statements with all types and every
+definition under them, as the link check wrote them out. The lines of `NAME.statements.tsv`
+depend on nothing but the statements and their definitions: a run of yours must give the same
+lines.
+
+### `Beal/check.ml` is not re-checked: the numbers
+
+The three headline theorems of `Beal/check.ml` (`BEAL_CONJECTURE`, `BEAL_FERMAT`,
+`BEAL_SPECTRAL_INEQUALITY`) have no re-check by HOLTrace. What we measured:
+
+- The load up to the pair searches traces like the other loads: 65 segments and 4.7 GB in 2 h
+  26 min (61 segments of ordinary proofs, of which the first 34 are the first 34 of the run
+  of `Beal/check_fermat.ml`, then four segments of the first, small searches).
+- The pair searches (`Beal/beal_pair_search_*.ml`, 18 files) take 1 h 36 min of the 2 h 58 min
+  of the load without tracing. They are proofs by inference: 1,383 million leaves, each a cut
+  of two primitive inferences on theorems that carry 10 to 40 hypotheses (some more than a
+  hundred); one row of the largest search is about a quarter of a million inferences, and
+  that search has 36,168 rows. A theorem line of a trace lists the hypotheses; a cut of the
+  trace must name every living theorem with hypotheses in the discharged form, level by
+  level; and every segment takes up again the lemmas that it uses, of which the searches
+  keep several hundred thousand.
+- We traced the load into the first of the twelve large pieces of the largest search, with
+  cuts inside a phrase at 600 MB, and stopped it there: 28 segments and 24 GB in 4 h 49 min
+  for what we estimate as a sixth of that piece, 1.4 GB of trace and 17 minutes for every
+  million leaves. At that rate the searches are 2 TB and 16 days of tracing.
+- A change of 29 lines in `Beal/beal_pair_search_tools.ml` (it is not in this repository)
+  lets a cut find fewer living theorems. A second run, with it, was cut at the same places
+  of the search: its first 13 segments of the piece have 18 per cent fewer bytes than those
+  of the first run and took 25 per cent less time (1.6 TB and 12 days at that rate). In a
+  session of their own, in larger segments, rows of this search needed a quarter fewer bytes
+  and a third less time with the change (1.3 to 1.5 TB and 9 days, if that held).
+- The replay keeps every theorem that a segment names until the end of the run. In that run
+  its table grew by 137,000 theorems and 0.4 GB with every segment: it would not finish.
+- Pruning does not help here: the searches need nearly all that they prove (a segment of
+  rows pruned to what it proves keeps 90 per cent).
+
+So the re-check of `Beal/check.ml` is left out, and `run_holtrace.sh` refuses that check file.
+
+### The run of `ABC/check.ml`, as an example
+
+The traced session made 656 file loads behind HOL Light's core, to a depth of 22, and wrote 49
+segments: 2.68 GB, 87,911,940 inferences. No segment was cut inside a phrase. The C checker
+accepted every segment (49 of 49). The tables of all segments (bytes, lines, types, terms and
+inferences as the C checker counts them; the links between the segments) are in
+`results/ABC_check.md`.
+
+The replay restored the 49 segments in order, in one session of the replay copy that had loaded
+HOL Light's core. No axiom was created. Every axiom line was matched with one of the three
+axioms of HOL Light (55 lines) or answered by a theorem restored from an earlier segment
+(113,624 lines): the segments named 167,073 theorems for later segments, of 302,697 that were
+alive in the traced session at their cuts (the others had entered their segment as axiom lines
+or by definitions). Over all segments the replay matched 19,391 definitions of constants and
+946 of types with what the session had, and made 3,716 and 72 new ones.
+
+The headline theorems, with the first twelve digits of their two digests and the numbers of the
+constants and types that have a definition under the statement:
+
+| theorem | sha256 of the statement | sha256 with the definitions | constants | types |
+| --- | --- | --- | --- | --- |
+| `ABC_MAIN_COPRIME` | `36a8dfbacda4..` | `1a3187fb6084..` | 60 | 6 |
+| `ABC_ABC_VARIANTS_LT_CONSTANT_MUL` | `fc9c134e946a..` | `9dd8e4c50a96..` | 144 | 14 |
+| `ABC_MAIN_BOUND` | `e5d70742e810..` | `98538cdd6c18..` | 131 | 13 |
+| `ABC_ABC` | `fdf0e1756ed8..` | `5884280103f2..` | 144 | 14 |
+| `ABC_MAIN_QUALITY_BOUND` | `32c3d4fa7eda..` | `f601d9ec1706..` | 133 | 13 |
+| `ABC_ABC_VARIANTS_QUALITY` | `17554162a2e0..` | `5a45a92e9e0c..` | 145 | 14 |
+
+The traced session, the replay and the link check wrote the same 6 lines, and so did the load
+without tracing (`untraced_statements.sh`). At the end the replay printed
+
+```
+CORE-STATEMENT ABC_MAIN_COPRIME hypotheses=0 statement_equal=true statement_aconv=true
+HEADLINES listed=6 same=6 different=0 missing=0 with_hypotheses=0 lines_of_the_traced_session=6
+    over_the_core=1 core_statements=1 core_different=0
+AXIOM exists f. ONE_ONE f /\ ~ONTO f
+AXIOM forall P x. P x ==> P ((@) P)
+AXIOM forall t. (\x. t x) = t
+REPLAY-DONE ok=true segments=49 axioms=3 definitions=3979 typedef_thms=182 headlines_ok=true
+    cpu=1513.5 rss_kb=792752 hwm_kb=1858888
+```
+
+The link check accepted the 49 segments and wrote the 6 statements and the 147 definitions of
+constants and 14 of types under them to `top.txt` (`results/ABC_check.top.txt`):
+
+```
+LINK-OK segments=49 constants=3979 types=91 statements_named=161515
+    axioms_of_HOL_Light_met=ETA_AX,INFINITY_AX,SELECT_AX
+```
+
+What the check file printed in the traced session (`results/ABC_check.printed.txt`, 64 lines)
+is, line for line, what it prints in a load without HOLTrace: the theorems as the main README
+shows them, `hypotheses of the theorem: 0` under each, and the three axioms.
+
+Two sessions that do the same work write the same segments, byte for byte. The runs of
+`RH/check.ml`, `ABC/check.ml` and `Beal/check_fermat.ml` read the same files first (HOL
+Light's library and the common foundation), and their first 30 segments (1.57 GB) are the
+same files; the runs for `H10` share the first 18 (0.91 GB, the library) with them, and the
+first 71 segments of the two runs for `H10` are the same files.
+
+## The controls that are refused
+
+Five changed copies of segments say something false about what joins the segments. We made
+them from the segments of a trial of the load of `ABC/check.ml` (HOL Light's core and the first
+33 files of the load, in 6 segments of 150 MB), and again from the pruned segments of the
+finished runs:
+
+- **a**, an axiom: a segment with one more axiom line at its end. Its statement is `S = v`,
+  where `S` is the statement of an axiom line that the replay had answered by a theorem of an
+  earlier segment, and `v` is a variable.
+- **b**, a missing name: a segment without one of its name lines `HTL_n` that the next segment
+  uses.
+- **c**, another definition: a segment with one more definition at its end, of a constant that
+  the first segment defines and this one does not use, as a term of another type.
+- **c2**, another definition of the same type: a segment in which its definition of the
+  constant `F` is changed to `F = T`.
+- **d**, a name for two theorems: a segment with one more name line at its end, which gives
+  the last name of the segment to another theorem of it. (The first four controls are those of
+  the Fermat repository; this one is added here, where the headline theorems are found by
+  their names.)
+
+`holtrace-verify` accepts all five files: each is a correct trace by itself (HOLTrace's
+documentation says that this checker does not look whether a name refers to several theorems).
+The replay refuses each of them: for **a** and **b** no theorem of an earlier segment states
+the axiom line (`LINK-FAILED`), and the replay makes no axiom; for **c** and **c2** the kernel
+does not accept the definition beside the session's (`mk_const`, `EQ_MP`); for **d** the
+restore function takes no name twice. The link check refuses each of them (`LINK-REFUSED`) and
+prints the segment, the line and the statement.
+`holtrace/controls.sh WORK_DIR RUN_NAME` makes these five controls from the segments of any
+finished run (`RUN_NAME/pruned`: from its pruned segments) and prints the three verdicts for
+each. On our trial and on the pruned segments of our runs all five were refused by both, every
+time. The script takes 7 to 15 minutes: five replay sessions restore the segments up to their
+control, which the script puts into a segment in the middle of the run.
+
+## What is not proved
+
+- `Beal/check.ml` is not re-checked at all (its three headline theorems, Beal's conjecture
+  among them): see "What is re-checked and what is not" at the top.
+- The checks show that statements have derivations from the three axioms of HOL Light by the
+  ten rules of inference and the two rules of definition of its kernel. WHICH statements, is
+  fixed for the three statements over the core (Fermat's Last Theorem among them) by the
+  replay alone: it parses them in the plain core. For the other headline theorems it is fixed
+  relative to the traced session: the restored theorem and the theorem of the traced session
+  have the same digest of the statement and of all definitions under it. That the traced
+  session printed and digested its own theorems as an ordinary load does is taken on trust,
+  or checked with `untraced_statements.sh`; that the text in the main README is what that
+  session printed can be seen in `printed.txt` of a run.
+- Nothing checks what a constant MEANS. Whether `riemann_zeta` is the Riemann zeta function,
+  `number_field` a number field or `diophantine` Diophantine is for the reader of the
+  definitions: they are in HOL Light's library and in this repository (the main README says
+  where), and `top.txt` of a run writes out all of them that stand under a headline statement,
+  as the last segment gives them (the digests say that these are the definitions of the traced
+  session). The same holds for the constants of the core under the statement of Fermat's
+  Last Theorem (`<=`, `EXP`, `+`, the numerals).
+- The replay rests on the kernel of HOL Light, on OCaml and on HOLTrace's restore function.
+  The second route rests on `holtrace-verify`, which HOLTrace's documentation calls
+  experimental and less reviewed than the kernel, on `seglink.py` and on SHA-256. The
+  comparison of the headline lines rests on `statement_digest.ml` (in two sessions with two
+  kernels), on `seglink.py` and on SHA-256. No part of any of them is itself verified.
+- Nothing is proved about the tracer with cuts or about the inferences of the traced session,
+  and nothing needs to be: a wrong segment is refused, or it is the trace of another correct
+  derivation, and then the headline lines show whether it is a derivation of the same
+  statements.
+- The controls show that five falsifications of the links are refused, not that every one is.
+- Not tried: OCaml 5.2 and 5.3 (before 5.2 the script stops: the tracer with cuts needs the
+  `Dynarray` of 5.2), other commits of HOL Light, other releases of HOLTrace, systems other
+  than Linux.
+- A trial (`HT_FILES`) checks the scripts, not the proofs.

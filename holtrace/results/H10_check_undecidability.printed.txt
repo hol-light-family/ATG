@@ -1,0 +1,26 @@
+H10Q_REDUCTION =
+  |- exists G g.
+       sigma1v (\v. v 1 = g (v 0)) /\
+       (forall f. zcode (G f) = g (zcode f)) /\
+       (forall f.
+            (exists y. zval_int y f = &0) <=>
+            (exists x. (forall j. rational (x j)) /\ zval_real x (G f) = &0))
+hypotheses of the theorem: 0
+
+H10Q_NOT_SIGMA1 =
+  |- ~(exists d.
+         definable_by (SIGMA 1) d /\
+         (forall f.
+              zcode f IN d <=>
+              ~(exists x. (forall j. rational (x j)) /\ zval_real x f = &0)))
+hypotheses of the theorem: 0
+
+H10Q_NOT_DELTA1 =
+  |- ~delta1
+    {zcode f | exists x. (forall j. rational (x j)) /\ zval_real x f = &0}
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t
