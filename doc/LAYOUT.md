@@ -7,7 +7,7 @@ at commit `c5a0d88b2`.
 ## 1. The top level
 
 - `README.md`, `LICENSE`, `doc/`.
-- `make.ml` loads the fifteen proofs in one session; `check.ml` loads `make.ml` and prints the
+- `make.ml` loads the eighteen proofs in one session; `check.ml` loads `make.ml` and prints the
   theorems of the top files, the number of hypotheses of each and the axioms of the
   session; `init.ml` does the same while HOL Light starts (the heads of the three files say
   how they are used). HOL Light is started in the root of the repository: it finds a file
@@ -16,41 +16,42 @@ at commit `c5a0d88b2`.
   `Extras/check_catalan.ml`, `Extras/check_abc_consequences.ml`, `Extras/check_mazur.ml`,
   `Extras/check_von_koch.ml`, `Extras/check_rh_forms.ml`, `Extras/check_abc_consequences_belyi.ml`,
   `Extras/check_szpiro.ml`, `Extras/check_lindelof.ml`, `Extras/check_mertens.ml`,
-  `Extras/check_prime_gaps.ml`: each loads one of the proofs alone and prints its theorems in the
-  same way.
+  `Extras/check_prime_gaps.ml`, `Extras/check_primes_in_progressions.ml`,
+  `Extras/check_least_nonresidue.ml`, `Extras/check_miller.ml`: each loads one of the proofs alone
+  and prints its theorems in the same way.
 - `H10/check_undecidability.ml` loads an optional part, which `make.ml` and `check.ml` leave out: Hilbert's tenth problem over the rationals: the link to logic.
-- `holtrace/`: the re-check of fifteen of the loads with HOLTrace: scripts, their README and the
+- `holtrace/`: the re-check of eighteen of the loads with HOLTrace: scripts, their README and the
   results of our runs. No load reads it, and the tables below do not count its files.
 
 ## 2. The directories
 
 | directory | files | lines | cut down | loaded by | what it holds |
 |---|---:|---:|---:|---|---|
-| `Tensor/` | 284 | 173,541 | 163 | RH ABC H10 Beal Fermat Catalan Consequences Mazur Koch Forms Belyi Szpiro Lindelof Mertens Gaps | the common foundation of the proofs of the Riemann hypothesis, of abc and of Beal's conjecture: arithmetic tensor geometry (layouts of tensors, prices, the places of number fields, the product formula for tensors) |
-| `RH/` | 685 | 216,499 | 209 | RH Koch Forms Lindelof Mertens Gaps | the Riemann hypothesis, the extended Riemann hypothesis for number fields and the forms of the generalized Riemann hypothesis. The top files are `RH/riemann_hypothesis.ml`, `RH/extended_riemann_hypothesis.ml` and six files `RH/grh_*.ml` |
+| `Tensor/` | 284 | 173,541 | 163 | RH ABC H10 Beal Fermat Catalan Consequences Mazur Koch Forms Belyi Szpiro Lindelof Mertens Gaps Progressions Nonresidue Miller | the common foundation of the proofs of the Riemann hypothesis, of abc and of Beal's conjecture: arithmetic tensor geometry (layouts of tensors, prices, the places of number fields, the product formula for tensors) |
+| `RH/` | 685 | 216,499 | 209 | RH Koch Forms Lindelof Mertens Gaps Progressions Nonresidue Miller | the Riemann hypothesis, the extended Riemann hypothesis for number fields and the forms of the generalized Riemann hypothesis. The top files are `RH/riemann_hypothesis.ml`, `RH/extended_riemann_hypothesis.ml` and six files `RH/grh_*.ml` |
 | `ABC/` | 248 | 80,207 | 80 | ABC H10 Consequences Mazur Belyi Szpiro | the abc conjecture, and the consequences of it that the proof in `H10/` uses. The top file is `ABC/abc_conjecture.ml` |
 | `Beal/` | 774 | 444,077 | 335 | Beal Fermat Catalan | Beal's conjecture, with Fermat's Last Theorem as a corollary. The top file is `Beal/beal_conjecture.ml` |
-| `Extras/` | 35 | 26,282 | 0 | Fermat Catalan Consequences Mazur Koch Forms Belyi Szpiro Lindelof Mertens Gaps | further results proved on the same machinery: Fermat's Last Theorem without the searches, Catalan's conjecture, nine consequences of the abc conjecture (without bounds), that Mazur's conjecture on the topology of rational points is false, von Koch's theorem (the prime number theorem with the error term of the Riemann hypothesis), two classical forms of the Riemann hypothesis, Roth's theorem and Mordell's conjecture for hyperelliptic curves from the abc conjecture (without bounds), Szpiro's conjecture for elliptic curves over Q from the abc conjecture (without a bound), with Tate's algorithm and the conductor, and three more consequences of the Riemann hypothesis: the Lindelof hypothesis, the bound for the Mertens function with the series of the Moebius function, and Cramer's theorem on the gaps between primes. The top files are `Extras/beal_fermat_direct.ml`, `Extras/catalan_conjecture.ml`, `Extras/abc_consequences.ml`, `Extras/mazur_conjecture.ml`, `Extras/von_koch.ml`, `Extras/riemann_hypothesis_forms.ml`, `Extras/abc_consequences_belyi.ml`, `Extras/abc_app_szpiro.ml`, `Extras/lindelof_hypothesis.ml`, `Extras/mobius_series.ml` and `Extras/prime_gaps.ml` |
+| `Extras/` | 41 | 30,970 | 0 | Fermat Catalan Consequences Mazur Koch Forms Belyi Szpiro Lindelof Mertens Gaps Progressions Nonresidue Miller | further results proved on the same machinery: Fermat's Last Theorem without the searches, Catalan's conjecture, nine consequences of the abc conjecture (without bounds), that Mazur's conjecture on the topology of rational points is false, von Koch's theorem (the prime number theorem with the error term of the Riemann hypothesis), two classical forms of the Riemann hypothesis, Roth's theorem and Mordell's conjecture for hyperelliptic curves from the abc conjecture (without bounds), Szpiro's conjecture for elliptic curves over Q from the abc conjecture (without a bound), with Tate's algorithm and the conductor, and three more consequences of the Riemann hypothesis: the Lindelof hypothesis, the bound for the Mertens function with the series of the Moebius function, and Cramer's theorem on the gaps between primes, and three consequences of the generalized Riemann hypothesis for Dirichlet L-functions, uniform in the modulus: primes in arithmetic progressions with the error term of the hypothesis, the least quadratic non-residue (Ankeny's theorem), and Miller's primality test. The top files are `Extras/beal_fermat_direct.ml`, `Extras/catalan_conjecture.ml`, `Extras/abc_consequences.ml`, `Extras/mazur_conjecture.ml`, `Extras/von_koch.ml`, `Extras/riemann_hypothesis_forms.ml`, `Extras/abc_consequences_belyi.ml`, `Extras/abc_app_szpiro.ml`, `Extras/lindelof_hypothesis.ml`, `Extras/mobius_series.ml`, `Extras/prime_gaps.ml`, `Extras/least_prime_in_progression.ml`, `Extras/least_nonresidue.ml` and `Extras/miller_test.ml` |
 | `H10/` | 27 | 11,686 | 12 | H10 Mazur | the integers are a Diophantine subset of the rationals. The top file is `H10/hilbert_tenth_over_q.ml`; `H10/undecidability.ml` is the top file of the optional link to logic |
 | `Congruent/` | 56 | 35,882 | 25 | H10 Mazur | the criterion for congruent numbers that the proof in `H10/` uses |
-| `FLT/` | 249 | 177,929 | 230 | RH ABC H10 Beal Fermat Catalan Consequences Mazur Koch Forms Belyi Szpiro Lindelof Mertens Gaps | number theory from the proof of Fermat's Last Theorem in HOL Light (adeles and ideles, Hecke characters, class field theory, Witt vectors and more), cut down to what the proofs here use |
-| `ANT/` | 20 | 14,300 | 13 | RH ABC H10 Beal Fermat Catalan Consequences Mazur Koch Forms Belyi Szpiro Lindelof Mertens Gaps | algebraic number theory that HOL Light's `ANT/` does not have (the field of algebraic numbers, local fields and local reciprocity, quadratic fields and the genera of quadratic forms, Picard groups, discrete subgroups), at the paths that the files would have in HOL Light, cut down in the same way |
-| `Algebra/` | 2 | 4,305 | 2 | RH | the cohomology of Galois groups and the theorem of Tate and Nakayama: two files beside HOL Light's `Algebra/`, cut down in the same way |
+| `FLT/` | 249 | 177,929 | 230 | RH ABC H10 Beal Fermat Catalan Consequences Mazur Koch Forms Belyi Szpiro Lindelof Mertens Gaps Progressions Nonresidue Miller | number theory from the proof of Fermat's Last Theorem in HOL Light (adeles and ideles, Hecke characters, class field theory, Witt vectors and more), cut down to what the proofs here use |
+| `ANT/` | 20 | 14,300 | 13 | RH ABC H10 Beal Fermat Catalan Consequences Mazur Koch Forms Belyi Szpiro Lindelof Mertens Gaps Progressions Nonresidue Miller | algebraic number theory that HOL Light's `ANT/` does not have (the field of algebraic numbers, local fields and local reciprocity, quadratic fields and the genera of quadratic forms, Picard groups, discrete subgroups), at the paths that the files would have in HOL Light, cut down in the same way |
+| `Algebra/` | 2 | 4,305 | 2 | RH Progressions Nonresidue Miller | the cohomology of Galois groups and the theorem of Tate and Nakayama: two files beside HOL Light's `Algebra/`, cut down in the same way |
 | `Baker/` | 6 | 3,658 | 4 | H10 Mazur | the theorem of Schneider and Lang and its use for elliptic functions of the third kind: files beside HOL Light's `Baker/` |
 | `Elliptic/` | 114 | 79,217 | 101 | H10 Mazur Szpiro | elliptic curves, Diophantine sets, Hilbert's tenth problem over the integers and the theory under the criterion for congruent numbers, cut down in the same way |
-| `Library/` | 7 | 3,260 | 6 | RH ABC H10 Beal Fermat Catalan Consequences Mazur Koch Forms Belyi Szpiro Lindelof Mertens Gaps | matrices over a commutative ring, the modular group and a count of the zeros of polynomials: files beside HOL Light's `Library/`, cut down in the same way |
-| `Modular/` | 84 | 50,406 | 56 | RH H10 Mazur | modular forms and theta functions, cut down in the same way |
-| `Multivariate/` | 7 | 1,730 | 6 | RH H10 Beal Fermat Catalan Mazur | sums of Gaussians, the characters of finite cyclic groups, Euler factors and matrices indexed by sets: files beside HOL Light's `Multivariate/`, cut down in the same way |
-| `Sieve/` | 3 | 909 | 2 | RH ABC H10 Beal Fermat Catalan Consequences Mazur Koch Forms Belyi Szpiro Lindelof Mertens Gaps | Dirichlet L-functions on the whole plane, the theorem of Green and Tao in a residue class and a lemma on logarithmic derivatives: files beside HOL Light's `Sieve/` |
-| all | 2,601 | 1,323,888 | 1,244 | | |
+| `Library/` | 7 | 3,260 | 6 | RH ABC H10 Beal Fermat Catalan Consequences Mazur Koch Forms Belyi Szpiro Lindelof Mertens Gaps Progressions Nonresidue Miller | matrices over a commutative ring, the modular group and a count of the zeros of polynomials: files beside HOL Light's `Library/`, cut down in the same way |
+| `Modular/` | 84 | 50,406 | 56 | RH H10 Mazur Progressions Nonresidue Miller | modular forms and theta functions, cut down in the same way |
+| `Multivariate/` | 7 | 1,730 | 6 | RH H10 Beal Fermat Catalan Mazur Progressions Nonresidue Miller | sums of Gaussians, the characters of finite cyclic groups, Euler factors and matrices indexed by sets: files beside HOL Light's `Multivariate/`, cut down in the same way |
+| `Sieve/` | 3 | 909 | 2 | RH ABC H10 Beal Fermat Catalan Consequences Mazur Koch Forms Belyi Szpiro Lindelof Mertens Gaps Progressions Nonresidue Miller | Dirichlet L-functions on the whole plane, the theorem of Green and Tao in a residue class and a lemma on logarithmic derivatives: files beside HOL Light's `Sieve/` |
+| all | 2,607 | 1,328,576 | 1,244 | | |
 
 "Lines" are the lines of the files as they stand here, comments and blank lines included.
 "Cut down" are the files from which definitions and theorems were taken out because no
 theorem that the check files then printed depended on them (section 5). "Loaded by" names the
 loads of section 3. The data file of `Beal/` is counted as a file.
 
-The repository holds only the files that HOL Light itself lacks: the fifteen loads read
-296 more files from HOL Light's own library.
+The repository holds only the files that HOL Light itself lacks: the eighteen loads read
+299 more files from HOL Light's own library.
 
 ## 3. The loads
 
@@ -71,9 +72,13 @@ The repository holds only the files that HOL Light itself lacks: the fifteen loa
 | `Extras/check_lindelof.ml` | `Extras/lindelof_hypothesis.ml` | 4 (two of them of `Extras/zeta_halfplane.ml`, which it loads) |
 | `Extras/check_mertens.ml` | `Extras/mobius_series.ml` | 4 (one of them of `Extras/mertens_function.ml`, which it loads) |
 | `Extras/check_prime_gaps.ml` | `Extras/prime_gaps.ml` | 3 |
+| `Extras/check_primes_in_progressions.ml` | `Extras/least_prime_in_progression.ml` | 5 (one of them of `Extras/grh_character_sums.ml` and three of `Extras/primes_in_progressions.ml`, which it loads) |
+| `Extras/check_least_nonresidue.ml` | `Extras/least_nonresidue.ml` | 2 |
+| `Extras/check_miller.ml` | `Extras/miller_test.ml` | 4 |
 | `H10/check_undecidability.ml` (optional) | `H10/hilbert_tenth_over_q.ml`<br>`H10/undecidability.ml` | 3 (of `H10/undecidability.ml`) |
 
-`make.ml` loads the fifteen in this order. A file that an earlier top file has loaded is not
+`make.ml` loads the eighteen in this order; it has no line for `Extras/least_nonresidue.ml`,
+which `Extras/miller_test.ml` loads. A file that an earlier top file has loaded is not
 loaded again. A check file prints every theorem that its top files themselves prove, and
 after them the theorems named in the last column, which stand in files below the top files.
 Of `Extras/beal_fermat_direct.ml`, `Extras/catalan_conjecture.ml`, `Extras/mazur_conjecture.ml`
@@ -100,6 +105,12 @@ among those of the top files as well, the two theorems of `Extras/zeta_halfplane
 print the three statements with which its head begins and, in the same way,
 `MERTENS_FUNCTION_BOUND` of `Extras/mertens_function.ml`. Of `Extras/prime_gaps.ml` they print
 `CRAMER_PRIME_GAP`, `CRAMER_CONSECUTIVE_PRIMES` and `PRIMES_BETWEEN_CUBES`, not the lemmas beside
+them.
+Of `Extras/least_prime_in_progression.ml` they print `GRH_LEAST_PRIME_PROGRESSION` and, among
+those of the top files as well, `GRH_PSI_CHARACTER` of `Extras/grh_character_sums.ml` and the
+three statements with which the head of `Extras/primes_in_progressions.ml` begins. Of
+`Extras/least_nonresidue.ml` they print the two statements with which its head begins, and of
+`Extras/miller_test.ml` the four statements with which its head begins, not the lemmas beside
 them.
 
 ## 4. The groups of files

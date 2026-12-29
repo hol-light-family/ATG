@@ -11,7 +11,7 @@ checked.
 ## 1. What is proved
 
 Each theorem has no hypothesis; each load ends with the three axioms of HOL
-Light. (`check.ml` prints the theorems of the first seventeen items with the
+Light. (`check.ml` prints the theorems of the first twenty items with the
 number of their hypotheses, and the axioms.)
 
 - The Riemann hypothesis. `RH_MAIN_RIEMANN_HYPOTHESIS`
@@ -160,6 +160,39 @@ number of their hypotheses, and the axioms.)
   n a prime lies between n^3 and (n + 1)^3; this is known without a
   hypothesis (Ingham) and follows here from von Koch's theorem. The
   statements give no value for C or N.
+- Primes in arithmetic progressions, with the error term of GRH.
+  `GRH_PSI_PROGRESSION` (`Extras/primes_in_progressions.ml`): there is C such
+  that the sum of von Mangoldt's function over the n <= x that are congruent
+  to a modulo q differs from x/phi(q) by at most C sqrt(x) log(q x)^2, for
+  all moduli q >= 1, all a prime to q and all real x >= 2.
+  `GRH_THETA_PROGRESSION` and `GRH_PI_PROGRESSION` are the forms for theta
+  and pi, `GRH_PSI_CHARACTER` (`Extras/grh_character_sums.ml`) the estimate
+  for a character that is not principal, and `GRH_LEAST_PRIME_PROGRESSION`
+  (`Extras/least_prime_in_progression.ml`) the bound C (phi(q) log q)^2 for
+  the least prime that is congruent to a modulo q. One constant serves all
+  moduli; at q = 1 the first three are von Koch's theorem. They are
+  consequences of GRH for Dirichlet L-functions
+  (`ERH_GRH_DIRICHLET_L_CRITICAL_LINE`), proved by the proof of von Koch's
+  theorem for an entire function with a growth bound and by the orthogonality
+  of the characters. The statements give no value for C.
+- The least quadratic non-residue. `ANKENY_LEAST_NONRESIDUE`
+  (`Extras/least_nonresidue.ml`): there is C such that every odd prime p has
+  a quadratic non-residue n <= C log(p)^2 (Ankeny).
+  `GRH_LEAST_CHARACTER_NONRESIDUE`: every Dirichlet character modulo q that
+  is not principal has a value other than 0 and 1 at some n <= C log(q)^2.
+  From GRH for Dirichlet L-functions, by the same general theorem with the
+  weight 1 - n/x. No value is given for C.
+- Miller's primality test. `MILLER_PRIMALITY_TEST` (`Extras/miller_test.ml`):
+  there is C such that an odd n > 1 is prime if and only if it passes the
+  strong pseudoprime test to every base a with 1 < a < n and a <= C log(n)^2
+  (Miller). The statement gives no value for C: it says that such a constant
+  exists, and Bach's explicit bound for the bases is not proved.
+  `MILLER_PRIMALITY_TEST_PSEUDOPRIME` is the same in HOL Light's
+  `miller_rabin_pseudoprime`, `SOLOVAY_STRASSEN_PRIMALITY_TEST` the test of
+  Solovay and Strassen with the same bases, and `BACH_UNIT_GENERATORS` the
+  theorem behind both: every proper subgroup of the units modulo q misses a
+  number up to C log(q)^2 that is prime to q. From the least non-residue of a
+  character, by algebra.
 - The foundation, arithmetic tensor geometry. `RH_COLD_PRICE_EXISTS_PF`
   (`Tensor/rh_price_global.ml`): one cold price (a geometric tensor
   functional) on the algebraic numbers has the product formula for every
@@ -237,6 +270,16 @@ below:
   `VK_RIGHT_EDGE_SERIES`; the explicit formula with the zeros kept,
   `VK_EXPLICIT_ZEROS`), and Cramer's theorem takes `VON_KOCH_THETA`. Nothing
   of ERH.
+- Primes in arithmetic progressions, the least non-residue and Miller's test
+  from the GRH forms and from RH: `ERH_GRH_DIRICHLET_L_ZEROS`
+  (`RH/grh_lfun.ml`), cited once, for the characters that are not principal;
+  for the principal character von Koch's theorem, with
+  `RH_MAIN_RIEMANN_HYPOTHESIS` under it. From the files of von Koch's theorem
+  they take the general theorems `VON_KOCH_GENERAL`
+  (`Extras/von_koch_contour.ml`) and `VON_KOCH_GENERAL_CESARO`
+  (`Extras/von_koch_cesaro.ml`): lemmas for an entire function with a growth
+  bound, with the hypothesis that its zeros in Re s > 0 lie on the line.
+  Miller's test takes the theorem on the least non-residue.
 
 The proofs of abc and of Beal's conjecture do not rest on the Riemann
 hypothesis, and that of Beal's conjecture does not rest on abc: the load of
@@ -274,6 +317,9 @@ library of HOL Light (its core, which is loaded before, is not counted).
     LH      Extras/lindelof_hypothesis.ml            960    832        128
     Mertens Extras/mobius_series.ml                  963    834        129
     Gaps    Extras/prime_gaps.ml                     966    834        132
+    Progr   Extras/least_prime_in_progression.ml   1,385  1,206        179
+    Nonres  Extras/least_nonresidue.ml             1,378  1,204        174
+    Miller  Extras/miller_test.ml                  1,381  1,205        176
 
 The load of ERH contains 939 of the 956 files of the load of RH and adds
 406; the load of H10 contains that of abc. The line FLT is Fermat's Last
@@ -297,10 +343,15 @@ Lindelof hypothesis: the load of RH and 4 files of `Extras/`, 2 of them
 of the load of Koch. The line Mertens is the Mertens function: the load
 of RH, 6 files of `Extras/`, 3 of them of the load of Koch, and 1 file
 of HOL Light, of its `Sieve/`. The line Gaps is Cramer's theorem: the
-load of Koch and 2 files of `Extras/`. Of the 284 files of the
-foundation the RH family loads 265, Koch, Forms, LH, Mertens and Gaps
-the 263 of the load of RH, abc, H10, Conseq, Mazur, Belyi and Szpiro
-270, Beal, FLT and Catalan 244. The optional file
+load of Koch and 2 files of `Extras/`. The lines Progr, Nonres and
+Miller are the primes in arithmetic progressions, the least quadratic
+non-residue and Miller's test. Each has the load of RH and the load of
+`RH/grh_lfun.ml`, which contains the load of ERH and `RH/grh_main.ml`,
+and beyond them: Progr 8 files of `Extras/` and 8 files of HOL Light,
+Nonres 6 and 3, Miller 7 and 5. Of the 284 files of the foundation the
+RH family loads 265, and so do Progr, Nonres and Miller; Koch, Forms,
+LH, Mertens and Gaps the 263 of the load of RH, abc, H10, Conseq, Mazur,
+Belyi and Szpiro 270, Beal, FLT and Catalan 244. The optional file
 `H10/undecidability.ml` adds 7 files to the load of H10.
 
 ## 4. The documents

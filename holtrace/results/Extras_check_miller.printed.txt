@@ -1,0 +1,54 @@
+MILLER_PRIMALITY_TEST =
+  |- exists C.
+       forall n s d.
+           ODD n /\ 1 < n /\ ODD d /\ n - 1 = 2 EXP s * d
+           ==> (prime n <=>
+                (forall a.
+                     1 < a /\ a < n /\ &a <= C * log (&n) pow 2
+                     ==> (a EXP d == 1) (mod n) \/
+                         (exists r.
+                              r < s /\ (a EXP (2 EXP r * d) == n - 1) (mod n))))
+hypotheses of the theorem: 0
+
+MILLER_PRIMALITY_TEST_PSEUDOPRIME =
+  |- exists C.
+       forall n.
+           ODD n /\ 1 < n
+           ==> (prime n <=>
+                (forall a.
+                     1 < a /\ a < n /\ &a <= C * log (&n) pow 2
+                     ==> miller_rabin_pseudoprime a n))
+hypotheses of the theorem: 0
+
+SOLOVAY_STRASSEN_PRIMALITY_TEST =
+  |- exists C.
+       forall n.
+           ODD n /\ 1 < n
+           ==> (prime n <=>
+                (forall a.
+                     1 < a /\ a < n /\ &a <= C * log (&n) pow 2
+                     ==> coprime (a,n) /\
+                         (jacobi (a,n) == &a pow ((n - 1) DIV 2)) (mod &n)))
+hypotheses of the theorem: 0
+
+BACH_UNIT_GENERATORS =
+  |- exists C.
+       forall q H.
+           1 < q /\
+           (forall a. a IN H ==> coprime (a,q)) /\
+           1 IN H /\
+           (forall a b. a IN H /\ b IN H ==> a * b IN H) /\
+           (forall a b. a IN H /\ (a == b) (mod q) ==> b IN H) /\
+           (exists b. coprime (b,q) /\ ~(b IN H))
+           ==> (exists a.
+                    1 < a /\
+                    a < q /\
+                    &a <= C * log (&q) pow 2 /\
+                    coprime (a,q) /\
+                    ~(a IN H))
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

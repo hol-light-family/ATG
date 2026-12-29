@@ -15,14 +15,17 @@ load	Extras/check_fermat.ml	3420	1.6	62957	56033	902	178
 load	Extras/check_catalan.ml	3553	1.6	64188	57011	904	232
 load	Extras/check_abc_consequences.ml	2120	1.2	46285	44378	538	128
 load	Extras/check_mazur.ml	4628	1.4	63125	57363	896	266
-load	Extras/check_von_koch.ml	2784	1.2	53304	49170	833	132
+load	Extras/check_von_koch.ml	2778	1.3	53324	49189	833	132
 load	Extras/check_rh_forms.ml	2683	1.2	53079	49010	830	128
 load	Extras/check_abc_consequences_belyi.ml	2455	1.2	47443	45493	538	132
 load	Extras/check_szpiro.ml	2910	1.2	51288	48084	589	191
-load	Extras/check_lindelof.ml	2742	1.2	53167	49049	833	128
-load	Extras/check_mertens.ml	2767	1.2	53307	49139	835	129
-load	Extras/check_prime_gaps.ml	2753	1.3	53372	49205	835	132
-load	check.ml	18692	6.3	111181	87261	2596	296
+load	Extras/check_lindelof.ml	2735	1.2	53176	49057	833	128
+load	Extras/check_mertens.ml	2785	1.3	53325	49156	835	129
+load	Extras/check_prime_gaps.ml	2788	1.4	53392	49224	835	132
+load	Extras/check_primes_in_progressions.ml	4612	1.8	67145	57535	1207	179
+load	Extras/check_least_nonresidue.ml	4497	1.6	66961	57405	1205	174
+load	Extras/check_miller.ml	4617	1.6	67051	57482	1206	176
+load	check.ml	18145	6.3	111445	87418	2602	299
 optional load	H10/check_undecidability.ml	4616	1.6	63925	58094	901	267
 stage	H10	4557	-	-	-	-	-
 stage	Logic	58	-	-	-	-	-

@@ -1,0 +1,27 @@
+ANKENY_LEAST_NONRESIDUE =
+  |- exists C.
+       forall p.
+           prime p /\ ~(p = 2)
+           ==> (exists n.
+                    1 < n /\
+                    n < p /\
+                    &n <= C * log (&p) pow 2 /\
+                    ~(exists x. (x EXP 2 == n) (mod p)))
+hypotheses of the theorem: 0
+
+GRH_LEAST_CHARACTER_NONRESIDUE =
+  |- exists C.
+       forall q c.
+           dirichlet_character q c /\ ~(c = chi_0 q)
+           ==> (exists n.
+                    1 < n /\
+                    n < q /\
+                    &n <= C * log (&q) pow 2 /\
+                    ~(c n = Cx (&0)) /\
+                    ~(c n = Cx (&1)))
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

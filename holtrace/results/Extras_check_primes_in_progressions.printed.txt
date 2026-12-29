@@ -1,0 +1,55 @@
+GRH_PSI_CHARACTER =
+  |- exists C.
+       forall q c x.
+           dirichlet_character q c /\ ~(c = chi_0 q) /\ &2 <= x
+           ==> norm
+               (vsum {n | 1 <= n /\ &n <= x} (\n. c n * Cx (mangoldt n))) <=
+               C * sqrt x * log (&q * x) pow 2
+hypotheses of the theorem: 0
+
+GRH_PSI_PROGRESSION =
+  |- exists C.
+       forall q a x.
+           1 <= q /\ coprime (a,q) /\ &2 <= x
+           ==> abs
+               (sum {n | 1 <= n /\ &n <= x /\ (n == a) (mod q)} mangoldt -
+                x / &(phi q)) <=
+               C * sqrt x * log (&q * x) pow 2
+hypotheses of the theorem: 0
+
+GRH_THETA_PROGRESSION =
+  |- exists C.
+       forall q a x.
+           1 <= q /\ coprime (a,q) /\ &2 <= x
+           ==> abs
+               (sum {p | prime p /\ &p <= x /\ (p == a) (mod q)}
+                (\p. log (&p)) -
+                x / &(phi q)) <=
+               C * sqrt x * log (&q * x) pow 2
+hypotheses of the theorem: 0
+
+GRH_PI_PROGRESSION =
+  |- exists C.
+       forall q a x.
+           1 <= q /\ coprime (a,q) /\ &2 <= x
+           ==> abs
+               (&(CARD {p | prime p /\ &p <= x /\ (p == a) (mod q)}) -
+                real_integral (real_interval [&2,x]) (\t. inv (log t)) /
+                &(phi q)) <=
+               C * sqrt x * log (&q * x) pow 2 / log x
+hypotheses of the theorem: 0
+
+GRH_LEAST_PRIME_PROGRESSION =
+  |- exists C.
+       forall q a.
+           2 <= q /\ coprime (a,q)
+           ==> (exists p.
+                    prime p /\
+                    (p == a) (mod q) /\
+                    &p <= C * (&(phi q) * log (&q)) pow 2)
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

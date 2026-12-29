@@ -18,6 +18,8 @@
 (*   the Lindelof hypothesis                                                 *)
 (*   the Mertens function and the Dirichlet series of the Moebius function   *)
 (*   Cramer's theorem on the gaps between primes                             *)
+(*   primes in arithmetic progressions with the error term of GRH            *)
+(*   the least quadratic non-residue, and Miller's primality test            *)
 (*                                                                           *)
 (* Start HOL Light in the root directory of this repository and say          *)
 (*                                                                           *)
@@ -73,3 +75,7 @@ needs "Extras/lindelof_hypothesis.ml";;
 needs "Extras/mobius_series.ml";;
 
 needs "Extras/prime_gaps.ml";;
+
+needs "Extras/least_prime_in_progression.ml";;
+
+needs "Extras/miller_test.ml";;

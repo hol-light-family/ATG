@@ -62,6 +62,16 @@ hypothesis**, zeta(1/2 + it) = O(|t|^e) for every e > 0; the bound O(x^(1/2 + e)
 convergence of the series of mu(n) / n^s to 1 / zeta(s) for Re s > 1/2; and **Cramer's
 theorem** on the gaps between consecutive primes p < q: q - p = O(sqrt(p) log(p)).
 
+Three stand on the generalized Riemann hypothesis for Dirichlet L-functions, one of the
+forms named above, and each of them is uniform in the modulus. The first is the distribution
+of the **primes in arithmetic progressions** with the error term of the hypothesis,
+psi(x; q, a) = x/phi(q) + O(sqrt(x) log(q x)^2) with one constant for all moduli q, and the
+bound C (phi(q) log q)^2 for the least prime in a progression. The second is **Ankeny's
+theorem**: the least quadratic non-residue modulo a prime p is at most C log(p)^2. The third
+is **Miller's primality test**: there is a constant C such that an odd number n > 1 is prime
+if and only if it passes the strong pseudoprime test to every base up to C log(n)^2. The
+statements give no value for C.
+
 Every theorem named below has no hypothesis, and each proof assumes nothing beyond the three
 axioms of HOL Light (`ETA_AX`, `SELECT_AX`, `INFINITY_AX`): no axiom is added and no theorem
 is taken on trust.
@@ -815,6 +825,165 @@ density estimate for the zeros of zeta). Here it comes from the Riemann hypothes
 rest: it follows from the gap x < p <= x + C sqrt(x) log(x)^2 that von Koch's estimate for theta
 gives at once (`PRIME_GAP_VON_KOCH`). The statement gives no value for N.
 
+### Extras: primes in arithmetic progressions, the least quadratic non-residue, and Miller's test
+
+```
+GRH_PSI_PROGRESSION =
+  |- exists C.
+       forall q a x.
+           1 <= q /\ coprime (a,q) /\ &2 <= x
+           ==> abs
+               (sum {n | 1 <= n /\ &n <= x /\ (n == a) (mod q)} mangoldt -
+                x / &(phi q)) <=
+               C * sqrt x * log (&q * x) pow 2
+
+GRH_PI_PROGRESSION =
+  |- exists C.
+       forall q a x.
+           1 <= q /\ coprime (a,q) /\ &2 <= x
+           ==> abs
+               (&(CARD {p | prime p /\ &p <= x /\ (p == a) (mod q)}) -
+                real_integral (real_interval [&2,x]) (\t. inv (log t)) /
+                &(phi q)) <=
+               C * sqrt x * log (&q * x) pow 2 / log x
+
+GRH_LEAST_PRIME_PROGRESSION =
+  |- exists C.
+       forall q a.
+           2 <= q /\ coprime (a,q)
+           ==> (exists p.
+                    prime p /\
+                    (p == a) (mod q) /\
+                    &p <= C * (&(phi q) * log (&q)) pow 2)
+```
+
+Primes in arithmetic progressions (`Extras/primes_in_progressions.ml`). In the usual notation,
+for a modulus q >= 1, a residue a prime to q and real x >= 2:
+psi(x; q, a) = x/phi(q) + O(sqrt(x) log(q x)^2),
+theta(x; q, a) = x/phi(q) + O(sqrt(x) log(q x)^2) (`GRH_THETA_PROGRESSION`) and
+pi(x; q, a) = Li(x)/phi(q) + O(sqrt(x) log(q x)^2 / log(x)). Here psi(x; q, a) and
+theta(x; q, a) are the sums of von Mangoldt's function over the n <= x, and of log p over the
+primes p <= x, that are congruent to a modulo q; pi(x; q, a) is the number of these primes, and
+phi is Euler's function (`phi`, `Library/pocklington.ml` of HOL Light). These are the estimates
+that the generalized Riemann hypothesis gives for the primes in an arithmetic progression
+(H. Davenport, Multiplicative Number Theory, chapter 20; Montgomery and Vaughan, section 13.1).
+The hypothesis for Dirichlet L-functions is a theorem here (`ERH_GRH_DIRICHLET_L_CRITICAL_LINE`,
+above), so the statements have no hypothesis. Each constant C serves all moduli q, all residues
+a and all x at once, with no condition between q and x; the statements give no value for it. For
+q <= x the error terms are the classical sqrt(x) log(x)^2 and sqrt(x) log(x); for q larger than
+x the statements hold and say little; at q = 1 they are von Koch's theorem. HOL Light's library
+has the prime number theorem for a progression with the error term x / log(x)^A for every A and
+a constant that depends on q (`PRIMES_AP_ERROR`, `Sieve/pnt_ap.ml`), from the theorem of Siegel
+and Walfisz.
+
+`GRH_PSI_CHARACTER` (`Extras/grh_character_sums.ml`) is the estimate behind them: for a
+Dirichlet character chi modulo q that is not principal, the sum of chi(n) Lambda(n) over the
+n <= x is O(sqrt(x) log(q x)^2), with a constant that does not depend on q, on chi or on x. The
+third statement above is on the least prime in a progression
+(`Extras/least_prime_in_progression.ml`): there is a constant C such that for every modulus
+q >= 2 and every a prime to q some prime p congruent to a modulo q has p <= C (phi(q) log q)^2.
+Dirichlet's theorem says that such primes exist (`DIRICHLET`, `100/dirichlet.ml` of HOL Light),
+and Linnik's theorem bounds the least of them by a power of q without any hypothesis; the bound
+here is what the generalized Riemann hypothesis gives (E. Bach and J. Sorenson, "Explicit bounds
+for primes in residue classes", Mathematics of Computation 65, 1996, with explicit constants; no
+value is given for C here).
+
+The least quadratic non-residue:
+
+```
+ANKENY_LEAST_NONRESIDUE =
+  |- exists C.
+       forall p.
+           prime p /\ ~(p = 2)
+           ==> (exists n.
+                    1 < n /\
+                    n < p /\
+                    &n <= C * log (&p) pow 2 /\
+                    ~(exists x. (x EXP 2 == n) (mod p)))
+
+GRH_LEAST_CHARACTER_NONRESIDUE =
+  |- exists C.
+       forall q c.
+           dirichlet_character q c /\ ~(c = chi_0 q)
+           ==> (exists n.
+                    1 < n /\
+                    n < q /\
+                    &n <= C * log (&q) pow 2 /\
+                    ~(c n = Cx (&0)) /\
+                    ~(c n = Cx (&1)))
+```
+
+Ankeny's theorem (`Extras/least_nonresidue.ml`): there is a constant C such that for every odd
+prime p some n with 1 < n < p and n <= C log(p)^2 is not a square modulo p. N. C. Ankeny proved
+under the generalized Riemann hypothesis that the least quadratic non-residue modulo p is
+O(log(p)^2) ("The least quadratic non residue", Annals of Mathematics 55, 1952). The second
+statement is what the proof gives: for every Dirichlet character chi modulo q that is not
+principal some n with 1 < n < q and n <= C log(q)^2 has a value chi(n) other than 0 and 1; the
+statement for a prime is its case of the Legendre symbol. `dirichlet_character q c` says that c
+is a Dirichlet character modulo q, and `chi_0 q` is the principal character (`100/dirichlet.ml`
+of HOL Light). The constant C is the same for all moduli and all characters, and no value is
+given for it; for explicit constants see E. Bach, "Explicit bounds for primality testing and
+related problems", Mathematics of Computation 55, 1990. HOL Light's library has Linnik's theorem
+that for every e > 0 the number of the primes p <= N without a quadratic non-residue up to N^e
+is bounded (`LINNIK_NONRESIDUE`, `Sieve/linnik.ml`).
+
+Miller's primality test:
+
+```
+MILLER_PRIMALITY_TEST =
+  |- exists C.
+       forall n s d.
+           ODD n /\ 1 < n /\ ODD d /\ n - 1 = 2 EXP s * d
+           ==> (prime n <=>
+                (forall a.
+                     1 < a /\ a < n /\ &a <= C * log (&n) pow 2
+                     ==> (a EXP d == 1) (mod n) \/
+                         (exists r.
+                              r < s /\ (a EXP (2 EXP r * d) == n - 1) (mod n))))
+
+BACH_UNIT_GENERATORS =
+  |- exists C.
+       forall q H.
+           1 < q /\
+           (forall a. a IN H ==> coprime (a,q)) /\
+           1 IN H /\
+           (forall a b. a IN H /\ b IN H ==> a * b IN H) /\
+           (forall a b. a IN H /\ (a == b) (mod q) ==> b IN H) /\
+           (exists b. coprime (b,q) /\ ~(b IN H))
+           ==> (exists a.
+                    1 < a /\
+                    a < q /\
+                    &a <= C * log (&q) pow 2 /\
+                    coprime (a,q) /\
+                    ~(a IN H))
+```
+
+Miller's primality test (`Extras/miller_test.ml`). Let n > 1 be odd and n - 1 = 2^s d with d
+odd. Then n is prime if and only if every a with 1 < a < n and a <= C log(n)^2 has a^d = 1
+(mod n) or a^(2^r d) = -1 (mod n) for some r < s: the strong pseudoprime test to these bases
+decides whether n is prime. This is the test of G. L. Miller, who proved it under the
+generalized Riemann hypothesis ("Riemann's hypothesis and tests for primality", Journal of
+Computer and System Sciences 13, 1976). The statement says that there is a constant C with which
+the test is a primality test. It does not say which: no value is given for C, and Bach's
+explicit form of the theorem, with the bases up to 2 log(n)^2, is not proved here. With a value
+for C this would be a deterministic primality test in polynomial time; as it stands, the theorem
+says that such a constant exists. In the statement s and d are quantified, with the hypothesis
+that says what they are, and `n - 1` on the right of a congruence modulo n is -1.
+
+`MILLER_PRIMALITY_TEST_PSEUDOPRIME` is the same theorem in the words of HOL Light: n passes the
+test to the base a if it is a strong pseudoprime to that base (`miller_rabin_pseudoprime`,
+`Examples/miller_rabin.ml`). `SOLOVAY_STRASSEN_PRIMALITY_TEST` is the test of R. Solovay and
+V. Strassen (1977) with the same bases: n is prime if and only if every such a is prime to n and
+the Jacobi symbol (a/n) (`jacobi`, `Library/jacobi.ml`) is congruent to a^((n-1)/2) modulo n.
+The last statement above is the theorem behind both: every proper subgroup of the units modulo q
+misses a number a with 1 < a < q and a <= C log(q)^2 that is prime to q, so that the units
+modulo q are generated by the numbers up to C log(q)^2 (Bach, 1990, with explicit constants). In
+it H stands for a subgroup of the units modulo q, as the set of all natural numbers in its
+classes. HOL Light's library has the facts that need no hypothesis (`Examples/miller_rabin.ml`):
+a prime passes the test to every base prime to it (`PRIME_IMP_MILLER_RABIN_PSEUDOPRIME`), and an
+odd number that is not prime passes it to at most a quarter of the bases
+(`MILLER_RABIN_PSEUDOPRIME_BOUND`), which is M. O. Rabin's probabilistic test.
+
 ### What has to be trusted
 
 - HOL Light's kernel and its three axioms.
@@ -862,6 +1031,10 @@ gives at once (`PRIME_GAP_VON_KOCH`). The statement gives no value for N.
   primes use constants of HOL Light alone, as those of von Koch's theorem do: besides the
   constants named there, `mobius` (`Library/multiplicative.ml`) and `real_sums`
   (`Multivariate/realanalysis.ml`).
+  The statements on primes in arithmetic progressions, on the least quadratic non-residue and on
+  Miller's test use constants of HOL Light alone as well: besides those named above, `chi_0`
+  (`100/dirichlet.ml`), `phi` (`Library/pocklington.ml`), `miller_rabin_pseudoprime`
+  (`Examples/miller_rabin.ml`) and `jacobi` (`Library/jacobi.ml`).
 
 ### What the check files print
 
@@ -926,6 +1099,9 @@ HOL_CHECK=Extras/check_szpiro.ml                 HOL_ML_PATH=$PWD/init.ml /path/
 HOL_CHECK=Extras/check_lindelof.ml               HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 HOL_CHECK=Extras/check_mertens.ml                HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 HOL_CHECK=Extras/check_prime_gaps.ml             HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_primes_in_progressions.ml HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_least_nonresidue.ml       HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_miller.ml                 HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 ```
 
 The link of Hilbert's tenth problem over Q to logic is not part of these loads: `make.ml`,
@@ -953,23 +1129,26 @@ are counted as they stand, with comments and blank lines):
 | Catalan's conjecture | `Extras/check_catalan.ml` | 2 | 904 | 495,367 | 232 | 741,123 | 3,886 | 1.4 GB |
 | consequences of the abc conjecture | `Extras/check_abc_consequences.ml` | 9 | 538 | 254,990 | 128 | 626,598 | 2,305 | 1.0 GB |
 | Mazur's conjecture is false | `Extras/check_mazur.ml` | 2 | 896 | 452,910 | 266 | 812,682 | 4,806 | 1.4 GB |
-| von Koch's theorem | `Extras/check_von_koch.ml` | 4 | 833 | 357,835 | 132 | 630,031 | 2,965 | 1.2 GB |
+| von Koch's theorem | `Extras/check_von_koch.ml` | 4 | 833 | 359,093 | 132 | 630,031 | 2,985 | 1.1 GB |
 | two classical forms of the Riemann hypothesis | `Extras/check_rh_forms.ml` | 5 | 830 | 353,942 | 128 | 626,598 | 2,845 | 1.1 GB |
 | Roth's theorem, and Mordell's conjecture for hyperelliptic curves | `Extras/check_abc_consequences_belyi.ml` | 4 | 538 | 256,770 | 132 | 651,914 | 2,646 | 1.1 GB |
 | Szpiro's conjecture | `Extras/check_szpiro.ml` | 2 | 589 | 302,720 | 191 | 713,666 | 3,106 | 1.2 GB |
-| the Lindelof hypothesis | `Extras/check_lindelof.ml` | 4 | 833 | 356,878 | 128 | 626,598 | 2,925 | 1.1 GB |
-| the Mertens function and the series of the Moebius function | `Extras/check_mertens.ml` | 4 | 835 | 359,214 | 129 | 628,025 | 2,985 | 1.2 GB |
-| Cramer's theorem on the gaps between primes | `Extras/check_prime_gaps.ml` | 3 | 835 | 359,833 | 132 | 630,031 | 3,025 | 1.2 GB |
-| all the proofs in one session | `check.ml` | 127 | 2,596 | 1,242,167 | 296 | 841,737 | 18,749 | 6.5 GB |
+| the Lindelof hypothesis | `Extras/check_lindelof.ml` | 4 | 833 | 357,294 | 128 | 626,598 | 2,925 | 1.1 GB |
+| the Mertens function and the series of the Moebius function | `Extras/check_mertens.ml` | 4 | 835 | 360,265 | 129 | 628,025 | 2,945 | 1.2 GB |
+| Cramer's theorem on the gaps between primes | `Extras/check_prime_gaps.ml` | 3 | 835 | 361,091 | 132 | 630,031 | 2,985 | 1.2 GB |
+| primes in arithmetic progressions | `Extras/check_primes_in_progressions.ml` | 5 | 1,207 | 590,214 | 179 | 716,800 | 4,826 | 1.5 GB |
+| the least quadratic non-residue | `Extras/check_least_nonresidue.ml` | 2 | 1,205 | 588,893 | 174 | 709,712 | 4,766 | 1.5 GB |
+| Miller's primality test | `Extras/check_miller.ml` | 4 | 1,206 | 589,368 | 176 | 711,460 | 4,806 | 1.5 GB |
+| all the proofs in one session | `check.ml` | 138 | 2,602 | 1,246,872 | 299 | 843,718 | 18,309 | 6.5 GB |
 | the link to logic (optional; after `H10/hilbert_tenth_over_q.ml`, which the load has first) | `H10/check_undecidability.ml` | 3 | 901 | 459,852 | 267 | 813,388 | 4,786 | 1.5 GB |
-| the files of the repository (`doc/LAYOUT.md`) | | | 2,601 | 1,323,888 | | | | |
+| the files of the repository (`doc/LAYOUT.md`) | | | 2,607 | 1,328,576 | | | | |
 | of them cut down | | | 1,244 | | | | | |
 
 HOL Light is kept working back to OCaml 4.05, and the proofs load there as well (OCaml 4.05.0
-with camlp5 7.10): each of the seventeen loads ends with the theorems printed above and the same
+with camlp5 7.10): each of the twenty loads ends with the theorems printed above and the same
 three axioms. They need more memory there: between 15 and 30 GB for Beal's conjecture alone and
-for all the proofs in one session, and less than 5 GB for each of the other fifteen.
-The seventeen loads have also been made on OCaml 5.4.0, the OCaml of the re-check with HOLTrace
+for all the proofs in one session, and less than 5 GB for each of the other eighteen.
+The twenty loads have also been made on OCaml 5.4.0, the OCaml of the re-check with HOLTrace
 (below): the same theorems and axioms, in about the same time.
 
 The load of `H10/check.ml` contains the proof of the abc conjecture, and `RH/check.ml` loads
@@ -978,7 +1157,7 @@ The load of `Extras/check_abc_consequences.ml` is that of the proof of the abc c
 12 seconds more, and the load of `Extras/check_mazur.ml` that of the proof for
 Hilbert's tenth problem and less than a second more.
 The load of `Extras/check_von_koch.ml` is that of `RH/riemann_hypothesis.ml` and
-49 seconds more, for four files of HOL Light's `Sieve/` and the four files of the
+58 seconds more, for four files of HOL Light's `Sieve/` and the four files of the
 proof, and the load of `Extras/check_rh_forms.ml` that of `RH/riemann_hypothesis.ml` and
 about a second more.
 The load of `Extras/check_abc_consequences_belyi.ml` is that of the proof of the abc conjecture
@@ -990,10 +1169,16 @@ The load of `Extras/check_szpiro.ml` is that of the proof of the abc conjecture 
 Hilbert's tenth problem loads as well, 47 of them of `Elliptic/`, 63 files of HOL Light and
 nine files of `Extras/`.
 The loads of `Extras/check_lindelof.ml`, `Extras/check_mertens.ml` and `Extras/check_prime_gaps.ml`
-are that of `RH/riemann_hypothesis.ml` and 18, 43 and 61 seconds more: the first
+are that of `RH/riemann_hypothesis.ml` and 20, 51 and 72 seconds more: the first
 reads two of the four files of the proof of von Koch's theorem and two files of its own, the
 second three of them, HOL Light's `Sieve/perron.ml` and three files of its own, and the third
-the whole load of von Koch's theorem and two files of its own. A
+the whole load of von Koch's theorem and two files of its own.
+The loads of `Extras/check_primes_in_progressions.ml`, `Extras/check_least_nonresidue.ml` and
+`Extras/check_miller.ml` contain those of `RH/riemann_hypothesis.ml` and of `RH/grh_lfun.ml`,
+which has the theorem for number fields under it, and take 137, 68 and 85 seconds more:
+beyond them the first reads eight files of `Extras/` and eight of HOL Light, the second six and
+three, and the third seven and five. Each reads `Extras/von_koch_cesaro.ml`, and the first all
+four files of the proof of von Koch's theorem, the other two three of them. A
 top file can also be loaded by itself (`needs "RH/riemann_hypothesis.ml";;`), and the
 proofs can be loaded from a running session of HOL Light that was started in the root of
 this repository, by `loadt "check.ml";;` or `loadt "RH/check.ml";;` and so on; that way
@@ -1229,6 +1414,63 @@ are counted, and they are few in a short interval (`PRIME_POWER_SUM_INTERVAL`):
 psi(x + H) - psi(x - H) is then at most 8 log(x)^2 (3 H / sqrt(x) + 1). For large x and H a large
 multiple of sqrt(x) log(x) the two bounds contradict each other, so the interval has a prime.
 
+**Primes in arithmetic progressions** (`Extras/primes_in_progressions.ml`,
+`Extras/least_prime_in_progression.ml`). The files of von Koch's theorem prove it for an entire
+function f in the place of (s - 1) zeta(s). Let K >= 1, let f be at most K (|s| + 1)^m in
+absolute value for Re s >= 1/10 and at least 1/4 on the line Re s = 2, let its zeros with
+Re s > 0 have the real part 1/2, and let e/(s - 1) - f'/f(s), for a real number e with |e| <= 1,
+be for Re s > 1 the Dirichlet series of a sequence a(n) with |a(n)| <= Lambda(n). Then the sum of
+the a(n) over the n <= x is e x + O(sqrt(x) ((m + 1) log(K x))^2), with a constant that does not
+depend on f, m or K (`VON_KOCH_GENERAL`, `Extras/von_koch_contour.ml`). This is a lemma, with the
+hypothesis on the zeros of f; von Koch's theorem is its case of the zeta function, with e = 1,
+m = 2 and K = 12. For a character chi modulo q that is not principal, f is the L-function of chi
+(`dirichlet_lfunction`), with e = 0, m = 2 and K = 11 q: it is entire, its growth is bounded
+through the partial sums of chi, which are at most q, and the sequence is chi(n) Lambda(n)
+(`Extras/grh_character_sums.ml`). The hypothesis on the zeros is the generalized Riemann
+hypothesis, cited as the theorem `ERH_GRH_DIRICHLET_L_ZEROS` (`RH/grh_lfun.ml`) in one lemma
+(`GRH_LFUNCTION_ZERO_HALF`). The modulus enters through K and nowhere else: the estimate is
+uniform in q because the general theorem is uniform in K (`GRH_PSI_CHARACTER`). The principal
+character is treated without its L-function: its sum is psi(x) without the powers of the primes
+that divide q, and von Koch's theorem gives it. By the orthogonality of the characters
+(`DIRICHLET_CHARACTER_SUM_CNJ_MUL`, of HOL Light) phi(q) times the sum over a progression is a
+combination of the sums for the characters modulo q; theta and pi follow by lemmas of
+`Extras/von_koch.ml`, which are stated for the primes in a set. For the least prime the error
+sqrt(x) log(q x)^2 would give phi(q)^2 log(q)^4. The same proof with the Cesaro weight 1 - n/x
+has an error with one logarithm, sqrt(x) (m + 1) log(2 K) (`VON_KOCH_GENERAL_CESARO`,
+`Extras/von_koch_cesaro.ml`); if no prime up to x were in the progression, the weighted sum would
+have proper powers of primes only, which is false for x a large multiple of (phi(q) log q)^2. The
+contour integrations stay in the half-plane Re s > 0, and these files use no functional equation
+and no gamma function.
+
+**The least quadratic non-residue** (`Extras/least_nonresidue.ml`). Let chi be a character modulo
+q that is not principal, and suppose that chi(n) is 0 or 1 for every n up to x. Then chi agrees
+there with the principal character chi_0, and the sums of chi(n) Lambda(n) (1 - n/x) and of
+chi_0(n) Lambda(n) (1 - n/x) over the n <= x are equal. The first is at most C sqrt(x) log(q) in
+absolute value, by the general theorem with the Cesaro weight and the generalized Riemann
+hypothesis (`GRH_CESARO_CHARACTER`). The second differs from x/2 by at most C sqrt(x) log(2 q),
+by the same estimate for the zeta function and a bound for the powers of the primes that divide q
+(`GCS_CESARO_PRINCIPAL`). So x/2 <= a sqrt(x) log(q) with a constant a, which is false for
+x = ((2 a + 2) log q)^2: some n up to that x has chi(n) other than 0 and 1. The weight 1 - n/x
+gives an error with one logarithm, of q alone; that is what the bound C log(q)^2 needs. For an
+odd prime p the Legendre symbol is a character modulo p that is not principal
+(`jacobi_character`, `Sieve/jacobi_character.ml` of HOL Light), and an n at which it is not 0 and
+not 1 is not a square modulo p.
+
+**Miller's primality test** (`Extras/miller_test.ml`). The analysis is in the theorem on the
+least non-residue of a character; the rest is algebra. A proper subgroup H of the units modulo q
+lies in the kernel of a character that is not principal (`SUBGROUP_CHARACTER`). This is proved by
+counting, with the sum of the values of all the characters at a number
+(`DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS`, of HOL Light), and without the structure of the
+group. The number that the theorem on the least non-residue gives for this character is prime to
+q and not in H (`BACH_UNIT_GENERATORS`). For an odd n the bases to which n is an Euler-Jacobi
+pseudoprime form such a subgroup of the units modulo n, and a proper one if n > 1 is not prime
+(`ABSOLUTE_EULER_JACOBI_PSEUDOPRIME`, `Examples/pseudoprime.ml` of HOL Light). So some base
+a <= C log(n)^2 is prime to n and fails the test of Solovay and Strassen; it fails the strong
+pseudoprime test as well, since a strong pseudoprime is an Euler-Jacobi pseudoprime
+(`MILLER_RABIN_IMP_EULER_JACOBI_PSEUDOPRIME`). A prime passes both tests to every base below it.
+`MILLER_PRIMALITY_TEST` is `MILLER_PRIMALITY_TEST_PSEUDOPRIME` with the definition of
+`miller_rabin_pseudoprime` written out for n - 1 = 2^s d.
+
 **How the proofs stand on one another.** The Riemann hypothesis, abc and Beal's conjecture
 each stand on the foundation. The theorem for number fields takes the route and most of the
 files of the Riemann hypothesis, and the forms of GRH are derived from it. The proof for
@@ -1256,7 +1498,13 @@ are in `Extras/`. The Lindelof hypothesis, the bound for the Mertens function an
 theorem stand on the proof of the Riemann hypothesis through files of the proof of von Koch's
 theorem: all three on the lemma that cites the hypothesis (`VK_XI_ZERO_HALF`) and on the
 function theory on a disc, the second and the third also on the contour integration, of which
-they take lemmas in a general form, and the third on von Koch's estimate for theta.
+they take lemmas in a general form, and the third on von Koch's estimate for theta. The
+primes in arithmetic progressions, the least quadratic non-residue and Miller's test stand on
+two proofs: on the forms of the generalized Riemann hypothesis for Dirichlet L-functions
+(`RH/grh_lfun.ml`), and so on the theorem for number fields, for the characters that are not
+principal; and on the proof of the Riemann hypothesis, through von Koch's theorem, for the
+principal character. From the files of von Koch's theorem they take its general form for an
+entire function; Miller's test stands on the theorem on the least non-residue.
 
 **Sources.** The foundation and the proofs of the Riemann hypothesis, of the theorem for
 number fields, of abc and of Beal's conjecture were formalized in December 2026 from the
@@ -1323,6 +1571,12 @@ of von Koch's theorem. The heads of their files name the literature (Littlewood;
 The Theory of the Riemann Zeta-function, chapter XIV; Cramer; Montgomery and Vaughan,
 Multiplicative Number Theory I, chapter 13) and say where the proofs here take another way,
 as in the step from the half-planes to the critical line.
+The primes in arithmetic progressions, the least quadratic non-residue and Miller's test are
+proved along the classical arguments that the heads of their files name (Davenport,
+Multiplicative Number Theory; Montgomery and Vaughan, chapter 13; Ankeny, 1952; Miller, 1976;
+Bach, 1990; Bach and Sorenson, 1996), on one general theorem for an entire function with a
+growth bound, which is proved as von Koch's theorem is; the algebra of Miller's test stands
+on HOL Light's `Examples/miller_rabin.ml` and `Examples/pseudoprime.ml`.
 
 The classical number theory
 under the proofs is in HOL Light's library, in `Elliptic/` and `Modular/`, and in the files
@@ -1342,16 +1596,17 @@ definitions, theorems and tactics that had been taken out of eleven files of `El
 
 ## Independent re-checking
 
-`holtrace/` re-checks fifteen of the loads with [HOLTrace](https://holtrace.cr.yp.to/) (D. J.
+`holtrace/` re-checks eighteen of the loads with [HOLTrace](https://holtrace.cr.yp.to/) (D. J.
 Bernstein): `RH/check.ml`, `ABC/check.ml`, `H10/check.ml`, `H10/check_undecidability.ml`,
 `Extras/check_fermat.ml`, `Extras/check_catalan.ml`, `Extras/check_abc_consequences.ml`,
 `Extras/check_mazur.ml`, `Extras/check_von_koch.ml`, `Extras/check_rh_forms.ml`,
 `Extras/check_abc_consequences_belyi.ml`, `Extras/check_szpiro.ml`, `Extras/check_lindelof.ml`,
-`Extras/check_mertens.ml` and `Extras/check_prime_gaps.ml`,
-that is 124 of the 127 theorems that `check.ml` prints and the three of
+`Extras/check_mertens.ml`, `Extras/check_prime_gaps.ml`, `Extras/check_primes_in_progressions.ml`,
+`Extras/check_least_nonresidue.ml` and `Extras/check_miller.ml`,
+that is 135 of the 138 theorems that `check.ml` prints and the three of
 the link to logic. For each load one session of HOL Light loads the proof while a tracer
-records the inferences of the kernel, cut into segments: in all 892 segments, 48.7 GB,
-1,609,474,110 inferences, 29 h 12 min of tracing (OCaml 5.4.0). HOLTrace's C checker, which is
+records the inferences of the kernel, cut into segments: in all 1,096 segments, 59.8 GB,
+1,978,845,281 inferences, 36 h 02 min of tracing (OCaml 5.4.0). HOLTrace's C checker, which is
 independent of HOL Light, verified every segment; one fresh session of HOL Light with its
 kernel unchanged replayed the segments of each run through that kernel and restored the
 theorems without hypotheses, with the three axioms only and with the statements of the traced
@@ -1385,11 +1640,15 @@ load and no check by HOLTrace: the trace of the finite searches of that proof wo
   conjecture (without a bound), with Tate's algorithm and the conductor, and three more
   consequences of the Riemann hypothesis: the Lindelof hypothesis, the bound for the Mertens
   function with the series of the Moebius function, and Cramer's theorem on the gaps between
-  primes. The top files are `Extras/beal_fermat_direct.ml`, `Extras/catalan_conjecture.ml`,
+  primes, and three consequences of the generalized Riemann hypothesis for Dirichlet L-functions,
+  uniform in the modulus: primes in arithmetic progressions with the error term of the hypothesis,
+  the least quadratic non-residue (Ankeny's theorem), and Miller's primality test. The top files
+  are `Extras/beal_fermat_direct.ml`, `Extras/catalan_conjecture.ml`,
   `Extras/abc_consequences.ml`, `Extras/mazur_conjecture.ml`, `Extras/von_koch.ml`,
   `Extras/riemann_hypothesis_forms.ml`, `Extras/abc_consequences_belyi.ml`,
-  `Extras/abc_app_szpiro.ml`, `Extras/lindelof_hypothesis.ml`, `Extras/mobius_series.ml` and
-  `Extras/prime_gaps.ml`.
+  `Extras/abc_app_szpiro.ml`, `Extras/lindelof_hypothesis.ml`, `Extras/mobius_series.ml`,
+  `Extras/prime_gaps.ml`, `Extras/least_prime_in_progression.ml`, `Extras/least_nonresidue.ml` and
+  `Extras/miller_test.ml`.
 - `H10/`: the integers are a Diophantine subset of the rationals. The top file is
   `H10/hilbert_tenth_over_q.ml`; `H10/undecidability.ml` is the top file of the optional link
   to logic.
@@ -1420,11 +1679,12 @@ load and no check by HOLTrace: the trace of the finite searches of that proof wo
   `Extras/check_catalan.ml`, `Extras/check_abc_consequences.ml`, `Extras/check_mazur.ml`,
   `Extras/check_von_koch.ml`, `Extras/check_rh_forms.ml`,
   `Extras/check_abc_consequences_belyi.ml`, `Extras/check_szpiro.ml`, `Extras/check_lindelof.ml`,
-  `Extras/check_mertens.ml` and `Extras/check_prime_gaps.ml` load one proof each, and
+  `Extras/check_mertens.ml`, `Extras/check_prime_gaps.ml`, `Extras/check_primes_in_progressions.ml`,
+  `Extras/check_least_nonresidue.ml` and `Extras/check_miller.ml` load one proof each, and
   `H10/check_undecidability.ml` the optional link to logic.
 - `doc/`: `ROUTES.md` and the six route documents; `LAYOUT.md`, the directories and the
   groups of files; `timing.tsv` and `timing_sessions.tsv`, the times of the loads.
-- `holtrace/`: the scripts that re-check fifteen of the loads with HOLTrace, and the results of
+- `holtrace/`: the scripts that re-check eighteen of the loads with HOLTrace, and the results of
   our runs; see `holtrace/README.md`.
 
 ## Licence
