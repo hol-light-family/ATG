@@ -7,47 +7,47 @@ at commit `c5a0d88b2`.
 ## 1. The top level
 
 - `README.md`, `LICENSE`, `doc/`.
-- `make.ml` loads the ten proofs in one session; `check.ml` loads `make.ml` and prints the
+- `make.ml` loads the eleven proofs in one session; `check.ml` loads `make.ml` and prints the
   theorems of the top files, the number of hypotheses of each and the axioms of the
   session; `init.ml` does the same while HOL Light starts (the heads of the three files say
   how they are used). HOL Light is started in the root of the repository: it finds a file
   first here and then in its own directory.
 - `RH/check.ml`, `ABC/check.ml`, `H10/check.ml`, `Beal/check.ml`, `Extras/check_fermat.ml`,
   `Extras/check_catalan.ml`, `Extras/check_abc_consequences.ml`, `Extras/check_mazur.ml`,
-  `Extras/check_von_koch.ml`, `Extras/check_rh_forms.ml`: each loads one of the proofs alone and
-  prints its theorems in the same way.
+  `Extras/check_von_koch.ml`, `Extras/check_rh_forms.ml`, `Extras/check_abc_consequences_belyi.ml`:
+  each loads one of the proofs alone and prints its theorems in the same way.
 - `H10/check_undecidability.ml` loads an optional part, which `make.ml` and `check.ml` leave out: Hilbert's tenth problem over the rationals: the link to logic.
-- `holtrace/`: the re-check of ten of the loads with HOLTrace: scripts, their README and the
+- `holtrace/`: the re-check of eleven of the loads with HOLTrace: scripts, their README and the
   results of our runs. No load reads it, and the tables below do not count its files.
 
 ## 2. The directories
 
 | directory | files | lines | cut down | loaded by | what it holds |
 |---|---:|---:|---:|---|---|
-| `Tensor/` | 284 | 173,541 | 163 | RH ABC H10 Beal Fermat Catalan Consequences Mazur Koch Forms | the common foundation of the proofs of the Riemann hypothesis, of abc and of Beal's conjecture: arithmetic tensor geometry (layouts of tensors, prices, the places of number fields, the product formula for tensors) |
+| `Tensor/` | 284 | 173,541 | 163 | RH ABC H10 Beal Fermat Catalan Consequences Mazur Koch Forms Belyi | the common foundation of the proofs of the Riemann hypothesis, of abc and of Beal's conjecture: arithmetic tensor geometry (layouts of tensors, prices, the places of number fields, the product formula for tensors) |
 | `RH/` | 685 | 216,499 | 209 | RH Koch Forms | the Riemann hypothesis, the extended Riemann hypothesis for number fields and the forms of the generalized Riemann hypothesis. The top files are `RH/riemann_hypothesis.ml`, `RH/extended_riemann_hypothesis.ml` and six files `RH/grh_*.ml` |
-| `ABC/` | 248 | 80,207 | 80 | ABC H10 Consequences Mazur | the abc conjecture, and the consequences of it that the proof in `H10/` uses. The top file is `ABC/abc_conjecture.ml` |
+| `ABC/` | 248 | 80,207 | 80 | ABC H10 Consequences Mazur Belyi | the abc conjecture, and the consequences of it that the proof in `H10/` uses. The top file is `ABC/abc_conjecture.ml` |
 | `Beal/` | 774 | 444,077 | 335 | Beal Fermat Catalan | Beal's conjecture, with Fermat's Last Theorem as a corollary. The top file is `Beal/beal_conjecture.ml` |
-| `Extras/` | 17 | 8,547 | 0 | Fermat Catalan Consequences Mazur Koch Forms | further results proved on the same machinery: Fermat's Last Theorem without the searches, Catalan's conjecture, nine consequences of the abc conjecture (without bounds), that Mazur's conjecture on the topology of rational points is false, von Koch's theorem (the prime number theorem with the error term of the Riemann hypothesis), and two classical forms of the Riemann hypothesis. The top files are `Extras/beal_fermat_direct.ml`, `Extras/catalan_conjecture.ml`, `Extras/abc_consequences.ml`, `Extras/mazur_conjecture.ml`, `Extras/von_koch.ml` and `Extras/riemann_hypothesis_forms.ml` |
+| `Extras/` | 21 | 9,803 | 0 | Fermat Catalan Consequences Mazur Koch Forms Belyi | further results proved on the same machinery: Fermat's Last Theorem without the searches, Catalan's conjecture, nine consequences of the abc conjecture (without bounds), that Mazur's conjecture on the topology of rational points is false, von Koch's theorem (the prime number theorem with the error term of the Riemann hypothesis), two classical forms of the Riemann hypothesis, and Roth's theorem and Mordell's conjecture for hyperelliptic curves from the abc conjecture (without bounds). The top files are `Extras/beal_fermat_direct.ml`, `Extras/catalan_conjecture.ml`, `Extras/abc_consequences.ml`, `Extras/mazur_conjecture.ml`, `Extras/von_koch.ml`, `Extras/riemann_hypothesis_forms.ml` and `Extras/abc_consequences_belyi.ml` |
 | `H10/` | 27 | 11,686 | 12 | H10 Mazur | the integers are a Diophantine subset of the rationals. The top file is `H10/hilbert_tenth_over_q.ml`; `H10/undecidability.ml` is the top file of the optional link to logic |
 | `Congruent/` | 56 | 35,882 | 25 | H10 Mazur | the criterion for congruent numbers that the proof in `H10/` uses |
-| `FLT/` | 249 | 177,929 | 230 | RH ABC H10 Beal Fermat Catalan Consequences Mazur Koch Forms | number theory from the proof of Fermat's Last Theorem in HOL Light (adeles and ideles, Hecke characters, class field theory, Witt vectors and more), cut down to what the proofs here use |
-| `ANT/` | 20 | 14,300 | 13 | RH ABC H10 Beal Fermat Catalan Consequences Mazur Koch Forms | algebraic number theory that HOL Light's `ANT/` does not have (the field of algebraic numbers, local fields and local reciprocity, quadratic fields and the genera of quadratic forms, Picard groups, discrete subgroups), at the paths that the files would have in HOL Light, cut down in the same way |
+| `FLT/` | 249 | 177,929 | 230 | RH ABC H10 Beal Fermat Catalan Consequences Mazur Koch Forms Belyi | number theory from the proof of Fermat's Last Theorem in HOL Light (adeles and ideles, Hecke characters, class field theory, Witt vectors and more), cut down to what the proofs here use |
+| `ANT/` | 20 | 14,300 | 13 | RH ABC H10 Beal Fermat Catalan Consequences Mazur Koch Forms Belyi | algebraic number theory that HOL Light's `ANT/` does not have (the field of algebraic numbers, local fields and local reciprocity, quadratic fields and the genera of quadratic forms, Picard groups, discrete subgroups), at the paths that the files would have in HOL Light, cut down in the same way |
 | `Algebra/` | 2 | 4,305 | 2 | RH | the cohomology of Galois groups and the theorem of Tate and Nakayama: two files beside HOL Light's `Algebra/`, cut down in the same way |
 | `Baker/` | 6 | 3,658 | 4 | H10 Mazur | the theorem of Schneider and Lang and its use for elliptic functions of the third kind: files beside HOL Light's `Baker/` |
 | `Elliptic/` | 114 | 79,217 | 101 | H10 Mazur | elliptic curves, Diophantine sets, Hilbert's tenth problem over the integers and the theory under the criterion for congruent numbers, cut down in the same way |
-| `Library/` | 7 | 3,260 | 6 | RH ABC H10 Beal Fermat Catalan Consequences Mazur Koch Forms | matrices over a commutative ring, the modular group and a count of the zeros of polynomials: files beside HOL Light's `Library/`, cut down in the same way |
+| `Library/` | 7 | 3,260 | 6 | RH ABC H10 Beal Fermat Catalan Consequences Mazur Koch Forms Belyi | matrices over a commutative ring, the modular group and a count of the zeros of polynomials: files beside HOL Light's `Library/`, cut down in the same way |
 | `Modular/` | 84 | 50,406 | 56 | RH H10 Mazur | modular forms and theta functions, cut down in the same way |
 | `Multivariate/` | 7 | 1,730 | 6 | RH H10 Beal Fermat Catalan Mazur | sums of Gaussians, the characters of finite cyclic groups, Euler factors and matrices indexed by sets: files beside HOL Light's `Multivariate/`, cut down in the same way |
-| `Sieve/` | 3 | 909 | 2 | RH ABC H10 Beal Fermat Catalan Consequences Mazur Koch Forms | Dirichlet L-functions on the whole plane, the theorem of Green and Tao in a residue class and a lemma on logarithmic derivatives: files beside HOL Light's `Sieve/` |
-| all | 2,583 | 1,306,153 | 1,244 | | |
+| `Sieve/` | 3 | 909 | 2 | RH ABC H10 Beal Fermat Catalan Consequences Mazur Koch Forms Belyi | Dirichlet L-functions on the whole plane, the theorem of Green and Tao in a residue class and a lemma on logarithmic derivatives: files beside HOL Light's `Sieve/` |
+| all | 2,587 | 1,307,409 | 1,244 | | |
 
 "Lines" are the lines of the files as they stand here, comments and blank lines included.
 "Cut down" are the files from which definitions and theorems were taken out because no
 theorem that the check files then printed depended on them (section 5). "Loaded by" names the
 loads of section 3. The data file of `Beal/` is counted as a file.
 
-The repository holds only the files that HOL Light itself lacks: the ten loads read
+The repository holds only the files that HOL Light itself lacks: the eleven loads read
 296 more files from HOL Light's own library.
 
 ## 3. The loads
@@ -64,9 +64,10 @@ The repository holds only the files that HOL Light itself lacks: the ten loads r
 | `Extras/check_mazur.ml` | `Extras/mazur_conjecture.ml` | 2 |
 | `Extras/check_von_koch.ml` | `Extras/von_koch.ml` | 4 (one of them of `Extras/von_koch_contour.ml`, which it loads) |
 | `Extras/check_rh_forms.ml` | `Extras/riemann_hypothesis_forms.ml` | 5 |
+| `Extras/check_abc_consequences_belyi.ml` | `Extras/abc_consequences_belyi.ml` | 4 (of the three files of `Extras/` that it loads) |
 | `H10/check_undecidability.ml` (optional) | `H10/hilbert_tenth_over_q.ml`<br>`H10/undecidability.ml` | 3 (of `H10/undecidability.ml`) |
 
-`make.ml` loads the ten in this order. A file that an earlier top file has loaded is not
+`make.ml` loads the eleven in this order. A file that an earlier top file has loaded is not
 loaded again. A check file prints every theorem that its top files themselves prove, and
 after them the theorems named in the last column, which stand in files below the top files.
 Of `Extras/beal_fermat_direct.ml`, `Extras/catalan_conjecture.ml`, `Extras/mazur_conjecture.ml`
@@ -80,6 +81,9 @@ Of `Extras/von_koch.ml` they print the four statements with which its head begin
 the top files as well: three are its own, and `VON_KOCH_PSI` stands in
 `Extras/von_koch_contour.ml`. Of `Extras/riemann_hypothesis_forms.ml` they print five theorems:
 the two forms, `RH_XI_REAL_ROOTS`, and the lemmas `RH_XI_EQ_0` and `RH_ALTERNATING_SERIES_ZETA`.
+`Extras/abc_consequences_belyi.ml` proves nothing itself either: it loads the proof of the abc
+conjecture and three files of `Extras/`, and the check files print the four theorems that its head
+lists first, among those of the top files.
 
 ## 4. The groups of files
 
@@ -205,6 +209,10 @@ after the cut: nothing was taken out of them, and this section does not count th
 consequences of the abc conjecture need 15 theorems that the cut took out, 2 of `ABC/abc_basic.ml`
 and 13 of `ABC/abc_app_lib.ml`: `Extras/abc_app_restored.ml` has them again, with the statements
 and the proofs that they had.
+`Extras/abc_app_restored_belyi.ml` has 4 more in the same way: 2 lemmas of
+`ABC/abc_app_belyi_lib.ml`, which the proof of Roth's theorem needs, and `ABC_APP_BELYI_P1` of
+`ABC/abc_app_belyi.ml` and `ABC_APP_LANGEVIN` of `ABC/abc_app_langevin.ml`, which the check files
+now print.
 
 ## 6. Files in directories that HOL Light has too
 

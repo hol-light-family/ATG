@@ -40,8 +40,10 @@ conjecture**, the theorem of Mihailescu: 8 and 9 are the only consecutive perfec
 Its proof takes another height bound from the proof of Beal's conjecture and loads none of
 its searches; the rest is classical number theory, most of it in HOL Light's library.
 
-One stands on the proof of abc: a set of nine classical **consequences of the abc
-conjecture**, among them Pillai's conjecture and the Fermat-Catalan conjecture; they give no
+Two stand on the proof of abc. The first is a set of nine classical **consequences of the
+abc conjecture**, among them Pillai's conjecture and the Fermat-Catalan conjecture. The
+second has those that come by way of Belyi maps: **Roth's theorem**, and **Mordell's
+conjecture for hyperelliptic curves** y^2 = f(x) with f of degree at least 5. They give no
 bounds and no lists of solutions, since the proof of abc is not effective. One stands on the
 theorem on Hilbert's tenth problem over Q, as its corollary: **Mazur's conjecture** on the
 topology of rational points is false.
@@ -553,6 +555,71 @@ and the factor 1 - 2^(1-s) has no zero off the line Re s = 1: so in the strip th
 sum 0 exactly where zeta is 0 (`RH_ALTERNATING_SERIES_ZETA`). The condition Re s < 1 is needed,
 for the series has a zero on the line Re s = 1 (`RH_ALTERNATING_SERIES_ZERO_RE_1`).
 
+### Extras: Roth's theorem, and Mordell's conjecture for hyperelliptic curves
+
+```
+ABC_APP_ROTH =
+  |- forall a d x e.
+       (forall i. integer (a i)) /\
+       ~(a d = &0) /\
+       sum (0..d) (\i. a i * x pow i) = &0 /\
+       ~rational x /\
+       &0 < e
+       ==> (exists c.
+                &0 < c /\
+                (forall p q.
+                     integer p /\ integer q /\ &0 < q
+                     ==> c / q rpow (&2 + e) <= abs (x - p / q)))
+
+ABC_APP_HYPERELLIPTIC_FALTINGS =
+  |- forall a d.
+       5 <= d /\
+       (forall i. rational (a i)) /\
+       ~(a d = &0) /\
+       ~(exists z.
+             vsum (0..d) (\i. Cx (a i) * z pow i) = Cx (&0) /\
+             vsum (1..d) (\i. Cx (&i * a i) * z pow (i - 1)) = Cx (&0))
+       ==> FINITE
+           {x,y | rational x /\
+                  rational y /\
+                  y pow 2 = sum (0..d) (\i. a i * x pow i)}
+```
+
+Two more consequences of the abc conjecture, proved from it as a theorem by way of Belyi maps
+(`Extras/abc_consequences_belyi.ml`); neither statement has the conjecture as a hypothesis. The
+first is Roth's theorem (`Extras/abc_app_roth.ml`): if a real number x is irrational and a root
+of a nonzero polynomial with integer coefficients, then for every e > 0 there is a constant
+c > 0 such that |x - p/q| >= c / q^(2+e) for all integers p and q > 0. The second is Mordell's
+conjecture, the theorem of Faltings, for the hyperelliptic curves y^2 = f(x)
+(`Extras/abc_app_hyperelliptic.ml`): if f has rational coefficients, degree at least 5 and no
+multiple complex root, the equation has only finitely many rational solutions (x, y). Every
+curve of genus 2 over Q has such an equation. In the statements the polynomial is the sum of the
+`a i` times x^i for i from 0 to `d`, and that it has no multiple root is said by its complex
+zeros: none of them is a zero of the derivative.
+
+Two theorems stand beside them. `ABC_APP_LANGEVIN` bounds the radical of the values of a
+polynomial: for f of degree d >= 2 with integer coefficients and no multiple root and every
+e > 0 there is c > 0 with c n^(d-1-e) <= rad |f(n)| for the natural numbers n with f(n) not 0;
+rad is `abc_radical` above. `ABC_APP_BELYI_P1` is Belyi's theorem on the projective line over Q,
+which does not need the abc conjecture: for f of degree at least 1 with rational coefficients
+there are a number N >= 1 and polynomials u and v with integer coefficients such that u/v is a
+map of degree N whose marks, the points over 0, 1 and infinity, are N + 2 in number and contain
+the roots of f.
+
+Roth's theorem and the theorem of Faltings have classical proofs, which are not formalized here.
+What is proved here is Roth's theorem in full and Mordell's conjecture for these curves only,
+both from the abc conjecture. As for the nine consequences above, nothing comes with a bound:
+the constants c have no value and no rational point is listed, since the proof of the abc
+conjecture is not effective. The arguments are those of the literature that the heads of the
+files name: Bombieri and van Frankenhuijsen for Roth's theorem, Elkies for Mordell's conjecture,
+Elkies and Langevin for the radical, and Belyi. The first three pass through one theorem that
+the proof for Hilbert's tenth problem has, the bound for the radical of the values of a binary
+form (`ABC_APP_LANGEVIN_FORM`, `ABC/abc_app_langevin.ml`); Belyi's theorem on the line comes
+from his theorem for polynomials, which that proof has as well (`ABC_APP_BELYI_POLY`,
+`ABC/abc_app_belyi.ml`). `Extras/abc_app_restored_belyi.ml` has four theorems of three files of
+`ABC/` that were taken out when this repository was cut: `ABC_APP_LANGEVIN`, `ABC_APP_BELYI_P1`
+and two lemmas on polynomials that the proof of Roth's theorem uses.
+
 ### What has to be trusted
 
 - HOL Light's kernel and its three axioms.
@@ -564,9 +631,11 @@ for the series has a zero on the line Re s = 1 (`RH_ALTERNATING_SERIES_ZERO_RE_1
   (`ANT/dedekind_zeta.ml`). The statements of Beal's conjecture, of Fermat's Last Theorem and
   of Catalan's conjecture use only the arithmetic of the natural numbers, the second form of
   Catalan's conjecture also that of the integers. The abc conjecture adds the two definitions
-  shown above, and its third form `abc_quality` (`ABC/abc_conjecture.ml`). Its consequences in
+  shown above, and its third form `abc_quality` (`ABC/abc_conjecture.ml`). Its nine consequences in
   `Extras/` use constants of HOL Light alone: `FINITE`, `INFINITE`, `FACT`, `prime` and `coprime`
   of its core, `rational` (`Library/floor.ml`) and `rpow` (`Multivariate/transcendentals.ml`).
+  Roth's theorem and the three theorems with it use `integer`, `FINITE` and `CARD` of the core,
+  `rational` and `rpow`, and `ABC_APP_LANGEVIN` the definition `abc_radical` shown above.
   The forms for Hecke
   characters and for abelian extensions use HOL Light's `rational_field`
   (`Library/fieldtheory.ml`) and definitions of this repository
@@ -632,16 +701,17 @@ HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 prints the theorems as above. One proof alone:
 
 ```
-HOL_CHECK=RH/check.ml                      HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
-HOL_CHECK=ABC/check.ml                     HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
-HOL_CHECK=H10/check.ml                     HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
-HOL_CHECK=Beal/check.ml                    HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
-HOL_CHECK=Extras/check_fermat.ml           HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
-HOL_CHECK=Extras/check_catalan.ml          HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
-HOL_CHECK=Extras/check_abc_consequences.ml HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
-HOL_CHECK=Extras/check_mazur.ml            HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
-HOL_CHECK=Extras/check_von_koch.ml         HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
-HOL_CHECK=Extras/check_rh_forms.ml         HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=RH/check.ml                            HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=ABC/check.ml                           HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=H10/check.ml                           HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Beal/check.ml                          HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_fermat.ml                 HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_catalan.ml                HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_abc_consequences.ml       HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_mazur.ml                  HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_von_koch.ml               HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_rh_forms.ml               HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_abc_consequences_belyi.ml HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 ```
 
 The link of Hilbert's tenth problem over Q to logic is not part of these loads: `make.ml`,
@@ -671,16 +741,17 @@ are counted as they stand, with comments and blank lines):
 | Mazur's conjecture is false | `Extras/check_mazur.ml` | 2 | 896 | 452,910 | 266 | 812,682 | 4,806 | 1.4 GB |
 | von Koch's theorem | `Extras/check_von_koch.ml` | 4 | 833 | 357,714 | 132 | 630,031 | 2,905 | 1.2 GB |
 | two classical forms of the Riemann hypothesis | `Extras/check_rh_forms.ml` | 5 | 830 | 353,942 | 128 | 626,598 | 2,845 | 1.1 GB |
-| all the proofs in one session | `check.ml` | 110 | 2,578 | 1,224,400 | 296 | 841,737 | 18,329 | 6.4 GB |
+| Roth's theorem, and Mordell's conjecture for hyperelliptic curves | `Extras/check_abc_consequences_belyi.ml` | 4 | 538 | 256,770 | 132 | 651,914 | 2,646 | 1.1 GB |
+| all the proofs in one session | `check.ml` | 114 | 2,582 | 1,225,663 | 296 | 841,737 | 18,528 | 6.5 GB |
 | the link to logic (optional; after `H10/hilbert_tenth_over_q.ml`, which the load has first) | `H10/check_undecidability.ml` | 3 | 901 | 459,852 | 267 | 813,388 | 4,786 | 1.5 GB |
-| the files of the repository (`doc/LAYOUT.md`) | | | 2,583 | 1,306,153 | | | | |
+| the files of the repository (`doc/LAYOUT.md`) | | | 2,587 | 1,307,409 | | | | |
 | of them cut down | | | 1,244 | | | | | |
 
 HOL Light is kept working back to OCaml 4.05, and the proofs load there as well (OCaml 4.05.0
-with camlp5 7.10): each of the twelve loads ends with the theorems printed above and the same
+with camlp5 7.10): each of the thirteen loads ends with the theorems printed above and the same
 three axioms. They need more memory there: between 15 and 30 GB for Beal's conjecture alone and
-for all the proofs in one session, and less than 5 GB for each of the other ten.
-The twelve loads have also been made on OCaml 5.4.0, the OCaml of the re-check with HOLTrace
+for all the proofs in one session, and less than 5 GB for each of the other eleven.
+The thirteen loads have also been made on OCaml 5.4.0, the OCaml of the re-check with HOLTrace
 (below): the same theorems and axioms, in about the same time.
 
 The load of `H10/check.ml` contains the proof of the abc conjecture, and `RH/check.ml` loads
@@ -691,7 +762,11 @@ Hilbert's tenth problem and less than a second more.
 The load of `Extras/check_von_koch.ml` is that of `RH/riemann_hypothesis.ml` and
 46 seconds more, for four files of HOL Light's `Sieve/` and the four files of the
 proof, and the load of `Extras/check_rh_forms.ml` that of `RH/riemann_hypothesis.ml` and
-about a second more. A
+about a second more.
+The load of `Extras/check_abc_consequences_belyi.ml` is that of the proof of the abc conjecture
+and 332 seconds more, most of them for HOL Light's `100/transcendence.ml`: beyond that
+proof it reads five files of `ABC/` that the proof for Hilbert's tenth problem loads as well,
+four files of HOL Light and five files of `Extras/`. A
 top file can also be loaded by itself (`needs "RH/riemann_hypothesis.ml";;`), and the
 proofs can be loaded from a running session of HOL Light that was started in the root of
 this repository, by `loadt "check.ml";;` or `loadt "RH/check.ml";;` and so on; that way
@@ -837,6 +912,23 @@ factor 1 - 2^(1-s) has no zero off the line Re s = 1, so in the strip the series
 exactly where zeta is 0 (`RH_ALTERNATING_SERIES_ZETA`), and the second form is the hypothesis as
 well.
 
+**Roth's theorem and Mordell's conjecture for hyperelliptic curves**
+(`Extras/abc_consequences_belyi.ml`). Both come from one bound, which the proof for Hilbert's
+tenth problem has (`ABC_APP_LANGEVIN_FORM`): for a binary form F of degree d with integer
+coefficients and no repeated factor and every e > 0 there is c > 0 with
+c max(|x|,|y|)^(d-2-e) <= rad |F(x,y)| for coprime integers x and y with F(x,y) not 0. It follows
+from the abc conjecture with Belyi's theorem for polynomials (`ABC_APP_BELYI_POLY`). For Roth's
+theorem let M be the form of a polynomial of least degree k with integer coefficients that
+vanishes at x; it has no repeated factor, and k >= 2. For p/q in lowest terms near x the integer
+M(p,q) is not 0 and at most C q^k |x - p/q| in absolute value, and its radical, which is at most
+its absolute value, is at least c q^(k-2-e): so |x - p/q| >= (c/C) q^(-2-e). For y^2 = f(x) the
+coefficients of f are first made integers. Let G be the form of f, taken with one more factor if
+the degree of f is odd, so that its degree D is even and at least 6. At x = p/q in lowest terms
+G(p,q) is the square of an integer, so its radical is at most C H^(D/2) with H = max(|p|, q),
+while the bound with e = 1/2 gives at least c H^(D-5/2): so H is bounded, and each x has at most
+two y. The constants are those of the abc conjecture, which have no value: so the proofs give no
+bounds and no list of points.
+
 **How the proofs stand on one another.** The Riemann hypothesis, abc and Beal's conjecture
 each stand on the foundation. The theorem for number fields takes the route and most of the
 files of the Riemann hypothesis, and the forms of GRH are derived from it. The proof for
@@ -853,7 +945,11 @@ on the proof of abc alone, and the statement on Mazur's conjecture stands on the
 Hilbert's tenth problem. Von Koch's theorem and the two classical forms stand on the proof of
 the Riemann hypothesis in `RH/riemann_hypothesis.ml` alone, not on the theorem for number
 fields: both cite its theorem, and von Koch's theorem takes from its files also the residue
-theorem on a rectangle and what they prove on the zeros of (s - 1) zeta(s).
+theorem on a rectangle and what they prove on the zeros of (s - 1) zeta(s). Roth's theorem
+and Mordell's conjecture for hyperelliptic curves stand on the proof of abc and on five files
+of `ABC/` that take the radical bound for binary forms from it; the proof for Hilbert's tenth
+problem uses these files too. They stand neither on that proof nor on the nine consequences,
+of which they take only lemmas of `Extras/abc_app_restored.ml`.
 
 **Sources.** The foundation and the proofs of the Riemann hypothesis, of the theorem for
 number fields, of abc and of Beal's conjecture were formalized in December 2026 from the
@@ -906,6 +1002,11 @@ section 6.1 of H. L. Montgomery and R. C. Vaughan, Multiplicative Number Theory 
 section 3.9 of E. C. Titchmarsh, The Theory of the Riemann Zeta-function), with explicit
 constants. The two classical forms are derived here from the theorem with HOL Light's
 library; the first is that of Riemann's paper of 1859, which the head of the file quotes.
+Roth's theorem, Mordell's conjecture for hyperelliptic curves, the bound for the radical of
+the values of a polynomial and Belyi's theorem on the projective line were formalized from
+the arguments of the literature that their files name (Bombieri and van Frankenhuijsen;
+Elkies; Langevin; Belyi; the survey of Granville and Tucker): they are not ports of a formal
+proof.
 
 The classical number theory
 under the proofs is in HOL Light's library, in `Elliptic/` and `Modular/`, and in the files
@@ -919,18 +1020,20 @@ and the number of the files that are cut down to what the theorems that the chec
 print depend on (each says so in a notice at its head); `doc/LAYOUT.md` has the directories
 and the groups of files. The consequences of the abc conjecture were added later and need
 lemmas that had been taken out of two files of `ABC/`: `Extras/abc_app_restored.ml` has them
-again.
+again. In the same way `Extras/abc_app_restored_belyi.ml` has four theorems that had been taken
+out of three more files of `ABC/`.
 
 ## Independent re-checking
 
-`holtrace/` re-checks ten of the loads with [HOLTrace](https://holtrace.cr.yp.to/) (D. J.
+`holtrace/` re-checks eleven of the loads with [HOLTrace](https://holtrace.cr.yp.to/) (D. J.
 Bernstein): `RH/check.ml`, `ABC/check.ml`, `H10/check.ml`, `H10/check_undecidability.ml`,
 `Extras/check_fermat.ml`, `Extras/check_catalan.ml`, `Extras/check_abc_consequences.ml`,
-`Extras/check_mazur.ml`, `Extras/check_von_koch.ml` and `Extras/check_rh_forms.ml`,
-that is 107 of the 110 theorems that `check.ml` prints and the three of
+`Extras/check_mazur.ml`, `Extras/check_von_koch.ml`, `Extras/check_rh_forms.ml` and
+`Extras/check_abc_consequences_belyi.ml`, that is 111 of the 114 theorems that
+`check.ml` prints and the three of
 the link to logic. For each load one session of HOL Light loads the proof while a tracer
-records the inferences of the kernel, cut into segments: in all 619 segments, 33.7 GB,
-1,115,931,311 inferences, 20 h 30 min of tracing (OCaml 5.4.0). HOLTrace's C checker, which is
+records the inferences of the kernel, cut into segments: in all 672 segments, 36.6 GB,
+1,210,754,220 inferences, 22 h 09 min of tracing (OCaml 5.4.0). HOLTrace's C checker, which is
 independent of HOL Light, verified every segment; one fresh session of HOL Light with its
 kernel unchanged replayed the segments of each run through that kernel and restored the
 theorems without hypotheses, with the three axioms only and with the statements of the traced
@@ -958,10 +1061,12 @@ load and no check by HOLTrace: the trace of the finite searches of that proof wo
 - `Extras/`: further results proved on the same machinery: Fermat's Last Theorem without the
   searches, Catalan's conjecture, nine consequences of the abc conjecture (without bounds), that
   Mazur's conjecture on the topology of rational points is false, von Koch's theorem (the prime
-  number theorem with the error term of the Riemann hypothesis), and two classical forms of the
-  Riemann hypothesis. The top files are `Extras/beal_fermat_direct.ml`,
+  number theorem with the error term of the Riemann hypothesis), two classical forms of the
+  Riemann hypothesis, and Roth's theorem and Mordell's conjecture for hyperelliptic curves from
+  the abc conjecture (without bounds). The top files are `Extras/beal_fermat_direct.ml`,
   `Extras/catalan_conjecture.ml`, `Extras/abc_consequences.ml`, `Extras/mazur_conjecture.ml`,
-  `Extras/von_koch.ml` and `Extras/riemann_hypothesis_forms.ml`.
+  `Extras/von_koch.ml`, `Extras/riemann_hypothesis_forms.ml` and
+  `Extras/abc_consequences_belyi.ml`.
 - `H10/`: the integers are a Diophantine subset of the rationals. The top file is
   `H10/hilbert_tenth_over_q.ml`; `H10/undecidability.ml` is the top file of the optional link
   to logic.
@@ -990,11 +1095,12 @@ load and no check by HOLTrace: the trace of the finite searches of that proof wo
   hypotheses and the axioms; `init.ml` does the same while HOL Light starts; `RH/check.ml`,
   `ABC/check.ml`, `H10/check.ml`, `Beal/check.ml`, `Extras/check_fermat.ml`,
   `Extras/check_catalan.ml`, `Extras/check_abc_consequences.ml`, `Extras/check_mazur.ml`,
-  `Extras/check_von_koch.ml` and `Extras/check_rh_forms.ml` load one proof each, and
+  `Extras/check_von_koch.ml`, `Extras/check_rh_forms.ml` and
+  `Extras/check_abc_consequences_belyi.ml` load one proof each, and
   `H10/check_undecidability.ml` the optional link to logic.
 - `doc/`: `ROUTES.md` and the six route documents; `LAYOUT.md`, the directories and the
   groups of files; `timing.tsv` and `timing_sessions.tsv`, the times of the loads.
-- `holtrace/`: the scripts that re-check ten of the loads with HOLTrace, and the results of
+- `holtrace/`: the scripts that re-check eleven of the loads with HOLTrace, and the results of
   our runs; see `holtrace/README.md`.
 
 ## Licence

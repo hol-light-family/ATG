@@ -11,7 +11,7 @@ checked.
 ## 1. What is proved
 
 Each theorem has no hypothesis; each load ends with the three axioms of HOL
-Light. (`check.ml` prints the theorems of the first twelve items with the
+Light. (`check.ml` prints the theorems of the first thirteen items with the
 number of their hypotheses, and the axioms.)
 
 - The Riemann hypothesis. `RH_MAIN_RIEMANN_HYPOTHESIS`
@@ -101,6 +101,20 @@ number of their hypotheses, and the axioms.)
   textbook without the definition of the zeta function on the whole plane;
   `RH_XI_EQ_0` and `RH_ALTERNATING_SERIES_ZETA`, proved without the
   hypothesis, show that they say no less.
+- Roth's theorem, and Mordell's conjecture for hyperelliptic curves:
+  consequences of the abc conjecture by way of Belyi maps
+  (`Extras/abc_consequences_belyi.ml` loads their three files).
+  `ABC_APP_ROTH`: for a real irrational root x of a nonzero polynomial with
+  integer coefficients and every e > 0 there is c > 0 such that x and p/q
+  differ by at least c / q^(2+e) for all integers p and q > 0.
+  `ABC_APP_HYPERELLIPTIC_FALTINGS`: y^2 = f(x) has finitely many rational
+  solutions if f has rational coefficients, degree at least 5 and no multiple
+  root. `ABC_APP_LANGEVIN` is the bound for the radical of the values of a
+  polynomial, and `ABC_APP_BELYI_P1` Belyi's theorem on the projective line
+  over Q, which does not need abc. No constant has a value and no point is
+  listed: the proof of abc is not effective. The classical proofs of Roth's
+  theorem and of the theorem of Faltings are not formalized here: the first
+  is proved in full, the second for these curves only, both from abc.
 - The foundation, arithmetic tensor geometry. `RH_COLD_PRICE_EXISTS_PF`
   (`Tensor/rh_price_global.ml`): one cold price (a geometric tensor
   functional) on the algebraic numbers has the product formula for every
@@ -159,6 +173,12 @@ below:
   ERH.
 - The two classical forms from RH: the theorem `RH_MAIN_RIEMANN_HYPOTHESIS`;
   nothing of ERH.
+- Roth's theorem and Mordell's conjecture for hyperelliptic curves from abc:
+  the theorem `ABC_RATIONAL_REDUCTION` through the radical bound for binary
+  forms, `ABC_APP_LANGEVIN_FORM` (`ABC/abc_app_langevin.ml`), which rests on
+  Belyi's theorem for polynomials (`ABC/abc_app_belyi.ml`); these are files
+  that H10 uses as well. Of the nine consequences only the lemmas of
+  `Extras/abc_app_restored.ml`.
 
 The proofs of abc and of Beal's conjecture do not rest on the Riemann
 hypothesis, and that of Beal's conjecture does not rest on abc: the load of
@@ -191,6 +211,7 @@ library of HOL Light (its core, which is loaded before, is not counted).
     Mazur   Extras/mazur_conjecture.ml             1,161    895        266
     Koch    Extras/von_koch.ml                       964    832        132
     Forms   Extras/riemann_hypothesis_forms.ml       957    829        128
+    Belyi   Extras/abc_consequences_belyi.ml         669    537        132
 
 The load of ERH contains 939 of the 956 files of the load of RH and adds
 406; the load of H10 contains that of abc. The line FLT is Fermat's Last
@@ -203,10 +224,14 @@ conjecture: the load of abc, one more file of `ABC/` and 9 files of
 load of H10 and its top file. The line Koch is von Koch's theorem: the
 load of RH, 4 files of `Extras/` and 4 files of HOL Light, all of its
 `Sieve/`. The line Forms is the two classical forms of the Riemann
-hypothesis: the load of RH and its top file. Of the 284 files of the
-foundation the RH family loads 265, Koch and Forms the 263 of the load
-of RH, abc, H10, Conseq and Mazur 270, Beal, FLT and Catalan 244. The
-optional file `H10/undecidability.ml` adds 7 files to the load of H10.
+hypothesis: the load of RH and its top file. The line Belyi is Roth's
+theorem and Mordell's conjecture for hyperelliptic curves: the load of
+abc, 5 more files of `ABC/`, 5 files of `Extras/` and 4 files of HOL
+Light; it has none of the seven files of the nine consequences. Of the
+284 files of the foundation the RH family loads 265, Koch and Forms the
+263 of the load of RH, abc, H10, Conseq, Mazur and Belyi 270, Beal, FLT
+and Catalan 244. The optional file `H10/undecidability.ml` adds 7 files
+to the load of H10.
 
 ## 4. The documents
 

@@ -13,6 +13,7 @@
 (*   Mazur's conjecture on the topology of rational points is false          *)
 (*   von Koch's theorem: the prime number theorem with its sharp error term  *)
 (*   the Riemann hypothesis in two classical forms                           *)
+(*   Roth's theorem and Mordell's conjecture for hyperelliptic curves        *)
 (*                                                                           *)
 (* Start HOL Light in the root directory of this repository and say          *)
 (*                                                                           *)
@@ -58,3 +59,5 @@ needs "Extras/mazur_conjecture.ml";;
 needs "Extras/von_koch.ml";;
 
 needs "Extras/riemann_hypothesis_forms.ml";;
+
+needs "Extras/abc_consequences_belyi.ml";;
