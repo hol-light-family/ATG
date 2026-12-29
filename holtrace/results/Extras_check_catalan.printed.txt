@@ -1,0 +1,16 @@
+CATALAN_CONJECTURE =
+  |- forall x y m n.
+       1 <= y /\ 2 <= m /\ 2 <= n /\ x EXP m = y EXP n + 1
+       ==> x = 3 /\ y = 2 /\ m = 2 /\ n = 3
+hypotheses of the theorem: 0
+
+CATALAN_CONJECTURE_INT =
+  |- forall x y m n.
+       ~(x = &0) /\ ~(y = &0) /\ 2 <= m /\ 2 <= n /\ x pow m - y pow n = &1
+       ==> (x = &3 \/ x = -- &3) /\ y = &2 /\ m = 2 /\ n = 3
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

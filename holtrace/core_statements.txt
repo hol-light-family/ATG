@@ -15,3 +15,11 @@ GREEN_TAO_CLASS_17_MOD_56
      !(j:num). j < k
         ==> prime(b + j * d) /\ n0 < b + j * d /\
             (b + j * d == 1) (mod 8) /\ (b + j * d == 3) (mod 7)
+CATALAN_CONJECTURE
+  !(x:num) (y:num) (m:num) (n:num).
+     1 <= y /\ 2 <= m /\ 2 <= n /\ x EXP m = y EXP n + 1
+     ==> x = 3 /\ y = 2 /\ m = 2 /\ n = 3
+CATALAN_CONJECTURE_INT
+  !(x:int) (y:int) (m:num) (n:num).
+     ~(x = &0) /\ ~(y = &0) /\ 2 <= m /\ 2 <= n /\ x pow m - y pow n = &1
+     ==> (x = &3 \/ x = -- &3) /\ y = &2 /\ m = 2 /\ n = 3

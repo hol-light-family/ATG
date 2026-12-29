@@ -11,7 +11,7 @@ checked.
 ## 1. What is proved
 
 Each theorem has no hypothesis; each load ends with the three axioms of HOL
-Light. (`check.ml` prints the theorems of the first seven items with the
+Light. (`check.ml` prints the theorems of the first eight items with the
 number of their hypotheses, and the axioms.)
 
 - The Riemann hypothesis. `RH_MAIN_RIEMANN_HYPOTHESIS`
@@ -55,6 +55,14 @@ number of their hypotheses, and the axioms.)
   height bound of the proof of Beal's conjecture and elementary number
   theory, with none of the finite searches of that proof. The idea of
   such a proof is D. J. Bernstein's (doc/ROUTE_BEAL.md, section 3).
+- Catalan's conjecture. `CATALAN_CONJECTURE`
+  (`Extras/catalan_conjecture.ml`): if x^m = y^n + 1 with y >= 1 and
+  m, n >= 2, then x = 3, y = 2, m = 2 and n = 3, so that 8 and 9 are the
+  only consecutive perfect powers (the theorem of Mihailescu).
+  `CATALAN_CONJECTURE_INT` is the form over the integers. The proof takes
+  one height bound of the proof of Beal's conjecture and classical number
+  theory, most of it in the library of HOL Light, with none of the finite
+  searches of that proof; the head of the file has its route.
 - The foundation, arithmetic tensor geometry. `RH_COLD_PRICE_EXISTS_PF`
   (`Tensor/rh_price_global.ml`): one cold price (a geometric tensor
   functional) on the algebraic numbers has the product formula for every
@@ -97,6 +105,11 @@ below:
   `BEAL_CYCLIC_RATIONAL_BOUNDS` (`Beal/beal_cyclic_rational.ml`), with the
   spectral inequality and the foundation under it; none of the files of
   the finite computations.
+- Catalan from Beal: another conjunct of `BEAL_CYCLIC_RATIONAL_BOUNDS`, in
+  the same way, and Euler's theorem on cubes in arithmetic progression
+  (`PBEAL_AP_DESCENT`, `Beal/pbeal_progression.ml`); from Fermat without
+  the searches a lemma on lists of values (`BEAL_FERMAT_DIRECT_VALUES`);
+  none of the files of the finite computations.
 
 The proofs of abc and of Beal's conjecture do not rest on the Riemann
 hypothesis, and that of Beal's conjecture does not rest on abc: the load of
@@ -116,20 +129,23 @@ What explains the structure are the files of each load: the top file and
 all that it loads, by the loading lines, from this repository and from the
 library of HOL Light (its core, which is loaded before, is not counted).
 
-    load                                         files   here  HOL Light
-    RH    RH/riemann_hypothesis.ml                 956    828        128
-    ERH   RH/extended_riemann_hypothesis.ml      1,345  1,177        168
-    GRH   the six files RH/grh_*.ml, after ERH     +14    +11         +3
-    abc   ABC/abc_conjecture.ml                    655    527        128
-    H10   H10/hilbert_tenth_over_q.ml            1,160    894        266
-    Beal  Beal/beal_conjecture.ml                1,229  1,049        180
-    FLT   Beal/beal_fermat_direct.ml             1,079    901        178
+    load                                           files   here  HOL Light
+    RH      RH/riemann_hypothesis.ml                 956    828        128
+    ERH     RH/extended_riemann_hypothesis.ml      1,345  1,177        168
+    GRH     the six files RH/grh_*.ml, after ERH     +14    +11         +3
+    abc     ABC/abc_conjecture.ml                    655    527        128
+    H10     H10/hilbert_tenth_over_q.ml            1,160    894        266
+    Beal    Beal/beal_conjecture.ml                1,229  1,049        180
+    FLT     Beal/beal_fermat_direct.ml             1,079    901        178
+    Catalan Extras/catalan_conjecture.ml           1,135    903        232
 
 The load of ERH contains 939 of the 956 files of the load of RH and adds
 406; the load of H10 contains that of abc. The line FLT is Fermat's Last
 Theorem without the searches: its top file and 1,078 of the 1,229 files of
-the load of Beal. Of the 284 files of the foundation the RH family loads
-265, abc and H10 270, Beal and FLT 244. The optional file
+the load of Beal. The line Catalan is Catalan's conjecture: the load of
+FLT, its top file, one more file of `Beal/` and 54 files of HOL Light, 51
+of them of its `Baker/`. Of the 284 files of the foundation the RH family
+loads 265, abc and H10 270, Beal, FLT and Catalan 244. The optional file
 `H10/undecidability.ml` adds 7 files to the load of H10.
 
 ## 4. The documents
