@@ -32,17 +32,26 @@ A. Burungale, whose proof is in their words "inspired by OpenAI's approach to Hi
 tenth problem over Q". It takes a height bound from the abc conjecture, so it too rests on
 the foundation, through the proof of abc.
 
-The directory `Extras/` holds further results proved on the same machinery. The first is a
-proof of **Fermat's Last Theorem** without the finite searches of the proof of Beal's
-conjecture: it takes one height bound from that proof and is elementary otherwise. The idea
-of such a proof is D. J. Bernstein's. The second is **Catalan's conjecture**, the theorem of
-Mihailescu: 8 and 9 are the only consecutive perfect powers. Its proof takes another height
-bound from the proof of Beal's conjecture and loads none of its searches; the rest is
-classical number theory, most of it in HOL Light's library. The third is a set of nine
-classical **consequences of the abc conjecture**, among them Pillai's conjecture and the
-Fermat-Catalan conjecture; they give no bounds and no lists of solutions, since the proof of
-abc is not effective. The fourth is that **Mazur's conjecture** on the topology of rational
-points is false, a corollary of the theorem on Hilbert's tenth problem over Q.
+The directory `Extras/` holds further results proved on the same machinery. Two stand on the
+proof of Beal's conjecture. The first is a proof of **Fermat's Last Theorem** without the
+finite searches of that proof: it takes one height bound from it and is elementary
+otherwise. The idea of such a proof is D. J. Bernstein's. The second is **Catalan's
+conjecture**, the theorem of Mihailescu: 8 and 9 are the only consecutive perfect powers.
+Its proof takes another height bound from the proof of Beal's conjecture and loads none of
+its searches; the rest is classical number theory, most of it in HOL Light's library.
+
+One stands on the proof of abc: a set of nine classical **consequences of the abc
+conjecture**, among them Pillai's conjecture and the Fermat-Catalan conjecture; they give no
+bounds and no lists of solutions, since the proof of abc is not effective. One stands on the
+theorem on Hilbert's tenth problem over Q, as its corollary: **Mazur's conjecture** on the
+topology of rational points is false.
+
+Two stand on the proof of the Riemann hypothesis. The first is **von Koch's theorem**, the
+prime number theorem with the error term of the Riemann hypothesis:
+psi(x) = x + O(sqrt(x) log(x)^2), with the estimates for theta(x) and pi(x) that go with it.
+The second gives the hypothesis in **two classical forms**, for a reader who wants to check
+the statement against a textbook: Riemann's own, on the zeros of his function xi, and one on
+the zeros of a convergent series, with no analytic continuation.
 
 Every theorem named below has no hypothesis, and each proof assumes nothing beyond the three
 axioms of HOL Light (`ETA_AX`, `SELECT_AX`, `INFINITY_AX`): no axiom is added and no theorem
@@ -451,6 +460,99 @@ of the set of the zeros of the polynomial; if it is reducible, one of its irredu
 is a counterexample as well. And the closure is taken in R^n; it is also the closure in the set
 of the real zeros, which is closed.
 
+### Extras: von Koch's theorem, and two classical forms of the Riemann hypothesis
+
+```
+VON_KOCH_PSI =
+  |- exists C.
+       forall x.
+           &2 <= x
+           ==> abs (sum {n | 1 <= n /\ &n <= x} mangoldt - x) <=
+               C * sqrt x * log x pow 2
+
+VON_KOCH_THETA =
+  |- exists C.
+       forall x.
+           &2 <= x
+           ==> abs (sum {p | prime p /\ &p <= x} (\p. log (&p)) - x) <=
+               C * sqrt x * log x pow 2
+
+VON_KOCH_PI =
+  |- exists C.
+       forall x.
+           &2 <= x
+           ==> abs
+               (&(CARD {p | prime p /\ &p <= x}) -
+                real_integral (real_interval [&2,x]) (\t. inv (log t))) <=
+               C * sqrt x * log x
+
+RH_PSI_ERROR_POWER =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall x.
+                    &2 <= x
+                    ==> abs (sum {n | 1 <= n /\ &n <= x} mangoldt - x) <=
+                        C * x rpow (&1 / &2 + e))
+```
+
+Von Koch's theorem (`Extras/von_koch.ml`). In the usual notation, for real x >= 2:
+psi(x) = x + O(sqrt(x) log(x)^2), theta(x) = x + O(sqrt(x) log(x)^2) and
+pi(x) = Li(x) + O(sqrt(x) log(x)); and psi(x) = x + O(x^(1/2 + e)) for every e > 0. H. von Koch
+proved in 1901 that the Riemann hypothesis implies these estimates ("Sur la distribution des
+nombres premiers", Acta Mathematica 24). The hypothesis is a theorem here
+(`RH_MAIN_RIEMANN_HYPOTHESIS`), so they are stated without a hypothesis. Each statement says
+that there is a constant C and gives no value for it.
+
+In the statements x is a real number, and psi(x) is the sum of von Mangoldt's function over the
+natural numbers from 1 to x: `mangoldt n` (`Examples/mangoldt.ml` of HOL Light) is log p if n is
+a power p^k, k >= 1, of a prime p, and 0 otherwise. The function theta(x) is the sum of log p
+over the primes p <= x, and pi(x) is the number of these primes. Li(x) is the integral of
+1 / log t from 2 to x, written out with `real_integral` (`Multivariate/realanalysis.ml`), since
+HOL Light has no constant for the logarithmic integral; the logarithmic integral from 0 differs
+from Li(x) by a constant, so putting it in the place of Li(x) changes C only. `rpow` is the
+power with a real exponent. HOL Light's library has the prime number theorem (`PNT`,
+`100/pnt.ml`) and, for theta, the error term x / log(x)^A for every A (`PNT_THETA_ERROR`,
+`Sieve/pnt_error.ml`).
+
+Two classical forms of the Riemann hypothesis:
+
+```
+RH_XI_ZEROS =
+  |- forall s. riemann_xi s = Cx (&0) ==> Re s = &1 / &2
+
+RH_ALTERNATING_SERIES =
+  |- forall s.
+       &0 < Re s /\
+       Re s < &1 /\
+       ((\n. Cx (-- &1) pow (n + 1) / Cx (&n) cpow s) sums Cx (&0)) (from 1)
+       ==> Re s = &1 / &2
+```
+
+These are restatements of the Riemann hypothesis for a reader who wants to check the statement
+against a textbook without the definition of `riemann_zeta` on the whole plane
+(`Extras/riemann_hypothesis_forms.ml`); both are proved from `RH_MAIN_RIEMANN_HYPOTHESIS`. The
+first is Riemann's own form of 1859: all the zeros of his function xi lie on the line
+Re s = 1/2. Riemann wrote s = 1/2 + t i and said of the roots t of xi(1/2 + t i) = 0 that very
+probably all of them are real; `RH_XI_REAL_ROOTS` says that they are. `riemann_xi`
+(`Multivariate/zeta_functional_equation.ml`) is his function as a function of s. Which function
+it is can be seen without its definition: it is entire (`HOLOMORPHIC_ON_RIEMANN_XI`, of HOL
+Light), and for Re s > 1 it is the product of s (s - 1) / 2, pi^(-s/2), Gamma(s/2) and the sum
+of the series 1 + 1/2^s + 1/3^s + ... (`RH_XI_RE_GT_1`).
+
+The second form has a convergent series and no analytic continuation. The alternating series
+1 - 1/2^s + 1/3^s - 1/4^s + ... converges for Re s > 0; if 0 < Re s < 1 and its sum is 0, then
+Re s = 1/2. In the statement `(f sums l) (from 1)` says that the series f 1 + f 2 + ...
+converges to l (`sums`, `Multivariate/topology.ml`; `from`, `Multivariate/misc.ml`), and
+`Cx (&n) cpow s` is n^s. No zeta function enters the statement.
+
+For each form a lemma that does not use the hypothesis shows that it says no less. The zeros of
+xi are exactly the zeros of zeta in the open strip 0 < Re s < 1 (`RH_XI_EQ_0`). For Re s > 0 and
+s other than 1 the sum of the series is (1 - 2^(1-s)) zeta(s) (`RH_ALTERNATING_SERIES_SUMS`),
+and the factor 1 - 2^(1-s) has no zero off the line Re s = 1: so in the strip the series has the
+sum 0 exactly where zeta is 0 (`RH_ALTERNATING_SERIES_ZETA`). The condition Re s < 1 is needed,
+for the series has a zero on the line Re s = 1 (`RH_ALTERNATING_SERIES_ZERO_RE_1`).
+
 ### What has to be trusted
 
 - HOL Light's kernel and its three axioms.
@@ -477,6 +579,12 @@ of the real zeros, which is closed.
   `Elliptic/tyzgenus7.ml`). The statement on Mazur's conjecture uses HOL Light's general topology
   (`euclidean_space`, `subtopology`, `closure_of` and `connected_components_of`,
   `Multivariate/metric.ml`), `rational`, and `zvars` and `zval_real` (`Elliptic/h10nonstd.ml`).
+  The statements of von Koch's theorem and of the two classical forms use constants of HOL Light
+  alone: `sqrt`, `CARD` and `prime` of its core, `mangoldt` (`Examples/mangoldt.ml`), `log`,
+  `rpow` and `cpow` (`Multivariate/transcendentals.ml`), `real_integral`
+  (`Multivariate/realanalysis.ml`), `real_interval` and `from` (`Multivariate/misc.ml`), `sums`
+  (`Multivariate/topology.ml`), `riemann_xi` (`Multivariate/zeta_functional_equation.ml`) and
+  `riemann_zeta`.
 
 ### What the check files print
 
@@ -532,6 +640,8 @@ HOL_CHECK=Extras/check_fermat.ml           HOL_ML_PATH=$PWD/init.ml /path/to/hol
 HOL_CHECK=Extras/check_catalan.ml          HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 HOL_CHECK=Extras/check_abc_consequences.ml HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 HOL_CHECK=Extras/check_mazur.ml            HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_von_koch.ml         HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_rh_forms.ml         HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 ```
 
 The link of Hilbert's tenth problem over Q to logic is not part of these loads: `make.ml`,
@@ -559,23 +669,29 @@ are counted as they stand, with comments and blank lines):
 | Catalan's conjecture | `Extras/check_catalan.ml` | 2 | 904 | 495,367 | 232 | 741,123 | 3,886 | 1.4 GB |
 | consequences of the abc conjecture | `Extras/check_abc_consequences.ml` | 9 | 538 | 254,990 | 128 | 626,598 | 2,305 | 1.0 GB |
 | Mazur's conjecture is false | `Extras/check_mazur.ml` | 2 | 896 | 452,910 | 266 | 812,682 | 4,806 | 1.4 GB |
-| all the proofs in one session | `check.ml` | 101 | 2,573 | 1,219,901 | 296 | 841,737 | 17,929 | 6.5 GB |
+| von Koch's theorem | `Extras/check_von_koch.ml` | 4 | 833 | 357,714 | 132 | 630,031 | 2,905 | 1.2 GB |
+| two classical forms of the Riemann hypothesis | `Extras/check_rh_forms.ml` | 5 | 830 | 353,942 | 128 | 626,598 | 2,845 | 1.1 GB |
+| all the proofs in one session | `check.ml` | 110 | 2,578 | 1,224,400 | 296 | 841,737 | 18,329 | 6.4 GB |
 | the link to logic (optional; after `H10/hilbert_tenth_over_q.ml`, which the load has first) | `H10/check_undecidability.ml` | 3 | 901 | 459,852 | 267 | 813,388 | 4,786 | 1.5 GB |
-| the files of the repository (`doc/LAYOUT.md`) | | | 2,578 | 1,301,669 | | | | |
+| the files of the repository (`doc/LAYOUT.md`) | | | 2,583 | 1,306,153 | | | | |
 | of them cut down | | | 1,244 | | | | | |
 
 HOL Light is kept working back to OCaml 4.05, and the proofs load there as well (OCaml 4.05.0
-with camlp5 7.10): each of the ten loads ends with the theorems printed above and the same
+with camlp5 7.10): each of the twelve loads ends with the theorems printed above and the same
 three axioms. They need more memory there: between 15 and 30 GB for Beal's conjecture alone and
-for all the proofs in one session, and less than 5 GB for each of the other eight.
-The ten loads have also been made on OCaml 5.4.0, the OCaml of the re-check with HOLTrace
+for all the proofs in one session, and less than 5 GB for each of the other ten.
+The twelve loads have also been made on OCaml 5.4.0, the OCaml of the re-check with HOLTrace
 (below): the same theorems and axioms, in about the same time.
 
 The load of `H10/check.ml` contains the proof of the abc conjecture, and `RH/check.ml` loads
 the Riemann hypothesis first, then the theorem for number fields and the forms of GRH.
 The load of `Extras/check_abc_consequences.ml` is that of the proof of the abc conjecture and
 12 seconds more, and the load of `Extras/check_mazur.ml` that of the proof for
-Hilbert's tenth problem and less than a second more. A
+Hilbert's tenth problem and less than a second more.
+The load of `Extras/check_von_koch.ml` is that of `RH/riemann_hypothesis.ml` and
+46 seconds more, for four files of HOL Light's `Sieve/` and the four files of the
+proof, and the load of `Extras/check_rh_forms.ml` that of `RH/riemann_hypothesis.ml` and
+about a second more. A
 top file can also be loaded by itself (`needs "RH/riemann_hypothesis.ml";;`), and the
 proofs can be loaded from a running session of HOL Light that was started in the root of
 this repository, by `loadt "check.ml";;` or `loadt "RH/check.ml";;` and so on; that way
@@ -688,6 +804,39 @@ has at most one point, so the first coordinate is constant on every connected co
 closure of s, and the components are at least as many as the integers
 (`MAZUR_INFINITE_COMPONENTS`).
 
+**Von Koch's theorem** (`Extras/von_koch.ml`). The estimate for psi comes from an explicit
+formula, truncated at a height, for the sum of von Mangoldt's function against the weight that is
+1 up to x and falls linearly to 0 at x + 1; this sum differs from psi(x) by at most log(x + 1).
+Perron's formula of HOL Light (`PERRON_SERIES`, `Sieve/perron.ml`) gives it, up to an error that
+is small when the segment is long, as the integral of -zeta'/zeta against a kernel over a
+vertical segment to the right of 1. The residue theorem on a rectangle that crosses the critical
+line (`RH_RECTANGLE_RESIDUES`, `RH/rh_rectangle.ml`) turns the integral into x + 1/2, from the
+pole at 1, a sum over the zeros rho of zeta in the rectangle, and the integrals over the three
+other sides. By the Riemann hypothesis these zeros have the real part 1/2, so each term of the
+sum has the size of sqrt(x) / |rho|. The number of the zeros in a window of height one and the
+size of zeta'/zeta on the three sides are bounded by powers of the logarithm of the height. These
+bounds come from function theory on a disc that `Extras/von_koch_disc.ml` proves: the theorem of
+Borel and Caratheodory, a factorization by Blaschke factors with Jensen's inequality for the
+number of the zeros, and a local formula for the logarithmic derivative
+(`LOG_DERIVATIVE_LOCAL_DISC`). The estimate for theta follows with a bound for the proper powers
+of primes, the one for pi by partial summation. The proof in these files stays in the half-plane
+Re s > 0 and uses no functional equation. The Riemann hypothesis is cited as the theorem
+`RH_MAIN_RIEMANN_HYPOTHESIS`, in one lemma (`VK_XI_ZERO_HALF`, `Extras/von_koch_zeta.ml`).
+
+**Two classical forms of the Riemann hypothesis** (`Extras/riemann_hypothesis_forms.ml`). For
+Re s > 0 the function xi is a product of factors that have no zero there and of a factor that is
+(s - 1) zeta(s) but at s = 1, where it is 1; zeta has no zero with Re s >= 1 (`ZETA_NONZERO`, of
+HOL Light), and xi(s) = xi(1 - s). So the zeros of xi are the zeros of zeta in the open strip
+(`RH_XI_EQ_0`), and the first form is the hypothesis. The coefficients of the alternating series
+have bounded partial sums, so the series converges for Re s > 0 and its sum is holomorphic there.
+They also have the period 2, and HOL Light has the L-function of a periodic sequence on the whole
+plane (`dirichlet_lfunction`, `Multivariate/zeta.ml`): for this sequence it is entire and is
+(1 - 2^(1-s)) zeta(s) at every s other than 1. For Re s > 1 it is the sum of the series, and two
+holomorphic functions that agree there agree for Re s > 0 (`RH_ALTERNATING_SERIES_SUMS`). The
+factor 1 - 2^(1-s) has no zero off the line Re s = 1, so in the strip the series has the sum 0
+exactly where zeta is 0 (`RH_ALTERNATING_SERIES_ZETA`), and the second form is the hypothesis as
+well.
+
 **How the proofs stand on one another.** The Riemann hypothesis, abc and Beal's conjecture
 each stand on the foundation. The theorem for number fields takes the route and most of the
 files of the Riemann hypothesis, and the forms of GRH are derived from it. The proof for
@@ -701,7 +850,10 @@ takes another height bound of that proof in the same way, with Euler's theorem o
 arithmetic progression from its files and a lemma on lists of values from the direct proof of
 Fermat's Last Theorem, and none of its searches. The consequences of the abc conjecture stand
 on the proof of abc alone, and the statement on Mazur's conjecture stands on the theorem for
-Hilbert's tenth problem.
+Hilbert's tenth problem. Von Koch's theorem and the two classical forms stand on the proof of
+the Riemann hypothesis in `RH/riemann_hypothesis.ml` alone, not on the theorem for number
+fields: both cite its theorem, and von Koch's theorem takes from its files also the residue
+theorem on a rectangle and what they prove on the zeros of (s - 1) zeta(s).
 
 **Sources.** The foundation and the proofs of the Riemann hypothesis, of the theorem for
 number fields, of abc and of Beal's conjecture were formalized in December 2026 from the
@@ -748,6 +900,12 @@ Dabrowski, Langevin, Darmon and Granville): they are not ports of a formal proof
 on Mazur's conjecture is this repository's own; the conjecture (1992) and the observation
 that it would imply that Z is not a Diophantine subset of Q are B. Mazur's, and Bhargava and
 Burungale remark on this consequence in the first of their papers named above.
+The proof of von Koch's theorem is this repository's own as well, along classical lines, and
+not a port of a formal proof; its lemmas on holomorphic functions on a disc are those of
+section 6.1 of H. L. Montgomery and R. C. Vaughan, Multiplicative Number Theory I (compare
+section 3.9 of E. C. Titchmarsh, The Theory of the Riemann Zeta-function), with explicit
+constants. The two classical forms are derived here from the theorem with HOL Light's
+library; the first is that of Riemann's paper of 1859, which the head of the file quotes.
 
 The classical number theory
 under the proofs is in HOL Light's library, in `Elliptic/` and `Modular/`, and in the files
@@ -765,13 +923,14 @@ again.
 
 ## Independent re-checking
 
-`holtrace/` re-checks eight of the loads with [HOLTrace](https://holtrace.cr.yp.to/) (D. J.
+`holtrace/` re-checks ten of the loads with [HOLTrace](https://holtrace.cr.yp.to/) (D. J.
 Bernstein): `RH/check.ml`, `ABC/check.ml`, `H10/check.ml`, `H10/check_undecidability.ml`,
-`Extras/check_fermat.ml`, `Extras/check_catalan.ml`, `Extras/check_abc_consequences.ml` and
-`Extras/check_mazur.ml`, that is 98 of the 101 theorems that `check.ml` prints and the three of
+`Extras/check_fermat.ml`, `Extras/check_catalan.ml`, `Extras/check_abc_consequences.ml`,
+`Extras/check_mazur.ml`, `Extras/check_von_koch.ml` and `Extras/check_rh_forms.ml`,
+that is 107 of the 110 theorems that `check.ml` prints and the three of
 the link to logic. For each load one session of HOL Light loads the proof while a tracer
-records the inferences of the kernel, cut into segments: in all 509 segments, 27.7 GB,
-916,262,639 inferences, 17 h 08 min of tracing (OCaml 5.4.0). HOLTrace's C checker, which is
+records the inferences of the kernel, cut into segments: in all 619 segments, 33.7 GB,
+1,115,931,311 inferences, 20 h 30 min of tracing (OCaml 5.4.0). HOLTrace's C checker, which is
 independent of HOL Light, verified every segment; one fresh session of HOL Light with its
 kernel unchanged replayed the segments of each run through that kernel and restored the
 theorems without hypotheses, with the three axioms only and with the statements of the traced
@@ -797,10 +956,12 @@ load and no check by HOLTrace: the trace of the finite searches of that proof wo
 - `Beal/`: Beal's conjecture, with Fermat's Last Theorem as a corollary. The top file is
   `Beal/beal_conjecture.ml`.
 - `Extras/`: further results proved on the same machinery: Fermat's Last Theorem without the
-  searches, Catalan's conjecture, nine consequences of the abc conjecture (without bounds), and
-  that Mazur's conjecture on the topology of rational points is false. The top files are
-  `Extras/beal_fermat_direct.ml`, `Extras/catalan_conjecture.ml`, `Extras/abc_consequences.ml` and
-  `Extras/mazur_conjecture.ml`.
+  searches, Catalan's conjecture, nine consequences of the abc conjecture (without bounds), that
+  Mazur's conjecture on the topology of rational points is false, von Koch's theorem (the prime
+  number theorem with the error term of the Riemann hypothesis), and two classical forms of the
+  Riemann hypothesis. The top files are `Extras/beal_fermat_direct.ml`,
+  `Extras/catalan_conjecture.ml`, `Extras/abc_consequences.ml`, `Extras/mazur_conjecture.ml`,
+  `Extras/von_koch.ml` and `Extras/riemann_hypothesis_forms.ml`.
 - `H10/`: the integers are a Diophantine subset of the rationals. The top file is
   `H10/hilbert_tenth_over_q.ml`; `H10/undecidability.ml` is the top file of the optional link
   to logic.
@@ -828,11 +989,12 @@ load and no check by HOLTrace: the trace of the finite searches of that proof wo
 - `make.ml` loads the proofs; `check.ml` loads them and prints the theorems, their
   hypotheses and the axioms; `init.ml` does the same while HOL Light starts; `RH/check.ml`,
   `ABC/check.ml`, `H10/check.ml`, `Beal/check.ml`, `Extras/check_fermat.ml`,
-  `Extras/check_catalan.ml`, `Extras/check_abc_consequences.ml` and `Extras/check_mazur.ml`
-  load one proof each, and `H10/check_undecidability.ml` the optional link to logic.
+  `Extras/check_catalan.ml`, `Extras/check_abc_consequences.ml`, `Extras/check_mazur.ml`,
+  `Extras/check_von_koch.ml` and `Extras/check_rh_forms.ml` load one proof each, and
+  `H10/check_undecidability.ml` the optional link to logic.
 - `doc/`: `ROUTES.md` and the six route documents; `LAYOUT.md`, the directories and the
   groups of files; `timing.tsv` and `timing_sessions.tsv`, the times of the loads.
-- `holtrace/`: the scripts that re-check eight of the loads with HOLTrace, and the results of
+- `holtrace/`: the scripts that re-check ten of the loads with HOLTrace, and the results of
   our runs; see `holtrace/README.md`.
 
 ## Licence

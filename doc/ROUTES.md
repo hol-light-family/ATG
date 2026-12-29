@@ -11,7 +11,7 @@ checked.
 ## 1. What is proved
 
 Each theorem has no hypothesis; each load ends with the three axioms of HOL
-Light. (`check.ml` prints the theorems of the first ten items with the
+Light. (`check.ml` prints the theorems of the first twelve items with the
 number of their hypotheses, and the axioms.)
 
 - The Riemann hypothesis. `RH_MAIN_RIEMANN_HYPOTHESIS`
@@ -80,6 +80,27 @@ number of their hypotheses, and the axioms.)
   connected components. A corollary of `H10Q_INTEGERS_POLYNOMIAL`, in the
   general topology of HOL Light; nothing is proved on the irreducibility
   of the set of zeros (the head of the file says what is not formalized).
+- Von Koch's theorem, the prime number theorem with the error term of the
+  Riemann hypothesis. `VON_KOCH_PSI` (`Extras/von_koch_contour.ml`, below the
+  top file `Extras/von_koch.ml`): there is a constant C such that psi(x)
+  differs from x by at most C sqrt(x) log(x)^2 for all real x >= 2, where
+  psi(x) is the sum of von Mangoldt's function over the natural numbers up to
+  x. `VON_KOCH_THETA` is the same for theta(x), `VON_KOCH_PI` the estimate
+  for pi(x) against the integral of 1 / log t from 2 to x, with
+  C sqrt(x) log(x), and `RH_PSI_ERROR_POWER` the form with x^(1/2 + e) for
+  every e > 0. The statements give no value for C. The Riemann hypothesis is
+  cited as the theorem `RH_MAIN_RIEMANN_HYPOTHESIS`, in one lemma; the rest
+  is Perron's formula, the residue theorem on a rectangle and function theory
+  on a disc (the heads of the four files have the route).
+- Two classical forms of the Riemann hypothesis. `RH_XI_ZEROS`
+  (`Extras/riemann_hypothesis_forms.ml`): every zero of Riemann's function xi
+  has Re s = 1/2 (`RH_XI_REAL_ROOTS`: the roots t of xi(1/2 + t i) = 0 are
+  real). `RH_ALTERNATING_SERIES`: if 0 < Re s < 1 and the series
+  1 - 1/2^s + 1/3^s - ... has the sum 0, then Re s = 1/2. They are
+  restatements of `RH_MAIN_RIEMANN_HYPOTHESIS` that can be checked against a
+  textbook without the definition of the zeta function on the whole plane;
+  `RH_XI_EQ_0` and `RH_ALTERNATING_SERIES_ZETA`, proved without the
+  hypothesis, show that they say no less.
 - The foundation, arithmetic tensor geometry. `RH_COLD_PRICE_EXISTS_PF`
   (`Tensor/rh_price_global.ml`): one cold price (a geometric tensor
   functional) on the algebraic numbers has the product formula for every
@@ -132,6 +153,12 @@ below:
   and `ABC_APP_GCD` (`Extras/abc_app_restored.ml`).
 - Mazur from H10: the theorem `H10Q_INTEGERS_POLYNOMIAL`, with the terms
   of polynomials of `Elliptic/h10nonstd.ml`.
+- Von Koch's theorem from RH: the theorem `RH_MAIN_RIEMANN_HYPOTHESIS`, the
+  residue theorem `RH_RECTANGLE_RESIDUES` (`RH/rh_rectangle.ml`) and the
+  facts on the zeros of (s - 1) zeta(s) of `RH/rh_primes_zeta.ml`; nothing of
+  ERH.
+- The two classical forms from RH: the theorem `RH_MAIN_RIEMANN_HYPOTHESIS`;
+  nothing of ERH.
 
 The proofs of abc and of Beal's conjecture do not rest on the Riemann
 hypothesis, and that of Beal's conjecture does not rest on abc: the load of
@@ -162,6 +189,8 @@ library of HOL Light (its core, which is loaded before, is not counted).
     Catalan Extras/catalan_conjecture.ml           1,135    903        232
     Conseq  Extras/abc_consequences.ml               665    537        128
     Mazur   Extras/mazur_conjecture.ml             1,161    895        266
+    Koch    Extras/von_koch.ml                       964    832        132
+    Forms   Extras/riemann_hypothesis_forms.ml       957    829        128
 
 The load of ERH contains 939 of the 956 files of the load of RH and adds
 406; the load of H10 contains that of abc. The line FLT is Fermat's Last
@@ -171,10 +200,13 @@ FLT, its top file, one more file of `Beal/` and 54 files of HOL Light, 51
 of them of its `Baker/`. The line Conseq is the consequences of the abc
 conjecture: the load of abc, one more file of `ABC/` and 9 files of
 `Extras/`. The line Mazur is the statement on Mazur's conjecture: the
-load of H10 and its top file. Of the 284 files of the foundation the
-RH family loads 265, abc, H10, Conseq and Mazur 270, Beal, FLT and
-Catalan 244. The optional file `H10/undecidability.ml` adds 7 files to
-the load of H10.
+load of H10 and its top file. The line Koch is von Koch's theorem: the
+load of RH, 4 files of `Extras/` and 4 files of HOL Light, all of its
+`Sieve/`. The line Forms is the two classical forms of the Riemann
+hypothesis: the load of RH and its top file. Of the 284 files of the
+foundation the RH family loads 265, Koch and Forms the 263 of the load
+of RH, abc, H10, Conseq and Mazur 270, Beal, FLT and Catalan 244. The
+optional file `H10/undecidability.ml` adds 7 files to the load of H10.
 
 ## 4. The documents
 

@@ -1,0 +1,40 @@
+VON_KOCH_PSI =
+  |- exists C.
+       forall x.
+           &2 <= x
+           ==> abs (sum {n | 1 <= n /\ &n <= x} mangoldt - x) <=
+               C * sqrt x * log x pow 2
+hypotheses of the theorem: 0
+
+VON_KOCH_THETA =
+  |- exists C.
+       forall x.
+           &2 <= x
+           ==> abs (sum {p | prime p /\ &p <= x} (\p. log (&p)) - x) <=
+               C * sqrt x * log x pow 2
+hypotheses of the theorem: 0
+
+VON_KOCH_PI =
+  |- exists C.
+       forall x.
+           &2 <= x
+           ==> abs
+               (&(CARD {p | prime p /\ &p <= x}) -
+                real_integral (real_interval [&2,x]) (\t. inv (log t))) <=
+               C * sqrt x * log x
+hypotheses of the theorem: 0
+
+RH_PSI_ERROR_POWER =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall x.
+                    &2 <= x
+                    ==> abs (sum {n | 1 <= n /\ &n <= x} mangoldt - x) <=
+                        C * x rpow (&1 / &2 + e))
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

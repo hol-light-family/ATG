@@ -1,0 +1,34 @@
+RH_XI_ZEROS =
+  |- forall s. riemann_xi s = Cx (&0) ==> Re s = &1 / &2
+hypotheses of the theorem: 0
+
+RH_XI_REAL_ROOTS =
+  |- forall t. riemann_xi (Cx (&1 / &2) + ii * t) = Cx (&0) ==> real t
+hypotheses of the theorem: 0
+
+RH_XI_EQ_0 =
+  |- forall s.
+       riemann_xi s = Cx (&0) <=>
+       &0 < Re s /\ Re s < &1 /\ riemann_zeta s = Cx (&0)
+hypotheses of the theorem: 0
+
+RH_ALTERNATING_SERIES =
+  |- forall s.
+       &0 < Re s /\
+       Re s < &1 /\
+       ((\n. Cx (-- &1) pow (n + 1) / Cx (&n) cpow s) sums Cx (&0)) (from 1)
+       ==> Re s = &1 / &2
+hypotheses of the theorem: 0
+
+RH_ALTERNATING_SERIES_ZETA =
+  |- forall s.
+       &0 < Re s /\ Re s < &1
+       ==> (((\n. Cx (-- &1) pow (n + 1) / Cx (&n) cpow s) sums Cx (&0))
+            (from 1) <=>
+            riemann_zeta s = Cx (&0))
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t
