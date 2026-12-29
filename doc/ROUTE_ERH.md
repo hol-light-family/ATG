@@ -1985,7 +1985,10 @@ on the real segment (1/2,1) (`RH_RIEMANN_ZETA_REAL_NE_ZERO`).
 - Of [ERH], the two bounds: their quantitative forms, o(1) in Theorem
   5.5 and the rate (Delta log q / 100) A in Theorem 5.6 (the RH
   document).
-- Of [ERH]: Appendix A (primes in short intervals, Corollary A.1).
+- Of [ERH]: Appendix A (primes in short intervals, Corollary A.1). Outside
+  these proofs, and not from that appendix, `Extras/prime_gaps.ml` derives
+  Cramer's theorem on the gaps between primes from the Riemann hypothesis
+  (`CRAMER_PRIME_GAP`; README.md has the statement).
 - Not covered, and not following from ERH: Hecke characters of infinite
   order, automorphic L-functions of GL(n) for n >= 2.
 - The classical theory in the generality of the literature. The files of

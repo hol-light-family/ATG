@@ -1,0 +1,29 @@
+MERTENS_FUNCTION_BOUND =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall x.
+                    &1 <= x
+                    ==> abs (sum {n | 1 <= n /\ &n <= x} mobius) <=
+                        C * x rpow (&1 / &2 + e))
+hypotheses of the theorem: 0
+
+MOBIUS_SERIES_HALFPLANE =
+  |- forall s.
+       &1 / &2 < Re s /\ ~(s = Cx (&1))
+       ==> ((\n. Cx (mobius n) / Cx (&n) cpow s) sums inv (riemann_zeta s))
+           (from 1)
+hypotheses of the theorem: 0
+
+MOBIUS_SERIES_AT_1 =
+  |- ((\n. Cx (mobius n) / Cx (&n)) sums Cx (&0)) (from 1)
+hypotheses of the theorem: 0
+
+MOBIUS_SERIES_AT_1_REAL =
+  |- ((\n. mobius n / &n) real_sums &0) (from 1)
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

@@ -50,12 +50,17 @@ no lists of solutions, since the proof of abc is not effective. One stands on th
 Hilbert's tenth problem over Q, as its corollary: **Mazur's conjecture** on the topology of
 rational points is false.
 
-Two stand on the proof of the Riemann hypothesis. The first is **von Koch's theorem**, the
+Five stand on the proof of the Riemann hypothesis. The first is **von Koch's theorem**, the
 prime number theorem with the error term of the Riemann hypothesis:
 psi(x) = x + O(sqrt(x) log(x)^2), with the estimates for theta(x) and pi(x) that go with it.
 The second gives the hypothesis in **two classical forms**, for a reader who wants to check
 the statement against a textbook: Riemann's own, on the zeros of his function xi, and one on
-the zeros of a convergent series, with no analytic continuation.
+the zeros of a convergent series, with no analytic continuation. The other three are
+classical consequences of the hypothesis, as von Koch's theorem is: the **Lindelof
+hypothesis**, zeta(1/2 + it) = O(|t|^e) for every e > 0; the bound O(x^(1/2 + e)) for the
+**Mertens function**, the sum of the Moebius function mu(n) over the n <= x, with the
+convergence of the series of mu(n) / n^s to 1 / zeta(s) for Re s > 1/2; and **Cramer's
+theorem** on the gaps between consecutive primes p < q: q - p = O(sqrt(p) log(p)).
 
 Every theorem named below has no hypothesis, and each proof assumes nothing beyond the three
 axioms of HOL Light (`ETA_AX`, `SELECT_AX`, `INFINITY_AX`): no axiom is added and no theorem
@@ -688,6 +693,128 @@ lines), of which the algorithm over Q is a case. The six files `Extras/tate_rest
 definitions and theorems of eleven files of `Elliptic/` that were taken out when this repository
 was cut.
 
+### Extras: the Lindelof hypothesis, the Mertens function, and Cramer's theorem
+
+```
+LINDELOF_HYPOTHESIS =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall t.
+                    &1 <= abs t
+                    ==> norm (riemann_zeta (Cx (&1 / &2) + ii * Cx t)) <=
+                        C * abs t rpow e)
+
+LINDELOF_HYPOTHESIS_HALFPLANE =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall s.
+                    &1 / &2 <= Re s /\ &1 <= abs (Im s)
+                    ==> norm (riemann_zeta s) <= C * abs (Im s) rpow e)
+```
+
+The Lindelof hypothesis (`Extras/lindelof_hypothesis.ml`). In the usual notation, with
+s = sigma + it: for every e > 0, zeta(1/2 + it) = O(|t|^e), and zeta(sigma + it) = O(|t|^e)
+uniformly in sigma >= 1/2, for real t with |t| >= 1. The first statement is the hypothesis of
+E. Lindelof (1908); J. E. Littlewood proved in 1912 that it follows from the Riemann hypothesis
+("Quelques consequences de l'hypothese que la fonction zeta(s) de Riemann n'a pas de zeros dans
+le demi-plan R(s) > 1/2", Comptes Rendus de l'Academie des Sciences 154). The Riemann hypothesis
+is a theorem here (`RH_MAIN_RIEMANN_HYPOTHESIS`), so the statements have no hypothesis. Each
+says that there is a constant C, which depends on e only, and gives no value for it. The
+condition |t| >= 1 keeps s away from the pole of zeta at 1. The second statement has no upper
+bound for Re s: it holds in the whole closed half-plane to the right of the critical line, and
+the first is its case Re s = 1/2. `norm` is the absolute value of a complex number, and
+`abs t rpow e` is |t|^e.
+
+Two theorems of `Extras/zeta_halfplane.ml` stand beside them, for the half-planes to the right
+of the critical line: for all e > 0 and d > 0 there is a constant C such that zeta(s)
+(`RH_ZETA_HALFPLANE_BOUND`) and 1 / zeta(s) (`RH_INV_ZETA_HALFPLANE_BOUND`) are at most C |t|^e
+in absolute value for sigma >= 1/2 + d and |t| >= 1. These too are consequences of the Riemann
+hypothesis that Littlewood proved in 1912 (E. C. Titchmarsh, The Theory of the Riemann
+Zeta-function, section 14.2).
+
+The Mertens function, and the series of the Moebius function:
+
+```
+MERTENS_FUNCTION_BOUND =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall x.
+                    &1 <= x
+                    ==> abs (sum {n | 1 <= n /\ &n <= x} mobius) <=
+                        C * x rpow (&1 / &2 + e))
+
+MOBIUS_SERIES_HALFPLANE =
+  |- forall s.
+       &1 / &2 < Re s /\ ~(s = Cx (&1))
+       ==> ((\n. Cx (mobius n) / Cx (&n) cpow s) sums inv (riemann_zeta s))
+           (from 1)
+
+MOBIUS_SERIES_AT_1_REAL =
+  |- ((\n. mobius n / &n) real_sums &0) (from 1)
+```
+
+The Mertens function M(x) is the sum of the Moebius function mu(n) over the natural numbers
+n <= x. For every e > 0 there is a constant C such that |M(x)| <= C x^(1/2 + e) for all real
+x >= 1 (`Extras/mertens_function.ml`). The series mu(1)/1^s + mu(2)/2^s + mu(3)/3^s + ...
+converges for every complex number s with Re s > 1/2, and its sum is 1 / zeta(s); at s = 1 the
+sum is 0, that is, 1 - 1/2 - 1/3 - 1/5 + 1/6 - 1/7 + 1/10 - ... = 0 (`Extras/mobius_series.ml`;
+`MOBIUS_SERIES_AT_1` is the sum at 1 in complex numbers, the third statement above the same in
+real numbers). `mobius` (`Library/multiplicative.ml` of HOL Light) is the Moebius function with
+real values: `mobius n` is (-1)^r if n is the product of r different primes, and 0 if the square
+of a prime divides n. `real_sums` (`Multivariate/realanalysis.ml`) is `sums` for a series of
+real numbers. The point 1 is excluded from the second statement because `riemann_zeta` has a
+value at its pole in HOL Light, Euler's constant, so that `inv (riemann_zeta (Cx (&1)))` is not
+0; the other two statements give the sum there.
+
+The bound for M(x) and the convergence of the series for Re s > 1/2 are consequences of the
+Riemann hypothesis, and each of them is equivalent to it (Littlewood, in the note of 1912 named
+above; Titchmarsh, section 14.25). They are stated here without the hypothesis, since it is a
+theorem, and the first gives no value for C. That the sum of mu(n) / n is 0 is a theorem of
+H. von Mangoldt (1897). It needs no hypothesis, and it is equivalent to the prime number
+theorem; here it comes with the rest, from the bound for M(x).
+
+Cramer's theorem on the gaps between primes:
+
+```
+CRAMER_PRIME_GAP =
+  |- exists C.
+       forall x.
+           &2 <= x
+           ==> (exists p. prime p /\ x < &p /\ &p <= x + C * sqrt x * log x)
+
+CRAMER_CONSECUTIVE_PRIMES =
+  |- exists C.
+       forall p q.
+           prime p /\
+           prime q /\
+           p < q /\
+           (forall r. prime r ==> ~(p < r /\ r < q))
+           ==> &q - &p <= C * sqrt (&p) * log (&p)
+
+PRIMES_BETWEEN_CUBES =
+  |- exists N.
+       forall n.
+           N <= n ==> (exists p. prime p /\ n EXP 3 < p /\ p < (n + 1) EXP 3)
+```
+
+Cramer's theorem (`Extras/prime_gaps.ml`). There is a constant C such that for every real x >= 2
+a prime p lies in the interval x < p <= x + C sqrt(x) log(x); so q - p <= C sqrt(p) log(p) for
+consecutive primes p < q. In the second statement the primes p < q are consecutive: no prime
+lies strictly between them (HOL Light has no constant for the n-th prime). H. Cramer proved in
+1920 that the Riemann hypothesis implies this estimate ("Some theorems concerning prime
+numbers", Arkiv for Matematik, Astronomi och Fysik 15). It is the bound sqrt(p) log(p) for the
+gaps between the primes, not Cramer's conjecture, by which the gaps would be O(log(p)^2). The
+statements have no hypothesis and give no value for C.
+
+The third statement: from some point on there is a prime between the cubes of consecutive
+numbers, n^3 < p < (n + 1)^3. This is known without any hypothesis (A. E. Ingham, 1937, from a
+density estimate for the zeros of zeta). Here it comes from the Riemann hypothesis with the
+rest: it follows from the gap x < p <= x + C sqrt(x) log(x)^2 that von Koch's estimate for theta
+gives at once (`PRIME_GAP_VON_KOCH`). The statement gives no value for N.
+
 ### What has to be trusted
 
 - HOL Light's kernel and its three axioms.
@@ -731,6 +858,10 @@ was cut.
   `Extras/check_szpiro.ml` prints 16 of them. That `ec_conductor` is the conductor of the curve is
   not proved: its exponent is Ogg's formula by definition, and the theorem of Ogg and Saito is not
   formalized here.
+  The statements on the Lindelof hypothesis, on the Mertens function and on the gaps between
+  primes use constants of HOL Light alone, as those of von Koch's theorem do: besides the
+  constants named there, `mobius` (`Library/multiplicative.ml`) and `real_sums`
+  (`Multivariate/realanalysis.ml`).
 
 ### What the check files print
 
@@ -792,6 +923,9 @@ HOL_CHECK=Extras/check_von_koch.ml               HOL_ML_PATH=$PWD/init.ml /path/
 HOL_CHECK=Extras/check_rh_forms.ml               HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 HOL_CHECK=Extras/check_abc_consequences_belyi.ml HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 HOL_CHECK=Extras/check_szpiro.ml                 HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_lindelof.ml               HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_mertens.ml                HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_prime_gaps.ml             HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 ```
 
 The link of Hilbert's tenth problem over Q to logic is not part of these loads: `make.ml`,
@@ -819,20 +953,23 @@ are counted as they stand, with comments and blank lines):
 | Catalan's conjecture | `Extras/check_catalan.ml` | 2 | 904 | 495,367 | 232 | 741,123 | 3,886 | 1.4 GB |
 | consequences of the abc conjecture | `Extras/check_abc_consequences.ml` | 9 | 538 | 254,990 | 128 | 626,598 | 2,305 | 1.0 GB |
 | Mazur's conjecture is false | `Extras/check_mazur.ml` | 2 | 896 | 452,910 | 266 | 812,682 | 4,806 | 1.4 GB |
-| von Koch's theorem | `Extras/check_von_koch.ml` | 4 | 833 | 357,714 | 132 | 630,031 | 2,905 | 1.2 GB |
+| von Koch's theorem | `Extras/check_von_koch.ml` | 4 | 833 | 357,835 | 132 | 630,031 | 2,965 | 1.2 GB |
 | two classical forms of the Riemann hypothesis | `Extras/check_rh_forms.ml` | 5 | 830 | 353,942 | 128 | 626,598 | 2,845 | 1.1 GB |
 | Roth's theorem, and Mordell's conjecture for hyperelliptic curves | `Extras/check_abc_consequences_belyi.ml` | 4 | 538 | 256,770 | 132 | 651,914 | 2,646 | 1.1 GB |
 | Szpiro's conjecture | `Extras/check_szpiro.ml` | 2 | 589 | 302,720 | 191 | 713,666 | 3,106 | 1.2 GB |
-| all the proofs in one session | `check.ml` | 116 | 2,590 | 1,237,611 | 296 | 841,737 | 18,568 | 6.5 GB |
+| the Lindelof hypothesis | `Extras/check_lindelof.ml` | 4 | 833 | 356,878 | 128 | 626,598 | 2,925 | 1.1 GB |
+| the Mertens function and the series of the Moebius function | `Extras/check_mertens.ml` | 4 | 835 | 359,214 | 129 | 628,025 | 2,985 | 1.2 GB |
+| Cramer's theorem on the gaps between primes | `Extras/check_prime_gaps.ml` | 3 | 835 | 359,833 | 132 | 630,031 | 3,025 | 1.2 GB |
+| all the proofs in one session | `check.ml` | 127 | 2,596 | 1,242,167 | 296 | 841,737 | 18,749 | 6.5 GB |
 | the link to logic (optional; after `H10/hilbert_tenth_over_q.ml`, which the load has first) | `H10/check_undecidability.ml` | 3 | 901 | 459,852 | 267 | 813,388 | 4,786 | 1.5 GB |
-| the files of the repository (`doc/LAYOUT.md`) | | | 2,595 | 1,319,352 | | | | |
+| the files of the repository (`doc/LAYOUT.md`) | | | 2,601 | 1,323,888 | | | | |
 | of them cut down | | | 1,244 | | | | | |
 
 HOL Light is kept working back to OCaml 4.05, and the proofs load there as well (OCaml 4.05.0
-with camlp5 7.10): each of the fourteen loads ends with the theorems printed above and the same
+with camlp5 7.10): each of the seventeen loads ends with the theorems printed above and the same
 three axioms. They need more memory there: between 15 and 30 GB for Beal's conjecture alone and
-for all the proofs in one session, and less than 5 GB for each of the other twelve.
-The fourteen loads have also been made on OCaml 5.4.0, the OCaml of the re-check with HOLTrace
+for all the proofs in one session, and less than 5 GB for each of the other fifteen.
+The seventeen loads have also been made on OCaml 5.4.0, the OCaml of the re-check with HOLTrace
 (below): the same theorems and axioms, in about the same time.
 
 The load of `H10/check.ml` contains the proof of the abc conjecture, and `RH/check.ml` loads
@@ -841,7 +978,7 @@ The load of `Extras/check_abc_consequences.ml` is that of the proof of the abc c
 12 seconds more, and the load of `Extras/check_mazur.ml` that of the proof for
 Hilbert's tenth problem and less than a second more.
 The load of `Extras/check_von_koch.ml` is that of `RH/riemann_hypothesis.ml` and
-46 seconds more, for four files of HOL Light's `Sieve/` and the four files of the
+49 seconds more, for four files of HOL Light's `Sieve/` and the four files of the
 proof, and the load of `Extras/check_rh_forms.ml` that of `RH/riemann_hypothesis.ml` and
 about a second more.
 The load of `Extras/check_abc_consequences_belyi.ml` is that of the proof of the abc conjecture
@@ -851,7 +988,12 @@ four files of HOL Light and five files of `Extras/`.
 The load of `Extras/check_szpiro.ml` is that of the proof of the abc conjecture and
 731 seconds more: beyond that proof it reads 52 files of the repository that the proof for
 Hilbert's tenth problem loads as well, 47 of them of `Elliptic/`, 63 files of HOL Light and
-nine files of `Extras/`. A
+nine files of `Extras/`.
+The loads of `Extras/check_lindelof.ml`, `Extras/check_mertens.ml` and `Extras/check_prime_gaps.ml`
+are that of `RH/riemann_hypothesis.ml` and 18, 43 and 61 seconds more: the first
+reads two of the four files of the proof of von Koch's theorem and two files of its own, the
+second three of them, HOL Light's `Sieve/perron.ml` and three files of its own, and the third
+the whole load of von Koch's theorem and two files of its own. A
 top file can also be loaded by itself (`needs "RH/riemann_hypothesis.ml";;`), and the
 proofs can be loaded from a running session of HOL Light that was started in the root of
 this repository, by `loadt "check.ml";;` or `loadt "RH/check.ml";;` and so on; that way
@@ -1028,6 +1170,65 @@ not used at them. As x y is at most max(x^3, y^2)^(5/6), such a bound gives
 max(x^3, y^2) <= C N^(6+e), and d is at most max(x^3, y^2). The curves with c4 = 0 or c6 = 0 are
 treated apart. The constant is that of the abc conjecture and has no value.
 
+**The Lindelof hypothesis** (`Extras/lindelof_hypothesis.ml`). To the right of the critical line
+(`Extras/zeta_halfplane.ml`) the route is that of Titchmarsh, section 14.2, taken for the
+function W(s) = (s - 1) zeta(s) / s. It is holomorphic for Re s > 0 and, by the Riemann
+hypothesis, has no zero for Re s > 1/2, so it has a holomorphic logarithm h there; W is bounded
+above and below for Re s >= 2 and grows at most linearly for Re s >= 1/2. For real t and
+c = 3 + it the theorem of Borel and Caratheodory bounds h(s) - h(c) by a multiple of log(|t| + 2)
+on a circle about c that reaches to the line Re s = 1/2 + d/2, and by a constant on a circle to
+the right of the line Re s = 2. Hadamard's three circles theorem
+(`HADAMARD_THREE_CIRCLE_EXPLICIT`, of HOL Light) gives on the circles between them a bound by a
+power of log(|t| + 2) with an exponent below 1, which is at most e log(|t| + 2) + C. So W and 1/W
+are O((|t| + 2)^e) for Re s >= 1/2 + d and all t (`ZH_XI_OVER_S_BOUND`), and zeta and 1/zeta are
+O(|t|^e) there for |t| >= 1. In the books the step to the critical line is the convexity of the
+order of zeta, the theorem of Phragmen and Lindelof. Here it is a monotonicity in the real part.
+Let Z(s) = (s - 1) zeta(s). By the local formula for the logarithmic derivative of the proof of
+von Koch's theorem (`VK_XI_LOCAL`), Z'/Z(s) is a sum of terms 1/(s - rho) over zeros rho of Z up
+to an error of the size of log(|t| + 2); by the Riemann hypothesis each term has a real part that
+is not negative for Re s > 1/2. So |Z(sigma + it)| (|t| + 2)^(C sigma) does not decrease as sigma
+goes from 1/2 to 2 (`LH_XI_MONOTONE`), and the bound at sigma = 1/2 + d, with d small against e,
+gives the bound on the critical line. Neither that convexity theorem nor a functional equation is
+used in these files.
+
+**The Mertens function** (`Extras/mertens_function.ml`, `Extras/mobius_series.ml`). The bound is
+proved as von Koch's theorem is, with fewer parts. The sum of mu(n) against the weight that is 1
+up to x and falls linearly to 0 at x + 1 differs from M(x) by at most 1. Perron's formula for
+this weight, which `Extras/von_koch_contour.ml` has for the Dirichlet series of any sequence that
+satisfies the hypotheses of `PERRON_SERIES` (`VK_RIGHT_EDGE_SERIES`), gives it, up to an error
+that is small when the segment is long, as the integral of 1/zeta against the kernel over a
+vertical segment of the line Re s = 2. By the Riemann hypothesis the integrand has no pole in the
+half-plane Re s > 1/2. So by Cauchy's theorem the integral is the sum of the integrals over the
+three other sides of a rectangle with the left side on the line Re s = 1/2 + d: there is no
+residue, no sum over the zeros and no choice of a height (`MF_CONTOUR`). The bound for 1/zeta to
+the right of the critical line (`ZH_XI_OVER_S_BOUND`) bounds the three integrals, the one over
+the left side by a multiple of x^(1/2 + d) times a small power of the height. For the series,
+partial summation turns the bound for M into bounded partial sums of mu(n) / n^k for every real
+k > 1/2, so the series converges for Re s > k, and its sum is holomorphic there (`DSERIES_SUMS`,
+`HOLOMORPHIC_DSERIES`, `Sieve/dseries.ml` of HOL Light). For Re s > 1 the sum is 1/zeta(s)
+(`DIRICHLET_SERIES_MOBIUS`, of HOL Light), which is (s - 1) / Z(s) with Z(s) = (s - 1) zeta(s);
+this function is holomorphic for Re s > 1/2 by the Riemann hypothesis and is 0 at s = 1. Two
+functions that are holomorphic for Re s > k and agree for Re s > 1 agree for Re s > k
+(`MOBIUS_SERIES_XI`).
+
+**Cramer's theorem** (`Extras/prime_gaps.ml`, `Extras/prime_gaps_explicit.ml`). Von Koch's
+estimate for theta gives at once a prime in every interval x < p <= x + C sqrt(x) log(x)^2, and
+with it the primes between cubes. Cramer's theorem saves one logarithm. The explicit formula of
+the proof of von Koch's theorem is taken with the sum over the zeros kept (`VK_EXPLICIT_ZEROS`,
+`Extras/von_koch_contour.ml`), and its second difference is formed before anything is estimated.
+For a natural number H, the sum of von Mangoldt's function against the triangle that rises from 0
+at x - H to H at x and falls to 0 at x + H is H^2 minus a sum over the zeros rho of a kernel
+K(rho), up to an error of the size of H x^(9/20) log(x)^2. By the Riemann hypothesis the zeros
+have the real part 1/2, and there |K(rho)| is at most 2 H^2 / sqrt(x) and at most
+16 x sqrt(x) / |rho|^2, if 2 H <= x. With the bound of the proof of von Koch's theorem for the
+zeros between the heights k and k + 1 (`VK_ZERO_RING`), the first bound below the height x/H and
+the second above it bound the sum over the zeros by a multiple of H sqrt(x) log(x). So
+H (psi(x + H) - psi(x - H)) is at least H^2 - C (H sqrt(x) log(x) + H x^(9/20) log(x)^2 + 1)
+(`PG_PSI_SHORT_INTERVAL`). If no prime lies between x - H and x + H, only proper powers of primes
+are counted, and they are few in a short interval (`PRIME_POWER_SUM_INTERVAL`):
+psi(x + H) - psi(x - H) is then at most 8 log(x)^2 (3 H / sqrt(x) + 1). For large x and H a large
+multiple of sqrt(x) log(x) the two bounds contradict each other, so the interval has a prime.
+
 **How the proofs stand on one another.** The Riemann hypothesis, abc and Beal's conjecture
 each stand on the foundation. The theorem for number fields takes the route and most of the
 files of the Riemann hypothesis, and the forms of GRH are derived from it. The proof for
@@ -1051,7 +1252,11 @@ problem uses these files too. They stand neither on that proof nor on the nine c
 of which they take only lemmas of `Extras/abc_app_restored.ml`. Szpiro's conjecture stands on
 the proof of abc in the same way, and for the curves on 47 files of `Elliptic/` that the proof
 for Hilbert's tenth problem uses too; Tate's algorithm, the minimal models and the conductor
-are in `Extras/`.
+are in `Extras/`. The Lindelof hypothesis, the bound for the Mertens function and Cramer's
+theorem stand on the proof of the Riemann hypothesis through files of the proof of von Koch's
+theorem: all three on the lemma that cites the hypothesis (`VK_XI_ZERO_HALF`) and on the
+function theory on a disc, the second and the third also on the contour integration, of which
+they take lemmas in a general form, and the third on von Koch's estimate for theta.
 
 **Sources.** The foundation and the proofs of the Riemann hypothesis, of the theorem for
 number fields, of abc and of Beal's conjecture were formalized in December 2026 from the
@@ -1112,6 +1317,12 @@ proof.
 Szpiro's conjecture follows the argument of the literature that its file names (Oesterle; the
 survey of Granville and Tucker), and Tate's algorithm follows Silverman, Advanced Topics in
 the Arithmetic of Elliptic Curves (IV.9), as the heads of the files say.
+The Lindelof hypothesis, the bound for the Mertens function with the series of the Moebius
+function, and Cramer's theorem are proved along classical lines, on the lemmas of the proof
+of von Koch's theorem. The heads of their files name the literature (Littlewood; Titchmarsh,
+The Theory of the Riemann Zeta-function, chapter XIV; Cramer; Montgomery and Vaughan,
+Multiplicative Number Theory I, chapter 13) and say where the proofs here take another way,
+as in the step from the half-planes to the critical line.
 
 The classical number theory
 under the proofs is in HOL Light's library, in `Elliptic/` and `Modular/`, and in the files
@@ -1131,15 +1342,16 @@ definitions, theorems and tactics that had been taken out of eleven files of `El
 
 ## Independent re-checking
 
-`holtrace/` re-checks twelve of the loads with [HOLTrace](https://holtrace.cr.yp.to/) (D. J.
+`holtrace/` re-checks fifteen of the loads with [HOLTrace](https://holtrace.cr.yp.to/) (D. J.
 Bernstein): `RH/check.ml`, `ABC/check.ml`, `H10/check.ml`, `H10/check_undecidability.ml`,
 `Extras/check_fermat.ml`, `Extras/check_catalan.ml`, `Extras/check_abc_consequences.ml`,
 `Extras/check_mazur.ml`, `Extras/check_von_koch.ml`, `Extras/check_rh_forms.ml`,
-`Extras/check_abc_consequences_belyi.ml` and `Extras/check_szpiro.ml`,
-that is 113 of the 116 theorems that `check.ml` prints and the three of
+`Extras/check_abc_consequences_belyi.ml`, `Extras/check_szpiro.ml`, `Extras/check_lindelof.ml`,
+`Extras/check_mertens.ml` and `Extras/check_prime_gaps.ml`,
+that is 124 of the 127 theorems that `check.ml` prints and the three of
 the link to logic. For each load one session of HOL Light loads the proof while a tracer
-records the inferences of the kernel, cut into segments: in all 727 segments, 39.6 GB,
-1,309,520,548 inferences, 23 h 56 min of tracing (OCaml 5.4.0). HOLTrace's C checker, which is
+records the inferences of the kernel, cut into segments: in all 892 segments, 48.7 GB,
+1,609,474,110 inferences, 29 h 12 min of tracing (OCaml 5.4.0). HOLTrace's C checker, which is
 independent of HOL Light, verified every segment; one fresh session of HOL Light with its
 kernel unchanged replayed the segments of each run through that kernel and restored the
 theorems without hypotheses, with the three axioms only and with the statements of the traced
@@ -1169,11 +1381,15 @@ load and no check by HOLTrace: the trace of the finite searches of that proof wo
   Mazur's conjecture on the topology of rational points is false, von Koch's theorem (the prime
   number theorem with the error term of the Riemann hypothesis), two classical forms of the
   Riemann hypothesis, Roth's theorem and Mordell's conjecture for hyperelliptic curves from the
-  abc conjecture (without bounds), and Szpiro's conjecture for elliptic curves over Q from the abc
-  conjecture (without a bound), with Tate's algorithm and the conductor. The top files are
-  `Extras/beal_fermat_direct.ml`, `Extras/catalan_conjecture.ml`, `Extras/abc_consequences.ml`,
-  `Extras/mazur_conjecture.ml`, `Extras/von_koch.ml`, `Extras/riemann_hypothesis_forms.ml`,
-  `Extras/abc_consequences_belyi.ml` and `Extras/abc_app_szpiro.ml`.
+  abc conjecture (without bounds), Szpiro's conjecture for elliptic curves over Q from the abc
+  conjecture (without a bound), with Tate's algorithm and the conductor, and three more
+  consequences of the Riemann hypothesis: the Lindelof hypothesis, the bound for the Mertens
+  function with the series of the Moebius function, and Cramer's theorem on the gaps between
+  primes. The top files are `Extras/beal_fermat_direct.ml`, `Extras/catalan_conjecture.ml`,
+  `Extras/abc_consequences.ml`, `Extras/mazur_conjecture.ml`, `Extras/von_koch.ml`,
+  `Extras/riemann_hypothesis_forms.ml`, `Extras/abc_consequences_belyi.ml`,
+  `Extras/abc_app_szpiro.ml`, `Extras/lindelof_hypothesis.ml`, `Extras/mobius_series.ml` and
+  `Extras/prime_gaps.ml`.
 - `H10/`: the integers are a Diophantine subset of the rationals. The top file is
   `H10/hilbert_tenth_over_q.ml`; `H10/undecidability.ml` is the top file of the optional link
   to logic.
@@ -1203,11 +1419,12 @@ load and no check by HOLTrace: the trace of the finite searches of that proof wo
   `ABC/check.ml`, `H10/check.ml`, `Beal/check.ml`, `Extras/check_fermat.ml`,
   `Extras/check_catalan.ml`, `Extras/check_abc_consequences.ml`, `Extras/check_mazur.ml`,
   `Extras/check_von_koch.ml`, `Extras/check_rh_forms.ml`,
-  `Extras/check_abc_consequences_belyi.ml` and `Extras/check_szpiro.ml` load one proof each, and
+  `Extras/check_abc_consequences_belyi.ml`, `Extras/check_szpiro.ml`, `Extras/check_lindelof.ml`,
+  `Extras/check_mertens.ml` and `Extras/check_prime_gaps.ml` load one proof each, and
   `H10/check_undecidability.ml` the optional link to logic.
 - `doc/`: `ROUTES.md` and the six route documents; `LAYOUT.md`, the directories and the
   groups of files; `timing.tsv` and `timing_sessions.tsv`, the times of the loads.
-- `holtrace/`: the scripts that re-check twelve of the loads with HOLTrace, and the results of
+- `holtrace/`: the scripts that re-check fifteen of the loads with HOLTrace, and the results of
   our runs; see `holtrace/README.md`.
 
 ## Licence

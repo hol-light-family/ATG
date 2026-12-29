@@ -1281,7 +1281,10 @@ other proofs of the repository need them, or they load files.
 
 - Of [ERH]: the converse half of Theorem 3.1; the quantitative forms of
   Theorems 5.5 and 5.6 (o(1) and the rate (Delta log q / 100) A);
-  Appendix A (primes in short intervals, Corollary A.1).
+  Appendix A (primes in short intervals, Corollary A.1). Outside this
+  proof, and not from that appendix, `Extras/prime_gaps.ml` derives
+  Cramer's theorem on the gaps between primes from the Riemann hypothesis
+  (`CRAMER_PRIME_GAP`; README.md has the statement).
 - By the theorem of this file: the hypothesis for any other field or
   L-function. Theorem 1.1 of [ERH] for every number field and what this
   repository has of Corollary 1.2 are in the ERH document.

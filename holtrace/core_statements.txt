@@ -48,3 +48,6 @@ ABC_APP_FERMAT_CATALAN
           ~(p = 0) /\ ~(q = 0) /\ ~(r = 0) /\
           inv(&p) + inv(&q) + inv(&r) < &1 /\
           x EXP p + y EXP q = z EXP r}
+PRIMES_BETWEEN_CUBES
+  ?(N:num). !(n:num). N <= n
+     ==> ?(p:num). prime p /\ n EXP 3 < p /\ p < (n + 1) EXP 3

@@ -1,0 +1,27 @@
+CRAMER_PRIME_GAP =
+  |- exists C.
+       forall x.
+           &2 <= x
+           ==> (exists p. prime p /\ x < &p /\ &p <= x + C * sqrt x * log x)
+hypotheses of the theorem: 0
+
+CRAMER_CONSECUTIVE_PRIMES =
+  |- exists C.
+       forall p q.
+           prime p /\
+           prime q /\
+           p < q /\
+           (forall r. prime r ==> ~(p < r /\ r < q))
+           ==> &q - &p <= C * sqrt (&p) * log (&p)
+hypotheses of the theorem: 0
+
+PRIMES_BETWEEN_CUBES =
+  |- exists N.
+       forall n.
+           N <= n ==> (exists p. prime p /\ n EXP 3 < p /\ p < (n + 1) EXP 3)
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

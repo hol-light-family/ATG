@@ -15,6 +15,9 @@
 (*   the Riemann hypothesis in two classical forms                           *)
 (*   Roth's theorem and Mordell's conjecture for hyperelliptic curves        *)
 (*   Szpiro's conjecture for elliptic curves over the rationals              *)
+(*   the Lindelof hypothesis                                                 *)
+(*   the Mertens function and the Dirichlet series of the Moebius function   *)
+(*   Cramer's theorem on the gaps between primes                             *)
 (*                                                                           *)
 (* Start HOL Light in the root directory of this repository and say          *)
 (*                                                                           *)
@@ -64,3 +67,9 @@ needs "Extras/riemann_hypothesis_forms.ml";;
 needs "Extras/abc_consequences_belyi.ml";;
 
 needs "Extras/abc_app_szpiro.ml";;
+
+needs "Extras/lindelof_hypothesis.ml";;
+
+needs "Extras/mobius_series.ml";;
+
+needs "Extras/prime_gaps.ml";;

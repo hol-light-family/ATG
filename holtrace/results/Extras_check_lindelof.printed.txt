@@ -1,0 +1,41 @@
+RH_ZETA_HALFPLANE_BOUND =
+  |- forall e d.
+       &0 < e /\ &0 < d
+       ==> (exists C.
+                forall s.
+                    &1 / &2 + d <= Re s /\ &1 <= abs (Im s)
+                    ==> norm (riemann_zeta s) <= C * abs (Im s) rpow e)
+hypotheses of the theorem: 0
+
+RH_INV_ZETA_HALFPLANE_BOUND =
+  |- forall e d.
+       &0 < e /\ &0 < d
+       ==> (exists C.
+                forall s.
+                    &1 / &2 + d <= Re s /\ &1 <= abs (Im s)
+                    ==> norm (inv (riemann_zeta s)) <= C * abs (Im s) rpow e)
+hypotheses of the theorem: 0
+
+LINDELOF_HYPOTHESIS_HALFPLANE =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall s.
+                    &1 / &2 <= Re s /\ &1 <= abs (Im s)
+                    ==> norm (riemann_zeta s) <= C * abs (Im s) rpow e)
+hypotheses of the theorem: 0
+
+LINDELOF_HYPOTHESIS =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall t.
+                    &1 <= abs t
+                    ==> norm (riemann_zeta (Cx (&1 / &2) + ii * Cx t)) <=
+                        C * abs t rpow e)
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

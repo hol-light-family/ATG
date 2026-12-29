@@ -11,7 +11,7 @@ checked.
 ## 1. What is proved
 
 Each theorem has no hypothesis; each load ends with the three axioms of HOL
-Light. (`check.ml` prints the theorems of the first fourteen items with the
+Light. (`check.ml` prints the theorems of the first seventeen items with the
 number of their hypotheses, and the axioms.)
 
 - The Riemann hypothesis. `RH_MAIN_RIEMANN_HYPOTHESIS`
@@ -126,6 +126,40 @@ number of their hypotheses, and the axioms.)
   theorem of Ogg and Saito, by which it is the exponent of the Artin
   conductor, is not formalized. `Extras/check_szpiro.ml` prints 16
   definitions under the two statements.
+- The Lindelof hypothesis. `LINDELOF_HYPOTHESIS`
+  (`Extras/lindelof_hypothesis.ml`): for every e > 0 there is C such that
+  zeta(1/2 + it) is at most C |t|^e in absolute value for all real t
+  with |t| >= 1. `LINDELOF_HYPOTHESIS_HALFPLANE` is the same bound for
+  zeta(s), uniform in Re s >= 1/2. `RH_ZETA_HALFPLANE_BOUND` and
+  `RH_INV_ZETA_HALFPLANE_BOUND` (`Extras/zeta_halfplane.ml`) bound zeta(s)
+  and 1/zeta(s) in the same way for Re s >= 1/2 + d, for every d > 0. They
+  are consequences of the Riemann hypothesis (Littlewood), proved by the
+  theorem of Borel and Caratheodory and Hadamard's three circles theorem for
+  a logarithm and, on the critical line, by a monotonicity in the real part
+  in the place of the convexity theorem of Phragmen and Lindelof; no
+  functional equation is used. The statements give no value for C.
+- The Mertens function. `MERTENS_FUNCTION_BOUND`
+  (`Extras/mertens_function.ml`): for every e > 0 there is C such that the
+  sum of the Moebius function mu(n) over the n <= x is at most C x^(1/2 + e)
+  in absolute value, for all real x >= 1. `MOBIUS_SERIES_HALFPLANE`
+  (`Extras/mobius_series.ml`): the series of mu(n) / n^s converges to
+  1/zeta(s) for Re s > 1/2 and s other than 1. `MOBIUS_SERIES_AT_1` and
+  `MOBIUS_SERIES_AT_1_REAL`: the sum of mu(n) / n is 0. The first two are
+  consequences of the Riemann hypothesis, each equivalent to it (Littlewood);
+  the third is a theorem of von Mangoldt that needs no hypothesis, and comes
+  here with the rest. The proofs are Perron's formula and Cauchy's theorem on
+  a rectangle with no pole, then partial summation and analytic continuation.
+- Cramer's theorem on the gaps between primes. `CRAMER_PRIME_GAP`
+  (`Extras/prime_gaps.ml`): there is C such that for every real x >= 2 a
+  prime p has x < p <= x + C sqrt(x) log(x). `CRAMER_CONSECUTIVE_PRIMES`:
+  q - p <= C sqrt(p) log(p) for consecutive primes p < q. It is a consequence
+  of the Riemann hypothesis (Cramer), and not Cramer's conjecture. The proof
+  takes the explicit formula with the sum over the zeros kept, in a second
+  difference (`Extras/prime_gaps_explicit.ml`), and a count of the proper
+  powers of primes in a short interval. `PRIMES_BETWEEN_CUBES`: for all large
+  n a prime lies between n^3 and (n + 1)^3; this is known without a
+  hypothesis (Ingham) and follows here from von Koch's theorem. The
+  statements give no value for C or N.
 - The foundation, arithmetic tensor geometry. `RH_COLD_PRICE_EXISTS_PF`
   (`Tensor/rh_price_global.ml`): one cold price (a geometric tensor
   functional) on the algebraic numbers has the product formula for every
@@ -194,6 +228,15 @@ below:
   form `ABC_APP_GCD` (`Extras/abc_app_restored.ml`). For the curves it takes
   47 files of `Elliptic/` that H10 uses as well; Tate's algorithm, the
   minimal models and the conductor are in `Extras/`.
+- The Lindelof hypothesis, the Mertens function and Cramer's theorem from RH,
+  through files of von Koch's theorem: the lemma `VK_XI_ZERO_HALF`
+  (`Extras/von_koch_zeta.ml`), which cites `RH_MAIN_RIEMANN_HYPOTHESIS`, and
+  the function theory of `Extras/von_koch_disc.ml`. The Mertens function and
+  Cramer's theorem take also lemmas of `Extras/von_koch_contour.ml` in a
+  general form (Perron's formula for the Dirichlet series of a sequence,
+  `VK_RIGHT_EDGE_SERIES`; the explicit formula with the zeros kept,
+  `VK_EXPLICIT_ZEROS`), and Cramer's theorem takes `VON_KOCH_THETA`. Nothing
+  of ERH.
 
 The proofs of abc and of Beal's conjecture do not rest on the Riemann
 hypothesis, and that of Beal's conjecture does not rest on abc: the load of
@@ -228,6 +271,9 @@ library of HOL Light (its core, which is loaded before, is not counted).
     Forms   Extras/riemann_hypothesis_forms.ml       957    829        128
     Belyi   Extras/abc_consequences_belyi.ml         669    537        132
     Szpiro  Extras/abc_app_szpiro.ml                 779    588        191
+    LH      Extras/lindelof_hypothesis.ml            960    832        128
+    Mertens Extras/mobius_series.ml                  963    834        129
+    Gaps    Extras/prime_gaps.ml                     966    834        132
 
 The load of ERH contains 939 of the 956 files of the load of RH and adds
 406; the load of H10 contains that of abc. The line FLT is Fermat's Last
@@ -246,11 +292,16 @@ abc, 5 more files of `ABC/`, 5 files of `Extras/` and 4 files of HOL
 Light; it has none of the seven files of the nine consequences. The
 line Szpiro is Szpiro's conjecture: the load of abc, 52 files of the
 repository that the load of H10 has as well (47 of them of `Elliptic/`),
-9 files of `Extras/` and 63 files of HOL Light. Of the 284 files of the
-foundation the RH family loads 265, Koch and Forms the 263 of the load
-of RH, abc, H10, Conseq, Mazur, Belyi and Szpiro 270, Beal, FLT and
-Catalan 244. The optional file `H10/undecidability.ml` adds 7 files to
-the load of H10.
+9 files of `Extras/` and 63 files of HOL Light. The line LH is the
+Lindelof hypothesis: the load of RH and 4 files of `Extras/`, 2 of them
+of the load of Koch. The line Mertens is the Mertens function: the load
+of RH, 6 files of `Extras/`, 3 of them of the load of Koch, and 1 file
+of HOL Light, of its `Sieve/`. The line Gaps is Cramer's theorem: the
+load of Koch and 2 files of `Extras/`. Of the 284 files of the
+foundation the RH family loads 265, Koch, Forms, LH, Mertens and Gaps
+the 263 of the load of RH, abc, H10, Conseq, Mazur, Belyi and Szpiro
+270, Beal, FLT and Catalan 244. The optional file
+`H10/undecidability.ml` adds 7 files to the load of H10.
 
 ## 4. The documents
 
