@@ -51,7 +51,7 @@ number of their hypotheses, and the axioms.)
   a^x + b^y = c^z with positive a, b, c and x, y, z >= 3, a prime divides
   a, b and c. Its corollary `BEAL_FERMAT` is Fermat's Last Theorem.
 - Fermat's Last Theorem without the searches. `BEAL_FERMAT_DIRECT`
-  (`Beal/beal_fermat_direct.ml`): the statement of `BEAL_FERMAT`, from one
+  (`Extras/beal_fermat_direct.ml`): the statement of `BEAL_FERMAT`, from one
   height bound of the proof of Beal's conjecture and elementary number
   theory, with none of the finite searches of that proof. The idea of
   such a proof is D. J. Bernstein's (doc/ROUTE_BEAL.md, section 3).
@@ -136,7 +136,7 @@ library of HOL Light (its core, which is loaded before, is not counted).
     abc     ABC/abc_conjecture.ml                    655    527        128
     H10     H10/hilbert_tenth_over_q.ml            1,160    894        266
     Beal    Beal/beal_conjecture.ml                1,229  1,049        180
-    FLT     Beal/beal_fermat_direct.ml             1,079    901        178
+    FLT     Extras/beal_fermat_direct.ml           1,079    901        178
     Catalan Extras/catalan_conjecture.ml           1,135    903        232
 
 The load of ERH contains 939 of the 956 files of the load of RH and adds

@@ -102,7 +102,7 @@
 (*   CATALAN_FACTOR_ABSTRACT u = r^q, or q u = r^q and q divides r.          *)
 (*   So u is r^q or q^(q-1) s^q, and 2^(q-2) u <= b + 1, where b^q is        *)
 (*   below the height: u is a member of a list (BEAL_FERMAT_DIRECT_VALUES,   *)
-(*   Beal/beal_fermat_direct.ml). Moreover b = 2^(q-2) u - 1 and             *)
+(*   Extras/beal_fermat_direct.ml). Moreover b = 2^(q-2) u - 1 and           *)
 (*   (2 a)^q = 4 (b^q + 1), or b = 2^(q-2) u + 1 and (2 a)^q = 4 (b^q - 1).  *)
 (*   So there is no solution if for every u of the list these two numbers    *)
 (*   are no q-th powers (CATALAN_CONJ_KO_CHAO_LISTS).                        *)
@@ -158,7 +158,7 @@
 (* (BEAL_CYCLIC_RATIONAL_BOUNDS, BEAL_CYCLIC_RATIONAL_BITLOG,                *)
 (* BEAL_CYCLIC_RATIONAL_LOG2_GT), Beal/pbeal_progression.ml                  *)
 (* (PBEAL_AP_DESCENT, PBEAL_AP_INT_COPRIME_CUBE, PBEAL_AP_INT_ODD_CASES,     *)
-(* PBEAL_AP_INT_NOT_DIVIDES_SMALL), Beal/beal_fermat_direct.ml               *)
+(* PBEAL_AP_INT_NOT_DIVIDES_SMALL), Extras/beal_fermat_direct.ml             *)
 (* (BEAL_FERMAT_DIRECT_VALUES), Baker/catalan_nt.ml (CATALAN_FACTOR_PLUS,    *)
 (* CATALAN_FACTOR_PLUS_CASES, CATALAN_GEOM_ODD, CATALAN_FACTOR_ABSTRACT,     *)
 (* CATALAN_INT_QUOT_NONNEG), Baker/catalan.ml (CATALAN_EQUAL_EXPONENTS),     *)
@@ -182,7 +182,7 @@ needs "Baker/catalan_finite.ml";;
 needs "Beal/beal_primitive_sum.ml";;
 needs "Beal/beal_cyclic_rational.ml";;
 needs "Beal/pbeal_progression.ml";;
-needs "Beal/beal_fermat_direct.ml";;
+needs "Extras/beal_fermat_direct.ml";;
 
 prioritize_real();;
 prioritize_num();;

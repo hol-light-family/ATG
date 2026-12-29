@@ -22,9 +22,6 @@ for Beal's conjecture, where the preprint and the Lean proof take different rout
 were worked on. "Sources", below, and the route documents in `doc/` say which source each
 proof follows where.
 
-A fifth proof gives **Fermat's Last Theorem** without the finite searches of the proof of
-Beal's conjecture: it takes one height bound from that proof and is elementary otherwise.
-The idea of such a proof is D. J. Bernstein's.
 The proofs of the Riemann hypothesis, of abc and of Beal's conjecture stand on one
 foundation, arithmetic tensor geometry (`Tensor/`); the repository, ATG, has its name from
 it.
@@ -35,11 +32,13 @@ A. Burungale, whose proof is in their words "inspired by OpenAI's approach to Hi
 tenth problem over Q". It takes a height bound from the abc conjecture, so it too rests on
 the foundation, through the proof of abc.
 
-The directory `Extras/` holds further results proved on the same machinery. The first is
-**Catalan's conjecture**, the theorem of Mihailescu: 8 and 9 are the only consecutive
-perfect powers. Its proof takes one height bound from the proof of Beal's conjecture and
-loads none of its searches; the rest is classical number theory, most of it in HOL Light's
-library.
+The directory `Extras/` holds further results proved on the same machinery. The first is a
+proof of **Fermat's Last Theorem** without the finite searches of the proof of Beal's
+conjecture: it takes one height bound from that proof and is elementary otherwise. The idea
+of such a proof is D. J. Bernstein's. The second is **Catalan's conjecture**, the theorem of
+Mihailescu: 8 and 9 are the only consecutive perfect powers. Its proof takes another height
+bound from the proof of Beal's conjecture and loads none of its searches; the rest is
+classical number theory, most of it in HOL Light's library.
 
 Every theorem named below has no hypothesis, and each proof assumes nothing beyond the three
 axioms of HOL Light (`ETA_AX`, `SELECT_AX`, `INFINITY_AX`): no axiom is added and no theorem
@@ -296,6 +295,8 @@ divides a, b and c (`Beal/beal_conjecture.ml`); Fermat's Last Theorem is the cor
 x = y = z (`Beal/pbeal_fermat.ml`, which that file loads). The two statements use nothing but
 the arithmetic of the natural numbers.
 
+### Extras: Fermat's Last Theorem without the searches, and Catalan's conjecture
+
 ```
 BEAL_FERMAT_DIRECT =
   |- forall n x y z.
@@ -303,12 +304,12 @@ BEAL_FERMAT_DIRECT =
        ==> ~(x EXP n + y EXP n = z EXP n)
 ```
 
-The same statement, proved in `Beal/beal_fermat_direct.ml` without the finite searches of
-the proof of Beal's conjecture. From that proof it takes one bound, the first conjunct of
-`BEAL_CYCLIC_RATIONAL_BOUNDS` (`Beal/beal_cyclic_rational.ml`): three pairwise coprime
-4-full numbers of which one is the sum of the other two are below 2^74. The rest is the
-exponents 3 and 4 (`FLT3`, `Baker/flt3.ml`, and `FLT4`, `Library/pythagorean.ml`, of HOL
-Light) and elementary number theory, the relations of Barlow and Abel.
+The same statement as `BEAL_FERMAT`, proved in `Extras/beal_fermat_direct.ml` without the finite
+searches of the proof of Beal's conjecture. From that proof it takes one bound, the first
+conjunct of `BEAL_CYCLIC_RATIONAL_BOUNDS` (`Beal/beal_cyclic_rational.ml`): three pairwise
+coprime 4-full numbers of which one is the sum of the other two are below 2^74. The rest is the
+exponents 3 and 4 (`FLT3`, `Baker/flt3.ml`, and `FLT4`, `Library/pythagorean.ml`, of HOL Light)
+and elementary number theory, the relations of Barlow and Abel.
 
 The idea of this proof is D. J. Bernstein's (messages of 23 and 24 December 2026 in the
 [HOL Light Zulip chat](https://hol-light.zulipchat.com/#narrow/channel/473085-Math-challenges/topic/FLT/near/654493393)):
@@ -319,7 +320,7 @@ of the preprint on the conjecture, which has no formal proof, and close the smal
 by congruences modulo a few primes; the proof here takes the bound 2^74, which has one, and
 the relations of Barlow and Abel.
 
-### Catalan's conjecture
+Catalan's conjecture:
 
 ```
 CATALAN_CONJECTURE =
@@ -424,7 +425,7 @@ HOL_CHECK=RH/check.ml             HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/ho
 HOL_CHECK=ABC/check.ml            HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 HOL_CHECK=H10/check.ml            HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 HOL_CHECK=Beal/check.ml           HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
-HOL_CHECK=Beal/check_fermat.ml    HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_fermat.ml  HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 HOL_CHECK=Extras/check_catalan.ml HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 ```
 
@@ -449,9 +450,9 @@ are counted as they stand, with comments and blank lines):
 | the abc conjecture | `ABC/check.ml` | 6 | 528 | 252,638 | 128 | 626,598 | 2,225 | 1.0 GB |
 | Hilbert's tenth problem over Q | `H10/check.ml` | 11 | 895 | 452,645 | 266 | 812,682 | 4,766 | 1.4 GB |
 | Beal's conjecture | `Beal/check.ml` | 3 | 1,050 | 546,594 | 180 | 701,262 | 10,947 | 5.0 GB |
-| Fermat's Last Theorem without the searches | `Beal/check_fermat.ml` | 1 | 902 | 493,880 | 178 | 699,611 | 3,566 | 1.4 GB |
-| Catalan's conjecture | `Extras/check_catalan.ml` | 2 | 904 | 495,367 | 232 | 741,123 | 3,906 | 1.4 GB |
-| all the proofs in one session | `check.ml` | 90 | 2,563 | 1,217,395 | 296 | 841,737 | 17,829 | 6.4 GB |
+| Fermat's Last Theorem without the searches | `Extras/check_fermat.ml` | 1 | 902 | 493,880 | 178 | 699,611 | 3,526 | 1.4 GB |
+| Catalan's conjecture | `Extras/check_catalan.ml` | 2 | 904 | 495,367 | 232 | 741,123 | 3,886 | 1.4 GB |
+| all the proofs in one session | `check.ml` | 90 | 2,563 | 1,217,395 | 296 | 841,737 | 17,869 | 6.4 GB |
 | the link to logic (optional; after `H10/hilbert_tenth_over_q.ml`, which the load has first) | `H10/check_undecidability.ml` | 3 | 901 | 459,852 | 267 | 813,388 | 4,786 | 1.5 GB |
 | the files of the repository (`doc/LAYOUT.md`) | | | 2,568 | 1,299,180 | | | | |
 | of them cut down | | | 1,244 | | | | | |
@@ -536,7 +537,7 @@ treated one by one, each with a finite computation of its own, and the four smal
 (3,3,3), (3,3,4), (3,4,4) and (4,4,4), by the classical descents. No checking program is
 used: every search and every check of a certificate is a proof by inference.
 
-**Fermat's Last Theorem without the searches** (`Beal/beal_fermat_direct.ml`). An exponent
+**Fermat's Last Theorem without the searches** (`Extras/beal_fermat_direct.ml`). An exponent
 n >= 3 is a multiple of 4 or of an odd prime p; the exponents 4 and 3 are theorems of HOL
 Light. For a prime p >= 5 and a solution with x and y coprime, the height bound for sums of
 4-full numbers gives z^p < 2^74. By the relations of Barlow and Abel each of z - x, z - y
@@ -566,12 +567,12 @@ files of the Riemann hypothesis, and the forms of GRH are derived from it. The p
 Hilbert's tenth problem takes the abc conjecture and nothing of the foundation directly, so
 it rests on the foundation through abc alone.
 The proofs of abc and of Beal's conjecture do not rest on the Riemann hypothesis, and that
-of Beal's conjecture does not rest on abc. The fifth proof takes the height bound, and with
-it the spectral inequality and the foundation, from the proof of Beal's conjecture, and
-none of its searches. The proof of Catalan's conjecture takes another height bound of that
-proof in the same way, with Euler's theorem on cubes in arithmetic progression from its files
-and a lemma on lists of values from the direct proof of Fermat's Last Theorem, and none of
-its searches.
+of Beal's conjecture does not rest on abc. The proof of Fermat's Last Theorem without the
+searches takes the height bound, and with it the spectral inequality and the foundation, from
+the proof of Beal's conjecture, and none of its searches. The proof of Catalan's conjecture
+takes another height bound of that proof in the same way, with Euler's theorem on cubes in
+arithmetic progression from its files and a lemma on lists of values from the direct proof of
+Fermat's Last Theorem, and none of its searches.
 
 **Sources.** The foundation and the proofs of the Riemann hypothesis, of the theorem for
 number fields, of abc and of Beal's conjecture were formalized in December 2026 from the
@@ -629,11 +630,11 @@ and the groups of files.
 
 `holtrace/` re-checks six of the loads with [HOLTrace](https://holtrace.cr.yp.to/) (D. J.
 Bernstein): `RH/check.ml`, `ABC/check.ml`, `H10/check.ml`, `H10/check_undecidability.ml`,
-`Beal/check_fermat.ml` and `Extras/check_catalan.ml`, that is 87 of the 90 theorems that
+`Extras/check_fermat.ml` and `Extras/check_catalan.ml`, that is 87 of the 90 theorems that
 `check.ml` prints and the three of the link to logic.
 For each load one session of HOL Light loads the proof while a tracer
 records the inferences of the kernel, cut into segments: in all 388 segments, 21.2 GB,
-700,048,352 inferences, 13 h 26 min of tracing (OCaml 5.4.0). HOLTrace's C checker, which is
+700,048,352 inferences, 13 h 15 min of tracing (OCaml 5.4.0). HOLTrace's C checker, which is
 independent of HOL Light, verified every segment; one fresh session of HOL Light with its
 kernel unchanged replayed the segments of each run through that kernel and restored the
 theorems without hypotheses, with the three axioms only and with the statements of the traced
@@ -656,10 +657,10 @@ load and no check by HOLTrace: the trace of the finite searches of that proof wo
   `RH/extended_riemann_hypothesis.ml` and six files `RH/grh_*.ml`.
 - `ABC/`: the abc conjecture, and the consequences of it that the proof in `H10/` uses. The top
   file is `ABC/abc_conjecture.ml`.
-- `Beal/`: Beal's conjecture, with Fermat's Last Theorem as a corollary, and Fermat's Last
-  Theorem without the searches. The top files are `Beal/beal_conjecture.ml` and
-  `Beal/beal_fermat_direct.ml`.
-- `Extras/`: further results proved on the same machinery: Catalan's conjecture. The top file is
+- `Beal/`: Beal's conjecture, with Fermat's Last Theorem as a corollary. The top file is
+  `Beal/beal_conjecture.ml`.
+- `Extras/`: further results proved on the same machinery: Fermat's Last Theorem without the
+  searches, and Catalan's conjecture. The top files are `Extras/beal_fermat_direct.ml` and
   `Extras/catalan_conjecture.ml`.
 - `H10/`: the integers are a Diophantine subset of the rationals. The top file is
   `H10/hilbert_tenth_over_q.ml`; `H10/undecidability.ml` is the top file of the optional link
@@ -687,7 +688,7 @@ load and no check by HOLTrace: the trace of the finite searches of that proof wo
   kind: files beside HOL Light's `Baker/`.
 - `make.ml` loads the proofs; `check.ml` loads them and prints the theorems, their
   hypotheses and the axioms; `init.ml` does the same while HOL Light starts; `RH/check.ml`,
-  `ABC/check.ml`, `H10/check.ml`, `Beal/check.ml`, `Beal/check_fermat.ml` and
+  `ABC/check.ml`, `H10/check.ml`, `Beal/check.ml`, `Extras/check_fermat.ml` and
   `Extras/check_catalan.ml` load one proof each, and `H10/check_undecidability.ml` the optional
   link to logic.
 - `doc/`: `ROUTES.md` and the six route documents; `LAYOUT.md`, the directories and the

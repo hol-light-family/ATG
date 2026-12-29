@@ -6,11 +6,11 @@
 (*                                                                           *)
 (* Start HOL Light in the root directory of this repository and say          *)
 (*                                                                           *)
-(*   loadt "Beal/check_fermat.ml";;                                          *)
+(*   loadt "Extras/check_fermat.ml";;                                        *)
 (*                                                                           *)
 (* or, while HOL Light starts (see init.ml):                                 *)
 (*                                                                           *)
-(*   HOL_CHECK=Beal/check_fermat.ml HOL_ML_PATH=$PWD/init.ml \               *)
+(*   HOL_CHECK=Extras/check_fermat.ml HOL_ML_PATH=$PWD/init.ml \             *)
 (*     /path/to/hol-light/hol.sh                                             *)
 (* ========================================================================= *)
 
@@ -20,7 +20,7 @@
 
 Gc.set { (Gc.get ()) with Gc.space_overhead = 40 };;
 
-needs "Beal/beal_fermat_direct.ml";;
+needs "Extras/beal_fermat_direct.ml";;
 
 let print_headline_theorems l =
   List.iter (fun (name,th) ->

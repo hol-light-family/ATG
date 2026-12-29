@@ -43,6 +43,6 @@ needs "H10/hilbert_tenth_over_q.ml";;
 
 needs "Beal/beal_conjecture.ml";;
 
-needs "Beal/beal_fermat_direct.ml";;
+needs "Extras/beal_fermat_direct.ml";;
 
 needs "Extras/catalan_conjecture.ml";;

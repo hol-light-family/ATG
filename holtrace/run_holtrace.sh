@@ -10,7 +10,7 @@
 #                  logs of each run (WORK_DIR/run/NAME)
 #   CHECK_FILE     the check file to load, one of
 #                  RH/check.ml  ABC/check.ml  H10/check.ml  H10/check_undecidability.ml
-#                  Beal/check_fermat.ml  Extras/check_catalan.ml
+#                  Extras/check_fermat.ml  Extras/check_catalan.ml
 #                  Beal/check.ml, and check.ml, which loads it, are REFUSED: the finite searches
 #                  of Beal's conjecture are not re-checked with HOLTrace (README.md, "What is
 #                  re-checked and what is not")
@@ -47,7 +47,7 @@
 # follow the tracer segment by segment. See holtrace/README.md for time and memory.
 # Exit status 0 and the line GOOD END: every check accepted. Logs and segments: WORK_DIR/run/NAME.
 set -e -o pipefail
-LOADS="RH/check.ml ABC/check.ml H10/check.ml H10/check_undecidability.ml Beal/check_fermat.ml"
+LOADS="RH/check.ml ABC/check.ml H10/check.ml H10/check_undecidability.ml Extras/check_fermat.ml"
 LOADS="$LOADS Extras/check_catalan.ml"
 [ $# -eq 3 ] || { [ $# -eq 2 ] && [ -n "$SETUP_ONLY" ]; } ||
   { echo "usage: $0 HOL_LIGHT_DIR WORK_DIR CHECK_FILE" >&2

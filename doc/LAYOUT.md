@@ -12,7 +12,7 @@ at commit `c5a0d88b2`.
   session; `init.ml` does the same while HOL Light starts (the heads of the three files say
   how they are used). HOL Light is started in the root of the repository: it finds a file
   first here and then in its own directory.
-- `RH/check.ml`, `ABC/check.ml`, `H10/check.ml`, `Beal/check.ml`, `Beal/check_fermat.ml`,
+- `RH/check.ml`, `ABC/check.ml`, `H10/check.ml`, `Beal/check.ml`, `Extras/check_fermat.ml`,
   `Extras/check_catalan.ml`: each loads one of the proofs alone and prints its theorems in the
   same way.
 - `H10/check_undecidability.ml` loads an optional part, which `make.ml` and `check.ml` leave out: Hilbert's tenth problem over the rationals: the link to logic.
@@ -26,8 +26,8 @@ at commit `c5a0d88b2`.
 | `Tensor/` | 284 | 173,541 | 163 | RH ABC H10 Beal Fermat Catalan | the common foundation of the proofs of the Riemann hypothesis, of abc and of Beal's conjecture: arithmetic tensor geometry (layouts of tensors, prices, the places of number fields, the product formula for tensors) |
 | `RH/` | 685 | 216,499 | 209 | RH | the Riemann hypothesis, the extended Riemann hypothesis for number fields and the forms of the generalized Riemann hypothesis. The top files are `RH/riemann_hypothesis.ml`, `RH/extended_riemann_hypothesis.ml` and six files `RH/grh_*.ml` |
 | `ABC/` | 248 | 80,207 | 80 | ABC H10 | the abc conjecture, and the consequences of it that the proof in `H10/` uses. The top file is `ABC/abc_conjecture.ml` |
-| `Beal/` | 775 | 444,684 | 335 | Beal Fermat Catalan | Beal's conjecture, with Fermat's Last Theorem as a corollary, and Fermat's Last Theorem without the searches. The top files are `Beal/beal_conjecture.ml` and `Beal/beal_fermat_direct.ml` |
-| `Extras/` | 1 | 967 | 0 | Catalan | further results proved on the same machinery: Catalan's conjecture. The top file is `Extras/catalan_conjecture.ml` |
+| `Beal/` | 774 | 444,077 | 335 | Beal Fermat Catalan | Beal's conjecture, with Fermat's Last Theorem as a corollary. The top file is `Beal/beal_conjecture.ml` |
+| `Extras/` | 2 | 1,574 | 0 | Fermat Catalan | further results proved on the same machinery: Fermat's Last Theorem without the searches, and Catalan's conjecture. The top files are `Extras/beal_fermat_direct.ml` and `Extras/catalan_conjecture.ml` |
 | `H10/` | 27 | 11,686 | 12 | H10 | the integers are a Diophantine subset of the rationals. The top file is `H10/hilbert_tenth_over_q.ml`; `H10/undecidability.ml` is the top file of the optional link to logic |
 | `Congruent/` | 56 | 35,882 | 25 | H10 | the criterion for congruent numbers that the proof in `H10/` uses |
 | `FLT/` | 249 | 177,929 | 230 | RH ABC H10 Beal Fermat Catalan | number theory from the proof of Fermat's Last Theorem in HOL Light (adeles and ideles, Hecke characters, class field theory, Witt vectors and more), cut down to what the proofs here use |
@@ -57,14 +57,14 @@ The repository holds only the files that HOL Light itself lacks: the six loads r
 | `ABC/check.ml` | `ABC/abc_conjecture.ml` | 6 |
 | `H10/check.ml` | `H10/hilbert_tenth_over_q.ml` | 6 and, below it, `H10_HEIGHT_BOUND` `GREEN_TAO_CLASS_17_MOD_56` `CONGRUENT_TWIST_POINTS` `TYZ7_GENUS_CRITERION` `ABC_RATIONAL_REDUCTION` |
 | `Beal/check.ml` | `Beal/beal_conjecture.ml` | 1 and, below it, `BEAL_FERMAT` `BEAL_SPECTRAL_INEQUALITY` |
-| `Beal/check_fermat.ml` | `Beal/beal_fermat_direct.ml` | 1 |
+| `Extras/check_fermat.ml` | `Extras/beal_fermat_direct.ml` | 1 |
 | `Extras/check_catalan.ml` | `Extras/catalan_conjecture.ml` | 2 |
 | `H10/check_undecidability.ml` (optional) | `H10/hilbert_tenth_over_q.ml`<br>`H10/undecidability.ml` | 3 (of `H10/undecidability.ml`) |
 
 `make.ml` loads the six in this order. A file that an earlier top file has loaded is not
 loaded again. A check file prints every theorem that its top files themselves prove, and
 after them the theorems named in the last column, which stand in files below the top files.
-Of `Beal/beal_fermat_direct.ml`, `Extras/catalan_conjecture.ml` and `H10/undecidability.ml` it
+Of `Extras/beal_fermat_direct.ml`, `Extras/catalan_conjecture.ml` and `H10/undecidability.ml` it
 prints the theorems that the file names as its results (`BEAL_FERMAT_DIRECT`;
 `CATALAN_CONJECTURE`, `CATALAN_CONJECTURE_INT`; `H10Q_REDUCTION`, `H10Q_NOT_SIGMA1`,
 `H10Q_NOT_DELTA1`), not the lemmas beside them.
@@ -139,7 +139,7 @@ The files of `Tensor/`, `RH/`, `ABC/` and `Beal/` by the beginning of their name
 | `abc_scale_` | 3 | 218 |
 | 12 groups of one or two files | 13 | 2,231 |
 
-`Beal/`: 775 files.
+`Beal/`: 774 files.
 
 | group | files | lines |
 |---|---:|---:|
@@ -174,7 +174,7 @@ The files of `Tensor/`, `RH/`, `ABC/` and `Beal/` by the beginning of their name
 | `beal_rate_` | 5 | 3,343 |
 | `pbeal_m5_` | 5 | 2,368 |
 | `beal_packet_` | 4 | 1,145 |
-| 55 groups of one or two files | 61 | 97,489 |
+| 54 groups of one or two files | 60 | 96,882 |
 
 ## 5. What was taken out
 

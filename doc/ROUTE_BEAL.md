@@ -55,7 +55,7 @@ hypotheses, and the axioms).
 
 The second statement is proved a second time, without the finite
 computations of section 7: `BEAL_FERMAT_DIRECT`
-(`Beal/beal_fermat_direct.ml`, a load of its own; 3.2).
+(`Extras/beal_fermat_direct.ml`, a load of its own; 3.2).
 
 The first is [P], Theorem 1.1, and is, variable for variable, the theorem
 'conjecture' of Main.lean in [L] (there the hypotheses are separate
@@ -336,7 +336,7 @@ section 4 and the first of the searches of section 7. In [P] the exponent
 3 is Lemma 2.3, and 4 and the primes from 5 on are settled by the bound
 2^57 and the enumeration (end of Section 2).
 
-`Beal/beal_fermat_direct.ml` proves the same statement a second time, as
+`Extras/beal_fermat_direct.ml` proves the same statement a second time, as
 `BEAL_FERMAT_DIRECT`, without a search. Of the proof of the conjecture it
 uses the bound 2^74 (the first conjunct of `BEAL_CYCLIC_RATIONAL_BOUNDS`)
 and nothing else. An exponent is a multiple of 4 or of an odd prime; 4 and
@@ -346,7 +346,7 @@ and Abel each of z - x, z - y and x + y is a p-th power or p^(p-1) times a
 p-th power. From p = 11 on the bound leaves only z - x = z - y = 1, so
 x = y = 1, which is no solution; for p = 5 and p = 7 a short list of
 triples of values is left, and none is a solution (this is evaluated).
-`Beal/check_fermat.ml` loads the file and prints the theorem; the load
+`Extras/check_fermat.ml` loads the file and prints the theorem; the load
 has none of the files of the finite computations of section 7.
 
 The idea of this second proof is D. J. Bernstein's (section 11 has where
