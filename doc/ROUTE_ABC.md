@@ -1159,7 +1159,8 @@ theorems have no antecedent. No other consequence of the conjecture is
 derived in the files of `ABC/`; nine classical ones are derived in
 `Extras/` (`Extras/abc_consequences.ml`), and with the radical bound of
 these files Roth's theorem and Mordell's conjecture for hyperelliptic
-curves (`Extras/abc_consequences_belyi.ml`; section 11).
+curves (`Extras/abc_consequences_belyi.ml`), and Szpiro's conjecture
+(`Extras/abc_app_szpiro.ml`; section 11).
 
 ## 10. What the proof rests on, and what it does not use
 
@@ -1227,9 +1228,9 @@ Not used:
 - Consequences of the conjecture other than the height bound of section
   9 with what it needs (Belyi's theorem for polynomials, the radical
   bound for the values of a binary form) and those of
-  `Extras/abc_consequences.ml` and `Extras/abc_consequences_belyi.ml`,
-  which are outside this proof and, like it, give no bounds (README.md
-  has their statements).
+  `Extras/abc_consequences.ml`, `Extras/abc_consequences_belyi.ml` and
+  `Extras/abc_app_szpiro.ml`, which are outside this proof and, like it,
+  give no bounds (README.md has their statements).
 - The finite obstruction in the generality of [OAI2], Theorem 2.1, and
   Proposition 8.2 as [OAI2] states it: the variants of 3.3 and of
   section 5, of which the Lean says that it does not claim to have

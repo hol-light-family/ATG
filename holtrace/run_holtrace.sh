@@ -13,7 +13,7 @@
 #                  Extras/check_fermat.ml  Extras/check_catalan.ml
 #                  Extras/check_abc_consequences.ml  Extras/check_mazur.ml
 #                  Extras/check_von_koch.ml  Extras/check_rh_forms.ml
-#                  Extras/check_abc_consequences_belyi.ml
+#                  Extras/check_abc_consequences_belyi.ml  Extras/check_szpiro.ml
 #                  Beal/check.ml, and check.ml, which loads it, are REFUSED: the finite searches
 #                  of Beal's conjecture are not re-checked with HOLTrace (README.md, "What is
 #                  re-checked and what is not")
@@ -25,7 +25,7 @@
 #   HOLTRACE_TARBALL  a local copy of holtrace-20261122.tar.gz (otherwise it is downloaded)
 #   HT_SEGMENT_MB     the size in MB at which a segment is cut between two phrases (default 50)
 #   HT_HARD_MB        the size in MB at which a segment is cut inside a phrase (default: 3 times
-#                     HT_SEGMENT_MB). One phrase of the eleven loads above reaches it, the
+#                     HT_SEGMENT_MB). One phrase of the twelve loads above reaches it, the
 #                     proof of CATALAN_CONJ_EVAL in the load of Extras/check_catalan.ml:
 #                     the run of that load has one segment cut inside it
 #   HT_BEAL_SEARCHES  yes: do not refuse Beal/check.ml and check.ml. By our measurements their
@@ -53,7 +53,7 @@ set -e -o pipefail
 LOADS="RH/check.ml ABC/check.ml H10/check.ml H10/check_undecidability.ml Extras/check_fermat.ml"
 LOADS="$LOADS Extras/check_catalan.ml Extras/check_abc_consequences.ml Extras/check_mazur.ml"
 LOADS="$LOADS Extras/check_von_koch.ml Extras/check_rh_forms.ml"
-LOADS="$LOADS Extras/check_abc_consequences_belyi.ml"
+LOADS="$LOADS Extras/check_abc_consequences_belyi.ml Extras/check_szpiro.ml"
 [ $# -eq 3 ] || { [ $# -eq 2 ] && [ -n "$SETUP_ONLY" ]; } ||
   { echo "usage: $0 HOL_LIGHT_DIR WORK_DIR CHECK_FILE" >&2
     echo "  CHECK_FILE: one of $LOADS" >&2; exit 2; }

@@ -40,13 +40,15 @@ conjecture**, the theorem of Mihailescu: 8 and 9 are the only consecutive perfec
 Its proof takes another height bound from the proof of Beal's conjecture and loads none of
 its searches; the rest is classical number theory, most of it in HOL Light's library.
 
-Two stand on the proof of abc. The first is a set of nine classical **consequences of the
+Three stand on the proof of abc. The first is a set of nine classical **consequences of the
 abc conjecture**, among them Pillai's conjecture and the Fermat-Catalan conjecture. The
 second has those that come by way of Belyi maps: **Roth's theorem**, and **Mordell's
-conjecture for hyperelliptic curves** y^2 = f(x) with f of degree at least 5. They give no
-bounds and no lists of solutions, since the proof of abc is not effective. One stands on the
-theorem on Hilbert's tenth problem over Q, as its corollary: **Mazur's conjecture** on the
-topology of rational points is false.
+conjecture for hyperelliptic curves** y^2 = f(x) with f of degree at least 5. The third is
+**Szpiro's conjecture** for elliptic curves over Q: the minimal discriminant is bounded by a
+power of the conductor, with the conductor defined by Ogg's formula. They give no bounds and
+no lists of solutions, since the proof of abc is not effective. One stands on the theorem on
+Hilbert's tenth problem over Q, as its corollary: **Mazur's conjecture** on the topology of
+rational points is false.
 
 Two stand on the proof of the Riemann hypothesis. The first is **von Koch's theorem**, the
 prime number theorem with the error term of the Riemann hypothesis:
@@ -620,6 +622,72 @@ from his theorem for polynomials, which that proof has as well (`ABC_APP_BELYI_P
 `ABC/` that were taken out when this repository was cut: `ABC_APP_LANGEVIN`, `ABC_APP_BELYI_P1`
 and two lemmas on polynomials that the proof of Roth's theorem uses.
 
+### Extras: Szpiro's conjecture
+
+```
+ABC_APP_SZPIRO =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall a1 a2 a3 a4 a6.
+                    rational a1 /\
+                    rational a2 /\
+                    rational a3 /\
+                    rational a4 /\
+                    rational a6 /\
+                    ~(ec_disc (rational_field,a1,a2,a3,a4,a6) = &0)
+                    ==> abs (ec_mindisc (a1,a2,a3,a4,a6)) <=
+                        C * &(ec_conductor (a1,a2,a3,a4,a6)) rpow (&6 + e))
+
+ABC_APP_SZPIRO_SEMISTABLE =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall a1 a2 a3 a4 a6.
+                    rational a1 /\
+                    rational a2 /\
+                    rational a3 /\
+                    rational a4 /\
+                    rational a6 /\
+                    ~(ec_disc (rational_field,a1,a2,a3,a4,a6) = &0) /\
+                    (forall p.
+                         prime p ==> ec_semistable_at p (a1,a2,a3,a4,a6))
+                    ==> abs (ec_mindisc (a1,a2,a3,a4,a6)) <=
+                        C * &(ec_conductor (a1,a2,a3,a4,a6)) rpow (&6 + e))
+```
+
+Szpiro's conjecture for elliptic curves over Q (`Extras/abc_app_szpiro.ml`), proved from the abc
+conjecture as a theorem; neither statement has the conjecture as a hypothesis. For every e > 0
+there is a constant C such that every elliptic curve over Q, given by a Weierstrass equation
+with rational coefficients a1, a2, a3, a4, a6 and discriminant not 0, has |D| <= C N^(6+e),
+where D is its minimal discriminant (`ec_mindisc`) and N its conductor (`ec_conductor`). The
+second statement is the same for the curves that are semistable at every prime. The conjecture
+is L. Szpiro's (1981); that it follows from the abc conjecture is due to J. Oesterle. The
+constant C has no value, since the proof of the abc conjecture is not effective.
+
+The statements stand on definitions of this repository, and they say what these definitions say.
+`ec_mindisc` is the discriminant of a global minimal model of the curve: a model that comes from
+the given one by a change of variables with rational u, r, s, t and u not 0 and that is minimal
+at every prime p, which means that it is p-integral and that no p-integral model of the curve
+has a discriminant of smaller valuation at p. Such models exist and have the same discriminant
+(`EC_GLOBAL_MINIMAL_EXISTS`, `EC_MINDISC`). `ec_conductor` is the product of p^f over the primes
+p at which the curve does not have good reduction. The exponent f = `ec_conductor_exponent` is
+given by definition, at every prime, by Ogg's formula f = v_p(D) + 1 - m, where m is the number
+of components of the Kodaira type that Tate's algorithm finds at p. That this is the exponent of
+the Artin conductor is the theorem of Ogg and Saito, which is not formalized here. Proved is
+(`EC_CONDUCTOR_EXPONENT`) that f is 0 exactly at the primes of good reduction, 1 exactly at the
+other primes where the curve is semistable, and at least 2 elsewhere.
+
+The three definitions are in `Extras/tate_algorithm.ml`, with Tate's algorithm at every prime, 2
+and 3 included, and the global minimal models over Q. `Extras/check_szpiro.ml` prints, under the
+two theorems, 16 definitions on which the statements stand, down to the normal forms at which
+Tate's algorithm stops (`tate_model_kodaira`), so that a reader can see them. The theorem has
+nine files of `Extras/` with 12,005 lines, the check file among them; more than half of the
+lines are Tate's algorithm at a prime of a number field (`Extras/tate_restored_nftate.ml`, 6,090
+lines), of which the algorithm over Q is a case. The six files `Extras/tate_restored_*.ml` have
+definitions and theorems of eleven files of `Elliptic/` that were taken out when this repository
+was cut.
+
 ### What has to be trusted
 
 - HOL Light's kernel and its three axioms.
@@ -654,6 +722,15 @@ and two lemmas on polynomials that the proof of Roth's theorem uses.
   (`Multivariate/realanalysis.ml`), `real_interval` and `from` (`Multivariate/misc.ml`), `sums`
   (`Multivariate/topology.ml`), `riemann_xi` (`Multivariate/zeta_functional_equation.ml`) and
   `riemann_zeta`.
+  The two statements of Szpiro's conjecture stand on definitions of this repository: `ec_disc`
+  (`Elliptic/ecgroup.ml`), `ec_mindisc` and `ec_conductor` (`Extras/tate_algorithm.ml`),
+  `ec_semistable_at` (`Extras/tate_restored_minimal.ml`), and under them the changes of variables
+  of a Weierstrass equation, the minimal models, the reduction types, Tate's algorithm and the
+  Kodaira types (`Extras/tate_algorithm.ml`, `Extras/tate_restored_minimal.ml`,
+  `Extras/tate_restored_kodaira.ml`, `Extras/tate_restored_misc.ml`, `Elliptic/ecmorph.ml`);
+  `Extras/check_szpiro.ml` prints 16 of them. That `ec_conductor` is the conductor of the curve is
+  not proved: its exponent is Ogg's formula by definition, and the theorem of Ogg and Saito is not
+  formalized here.
 
 ### What the check files print
 
@@ -680,6 +757,8 @@ axioms of the session: 3
 ```
 
 The table in the next section has the number of the theorems that each check file prints.
+`Extras/check_szpiro.ml` prints, after its two theorems, 16 definitions on which their statements
+stand.
 
 ## Loading the proofs
 
@@ -712,6 +791,7 @@ HOL_CHECK=Extras/check_mazur.ml                  HOL_ML_PATH=$PWD/init.ml /path/
 HOL_CHECK=Extras/check_von_koch.ml               HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 HOL_CHECK=Extras/check_rh_forms.ml               HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 HOL_CHECK=Extras/check_abc_consequences_belyi.ml HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_szpiro.ml                 HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 ```
 
 The link of Hilbert's tenth problem over Q to logic is not part of these loads: `make.ml`,
@@ -742,16 +822,17 @@ are counted as they stand, with comments and blank lines):
 | von Koch's theorem | `Extras/check_von_koch.ml` | 4 | 833 | 357,714 | 132 | 630,031 | 2,905 | 1.2 GB |
 | two classical forms of the Riemann hypothesis | `Extras/check_rh_forms.ml` | 5 | 830 | 353,942 | 128 | 626,598 | 2,845 | 1.1 GB |
 | Roth's theorem, and Mordell's conjecture for hyperelliptic curves | `Extras/check_abc_consequences_belyi.ml` | 4 | 538 | 256,770 | 132 | 651,914 | 2,646 | 1.1 GB |
-| all the proofs in one session | `check.ml` | 114 | 2,582 | 1,225,663 | 296 | 841,737 | 18,528 | 6.5 GB |
+| Szpiro's conjecture | `Extras/check_szpiro.ml` | 2 | 589 | 302,720 | 191 | 713,666 | 3,106 | 1.2 GB |
+| all the proofs in one session | `check.ml` | 116 | 2,590 | 1,237,611 | 296 | 841,737 | 18,568 | 6.5 GB |
 | the link to logic (optional; after `H10/hilbert_tenth_over_q.ml`, which the load has first) | `H10/check_undecidability.ml` | 3 | 901 | 459,852 | 267 | 813,388 | 4,786 | 1.5 GB |
-| the files of the repository (`doc/LAYOUT.md`) | | | 2,587 | 1,307,409 | | | | |
+| the files of the repository (`doc/LAYOUT.md`) | | | 2,595 | 1,319,352 | | | | |
 | of them cut down | | | 1,244 | | | | | |
 
 HOL Light is kept working back to OCaml 4.05, and the proofs load there as well (OCaml 4.05.0
-with camlp5 7.10): each of the thirteen loads ends with the theorems printed above and the same
+with camlp5 7.10): each of the fourteen loads ends with the theorems printed above and the same
 three axioms. They need more memory there: between 15 and 30 GB for Beal's conjecture alone and
-for all the proofs in one session, and less than 5 GB for each of the other eleven.
-The thirteen loads have also been made on OCaml 5.4.0, the OCaml of the re-check with HOLTrace
+for all the proofs in one session, and less than 5 GB for each of the other twelve.
+The fourteen loads have also been made on OCaml 5.4.0, the OCaml of the re-check with HOLTrace
 (below): the same theorems and axioms, in about the same time.
 
 The load of `H10/check.ml` contains the proof of the abc conjecture, and `RH/check.ml` loads
@@ -766,7 +847,11 @@ about a second more.
 The load of `Extras/check_abc_consequences_belyi.ml` is that of the proof of the abc conjecture
 and 332 seconds more, most of them for HOL Light's `100/transcendence.ml`: beyond that
 proof it reads five files of `ABC/` that the proof for Hilbert's tenth problem loads as well,
-four files of HOL Light and five files of `Extras/`. A
+four files of HOL Light and five files of `Extras/`.
+The load of `Extras/check_szpiro.ml` is that of the proof of the abc conjecture and
+731 seconds more: beyond that proof it reads 52 files of the repository that the proof for
+Hilbert's tenth problem loads as well, 47 of them of `Elliptic/`, 63 files of HOL Light and
+nine files of `Extras/`. A
 top file can also be loaded by itself (`needs "RH/riemann_hypothesis.ml";;`), and the
 proofs can be loaded from a running session of HOL Light that was started in the root of
 this repository, by `loadt "check.ml";;` or `loadt "RH/check.ml";;` and so on; that way
@@ -929,6 +1014,20 @@ while the bound with e = 1/2 gives at least c H^(D-5/2): so H is bounded, and ea
 two y. The constants are those of the abc conjecture, which have no value: so the proofs give no
 bounds and no list of points.
 
+**Szpiro's conjecture** (`Extras/abc_app_szpiro.ml`). A global minimal model of the curve has
+integer coefficients, and c4^3 - c6^2 = 1728 D for its invariants c4 and c6 and its discriminant
+D. With x = |c4|, y = |c6| and d = |D| this is a sum of natural numbers: x^3 = y^2 + 1728 d, or
+one of its two other arrangements. The abc conjecture, in a form without coprimality
+(`ABC_APP_GCD`), gives max(x^3, y^2) < K g R^(1+t) for every t > 0, where g is the greatest
+common divisor of x^3 and y^2 and R the radical of 6 x y d. The primes of d are the primes of bad
+reduction: each divides the conductor N, and its square divides N where the curve is not
+semistable (`EC_CONDUCTOR_EXPONENT`). For semistable curves g divides 1728 and the radical is at
+most 6 x y N. For all curves the minimality of the model gives, prime by prime, that g R is at
+most 1296 N x y; the primes 2 and 3 go into the factor 1296, so that the conductor exponent is
+not used at them. As x y is at most max(x^3, y^2)^(5/6), such a bound gives
+max(x^3, y^2) <= C N^(6+e), and d is at most max(x^3, y^2). The curves with c4 = 0 or c6 = 0 are
+treated apart. The constant is that of the abc conjecture and has no value.
+
 **How the proofs stand on one another.** The Riemann hypothesis, abc and Beal's conjecture
 each stand on the foundation. The theorem for number fields takes the route and most of the
 files of the Riemann hypothesis, and the forms of GRH are derived from it. The proof for
@@ -949,7 +1048,10 @@ theorem on a rectangle and what they prove on the zeros of (s - 1) zeta(s). Roth
 and Mordell's conjecture for hyperelliptic curves stand on the proof of abc and on five files
 of `ABC/` that take the radical bound for binary forms from it; the proof for Hilbert's tenth
 problem uses these files too. They stand neither on that proof nor on the nine consequences,
-of which they take only lemmas of `Extras/abc_app_restored.ml`.
+of which they take only lemmas of `Extras/abc_app_restored.ml`. Szpiro's conjecture stands on
+the proof of abc in the same way, and for the curves on 47 files of `Elliptic/` that the proof
+for Hilbert's tenth problem uses too; Tate's algorithm, the minimal models and the conductor
+are in `Extras/`.
 
 **Sources.** The foundation and the proofs of the Riemann hypothesis, of the theorem for
 number fields, of abc and of Beal's conjecture were formalized in December 2026 from the
@@ -1007,6 +1109,9 @@ the values of a polynomial and Belyi's theorem on the projective line were forma
 the arguments of the literature that their files name (Bombieri and van Frankenhuijsen;
 Elkies; Langevin; Belyi; the survey of Granville and Tucker): they are not ports of a formal
 proof.
+Szpiro's conjecture follows the argument of the literature that its file names (Oesterle; the
+survey of Granville and Tucker), and Tate's algorithm follows Silverman, Advanced Topics in
+the Arithmetic of Elliptic Curves (IV.9), as the heads of the files say.
 
 The classical number theory
 under the proofs is in HOL Light's library, in `Elliptic/` and `Modular/`, and in the files
@@ -1021,19 +1126,20 @@ print depend on (each says so in a notice at its head); `doc/LAYOUT.md` has the 
 and the groups of files. The consequences of the abc conjecture were added later and need
 lemmas that had been taken out of two files of `ABC/`: `Extras/abc_app_restored.ml` has them
 again. In the same way `Extras/abc_app_restored_belyi.ml` has four theorems that had been taken
-out of three more files of `ABC/`.
+out of three more files of `ABC/`, and the six files `Extras/tate_restored_*.ml` have 349
+definitions, theorems and tactics that had been taken out of eleven files of `Elliptic/`.
 
 ## Independent re-checking
 
-`holtrace/` re-checks eleven of the loads with [HOLTrace](https://holtrace.cr.yp.to/) (D. J.
+`holtrace/` re-checks twelve of the loads with [HOLTrace](https://holtrace.cr.yp.to/) (D. J.
 Bernstein): `RH/check.ml`, `ABC/check.ml`, `H10/check.ml`, `H10/check_undecidability.ml`,
 `Extras/check_fermat.ml`, `Extras/check_catalan.ml`, `Extras/check_abc_consequences.ml`,
-`Extras/check_mazur.ml`, `Extras/check_von_koch.ml`, `Extras/check_rh_forms.ml` and
-`Extras/check_abc_consequences_belyi.ml`, that is 111 of the 114 theorems that
-`check.ml` prints and the three of
+`Extras/check_mazur.ml`, `Extras/check_von_koch.ml`, `Extras/check_rh_forms.ml`,
+`Extras/check_abc_consequences_belyi.ml` and `Extras/check_szpiro.ml`,
+that is 113 of the 116 theorems that `check.ml` prints and the three of
 the link to logic. For each load one session of HOL Light loads the proof while a tracer
-records the inferences of the kernel, cut into segments: in all 672 segments, 36.6 GB,
-1,210,754,220 inferences, 22 h 09 min of tracing (OCaml 5.4.0). HOLTrace's C checker, which is
+records the inferences of the kernel, cut into segments: in all 727 segments, 39.6 GB,
+1,309,520,548 inferences, 23 h 56 min of tracing (OCaml 5.4.0). HOLTrace's C checker, which is
 independent of HOL Light, verified every segment; one fresh session of HOL Light with its
 kernel unchanged replayed the segments of each run through that kernel and restored the
 theorems without hypotheses, with the three axioms only and with the statements of the traced
@@ -1062,11 +1168,12 @@ load and no check by HOLTrace: the trace of the finite searches of that proof wo
   searches, Catalan's conjecture, nine consequences of the abc conjecture (without bounds), that
   Mazur's conjecture on the topology of rational points is false, von Koch's theorem (the prime
   number theorem with the error term of the Riemann hypothesis), two classical forms of the
-  Riemann hypothesis, and Roth's theorem and Mordell's conjecture for hyperelliptic curves from
-  the abc conjecture (without bounds). The top files are `Extras/beal_fermat_direct.ml`,
-  `Extras/catalan_conjecture.ml`, `Extras/abc_consequences.ml`, `Extras/mazur_conjecture.ml`,
-  `Extras/von_koch.ml`, `Extras/riemann_hypothesis_forms.ml` and
-  `Extras/abc_consequences_belyi.ml`.
+  Riemann hypothesis, Roth's theorem and Mordell's conjecture for hyperelliptic curves from the
+  abc conjecture (without bounds), and Szpiro's conjecture for elliptic curves over Q from the abc
+  conjecture (without a bound), with Tate's algorithm and the conductor. The top files are
+  `Extras/beal_fermat_direct.ml`, `Extras/catalan_conjecture.ml`, `Extras/abc_consequences.ml`,
+  `Extras/mazur_conjecture.ml`, `Extras/von_koch.ml`, `Extras/riemann_hypothesis_forms.ml`,
+  `Extras/abc_consequences_belyi.ml` and `Extras/abc_app_szpiro.ml`.
 - `H10/`: the integers are a Diophantine subset of the rationals. The top file is
   `H10/hilbert_tenth_over_q.ml`; `H10/undecidability.ml` is the top file of the optional link
   to logic.
@@ -1095,12 +1202,12 @@ load and no check by HOLTrace: the trace of the finite searches of that proof wo
   hypotheses and the axioms; `init.ml` does the same while HOL Light starts; `RH/check.ml`,
   `ABC/check.ml`, `H10/check.ml`, `Beal/check.ml`, `Extras/check_fermat.ml`,
   `Extras/check_catalan.ml`, `Extras/check_abc_consequences.ml`, `Extras/check_mazur.ml`,
-  `Extras/check_von_koch.ml`, `Extras/check_rh_forms.ml` and
-  `Extras/check_abc_consequences_belyi.ml` load one proof each, and
+  `Extras/check_von_koch.ml`, `Extras/check_rh_forms.ml`,
+  `Extras/check_abc_consequences_belyi.ml` and `Extras/check_szpiro.ml` load one proof each, and
   `H10/check_undecidability.ml` the optional link to logic.
 - `doc/`: `ROUTES.md` and the six route documents; `LAYOUT.md`, the directories and the
   groups of files; `timing.tsv` and `timing_sessions.tsv`, the times of the loads.
-- `holtrace/`: the scripts that re-check eleven of the loads with HOLTrace, and the results of
+- `holtrace/`: the scripts that re-check twelve of the loads with HOLTrace, and the results of
   our runs; see `holtrace/README.md`.
 
 ## Licence

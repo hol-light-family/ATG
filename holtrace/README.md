@@ -14,9 +14,11 @@ conjecture), `Extras/check_abc_consequences.ml` (9: consequences of the abc conj
 `Extras/check_mazur.ml` (2: Mazur's conjecture on the topology of rational points is false),
 `Extras/check_von_koch.ml` (4: von Koch's theorem, the prime number theorem with the error
 term of the Riemann hypothesis), `Extras/check_rh_forms.ml` (5: two classical forms of the
-Riemann hypothesis) and `Extras/check_abc_consequences_belyi.ml` (4: more consequences of the
-abc conjecture, by way of Belyi maps). These are 111 of the 114 headline theorems that the
-joint load `check.ml` of the main README prints.
+Riemann hypothesis), `Extras/check_abc_consequences_belyi.ml` (4: more consequences of the
+abc conjecture, by way of Belyi maps) and `Extras/check_szpiro.ml` (2: Szpiro's conjecture
+for elliptic curves over Q; with them the 16 definitions that its check file prints). These
+are 113 of the 116 headline theorems that the joint load `check.ml` of the main README
+prints.
 
 NOT RE-CHECKED: `Beal/check.ml`, that is `BEAL_CONJECTURE`, `BEAL_FERMAT` and
 `BEAL_SPECTRAL_INEQUALITY`, and with it the joint load `check.ml`. These three theorems have
@@ -90,7 +92,7 @@ The tracer `holtrace_save_cut.ml` is HOLTrace's `holtrace_save.ml` with one addi
 A cut falls between two phrases of a file: the loader `holtrace_loader.ml` asks behind every
 phrase whether the open segment has reached its size (`HT_SEGMENT_MB`, 50 MB). A segment that
 reaches three times that size inside one phrase is cut there, at the entry of a rule
-(`HT_HARD_MB`). One phrase of the eleven loads writes so much, the proof of `CATALAN_CONJ_EVAL`
+(`HT_HARD_MB`). One phrase of the twelve loads writes so much, the proof of `CATALAN_CONJ_EVAL`
 in `Extras/catalan_conjecture.ml`, which evaluates 1,583 numbers: the run of
 `Extras/check_catalan.ml` was cut once inside it. No other run was cut so, but
 our trials of the method were. A cut closes the file of the segment, opens the next and
@@ -138,7 +140,7 @@ another order, and so is every finite partial function of HOL Light with terms a
 them make their inferences in another order: the traces of the two kernels differ from the
 arithmetic of `real.ml` in HOL Light's core onward (the same theorems by other steps). A proof
 SEARCH that takes its candidates from such a structure can take another course altogether.
-HOL Light's `smt.ml` does (its tactics `SMT_TAC` and `ASM_SMT_TAC` are called 44,170 times in
+HOL Light's `smt.ml` does (its tactics `SMT_TAC` and `ASM_SMT_TAC` are called 44,187 times in
 this repository), and two loads met it when we traced them with the patched kernel:
 
 - `RH/check.ml`: in `RH/rh_pressure_pl_cvx.ml` the proof of `RH_PL_IS_REC_SUP` (one call of
@@ -152,12 +154,12 @@ in `Beal/beal_profile_support_lsc.ml` that goes on and on). The load of
 nor were the loads of `Extras/check_abc_consequences.ml` and `Extras/check_mazur.ml`, which
 read the files of `ABC/check.ml` and of `H10/check.ml`, nor those of
 `Extras/check_von_koch.ml` and `Extras/check_rh_forms.ml`, which read
-`RH/rh_pressure_pl_cvx.ml`, nor that of `Extras/check_abc_consequences_belyi.ml`, which reads
-the files of `ABC/check.ml` too. Nothing is wrong in either kernel:
-the rules are the same, and every proof of this repository goes through in HOL Light as it
-is. What depends on the order is how some automatic proofs are FOUND. A traced session should
-be the load that a reader knows, so the script traces in a copy of HOL Light whose KERNEL
-FILE IS UNCHANGED, where every proof runs exactly as in a load without HOLTrace.
+`RH/rh_pressure_pl_cvx.ml`, nor those of `Extras/check_abc_consequences_belyi.ml` and
+`Extras/check_szpiro.ml`, which read the files of `ABC/check.ml` too. Nothing is wrong in
+either kernel: the rules are the same, and every proof of this repository goes through in HOL
+Light as it is. What depends on the order is how some automatic proofs are FOUND. A traced
+session should be the load that a reader knows, so the script traces in a copy of HOL Light
+whose KERNEL FILE IS UNCHANGED, where every proof runs exactly as in a load without HOLTrace.
 
 Without the hash in the kernel's terms the tracer needs another way to find what it has
 written. OCaml's generic hash tables, which HOLTrace's plain install falls back on, hash a
@@ -257,11 +259,12 @@ else of the session: a theorem that two check files both print has the same line
 beside the lines of the loads of the single check files: the same, byte for byte. That was
 before `check.ml` loaded the proof of Catalan's conjecture, the consequences of the abc
 conjecture, the corollary on Mazur's conjecture, von Koch's theorem, the two forms of the
-Riemann hypothesis and the consequences of the abc conjecture by way of Belyi maps: the 88
-statements have not changed since, and for the 26 theorems of those six there are the lines
-of the loads of `Extras/check_catalan.ml`, `Extras/check_abc_consequences.ml`,
-`Extras/check_mazur.ml`, `Extras/check_von_koch.ml`, `Extras/check_rh_forms.ml` and
-`Extras/check_abc_consequences_belyi.ml` alone.)
+Riemann hypothesis, the consequences of the abc conjecture by way of Belyi maps and Szpiro's
+conjecture: the 88 statements have not changed since, and for the 28 theorems of those seven
+there are the lines of the loads of `Extras/check_catalan.ml`,
+`Extras/check_abc_consequences.ml`, `Extras/check_mazur.ml`, `Extras/check_von_koch.ml`,
+`Extras/check_rh_forms.ml`, `Extras/check_abc_consequences_belyi.ml` and
+`Extras/check_szpiro.ml` alone.)
 
 The line is computed three times, from three sources:
 
@@ -331,7 +334,8 @@ inferences are the count of the C checker):
 | `Extras/check_von_koch.ml` | 3.03 | 1.22 | 40 % | 100,045,740 | 35,812,818 | 36 % |
 | `Extras/check_rh_forms.ml` | 3.02 | 1.19 | 39 % | 99,622,932 | 35,196,931 | 35 % |
 | `Extras/check_abc_consequences_belyi.ml` | 2.87 | 0.99 | 35 % | 94,822,909 | 28,966,852 | 31 % |
-| all | 36.61 | 14.35 | 39 % | 1,210,754,220 | 425,552,543 | 35 % |
+| `Extras/check_szpiro.ml` | 3.00 | 1.00 | 33 % | 98,766,328 | 29,052,098 | 29 % |
+| all | 39.61 | 15.35 | 39 % | 1,309,520,548 | 454,604,641 | 35 % |
 
 The pruning itself (cpu time of `holtrace-prune` over all segments and its peak memory) and the
 three checks of the pruned segments (cpu time, peak memory in GiB):
@@ -349,12 +353,16 @@ three checks of the pruned segments (cpu time, peak memory in GiB):
 | `Extras/check_von_koch.ml` | 37 s, 0.3 | 18 s, 0.6 | 12 min, 1.4 | 164 s, 0.3 |
 | `Extras/check_rh_forms.ml` | 36 s, 0.3 | 17 s, 0.6 | 12 min, 1.4 | 163 s, 0.3 |
 | `Extras/check_abc_consequences_belyi.ml` | 32 s, 0.3 | 15 s, 0.6 | 11 min, 1.3 | 139 s, 0.3 |
+| `Extras/check_szpiro.ml` | 31 s, 0.3 | 15 s, 0.6 | 11 min, 1.3 | 139 s, 0.3 |
 
 Of the segments that hold HOL Light's library a quarter to a third is kept, of the segments
-of the proofs themselves a half to two thirds. In every run the replay and the link check of
-the pruned segments gave the headline lines of the traced session, and the five controls, made
-from the pruned segments, were refused as before. Pruned twice, the segments are the same,
-byte for byte (tried on `ABC/check.ml`).
+of the proofs themselves a half to two thirds. In the runs of
+`Extras/check_abc_consequences_belyi.ml` and `Extras/check_szpiro.ml` the segments behind the
+first 48, which hold the end of the proof of the abc conjecture and what these loads read
+beyond it, keep about a tenth (11 and 9 per cent). In every run the replay and the link check
+of the pruned segments gave the headline lines of the traced session, and the five controls,
+made from the pruned segments, were refused as before. Pruned twice, the segments are the
+same, byte for byte (tried on `ABC/check.ml`).
 
 Pruning through the cuts keeps what pruning a whole trace keeps. On a load that is small
 enough for one trace file (HOL Light's core and one file of its library, pruned to six
@@ -386,10 +394,11 @@ of that run to its headline theorems and checks the pruned segments in the same 
 `Extras/check_von_koch.ml` and `Extras/check_rh_forms.ml` read the files of
 `RH/riemann_hypothesis.ml`, with which `RH/check.ml` begins, and nine and two more; their
 runs took 1 h 43 min each. `Extras/check_abc_consequences_belyi.ml` reads the files of
-`ABC/check.ml` and fifteen more; its run took 1 h 40 min. The other loads are `RH/check.ml`,
-`H10/check.ml`, `H10/check_undecidability.ml`, `Extras/check_fermat.ml`,
-`Extras/check_catalan.ml` and `Extras/check_mazur.ml`, each 2 h to 3 h. A check file must be
-named; `Beal/check.ml` and `check.ml` are refused (above).
+`ABC/check.ml` and fifteen more; its run took 1 h 40 min. `Extras/check_szpiro.ml` reads them
+and 125 more; its run took 1 h 49 min. The other loads are `RH/check.ml`, `H10/check.ml`,
+`H10/check_undecidability.ml`, `Extras/check_fermat.ml`, `Extras/check_catalan.ml` and
+`Extras/check_mazur.ml`, each 2 h to 3 h. A check file must be named; `Beal/check.ml` and
+`check.ml` are refused (above).
 
 ## Files
 
@@ -397,8 +406,8 @@ named; `Beal/check.ml` and `check.ml` are refused (above).
   everything for one load. `CHECK_FILE` is one of `RH/check.ml`, `ABC/check.ml`,
   `H10/check.ml`, `H10/check_undecidability.ml`, `Extras/check_fermat.ml`,
   `Extras/check_catalan.ml`, `Extras/check_abc_consequences.ml`, `Extras/check_mazur.ml`,
-  `Extras/check_von_koch.ml`, `Extras/check_rh_forms.ml` and
-  `Extras/check_abc_consequences_belyi.ml`;
+  `Extras/check_von_koch.ml`, `Extras/check_rh_forms.ml`,
+  `Extras/check_abc_consequences_belyi.ml` and `Extras/check_szpiro.ml`;
   there is no default. `Beal/check.ml` and `check.ml` are refused with a message (the variable
   `HT_BEAL_SEARCHES=yes` lifts the refusal for whoever means to try). The script:
   1. downloads HOLTrace 20261122, checks its SHA-256 and builds the C checker;
@@ -408,7 +417,7 @@ named; `Beal/check.ml` and `check.ml` are refused (above).
   3. only with `HT_HASHTT=1`: installs the tracing copy with HOLTrace's `hashtt` patch of the
      kernel, and makes a copy of the files of this repository in which the patterns on the
      constructors of types, terms and theorems are rewritten as that patch rewrites them in
-     HOL Light (485 lines in 49 files; the repository is not modified);
+     HOL Light (511 lines in 50 files; the repository is not modified);
   4. reads the names of the headline theorems off the check file, starts the traced load,
      and beside it the C checker and the replay, which follow the tracer segment by segment;
   5. runs the link check;
@@ -499,7 +508,8 @@ python3 -I holtrace/seglink.py --headlines "NAME1 NAME2 ..." --statements FILE \
 | `Extras/check_von_koch.ml` | 44 min | 1 h 41 min | 27 min | 46 s | 408 s |
 | `Extras/check_rh_forms.ml` | 43 min | 1 h 41 min | 27 min | 46 s | 402 s |
 | `Extras/check_abc_consequences_belyi.ml` | 40 min | 1 h 38 min | 28 min | 44 s | 387 s |
-| all 11 | 10 h 12 min | 22 h 09 min | 7 h 22 min | 565 s | 1 h 21 min |
+| `Extras/check_szpiro.ml` | 47 min | 1 h 47 min | 28 min | 47 s | 402 s |
+| all 12 | 11 h 00 min | 23 h 56 min | 7 h 51 min | 10 min | 1 h 28 min |
 | `Beal/check.ml` | 2 h 58 min | NOT RE-CHECKED | | | |
 
   The peak memory:
@@ -517,6 +527,7 @@ python3 -I holtrace/seglink.py --headlines "NAME1 NAME2 ..." --statements FILE \
 | `Extras/check_von_koch.ml` | 1.3 GiB | 3.0 GiB | 2.0 GiB | 0.9 GiB | 0.4 GiB |
 | `Extras/check_rh_forms.ml` | 1.2 GiB | 2.8 GiB | 2.0 GiB | 0.9 GiB | 0.4 GiB |
 | `Extras/check_abc_consequences_belyi.ml` | 1.2 GiB | 2.6 GiB | 1.8 GiB | 0.7 GiB | 0.3 GiB |
+| `Extras/check_szpiro.ml` | 1.2 GiB | 2.7 GiB | 1.8 GiB | 0.7 GiB | 0.4 GiB |
 | `Beal/check.ml` | 6.7 GiB | NOT RE-CHECKED | | | |
 
 - The memory of a run does not grow with the length of the load. The tracing session needs
@@ -530,7 +541,7 @@ python3 -I holtrace/seglink.py --headlines "NAME1 NAME2 ..." --statements FILE \
 - Tracing costs the load about once more: the traced load takes 2.0 to 2.5 times the cpu time
   of the load without tracing; the replay takes a quarter to a half of the traced load.
 - Disk: the segments of a run stay in its run directory (their sizes are in the next
-  section); the pruned segments, if they are made, add 35 to 41 per cent. `WORK_DIR` itself
+  section); the pruned segments, if they are made, add 33 to 41 per cent. `WORK_DIR` itself
   (HOLTrace and two copies of HOL Light) has 220 MB.
 - A trial before a whole run, HOL Light's core and the first 33 files of a load,
   `HT_FILES=33 holtrace/run_holtrace.sh HOL_LIGHT_DIR WORK_DIR ABC/check.ml`, took 31 minutes
@@ -542,21 +553,25 @@ python3 -I holtrace/seglink.py --headlines "NAME1 NAME2 ..." --statements FILE \
 HOL Light commit `c5a0d88b2`, OCaml 5.4.0, HOLTrace 20261122, on 2026-12-27, for
 `Extras/check_fermat.ml` and `Extras/check_catalan.ml` on 2026-12-28, and for
 `Extras/check_abc_consequences.ml`, `Extras/check_mazur.ml`, `Extras/check_von_koch.ml`,
-`Extras/check_rh_forms.ml` and `Extras/check_abc_consequences_belyi.ml` on 2026-12-29; the
-kernel file unchanged; segments of 50 MB. Each line is one run of `run_holtrace.sh` with its
-check file; the eleven runs ended with `GOOD END`. The run of `Extras/check_catalan.ml` cut
-one segment inside a phrase, the proof of `CATALAN_CONJ_EVAL` (above): it has 152 MB. No
-other run cut a segment inside a phrase: the largest segment of the other runs has 131 MB.
-(Two of them were made while the limit for such a cut stood at 600 MB in the script instead
-of 150; neither limit was reached.) The inferences are the count of the C checker. The run of
-`H10/check_undecidability.ml` had the eleven headline theorems of `H10/check.ml` among its names
-(`HT_HEADLINES`): its load contains that load. A second run of `ABC/check.ml`, in a new work
+`Extras/check_rh_forms.ml`, `Extras/check_abc_consequences_belyi.ml` and
+`Extras/check_szpiro.ml` on 2026-12-29; the kernel file unchanged; segments of 50 MB. Each
+line is one run of `run_holtrace.sh` with its check file; the twelve runs ended with
+`GOOD END`. The run of `Extras/check_catalan.ml` cut one segment inside a phrase, the proof
+of `CATALAN_CONJ_EVAL` (above): it has 152 MB. No other run cut a segment inside a phrase:
+the largest segment of the other runs has 131 MB. (Two of them were made while the limit for
+such a cut stood at 600 MB in the script instead of 150; neither limit was reached.) The
+inferences are the count of the C checker. The run of `H10/check_undecidability.ml` had the
+eleven headline theorems of `H10/check.ml` among its names (`HT_HEADLINES`): its load
+contains that load. The run of `Extras/check_szpiro.ml` had among its names the 16
+definitions that its check file prints under its two theorems (the script takes every line
+`"NAME",NAME` of a check file): its 18 lines are those of the two theorems and of the
+theorems of the 16 definitions. A second run of `ABC/check.ml`, in a new work
 directory and from a fresh copy of the repository as it stood before `Extras/` (of the scripts
 only the list of the loads and a comment in `run_holtrace.sh` and nine statements in
 `core_statements.txt` have changed since), wrote the same 49 segments, byte for byte, and ended
 with `GOOD END`; so did the pruning of its segments, with the same pruned segments. A second run
 of `Extras/check_catalan.ml`, in a new work directory and from a fresh copy of the repository
-as it stood before the last five loads (of the scripts only the list of the loads and a
+as it stood before the last six loads (of the scripts only the list of the loads and a
 comment in `run_holtrace.sh` and seven statements in `core_statements.txt` have changed
 since), wrote the same 66 segments, byte for byte, and ended with `GOOD END`.
 
@@ -573,12 +588,14 @@ since), wrote the same 66 segments, byte for byte, and ended with `GOOD END`.
 | `Extras/check_von_koch.ml` | 4 | 55 | 3.03 GB | 100,045,740 |
 | `Extras/check_rh_forms.ml` | 5 | 55 | 3.02 GB | 99,622,932 |
 | `Extras/check_abc_consequences_belyi.ml` | 4 | 53 | 2.87 GB | 94,822,909 |
-| all 11 | 125 | 672 | 36.61 GB | 1,210,754,220 |
+| `Extras/check_szpiro.ml` | 18 | 55 | 3.00 GB | 98,766,328 |
+| all 12 | 143 | 727 | 39.61 GB | 1,309,520,548 |
 | `Beal/check.ml` | 3 | NOT RE-CHECKED | | |
 
-The 125 lines of the eleven runs are 114 different theorems (the 11 of `H10/check.ml` are among
-the 14 of `H10/check_undecidability.ml`): 111 of the 114 that the joint load `check.ml` prints,
-and the 3 that `H10/check_undecidability.ml` alone prints. The joint load is not traced: it
+The 143 lines of the twelve runs are 132 different theorems (the 11 of `H10/check.ml` are
+among the 14 of `H10/check_undecidability.ml`): 113 of the 116 that the joint load `check.ml`
+prints, the 3 that `H10/check_undecidability.ml` alone prints, and the 16 definitions that
+`Extras/check_szpiro.ml` prints under its two theorems. The joint load is not traced: it
 loads `Beal/check.ml`.
 
 The directory `results/` has for every run: `NAME.md`, the tables of `results_table.py`
@@ -687,9 +704,10 @@ first 71 segments of the two runs for `H10` are the same files. The run of
 segments (2.64 GB) with the run of `ABC/check.ml`, and the run of `Extras/check_mazur.ml` its
 first 71 (3.85 GB) with the run of `H10/check.ml`: all but the last. The runs of
 `Extras/check_von_koch.ml` and `Extras/check_rh_forms.ml` share their first 54 segments
-(3.01 GB) with the run of `RH/check.ml` and with each other: all but their last. The run of
-`Extras/check_abc_consequences_belyi.ml` shares its first 48 segments (2.64 GB) with the runs
-of `ABC/check.ml` and of `Extras/check_abc_consequences.ml`.
+(3.01 GB) with the run of `RH/check.ml` and with each other: all but their last. The runs of
+`Extras/check_abc_consequences_belyi.ml` and `Extras/check_szpiro.ml` share their first 48
+segments (2.64 GB) with the runs of `ABC/check.ml` and of `Extras/check_abc_consequences.ml`,
+and with each other.
 
 ## The controls that are refused
 

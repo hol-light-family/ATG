@@ -1,0 +1,203 @@
+ABC_APP_SZPIRO =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall a1 a2 a3 a4 a6.
+                    rational a1 /\
+                    rational a2 /\
+                    rational a3 /\
+                    rational a4 /\
+                    rational a6 /\
+                    ~(ec_disc (rational_field,a1,a2,a3,a4,a6) = &0)
+                    ==> abs (ec_mindisc (a1,a2,a3,a4,a6)) <=
+                        C * &(ec_conductor (a1,a2,a3,a4,a6)) rpow (&6 + e))
+hypotheses of the theorem: 0
+
+ABC_APP_SZPIRO_SEMISTABLE =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall a1 a2 a3 a4 a6.
+                    rational a1 /\
+                    rational a2 /\
+                    rational a3 /\
+                    rational a4 /\
+                    rational a6 /\
+                    ~(ec_disc (rational_field,a1,a2,a3,a4,a6) = &0) /\
+                    (forall p.
+                         prime p ==> ec_semistable_at p (a1,a2,a3,a4,a6))
+                    ==> abs (ec_mindisc (a1,a2,a3,a4,a6)) <=
+                        C * &(ec_conductor (a1,a2,a3,a4,a6)) rpow (&6 + e))
+hypotheses of the theorem: 0
+
+The definitions under the two statements:
+
+ec_mindisc =
+  |- forall a.
+       ec_mindisc a =
+       (@D.
+            exists b1 b2 b3 b4 b6.
+                ec_rational_model a (b1,b2,b3,b4,b6) /\
+                ec_global_minimal (b1,b2,b3,b4,b6) /\
+                ec_disc (rational_field,b1,b2,b3,b4,b6) = D)
+
+ec_global_minimal =
+  |- forall a1 a2 a3 a4 a6.
+       ec_global_minimal (a1,a2,a3,a4,a6) <=>
+       (forall p. prime p ==> ec_pminimal p (a1,a2,a3,a4,a6))
+
+ec_pminimal =
+  |- forall a1 a2 a3 a4 a6 p.
+       ec_pminimal p (a1,a2,a3,a4,a6) <=>
+       rat_pint p a1 /\
+       rat_pint p a2 /\
+       rat_pint p a3 /\
+       rat_pint p a4 /\
+       rat_pint p a6 /\
+       (forall u r s t b1 b2 b3 b4 b6.
+            rational u /\
+            rational r /\
+            rational s /\
+            rational t /\
+            ~(u = &0) /\
+            ec_cov (rational_field,a1,a2,a3,a4,a6) (u,r,s,t) =
+            rational_field,b1,b2,b3,b4,b6 /\
+            rat_pint p b1 /\
+            rat_pint p b2 /\
+            rat_pint p b3 /\
+            rat_pint p b4 /\
+            rat_pint p b6
+            ==> (forall k.
+                     rat_pmult p k (ec_disc (rational_field,a1,a2,a3,a4,a6))
+                     ==> rat_pmult p k
+                         (ec_disc (rational_field,b1,b2,b3,b4,b6))))
+
+ec_rational_model =
+  |- forall a1 a2 a3 a4 a6 b1 b2 b3 b4 b6.
+       ec_rational_model (a1,a2,a3,a4,a6) (b1,b2,b3,b4,b6) <=>
+       (exists u r s t.
+            rational u /\
+            rational r /\
+            rational s /\
+            rational t /\
+            ~(u = &0) /\
+            ec_cov (rational_field,a1,a2,a3,a4,a6) (u,r,s,t) =
+            rational_field,b1,b2,b3,b4,b6)
+
+ec_conductor =
+  |- forall a.
+       ec_conductor a =
+       nproduct {p | prime p /\ ~ec_good_at p a}
+       (\p. p EXP ec_conductor_exponent p a)
+
+ec_conductor_exponent =
+  |- forall p a.
+       ec_conductor_exponent p a =
+       (if ec_good_at p a
+        then 0
+        else (ec_mindisc_pord p a + 1) -
+             kodaira_components (ec_tate_kodaira p a))
+
+ec_good_at =
+  |- forall a p.
+       ec_good_at p a <=>
+       (exists b. ec_rational_model a b /\ ec_good_reduction p b)
+
+ec_semistable_at =
+  |- forall a p.
+       ec_semistable_at p a <=>
+       (exists b.
+            ec_rational_model a b /\
+            (ec_good_reduction p b \/ ec_multiplicative_reduction p b))
+
+ec_good_reduction =
+  |- forall p a1 a2 a3 a4 a6.
+       ec_good_reduction p (a1,a2,a3,a4,a6) <=>
+       rat_pint p a1 /\
+       rat_pint p a2 /\
+       rat_pint p a3 /\
+       rat_pint p a4 /\
+       rat_pint p a6 /\
+       ~rat_pmult p 1 (ec_disc (rational_field,a1,a2,a3,a4,a6))
+
+ec_multiplicative_reduction =
+  |- forall p a1 a2 a3 a4 a6.
+       ec_multiplicative_reduction p (a1,a2,a3,a4,a6) <=>
+       rat_pint p a1 /\
+       rat_pint p a2 /\
+       rat_pint p a3 /\
+       rat_pint p a4 /\
+       rat_pint p a6 /\
+       rat_pmult p 1 (ec_disc (rational_field,a1,a2,a3,a4,a6)) /\
+       ~rat_pmult p 1 (ec_c4 (rational_field,a1,a2,a3,a4,a6))
+
+ec_mindisc_pord =
+  |- forall a p.
+       ec_mindisc_pord p a =
+       (@n.
+            exists b1 b2 b3 b4 b6.
+                ec_rational_model a (b1,b2,b3,b4,b6) /\
+                ec_pminimal p (b1,b2,b3,b4,b6) /\
+                rat_pord p (ec_disc (rational_field,b1,b2,b3,b4,b6)) = n)
+
+rat_pord =
+  |- forall p x. rat_pord p x = (@k. rat_pmult p k x /\ ~rat_pmult p (k + 1) x)
+
+ec_tate_kodaira =
+  |- forall p a. ec_tate_kodaira p a = (@K. ec_kodaira_type p a K)
+
+ec_kodaira_type =
+  |- forall a p K.
+       ec_kodaira_type p a K <=>
+       (exists b.
+            ec_rational_model a b /\
+            ec_pminimal p b /\
+            tate_model_kodaira p b K)
+
+tate_model_kodaira =
+  |- forall K a1 a2 a3 a4 p a6.
+       tate_model_kodaira p (a1,a2,a3,a4,a6) K <=>
+       K = Kodaira_I 0 /\ ec_good_reduction p (a1,a2,a3,a4,a6) \/
+       (exists n.
+            K = Kodaira_I n /\
+            ec_multiplicative_reduction p (a1,a2,a3,a4,a6) /\
+            rat_pord p (ec_disc (rational_field,a1,a2,a3,a4,a6)) = n) \/
+       K = Kodaira_II /\ tate_nf3 p (a1,a2,a3,a4,a6) /\ ~rat_pmult p 2 a6 \/
+       K = Kodaira_III /\
+       tate_nf4 p (a1,a2,a3,a4,a6) /\
+       ~rat_pmult p 3 (ec_b8 (rational_field,a1,a2,a3,a4,a6)) \/
+       K = Kodaira_IV /\
+       tate_nf5 p (a1,a2,a3,a4,a6) /\
+       ~rat_pmult p 3 (ec_b6 (rational_field,a1,a2,a3,a4,a6)) \/
+       K = Kodaira_Istar 0 /\
+       tate_sf6 p (a1,a2,a3,a4,a6) /\
+       ~rat_pmult p 1 (tate_pdisc p (a1,a2,a3,a4,a6)) \/
+       (exists n.
+            K = Kodaira_Istar n /\
+            1 <= n /\
+            tate_istar p n (a1,a2,a3,a4,a6) /\
+            ~rat_pmult p 1 (tate_istar_disc p n (a1,a2,a3,a4,a6))) \/
+       K = Kodaira_IVstar /\
+       tate_sf8 p (a1,a2,a3,a4,a6) /\
+       ~rat_pmult p 1 (tate_disc8 p (a1,a2,a3,a4,a6)) \/
+       K = Kodaira_IIIstar /\
+       tate_sf9 p (a1,a2,a3,a4,a6) /\
+       ~rat_pmult p 4 a4 \/
+       K = Kodaira_IIstar /\
+       tate_sf10 p (a1,a2,a3,a4,a6) /\
+       ~rat_pmult p 6 a6
+
+kodaira_components =
+  |- kodaira_components (Kodaira_I n) = (if n = 0 then 1 else n) /\
+   kodaira_components Kodaira_II = 1 /\
+   kodaira_components Kodaira_III = 2 /\
+   kodaira_components Kodaira_IV = 3 /\
+   kodaira_components (Kodaira_Istar n) = n + 5 /\
+   kodaira_components Kodaira_IVstar = 7 /\
+   kodaira_components Kodaira_IIIstar = 8 /\
+   kodaira_components Kodaira_IIstar = 9
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

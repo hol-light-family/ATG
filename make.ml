@@ -14,6 +14,7 @@
 (*   von Koch's theorem: the prime number theorem with its sharp error term  *)
 (*   the Riemann hypothesis in two classical forms                           *)
 (*   Roth's theorem and Mordell's conjecture for hyperelliptic curves        *)
+(*   Szpiro's conjecture for elliptic curves over the rationals              *)
 (*                                                                           *)
 (* Start HOL Light in the root directory of this repository and say          *)
 (*                                                                           *)
@@ -61,3 +62,5 @@ needs "Extras/von_koch.ml";;
 needs "Extras/riemann_hypothesis_forms.ml";;
 
 needs "Extras/abc_consequences_belyi.ml";;
+
+needs "Extras/abc_app_szpiro.ml";;

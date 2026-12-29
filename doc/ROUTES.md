@@ -11,7 +11,7 @@ checked.
 ## 1. What is proved
 
 Each theorem has no hypothesis; each load ends with the three axioms of HOL
-Light. (`check.ml` prints the theorems of the first thirteen items with the
+Light. (`check.ml` prints the theorems of the first fourteen items with the
 number of their hypotheses, and the axioms.)
 
 - The Riemann hypothesis. `RH_MAIN_RIEMANN_HYPOTHESIS`
@@ -115,6 +115,17 @@ number of their hypotheses, and the axioms.)
   listed: the proof of abc is not effective. The classical proofs of Roth's
   theorem and of the theorem of Faltings are not formalized here: the first
   is proved in full, the second for these curves only, both from abc.
+- Szpiro's conjecture. `ABC_APP_SZPIRO` (`Extras/abc_app_szpiro.ml`): for
+  every e > 0 there is C such that the minimal discriminant of every elliptic
+  curve over Q is at most C N^(6+e) in absolute value, N the conductor of the
+  curve. `ABC_APP_SZPIRO_SEMISTABLE` is the case of the semistable curves.
+  From abc, by the argument of Oesterle; C has no value. The minimal
+  discriminant and the conductor are definitions of
+  `Extras/tate_algorithm.ml`: the exponent of the conductor is Ogg's formula
+  by definition, with the Kodaira type that Tate's algorithm finds, and the
+  theorem of Ogg and Saito, by which it is the exponent of the Artin
+  conductor, is not formalized. `Extras/check_szpiro.ml` prints 16
+  definitions under the two statements.
 - The foundation, arithmetic tensor geometry. `RH_COLD_PRICE_EXISTS_PF`
   (`Tensor/rh_price_global.ml`): one cold price (a geometric tensor
   functional) on the algebraic numbers has the product formula for every
@@ -179,6 +190,10 @@ below:
   Belyi's theorem for polynomials (`ABC/abc_app_belyi.ml`); these are files
   that H10 uses as well. Of the nine consequences only the lemmas of
   `Extras/abc_app_restored.ml`.
+- Szpiro's conjecture from abc: the theorem `ABC_RATIONAL_REDUCTION` in the
+  form `ABC_APP_GCD` (`Extras/abc_app_restored.ml`). For the curves it takes
+  47 files of `Elliptic/` that H10 uses as well; Tate's algorithm, the
+  minimal models and the conductor are in `Extras/`.
 
 The proofs of abc and of Beal's conjecture do not rest on the Riemann
 hypothesis, and that of Beal's conjecture does not rest on abc: the load of
@@ -212,6 +227,7 @@ library of HOL Light (its core, which is loaded before, is not counted).
     Koch    Extras/von_koch.ml                       964    832        132
     Forms   Extras/riemann_hypothesis_forms.ml       957    829        128
     Belyi   Extras/abc_consequences_belyi.ml         669    537        132
+    Szpiro  Extras/abc_app_szpiro.ml                 779    588        191
 
 The load of ERH contains 939 of the 956 files of the load of RH and adds
 406; the load of H10 contains that of abc. The line FLT is Fermat's Last
@@ -227,11 +243,14 @@ load of RH, 4 files of `Extras/` and 4 files of HOL Light, all of its
 hypothesis: the load of RH and its top file. The line Belyi is Roth's
 theorem and Mordell's conjecture for hyperelliptic curves: the load of
 abc, 5 more files of `ABC/`, 5 files of `Extras/` and 4 files of HOL
-Light; it has none of the seven files of the nine consequences. Of the
-284 files of the foundation the RH family loads 265, Koch and Forms the
-263 of the load of RH, abc, H10, Conseq, Mazur and Belyi 270, Beal, FLT
-and Catalan 244. The optional file `H10/undecidability.ml` adds 7 files
-to the load of H10.
+Light; it has none of the seven files of the nine consequences. The
+line Szpiro is Szpiro's conjecture: the load of abc, 52 files of the
+repository that the load of H10 has as well (47 of them of `Elliptic/`),
+9 files of `Extras/` and 63 files of HOL Light. Of the 284 files of the
+foundation the RH family loads 265, Koch and Forms the 263 of the load
+of RH, abc, H10, Conseq, Mazur, Belyi and Szpiro 270, Beal, FLT and
+Catalan 244. The optional file `H10/undecidability.ml` adds 7 files to
+the load of H10.
 
 ## 4. The documents
 
