@@ -38,7 +38,11 @@ conjecture: it takes one height bound from that proof and is elementary otherwis
 of such a proof is D. J. Bernstein's. The second is **Catalan's conjecture**, the theorem of
 Mihailescu: 8 and 9 are the only consecutive perfect powers. Its proof takes another height
 bound from the proof of Beal's conjecture and loads none of its searches; the rest is
-classical number theory, most of it in HOL Light's library.
+classical number theory, most of it in HOL Light's library. The third is a set of nine
+classical **consequences of the abc conjecture**, among them Pillai's conjecture and the
+Fermat-Catalan conjecture; they give no bounds and no lists of solutions, since the proof of
+abc is not effective. The fourth is that **Mazur's conjecture** on the topology of rational
+points is false, a corollary of the theorem on Hilbert's tenth problem over Q.
 
 Every theorem named below has no hypothesis, and each proof assumes nothing beyond the three
 axioms of HOL Light (`ETA_AX`, `SELECT_AX`, `INFINITY_AX`): no axiom is added and no theorem
@@ -353,6 +357,100 @@ Ko Chao's case (`KO_CHAO_DESCENT`, `Baker/kochao.ml`), the factorizations of Cas
 progression (`PBEAL_AP_DESCENT`, `Beal/pbeal_progression.ml`); and the evaluation of 1,655
 numbers when the file is loaded. The head of the file has the route.
 
+### Extras: consequences of the abc conjecture, and Mazur's conjecture
+
+```
+ABC_APP_PILLAI =
+  |- forall k.
+       0 < k
+       ==> FINITE
+           {x,y,m,n | 2 <= x /\
+                      2 <= y /\
+                      2 <= m /\
+                      2 <= n /\
+                      x EXP m = y EXP n + k}
+
+ABC_APP_FERMAT_CATALAN =
+  |- FINITE
+   {x,y,z,p,q,r | 2 <= x /\
+                  2 <= y /\
+                  coprime (x,y) /\
+                  ~(p = 0) /\
+                  ~(q = 0) /\
+                  ~(r = 0) /\
+                  inv (&p) + inv (&q) + inv (&r) < &1 /\
+                  x EXP p + y EXP q = z EXP r}
+
+ABC_APP_NON_WIEFERICH =
+  |- forall a.
+       2 <= a
+       ==> INFINITE {p | prime p /\ ~(a EXP (p - 1) == 1) (mod (p EXP 2))}
+
+ABC_APP_BROCARD =
+  |- FINITE {n,m | FACT n + 1 = m EXP 2}
+```
+
+Nine classical consequences of the abc conjecture (`Extras/abc_consequences.ml`), each proved
+from the abc conjecture as a theorem (`ABC_RATIONAL_REDUCTION`,
+`ABC/abc_rational_deduction.ml`); none has the conjecture as a hypothesis. The four above are
+Pillai's conjecture: for every k > 0 the equation x^m = y^n + k has finitely many solutions with
+x, y, m, n >= 2; the Fermat-Catalan conjecture: x^p + y^q = z^r has finitely many solutions with
+coprime x, y >= 2, positive exponents and 1/p + 1/q + 1/r < 1; Silverman's theorem: to every
+base a >= 2 there are infinitely many primes p with a^(p-1) not congruent to 1 modulo p^2, the
+primes that are not Wieferich primes to the base a; and Brocard's problem: n! + 1 = m^2 has
+finitely many solutions. The other five:
+
+- `ABC_APP_DABROWSKI`: for every a > 0 the equation n! + a = m^2 has finitely many solutions;
+- `ABC_APP_POWERFUL_TRIPLES`: only finitely many n > 0 are such that n, n + 1 and n + 2 are all
+  powerful (divisible by the square of each of their prime divisors);
+- `ABC_APP_ERDOS_WOODS`: only finitely many pairs 0 < x < y are such that x + i and y + i have the
+  same prime divisors for i = 0, 1 and 2;
+- `ABC_APP_HALL_WEAK`, the weak form of Hall's conjecture: for every e > 0 there is a constant C
+  with x <= C |x^3 - y^2|^(2+e) for all natural numbers x and y such that x^3 is not y^2;
+- `ABC_APP_FERMAT_TYPE_CURVES`: only finitely many (x, y, p, q) with nonzero rational numbers x
+  and y, exponents p, q >= 2 and 1/p + 1/q + 1/max(p,q) < 1 satisfy x^p + y^q = 1.
+
+None of the nine comes with a bound: the sets are finite or infinite, the constant C has no
+value, and no solution is listed, since the proof of the abc conjecture is not effective. The
+arguments are those of the literature that the heads of the files name: the survey of Granville
+and Tucker, and Silverman, Overholt, Dabrowski, Langevin, and Darmon and Granville.
+`Extras/abc_app_restored.ml` has lemmas of two files of `ABC/` that were taken out when this
+repository was cut and that these proofs use.
+
+Mazur's conjecture on the topology of rational points:
+
+```
+MAZUR_CONJECTURE_FALSE =
+  |- exists n ph.
+       (forall j. j IN zvars ph ==> j < n) /\
+       INFINITE
+       (connected_components_of
+       (subtopology (euclidean_space n)
+       (euclidean_space n closure_of
+        {x | x IN topspace (euclidean_space n) /\
+             (forall i. rational (x i)) /\
+             zval_real (\j. x (j + 1)) ph = &0})))
+```
+
+B. Mazur conjectured in 1992 that for a variety V over Q the closure of V(Q) in V(R) has only
+finitely many connected components, and he observed that this would imply that Z is not a
+Diophantine subset of Q. Since Z is one (`H10Q_INTEGERS_POLYNOMIAL` above), the conjecture is
+false: there are a number n and a polynomial in n variables with integer coefficients such that
+the closure in R^n of the set of its rational zeros has infinitely many connected components
+(`Extras/mazur_conjecture.ml`). In the statement, `euclidean_space n` is R^n in HOL Light's
+general topology (`Multivariate/metric.ml`): its points are the functions x from the natural
+numbers to the real numbers that are 0 outside 1..n, and x 1, ..., x n are the coordinates of x.
+The polynomial `ph` is a term of the type `zterm`, as in `H10Q_INTEGERS_POLYNOMIAL` above; its
+variable with the number j has the value x (j + 1) (`zval_real`), and by the first conjunct the
+numbers of its variables (`zvars`) are below n, so it is a polynomial in the n coordinates.
+`MAZUR_INTEGERS_POLYNOMIAL` says that every polynomial with the property of
+`H10Q_INTEGERS_POLYNOMIAL` is such a counterexample.
+
+Two remarks of the head of the file are not formalized. Nothing is proved on the irreducibility
+of the set of the zeros of the polynomial; if it is reducible, one of its irreducible components
+is a counterexample as well. And the closure is taken in R^n; it is also the closure in the set
+of the real zeros, which is closed.
+
 ### What has to be trusted
 
 - HOL Light's kernel and its three axioms.
@@ -364,7 +462,10 @@ numbers when the file is loaded. The head of the file has the route.
   (`ANT/dedekind_zeta.ml`). The statements of Beal's conjecture, of Fermat's Last Theorem and
   of Catalan's conjecture use only the arithmetic of the natural numbers, the second form of
   Catalan's conjecture also that of the integers. The abc conjecture adds the two definitions
-  shown above, and its third form `abc_quality` (`ABC/abc_conjecture.ml`). The forms for Hecke
+  shown above, and its third form `abc_quality` (`ABC/abc_conjecture.ml`). Its consequences in
+  `Extras/` use constants of HOL Light alone: `FINITE`, `INFINITE`, `FACT`, `prime` and `coprime`
+  of its core, `rational` (`Library/floor.ml`) and `rpow` (`Multivariate/transcendentals.ml`).
+  The forms for Hecke
   characters and for abelian extensions use HOL Light's `rational_field`
   (`Library/fieldtheory.ml`) and definitions of this repository
   (`finite_order_hecke_character`, `FLT/heckechar.ml`; `erh_hecke_l`, `RH/erh_hecke_l.ml`;
@@ -373,7 +474,9 @@ numbers when the file is loaded. The head of the file has the route.
   `Elliptic/h10nonstd.ml`; for the link to logic `zcode` and `delta1`,
   `Elliptic/h10zundec.ml`) and the criterion for congruent numbers (`congruent_number`,
   `Elliptic/congruent.ml`; `genus_class_number`, `Elliptic/tyzgenus.ml`; `tyz7_genus_sum`,
-  `Elliptic/tyzgenus7.ml`).
+  `Elliptic/tyzgenus7.ml`). The statement on Mazur's conjecture uses HOL Light's general topology
+  (`euclidean_space`, `subtopology`, `closure_of` and `connected_components_of`,
+  `Multivariate/metric.ml`), `rational`, and `zvars` and `zval_real` (`Elliptic/h10nonstd.ml`).
 
 ### What the check files print
 
@@ -421,12 +524,14 @@ HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 prints the theorems as above. One proof alone:
 
 ```
-HOL_CHECK=RH/check.ml             HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
-HOL_CHECK=ABC/check.ml            HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
-HOL_CHECK=H10/check.ml            HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
-HOL_CHECK=Beal/check.ml           HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
-HOL_CHECK=Extras/check_fermat.ml  HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
-HOL_CHECK=Extras/check_catalan.ml HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=RH/check.ml                      HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=ABC/check.ml                     HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=H10/check.ml                     HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Beal/check.ml                    HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_fermat.ml           HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_catalan.ml          HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_abc_consequences.ml HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_mazur.ml            HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 ```
 
 The link of Hilbert's tenth problem over Q to logic is not part of these loads: `make.ml`,
@@ -452,20 +557,25 @@ are counted as they stand, with comments and blank lines):
 | Beal's conjecture | `Beal/check.ml` | 3 | 1,050 | 546,594 | 180 | 701,262 | 10,947 | 5.0 GB |
 | Fermat's Last Theorem without the searches | `Extras/check_fermat.ml` | 1 | 902 | 493,880 | 178 | 699,611 | 3,526 | 1.4 GB |
 | Catalan's conjecture | `Extras/check_catalan.ml` | 2 | 904 | 495,367 | 232 | 741,123 | 3,886 | 1.4 GB |
-| all the proofs in one session | `check.ml` | 90 | 2,563 | 1,217,395 | 296 | 841,737 | 17,869 | 6.4 GB |
+| consequences of the abc conjecture | `Extras/check_abc_consequences.ml` | 9 | 538 | 254,990 | 128 | 626,598 | 2,305 | 1.0 GB |
+| Mazur's conjecture is false | `Extras/check_mazur.ml` | 2 | 896 | 452,910 | 266 | 812,682 | 4,806 | 1.4 GB |
+| all the proofs in one session | `check.ml` | 101 | 2,573 | 1,219,901 | 296 | 841,737 | 17,929 | 6.5 GB |
 | the link to logic (optional; after `H10/hilbert_tenth_over_q.ml`, which the load has first) | `H10/check_undecidability.ml` | 3 | 901 | 459,852 | 267 | 813,388 | 4,786 | 1.5 GB |
-| the files of the repository (`doc/LAYOUT.md`) | | | 2,568 | 1,299,180 | | | | |
+| the files of the repository (`doc/LAYOUT.md`) | | | 2,578 | 1,301,669 | | | | |
 | of them cut down | | | 1,244 | | | | | |
 
 HOL Light is kept working back to OCaml 4.05, and the proofs load there as well (OCaml 4.05.0
-with camlp5 7.10): each of the eight loads ends with the theorems printed above and the same
-three axioms. They need more memory there: between 15 and 25 GB for Beal's conjecture alone and
-for all the proofs in one session, and less than 5 GB for each of the other six.
-The eight loads have also been made on OCaml 5.4.0, the OCaml of the re-check with HOLTrace
+with camlp5 7.10): each of the ten loads ends with the theorems printed above and the same
+three axioms. They need more memory there: between 15 and 30 GB for Beal's conjecture alone and
+for all the proofs in one session, and less than 5 GB for each of the other eight.
+The ten loads have also been made on OCaml 5.4.0, the OCaml of the re-check with HOLTrace
 (below): the same theorems and axioms, in about the same time.
 
 The load of `H10/check.ml` contains the proof of the abc conjecture, and `RH/check.ml` loads
-the Riemann hypothesis first, then the theorem for number fields and the forms of GRH. A
+the Riemann hypothesis first, then the theorem for number fields and the forms of GRH.
+The load of `Extras/check_abc_consequences.ml` is that of the proof of the abc conjecture and
+12 seconds more, and the load of `Extras/check_mazur.ml` that of the proof for
+Hilbert's tenth problem and less than a second more. A
 top file can also be loaded by itself (`needs "RH/riemann_hypothesis.ml";;`), and the
 proofs can be loaded from a running session of HOL Light that was started in the root of
 this repository, by `loadt "check.ml";;` or `loadt "RH/check.ml";;` and so on; that way
@@ -475,7 +585,7 @@ file in each load, `doc/timing_sessions.tsv` the totals and the stages of each l
 
 ## The proofs in brief
 
-`doc/ROUTES.md` says in three pages what is proved and how the proofs stand on one another.
+`doc/ROUTES.md` says in a few pages what is proved and how the proofs stand on one another.
 Six route documents follow the proofs from the final statements down to their inputs and
 say, step by step, where the formal proof follows its sources and where it goes its own way.
 
@@ -561,6 +671,23 @@ follows from Euler's theorem on cubes in arithmetic progression, which the proof
 conjecture has. Nothing is searched: the 1,655 numbers are evaluated when the file is loaded, in
 about ten seconds.
 
+**Consequences of the abc conjecture** (`Extras/abc_consequences.ml`). The nine proofs are of one
+kind, that of the literature. The equation or the condition at hand gives a sum a + b = c of
+natural numbers whose radical is small against c; the abc conjecture, as the theorem
+`ABC_RATIONAL_REDUCTION` or in a form without coprimality (`ABC_APP_GCD`), then bounds c, and a
+set of tuples of bounded numbers is finite. For the primes that are not Wieferich primes the
+bound contradicts the growth of the powers a^n, and for Hall's conjecture the bound is the
+statement. The constant of the bound is that of the abc conjecture, which has no value: so the
+proofs give no bounds and no lists of solutions.
+
+**Mazur's conjecture** (`Extras/mazur_conjecture.ml`). Let s be the set of the rational zeros in
+R^n of the polynomial of `H10Q_INTEGERS_POLYNOMIAL`. The first coordinate is a continuous
+function from R^n to R, and its values on s are the integers. The integers are closed in R, so
+the first coordinate maps the closure of s into the integers as well. A connected set of integers
+has at most one point, so the first coordinate is constant on every connected component of the
+closure of s, and the components are at least as many as the integers
+(`MAZUR_INFINITE_COMPONENTS`).
+
 **How the proofs stand on one another.** The Riemann hypothesis, abc and Beal's conjecture
 each stand on the foundation. The theorem for number fields takes the route and most of the
 files of the Riemann hypothesis, and the forms of GRH are derived from it. The proof for
@@ -572,7 +699,9 @@ searches takes the height bound, and with it the spectral inequality and the fou
 the proof of Beal's conjecture, and none of its searches. The proof of Catalan's conjecture
 takes another height bound of that proof in the same way, with Euler's theorem on cubes in
 arithmetic progression from its files and a lemma on lists of values from the direct proof of
-Fermat's Last Theorem, and none of its searches.
+Fermat's Last Theorem, and none of its searches. The consequences of the abc conjecture stand
+on the proof of abc alone, and the statement on Mazur's conjecture stands on the theorem for
+Hilbert's tenth problem.
 
 **Sources.** The foundation and the proofs of the Riemann hypothesis, of the theorem for
 number fields, of abc and of Beal's conjecture were formalized in December 2026 from the
@@ -613,6 +742,12 @@ The proof of Fermat's Last Theorem without the searches is this repository's own
 idea of D. J. Bernstein named above. The proof of Catalan's conjecture is this repository's
 own as well; the classical theorems that it cites are in HOL Light's `Baker/`, but for Euler's
 theorem on cubes in arithmetic progression, which the proof of Beal's conjecture has.
+The nine consequences of the abc conjecture were formalized from the arguments of the
+literature that their files name (the survey of Granville and Tucker; Silverman, Overholt,
+Dabrowski, Langevin, Darmon and Granville): they are not ports of a formal proof. The proof
+on Mazur's conjecture is this repository's own; the conjecture (1992) and the observation
+that it would imply that Z is not a Diophantine subset of Q are B. Mazur's, and Bhargava and
+Burungale remark on this consequence in the first of their papers named above.
 
 The classical number theory
 under the proofs is in HOL Light's library, in `Elliptic/` and `Modular/`, and in the files
@@ -624,17 +759,19 @@ as a multi-agent project directed by its initiator.
 **Size.** The last rows of the table above have the files and the lines of the repository
 and the number of the files that are cut down to what the theorems that the check files
 print depend on (each says so in a notice at its head); `doc/LAYOUT.md` has the directories
-and the groups of files.
+and the groups of files. The consequences of the abc conjecture were added later and need
+lemmas that had been taken out of two files of `ABC/`: `Extras/abc_app_restored.ml` has them
+again.
 
 ## Independent re-checking
 
-`holtrace/` re-checks six of the loads with [HOLTrace](https://holtrace.cr.yp.to/) (D. J.
+`holtrace/` re-checks eight of the loads with [HOLTrace](https://holtrace.cr.yp.to/) (D. J.
 Bernstein): `RH/check.ml`, `ABC/check.ml`, `H10/check.ml`, `H10/check_undecidability.ml`,
-`Extras/check_fermat.ml` and `Extras/check_catalan.ml`, that is 87 of the 90 theorems that
-`check.ml` prints and the three of the link to logic.
-For each load one session of HOL Light loads the proof while a tracer
-records the inferences of the kernel, cut into segments: in all 388 segments, 21.2 GB,
-700,048,352 inferences, 13 h 15 min of tracing (OCaml 5.4.0). HOLTrace's C checker, which is
+`Extras/check_fermat.ml`, `Extras/check_catalan.ml`, `Extras/check_abc_consequences.ml` and
+`Extras/check_mazur.ml`, that is 98 of the 101 theorems that `check.ml` prints and the three of
+the link to logic. For each load one session of HOL Light loads the proof while a tracer
+records the inferences of the kernel, cut into segments: in all 509 segments, 27.7 GB,
+916,262,639 inferences, 17 h 08 min of tracing (OCaml 5.4.0). HOLTrace's C checker, which is
 independent of HOL Light, verified every segment; one fresh session of HOL Light with its
 kernel unchanged replayed the segments of each run through that kernel and restored the
 theorems without hypotheses, with the three axioms only and with the statements of the traced
@@ -660,8 +797,10 @@ load and no check by HOLTrace: the trace of the finite searches of that proof wo
 - `Beal/`: Beal's conjecture, with Fermat's Last Theorem as a corollary. The top file is
   `Beal/beal_conjecture.ml`.
 - `Extras/`: further results proved on the same machinery: Fermat's Last Theorem without the
-  searches, and Catalan's conjecture. The top files are `Extras/beal_fermat_direct.ml` and
-  `Extras/catalan_conjecture.ml`.
+  searches, Catalan's conjecture, nine consequences of the abc conjecture (without bounds), and
+  that Mazur's conjecture on the topology of rational points is false. The top files are
+  `Extras/beal_fermat_direct.ml`, `Extras/catalan_conjecture.ml`, `Extras/abc_consequences.ml` and
+  `Extras/mazur_conjecture.ml`.
 - `H10/`: the integers are a Diophantine subset of the rationals. The top file is
   `H10/hilbert_tenth_over_q.ml`; `H10/undecidability.ml` is the top file of the optional link
   to logic.
@@ -688,12 +827,12 @@ load and no check by HOLTrace: the trace of the finite searches of that proof wo
   kind: files beside HOL Light's `Baker/`.
 - `make.ml` loads the proofs; `check.ml` loads them and prints the theorems, their
   hypotheses and the axioms; `init.ml` does the same while HOL Light starts; `RH/check.ml`,
-  `ABC/check.ml`, `H10/check.ml`, `Beal/check.ml`, `Extras/check_fermat.ml` and
-  `Extras/check_catalan.ml` load one proof each, and `H10/check_undecidability.ml` the optional
-  link to logic.
+  `ABC/check.ml`, `H10/check.ml`, `Beal/check.ml`, `Extras/check_fermat.ml`,
+  `Extras/check_catalan.ml`, `Extras/check_abc_consequences.ml` and `Extras/check_mazur.ml`
+  load one proof each, and `H10/check_undecidability.ml` the optional link to logic.
 - `doc/`: `ROUTES.md` and the six route documents; `LAYOUT.md`, the directories and the
   groups of files; `timing.tsv` and `timing_sessions.tsv`, the times of the loads.
-- `holtrace/`: the scripts that re-check six of the loads with HOLTrace, and the results of
+- `holtrace/`: the scripts that re-check eight of the loads with HOLTrace, and the results of
   our runs; see `holtrace/README.md`.
 
 ## Licence

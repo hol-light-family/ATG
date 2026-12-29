@@ -11,7 +11,7 @@ checked.
 ## 1. What is proved
 
 Each theorem has no hypothesis; each load ends with the three axioms of HOL
-Light. (`check.ml` prints the theorems of the first eight items with the
+Light. (`check.ml` prints the theorems of the first ten items with the
 number of their hypotheses, and the axioms.)
 
 - The Riemann hypothesis. `RH_MAIN_RIEMANN_HYPOTHESIS`
@@ -63,6 +63,23 @@ number of their hypotheses, and the axioms.)
   one height bound of the proof of Beal's conjecture and classical number
   theory, most of it in the library of HOL Light, with none of the finite
   searches of that proof; the head of the file has its route.
+- Consequences of the abc conjecture. Nine classical ones, each from the
+  theorem `ABC_RATIONAL_REDUCTION` (`Extras/abc_consequences.ml` loads
+  their seven files), among them `ABC_APP_PILLAI` (for every k > 0 the
+  equation x^m = y^n + k has finitely many solutions with x, y, m, n >= 2),
+  `ABC_APP_FERMAT_CATALAN` (x^p + y^q = z^r has finitely many solutions
+  with coprime x, y >= 2, positive exponents and 1/p + 1/q + 1/r < 1) and
+  `ABC_APP_NON_WIEFERICH` (to every base a >= 2 infinitely many primes p
+  with a^(p-1) not 1 modulo p^2). None has a bound or a list of
+  solutions: the proof of abc is not effective. The head of the file
+  lists the nine with their sources in the literature.
+- Mazur's conjecture on the topology of rational points is false.
+  `MAZUR_CONJECTURE_FALSE` (`Extras/mazur_conjecture.ml`): there are n and
+  a polynomial in n variables with integer coefficients such that the
+  closure in R^n of the set of its rational zeros has infinitely many
+  connected components. A corollary of `H10Q_INTEGERS_POLYNOMIAL`, in the
+  general topology of HOL Light; nothing is proved on the irreducibility
+  of the set of zeros (the head of the file says what is not formalized).
 - The foundation, arithmetic tensor geometry. `RH_COLD_PRICE_EXISTS_PF`
   (`Tensor/rh_price_global.ml`): one cold price (a geometric tensor
   functional) on the algebraic numbers has the product formula for every
@@ -110,6 +127,11 @@ below:
   (`PBEAL_AP_DESCENT`, `Beal/pbeal_progression.ml`); from Fermat without
   the searches a lemma on lists of values (`BEAL_FERMAT_DIRECT_VALUES`);
   none of the files of the finite computations.
+- The consequences of abc from abc: the theorem `ABC_RATIONAL_REDUCTION`,
+  cited as it is or in the forms `ABC_APP_COPRIME` (`ABC/abc_app_lib.ml`)
+  and `ABC_APP_GCD` (`Extras/abc_app_restored.ml`).
+- Mazur from H10: the theorem `H10Q_INTEGERS_POLYNOMIAL`, with the terms
+  of polynomials of `Elliptic/h10nonstd.ml`.
 
 The proofs of abc and of Beal's conjecture do not rest on the Riemann
 hypothesis, and that of Beal's conjecture does not rest on abc: the load of
@@ -138,15 +160,21 @@ library of HOL Light (its core, which is loaded before, is not counted).
     Beal    Beal/beal_conjecture.ml                1,229  1,049        180
     FLT     Extras/beal_fermat_direct.ml           1,079    901        178
     Catalan Extras/catalan_conjecture.ml           1,135    903        232
+    Conseq  Extras/abc_consequences.ml               665    537        128
+    Mazur   Extras/mazur_conjecture.ml             1,161    895        266
 
 The load of ERH contains 939 of the 956 files of the load of RH and adds
 406; the load of H10 contains that of abc. The line FLT is Fermat's Last
 Theorem without the searches: its top file and 1,078 of the 1,229 files of
 the load of Beal. The line Catalan is Catalan's conjecture: the load of
 FLT, its top file, one more file of `Beal/` and 54 files of HOL Light, 51
-of them of its `Baker/`. Of the 284 files of the foundation the RH family
-loads 265, abc and H10 270, Beal, FLT and Catalan 244. The optional file
-`H10/undecidability.ml` adds 7 files to the load of H10.
+of them of its `Baker/`. The line Conseq is the consequences of the abc
+conjecture: the load of abc, one more file of `ABC/` and 9 files of
+`Extras/`. The line Mazur is the statement on Mazur's conjecture: the
+load of H10 and its top file. Of the 284 files of the foundation the
+RH family loads 265, abc, H10, Conseq and Mazur 270, Beal, FLT and
+Catalan 244. The optional file `H10/undecidability.ml` adds 7 files to
+the load of H10.
 
 ## 4. The documents
 

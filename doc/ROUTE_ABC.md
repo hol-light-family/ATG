@@ -1156,7 +1156,8 @@ stand in the literature of that problem. The load of
 These six files are not ports of Lean modules: they derive the classical
 consequences of the conjecture that the height bound needs, and their
 theorems have no antecedent. No other consequence of the conjecture is
-derived in this repository (section 11).
+derived in the files of `ABC/`; nine classical ones are derived in
+`Extras/` (`Extras/abc_consequences.ml`; section 11).
 
 ## 10. What the proof rests on, and what it does not use
 
@@ -1223,7 +1224,9 @@ Not used:
 - Of [VOJ], and of the modules of [L] that accompany it: nothing.
 - Consequences of the conjecture other than the height bound of section
   9 with what it needs (Belyi's theorem for polynomials, the radical
-  bound for the values of a binary form).
+  bound for the values of a binary form) and the nine of
+  `Extras/abc_consequences.ml`, which are outside this proof and, like
+  it, give no bounds (README.md has their statements).
 - The finite obstruction in the generality of [OAI2], Theorem 2.1, and
   Proposition 8.2 as [OAI2] states it: the variants of 3.3 and of
   section 5, of which the Lean says that it does not claim to have

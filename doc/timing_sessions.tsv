@@ -13,7 +13,9 @@ load	H10/check.ml	4546	1.6	63115	57355	895	266
 load	Beal/check.ml	10528	6.7	67262	58269	1050	180
 load	Extras/check_fermat.ml	3420	1.6	62957	56033	902	178
 load	Extras/check_catalan.ml	3553	1.6	64188	57011	904	232
-load	check.ml	17610	5.7	110082	86588	2563	296
+load	Extras/check_abc_consequences.ml	2120	1.2	46285	44378	538	128
+load	Extras/check_mazur.ml	4628	1.4	63125	57363	896	266
+load	check.ml	17826	5.9	110260	86668	2573	296
 optional load	H10/check_undecidability.ml	4616	1.6	63925	58094	901	267
 stage	H10	4557	-	-	-	-	-
 stage	Logic	58	-	-	-	-	-

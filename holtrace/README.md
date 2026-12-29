@@ -9,9 +9,11 @@ reads to the theorems that its check file prints: its *headline theorems* here.
 
 RE-CHECKED, each load by itself: `RH/check.ml` (67 headline theorems), `ABC/check.ml` (6),
 `H10/check.ml` (11), `H10/check_undecidability.ml` (the 11 and 3 more),
-`Extras/check_fermat.ml` (1: Fermat's Last Theorem) and `Extras/check_catalan.ml` (2:
-Catalan's conjecture). These are 87 of the 90 headline theorems that the joint load
-`check.ml` of the main README prints.
+`Extras/check_fermat.ml` (1: Fermat's Last Theorem), `Extras/check_catalan.ml` (2: Catalan's
+conjecture), `Extras/check_abc_consequences.ml` (9: consequences of the abc conjecture) and
+`Extras/check_mazur.ml` (2: Mazur's conjecture on the topology of rational points is false).
+These are 98 of the 101 headline theorems that the joint load `check.ml` of the main README
+prints.
 
 NOT RE-CHECKED: `Beal/check.ml`, that is `BEAL_CONJECTURE`, `BEAL_FERMAT` and
 `BEAL_SPECTRAL_INEQUALITY`, and with it the joint load `check.ml`. These three theorems have
@@ -85,7 +87,7 @@ The tracer `holtrace_save_cut.ml` is HOLTrace's `holtrace_save.ml` with one addi
 A cut falls between two phrases of a file: the loader `holtrace_loader.ml` asks behind every
 phrase whether the open segment has reached its size (`HT_SEGMENT_MB`, 50 MB). A segment that
 reaches three times that size inside one phrase is cut there, at the entry of a rule
-(`HT_HARD_MB`). One phrase of the six loads writes so much, the proof of `CATALAN_CONJ_EVAL`
+(`HT_HARD_MB`). One phrase of the eight loads writes so much, the proof of `CATALAN_CONJ_EVAL`
 in `Extras/catalan_conjecture.ml`, which evaluates 1,583 numbers: the run of
 `Extras/check_catalan.ml` was cut once inside it. No other run was cut so, but
 our trials of the method were. A cut closes the file of the segment, opens the next and
@@ -133,7 +135,7 @@ another order, and so is every finite partial function of HOL Light with terms a
 them make their inferences in another order: the traces of the two kernels differ from the
 arithmetic of `real.ml` in HOL Light's core onward (the same theorems by other steps). A proof
 SEARCH that takes its candidates from such a structure can take another course altogether.
-HOL Light's `smt.ml` does (its tactics `SMT_TAC` and `ASM_SMT_TAC` are called 44,150 times in
+HOL Light's `smt.ml` does (its tactics `SMT_TAC` and `ASM_SMT_TAC` are called 44,152 times in
 this repository), and two loads met it when we traced them with the patched kernel:
 
 - `RH/check.ml`: in `RH/rh_pressure_pl_cvx.ml` the proof of `RH_PL_IS_REC_SUP` (one call of
@@ -143,12 +145,13 @@ this repository), and two loads met it when we traced them with the patched kern
 
 The load of `ABC/check.ml` met no such case; `Extras/check_fermat.ml` met a third (a search
 in `Beal/beal_profile_support_lsc.ml` that goes on and on). The load of
-`Extras/check_catalan.ml`, which reads that file too, was not tried with the patched kernel.
-Nothing is wrong in either kernel: the rules are the same, and every proof of this repository
-goes through in HOL Light as it is. What depends on the order is how some automatic proofs
-are FOUND. A traced session should be the load that a reader knows, so the script traces in a
-copy of HOL Light whose KERNEL FILE IS UNCHANGED, where every proof runs exactly as in a load
-without HOLTrace.
+`Extras/check_catalan.ml`, which reads that file too, was not tried with the patched kernel;
+nor were the loads of `Extras/check_abc_consequences.ml` and `Extras/check_mazur.ml`, which
+read the files of `ABC/check.ml` and of `H10/check.ml`. Nothing is wrong in either kernel:
+the rules are the same, and every proof of this repository goes through in HOL Light as it
+is. What depends on the order is how some automatic proofs are FOUND. A traced session should
+be the load that a reader knows, so the script traces in a copy of HOL Light whose KERNEL
+FILE IS UNCHANGED, where every proof runs exactly as in a load without HOLTrace.
 
 Without the hash in the kernel's terms the tracer needs another way to find what it has
 written. OCaml's generic hash tables, which HOLTrace's plain install falls back on, hash a
@@ -203,17 +206,19 @@ library and two to four times faster on files that repeat inferences on large te
 A check that accepts says that SOME statement has a derivation. Which one, is settled in three
 ways, each for what it can do.
 
-**Statements over the core: parsed.** Five headline statements use no constant outside HOL
+**Statements over the core: parsed.** Twelve headline statements use no constant outside HOL
 Light's core: `BEAL_FERMAT_DIRECT` of `Extras/check_fermat.ml`, Fermat's Last Theorem;
 `CATALAN_CONJECTURE` and `CATALAN_CONJECTURE_INT` of `Extras/check_catalan.ml`, Catalan's
 conjecture over the natural numbers and over the integers; `GREEN_TAO_CLASS_17_MOD_56` of
-`H10/check.ml`; and `ABC_MAIN_COPRIME`, a lemma among the headline theorems of the abc
-conjecture. The replay parses them (`core_statements.txt`) in the session that has the core
-alone, before it reads a trace, and compares the restored theorem with the parsed term. The
-kernel has matched the trace's definitions of the constants with the core's own. For these
-statements the replay shows by itself that the statement of the main README has a derivation.
-(The replay says of every headline theorem whether its statement is over the core: a line
-`@@OVER-CORE` of its log.)
+`H10/check.ml`; `ABC_MAIN_COPRIME`, a lemma among the headline theorems of the abc
+conjecture; and seven of the nine consequences of the abc conjecture of
+`Extras/check_abc_consequences.ml` (all but `ABC_APP_HALL_WEAK` and
+`ABC_APP_FERMAT_TYPE_CURVES`). The replay parses them (`core_statements.txt`) in the session
+that has the core alone, before it reads a trace, and compares the restored theorem with the
+parsed term. The kernel has matched the trace's definitions of the constants with the core's
+own. For these statements the replay shows by itself that the statement of the main README
+has a derivation. (The replay says of every headline theorem whether its statement is over
+the core: a line `@@OVER-CORE` of its log.)
 
 **All headline statements: digests down through the definitions.** For every headline theorem
 a line is computed:
@@ -244,9 +249,11 @@ structure as it is. The lines then depend on the statement and its definitions a
 else of the session: a theorem that two check files both print has the same line in both loads.
 (We laid the 88 lines of a load of `check.ml` without tracing, the five proofs in one session,
 beside the lines of the loads of the single check files: the same, byte for byte. That was
-before `check.ml` loaded the proof of Catalan's conjecture: the 88 statements have not changed
-since, and for the two theorems of that proof there are the lines of the load of
-`Extras/check_catalan.ml` alone.)
+before `check.ml` loaded the proof of Catalan's conjecture, the consequences of the abc
+conjecture and the corollary on Mazur's conjecture: the 88 statements have not changed since,
+and for the thirteen theorems of those three there are the lines of the loads of
+`Extras/check_catalan.ml`, `Extras/check_abc_consequences.ml` and `Extras/check_mazur.ml`
+alone.)
 
 The line is computed three times, from three sources:
 
@@ -311,19 +318,23 @@ the count of the C checker):
 | `H10/check_undecidability.ml` | 3.89 GB | 1.59 GB | 41 % | 129,344,467 | 47,981,368 | 37 % |
 | `Extras/check_fermat.ml` | 3.39 GB | 1.30 GB | 38 % | 112,461,197 | 38,459,656 | 34 % |
 | `Extras/check_catalan.ml` | 3.65 GB | 1.46 GB | 40 % | 119,314,588 | 42,155,968 | 35 % |
-| all | 21.15 GB | 8.39 GB | 40 % | 700,048,352 | 249,498,905 | 36 % |
+| `Extras/check_abc_consequences.ml` | 2.68 GB | 0.98 GB | 37 % | 88,084,928 | 28,577,614 | 32 % |
+| `Extras/check_mazur.ml` | 3.85 GB | 1.58 GB | 41 % | 128,129,359 | 47,499,423 | 37 % |
+| all | 27.68 GB | 10.95 GB | 40 % | 916,262,639 | 325,575,942 | 36 % |
 
 The pruning itself (cpu time of `holtrace-prune` over all segments and its peak memory) and the
-three checks of the pruned segments (cpu time, peak memory):
+three checks of the pruned segments (cpu time, peak memory in GiB):
 
 | check file | pruning | C checker | replay | link check |
 | --- | --- | --- | --- | --- |
-| `RH/check.ml` | 49 s, 0.3 GiB | 23 s, 0.6 GiB | 16 min, 1.4 GiB | 201 s, 0.3 GiB |
-| `ABC/check.ml` | 30 s, 0.3 GiB | 14 s, 0.6 GiB | 11 min, 1.3 GiB | 136 s, 0.3 GiB |
-| `H10/check.ml` | 46 s, 0.2 GiB | 24 s, 0.6 GiB | 31 min, 1.2 GiB | 216 s, 0.3 GiB |
-| `H10/check_undecidability.ml` | 48 s, 0.2 GiB | 25 s, 0.6 GiB | 31 min, 1.2 GiB | 218 s, 0.3 GiB |
-| `Extras/check_fermat.ml` | 40 s, 0.3 GiB | 19 s, 0.6 GiB | 14 min, 1.4 GiB | 177 s, 0.3 GiB |
-| `Extras/check_catalan.ml` | 43 s, 0.3 GiB | 21 s, 0.8 GiB | 16 min, 1.9 GiB | 198 s, 0.4 GiB |
+| `RH/check.ml` | 49 s, 0.3 | 23 s, 0.6 | 16 min, 1.4 | 201 s, 0.3 |
+| `ABC/check.ml` | 30 s, 0.3 | 14 s, 0.6 | 11 min, 1.3 | 136 s, 0.3 |
+| `H10/check.ml` | 46 s, 0.2 | 24 s, 0.6 | 31 min, 1.2 | 216 s, 0.3 |
+| `H10/check_undecidability.ml` | 48 s, 0.2 | 25 s, 0.6 | 31 min, 1.2 | 218 s, 0.3 |
+| `Extras/check_fermat.ml` | 40 s, 0.3 | 19 s, 0.6 | 14 min, 1.4 | 177 s, 0.3 |
+| `Extras/check_catalan.ml` | 43 s, 0.3 | 21 s, 0.8 | 16 min, 1.9 | 198 s, 0.4 |
+| `Extras/check_abc_consequences.ml` | 29 s, 0.3 | 14 s, 0.6 | 10 min, 1.3 | 138 s, 0.3 |
+| `Extras/check_mazur.ml` | 45 s, 0.2 | 23 s, 0.6 | 30 min, 1.3 | 210 s, 0.3 |
 
 Of the segments that hold HOL Light's library a quarter to a third is kept, of the segments
 of the proofs themselves a half to two thirds. In every run the replay and the link check of
@@ -356,18 +367,20 @@ The first command re-checks one load and must end with the line `GOOD END`. `ABC
 the shortest: 1 h 36 min here, the tracing session 2.5 GiB at its peak, 2.7 GB of segments
 under `/path/to/work/run/ABC_check`. The second command is optional: it prunes the segments
 of that run to its headline theorems and checks the pruned segments in the same three ways
-(15 minutes and 1.0 GB more). The other loads are `RH/check.ml`, `H10/check.ml`,
-`H10/check_undecidability.ml`, `Extras/check_fermat.ml` and `Extras/check_catalan.ml`, each
-2 h to 3 h. A check file must be named; `Beal/check.ml` and `check.ml` are refused (above).
+(15 minutes and 1.0 GB more). `Extras/check_abc_consequences.ml` reads the files of
+`ABC/check.ml` and eleven more; its run, on a later day, took 1 h 28 min. The other loads are
+`RH/check.ml`, `H10/check.ml`, `H10/check_undecidability.ml`, `Extras/check_fermat.ml`,
+`Extras/check_catalan.ml` and `Extras/check_mazur.ml`, each 2 h to 3 h. A check file must be
+named; `Beal/check.ml` and `check.ml` are refused (above).
 
 ## Files
 
 - `run_holtrace.sh HOL_LIGHT_DIR WORK_DIR CHECK_FILE` (run from the repository root) does
   everything for one load. `CHECK_FILE` is one of `RH/check.ml`, `ABC/check.ml`,
-  `H10/check.ml`, `H10/check_undecidability.ml`, `Extras/check_fermat.ml` and
-  `Extras/check_catalan.ml`; there is no default. `Beal/check.ml` and `check.ml` are refused
-  with a message (the variable `HT_BEAL_SEARCHES=yes` lifts the refusal for whoever means to
-  try). The script:
+  `H10/check.ml`, `H10/check_undecidability.ml`, `Extras/check_fermat.ml`,
+  `Extras/check_catalan.ml`, `Extras/check_abc_consequences.ml` and `Extras/check_mazur.ml`;
+  there is no default. `Beal/check.ml` and `check.ml` are refused with a message (the variable
+  `HT_BEAL_SEARCHES=yes` lifts the refusal for whoever means to try). The script:
   1. downloads HOLTrace 20261122, checks its SHA-256 and builds the C checker;
   2. makes two copies of your HOL Light under `WORK_DIR` and installs HOLTrace into them: one
      with the tracer with cuts and the loader, for tracing; one plain, for the replay (your
@@ -461,7 +474,9 @@ python3 -I holtrace/seglink.py --headlines "NAME1 NAME2 ..." --statements FILE \
 | `H10/check_undecidability.ml` | 1 h 16 min | 2 h 38 min | 1 h 07 min | 61 s | 515 s |
 | `Extras/check_fermat.ml` | 56 min | 1 h 56 min | 33 min | 51 s | 451 s |
 | `Extras/check_catalan.ml` | 58 min | 2 h 08 min | 36 min | 56 s | 484 s |
-| all 6 | 6 h 16 min | 13 h 15 min | 4 h 27 min | 329 s | 46 min |
+| `Extras/check_abc_consequences.ml` | 34 min | 1 h 25 min | 24 min | 41 s | 369 s |
+| `Extras/check_mazur.ml` | 1 h 13 min | 2 h 27 min | 1 h 06 min | 59 s | 507 s |
+| all 8 | 8 h 04 min | 17 h 08 min | 5 h 59 min | 428 s | 1 h 01 min |
 | `Beal/check.ml` | 2 h 58 min | NOT RE-CHECKED | | | |
 
   The peak memory:
@@ -474,6 +489,8 @@ python3 -I holtrace/seglink.py --headlines "NAME1 NAME2 ..." --statements FILE \
 | `H10/check_undecidability.ml` | 1.5 GiB | 2.4 GiB | 1.6 GiB | 0.6 GiB | 0.3 GiB |
 | `Extras/check_fermat.ml` | 1.5 GiB | 3.0 GiB | 2.0 GiB | 0.9 GiB | 0.4 GiB |
 | `Extras/check_catalan.ml` | 1.5 GiB | 3.5 GiB | 2.3 GiB | 0.9 GiB | 0.4 GiB |
+| `Extras/check_abc_consequences.ml` | 1.1 GiB | 2.6 GiB | 1.8 GiB | 0.7 GiB | 0.3 GiB |
+| `Extras/check_mazur.ml` | 1.5 GiB | 2.4 GiB | 1.6 GiB | 0.6 GiB | 0.3 GiB |
 | `Beal/check.ml` | 6.7 GiB | NOT RE-CHECKED | | | |
 
 - The memory of a run does not grow with the length of the load. The tracing session needs
@@ -496,23 +513,25 @@ python3 -I holtrace/seglink.py --headlines "NAME1 NAME2 ..." --statements FILE \
 
 ## Results of our runs
 
-HOL Light commit `c5a0d88b2`, OCaml 5.4.0, HOLTrace 20261122, on 2026-12-27 and, for
-`Extras/check_fermat.ml` and `Extras/check_catalan.ml`, on 2026-12-28; the kernel file
+HOL Light commit `c5a0d88b2`, OCaml 5.4.0, HOLTrace 20261122, on 2026-12-27, for
+`Extras/check_fermat.ml` and `Extras/check_catalan.ml` on 2026-12-28, and for
+`Extras/check_abc_consequences.ml` and `Extras/check_mazur.ml` on 2026-12-29; the kernel file
 unchanged; segments of 50 MB. Each line is one run of `run_holtrace.sh` with its check file; the
-six runs ended with `GOOD END`. The run of `Extras/check_catalan.ml` cut one segment inside a
-phrase, the proof of `CATALAN_CONJ_EVAL` (above): it has 152 MB. No other run cut a segment
+eight runs ended with `GOOD END`. The run of `Extras/check_catalan.ml` cut one segment inside
+a phrase, the proof of `CATALAN_CONJ_EVAL` (above): it has 152 MB. No other run cut a segment
 inside a phrase: the largest segment of the other runs has 131 MB. (Two of them were made while
 the limit for such a cut stood at 600 MB in the script instead of 150; neither limit was
 reached.) The inferences are the count of the C checker. The run of
 `H10/check_undecidability.ml` had the eleven headline theorems of `H10/check.ml` among its names
 (`HT_HEADLINES`): its load contains that load. A second run of `ABC/check.ml`, in a new work
 directory and from a fresh copy of the repository as it stood before `Extras/` (of the scripts
-only the list of the loads and a comment in `run_holtrace.sh` and two statements in
+only the list of the loads and a comment in `run_holtrace.sh` and nine statements in
 `core_statements.txt` have changed since), wrote the same 49 segments, byte for byte, and ended
 with `GOOD END`; so did the pruning of its segments, with the same pruned segments. A second run
 of `Extras/check_catalan.ml`, in a new work directory and from a fresh copy of the repository
-with the scripts as they are here, wrote the same 66 segments, byte for byte, and ended with
-`GOOD END`.
+as it stood before the last two loads (of the scripts only the list of the loads and a
+comment in `run_holtrace.sh` and seven statements in `core_statements.txt` have changed
+since), wrote the same 66 segments, byte for byte, and ended with `GOOD END`.
 
 | check file | headline theorems | segments | trace | inferences |
 | --- | --- | --- | --- | --- |
@@ -522,11 +541,13 @@ with the scripts as they are here, wrote the same 66 segments, byte for byte, an
 | `H10/check_undecidability.ml` | 14 | 72 | 3.89 GB | 129,344,467 |
 | `Extras/check_fermat.ml` | 1 | 62 | 3.39 GB | 112,461,197 |
 | `Extras/check_catalan.ml` | 2 | 66 | 3.65 GB | 119,314,588 |
-| all 6 | 101 | 388 | 21.15 GB | 700,048,352 |
+| `Extras/check_abc_consequences.ml` | 9 | 49 | 2.68 GB | 88,084,928 |
+| `Extras/check_mazur.ml` | 2 | 72 | 3.85 GB | 128,129,359 |
+| all 8 | 112 | 509 | 27.68 GB | 916,262,639 |
 | `Beal/check.ml` | 3 | NOT RE-CHECKED | | |
 
-The 101 lines of the six runs are 90 different theorems (the 11 of `H10/check.ml` are among
-the 14 of `H10/check_undecidability.ml`): 87 of the 90 that the joint load `check.ml` prints,
+The 112 lines of the eight runs are 101 different theorems (the 11 of `H10/check.ml` are among
+the 14 of `H10/check_undecidability.ml`): 98 of the 101 that the joint load `check.ml` prints,
 and the 3 that `H10/check_undecidability.ml` alone prints. The joint load is not traced: it
 loads `Beal/check.ml`.
 
@@ -632,7 +653,9 @@ Light's library and the common foundation), and their first 30 segments (1.57 GB
 same files; the runs for `H10` share the first 18 (0.91 GB, the library) with them, and the
 first 71 segments of the two runs for `H10` are the same files. The run of
 `Extras/check_catalan.ml` shares its first 34 segments (1.77 GB) with the run of
-`Extras/check_fermat.ml`.
+`Extras/check_fermat.ml`. The run of `Extras/check_abc_consequences.ml` shares its first 48
+segments (2.64 GB) with the run of `ABC/check.ml`, and the run of `Extras/check_mazur.ml` its
+first 71 (3.85 GB) with the run of `H10/check.ml`: all but the last.
 
 ## The controls that are refused
 
@@ -674,12 +697,12 @@ control, which the script puts into a segment in the middle of the run.
   among them): see "What is re-checked and what is not" at the top.
 - The checks show that statements have derivations from the three axioms of HOL Light by the
   ten rules of inference and the two rules of definition of its kernel. WHICH statements, is
-  fixed for the five statements over the core (Fermat's Last Theorem and Catalan's conjecture
-  among them) by the replay alone: it parses them in the plain core. For the other headline
-  theorems it is fixed relative to the traced session: the restored theorem and the theorem
-  of the traced session have the same digest of the statement and of all definitions under
-  it. That the traced session printed and digested its own theorems as an ordinary load does
-  is taken on trust, or checked with `untraced_statements.sh`; that the text in the main
+  fixed for the twelve statements over the core (Fermat's Last Theorem and Catalan's
+  conjecture among them) by the replay alone: it parses them in the plain core. For the other
+  headline theorems it is fixed relative to the traced session: the restored theorem and the
+  theorem of the traced session have the same digest of the statement and of all definitions
+  under it. That the traced session printed and digested its own theorems as an ordinary load
+  does is taken on trust, or checked with `untraced_statements.sh`; that the text in the main
   README is what that session printed can be seen in `printed.txt` of a run.
 - Nothing checks what a constant MEANS. Whether `riemann_zeta` is the Riemann zeta function,
   `number_field` a number field or `diophantine` Diophantine is for the reader of the
@@ -689,7 +712,10 @@ control, which the script puts into a segment in the middle of the run.
   session). The same holds for the constants of the core under the statement of Fermat's Last
   Theorem (`<=`, `EXP`, `+`, the numerals) and under the two statements of Catalan's
   conjecture (in the form over the integers also `int_pow`, `int_sub`, `int_neg`,
-  `int_of_num` and the real numbers of the core, on which its integers are built).
+  `int_of_num` and the real numbers of the core, on which its integers are built), and under
+  the seven consequences of the abc conjecture that are over the core (`FINITE`, `INFINITE`,
+  `prime`, `num_divides`, `num_coprime`, `FACT`, the congruences, and in one of them the real
+  numbers).
 - The replay rests on the kernel of HOL Light, on OCaml and on HOLTrace's restore function.
   The second route rests on `holtrace-verify`, which HOLTrace's documentation calls
   experimental and less reviewed than the kernel, on `seglink.py` and on SHA-256. The

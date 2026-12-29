@@ -1,0 +1,77 @@
+ABC_APP_NON_WIEFERICH =
+  |- forall a.
+       2 <= a
+       ==> INFINITE {p | prime p /\ ~(a EXP (p - 1) == 1) (mod (p EXP 2))}
+hypotheses of the theorem: 0
+
+ABC_APP_DABROWSKI =
+  |- forall a. 0 < a ==> FINITE {n,m | FACT n + a = m EXP 2}
+hypotheses of the theorem: 0
+
+ABC_APP_BROCARD =
+  |- FINITE {n,m | FACT n + 1 = m EXP 2}
+hypotheses of the theorem: 0
+
+ABC_APP_POWERFUL_TRIPLES =
+  |- FINITE
+   {n | 0 < n /\
+        (forall i p.
+             i <= 2 /\ prime p /\ p divides n + i ==> p EXP 2 divides n + i)}
+hypotheses of the theorem: 0
+
+ABC_APP_ERDOS_WOODS =
+  |- FINITE
+   {x,y | 0 < x /\
+          x < y /\
+          (forall i p.
+               i <= 2 /\ prime p ==> (p divides x + i <=> p divides y + i))}
+hypotheses of the theorem: 0
+
+ABC_APP_PILLAI =
+  |- forall k.
+       0 < k
+       ==> FINITE
+           {x,y,m,n | 2 <= x /\
+                      2 <= y /\
+                      2 <= m /\
+                      2 <= n /\
+                      x EXP m = y EXP n + k}
+hypotheses of the theorem: 0
+
+ABC_APP_HALL_WEAK =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall x y.
+                    ~(x EXP 3 = y EXP 2)
+                    ==> &x <= C * abs (&x pow 3 - &y pow 2) rpow (&2 + e))
+hypotheses of the theorem: 0
+
+ABC_APP_FERMAT_CATALAN =
+  |- FINITE
+   {x,y,z,p,q,r | 2 <= x /\
+                  2 <= y /\
+                  coprime (x,y) /\
+                  ~(p = 0) /\
+                  ~(q = 0) /\
+                  ~(r = 0) /\
+                  inv (&p) + inv (&q) + inv (&r) < &1 /\
+                  x EXP p + y EXP q = z EXP r}
+hypotheses of the theorem: 0
+
+ABC_APP_FERMAT_TYPE_CURVES =
+  |- FINITE
+   {x,y,p,q | rational x /\
+              rational y /\
+              ~(x = &0) /\
+              ~(y = &0) /\
+              2 <= p /\
+              2 <= q /\
+              inv (&p) + inv (&q) + inv (&(MAX p q)) < &1 /\
+              x pow p + y pow q = &1}
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

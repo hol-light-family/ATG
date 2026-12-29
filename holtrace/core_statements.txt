@@ -23,3 +23,28 @@ CATALAN_CONJECTURE_INT
   !(x:int) (y:int) (m:num) (n:num).
      ~(x = &0) /\ ~(y = &0) /\ 2 <= m /\ 2 <= n /\ x pow m - y pow n = &1
      ==> (x = &3 \/ x = -- &3) /\ y = &2 /\ m = 2 /\ n = 3
+ABC_APP_NON_WIEFERICH
+  !(a:num). 2 <= a
+     ==> INFINITE {p | prime (p:num) /\ ~((a EXP (p - 1) == 1) (mod (p EXP 2)))}
+ABC_APP_DABROWSKI
+  !(a:num). 0 < a ==> FINITE {(n:num,m:num) | n,m | FACT n + a = m EXP 2}
+ABC_APP_BROCARD
+  FINITE {(n:num,m:num) | n,m | FACT n + 1 = m EXP 2}
+ABC_APP_POWERFUL_TRIPLES
+  FINITE {n | 0 < (n:num) /\
+              !(i:num) (p:num). i <= 2 /\ prime p /\ p divides n + i
+                                ==> p EXP 2 divides n + i}
+ABC_APP_ERDOS_WOODS
+  FINITE {(x:num,y:num) | x,y | 0 < x /\ x < y /\
+                          !(i:num) (p:num). i <= 2 /\ prime p
+                                            ==> (p divides x + i <=> p divides y + i)}
+ABC_APP_PILLAI
+  !(k:num). 0 < k
+     ==> FINITE {(x:num,y:num,m:num,n:num) | x,y,m,n |
+                 2 <= x /\ 2 <= y /\ 2 <= m /\ 2 <= n /\ x EXP m = y EXP n + k}
+ABC_APP_FERMAT_CATALAN
+  FINITE {(x:num,y:num,z:num,p:num,q:num,r:num) | x,y,z,p,q,r |
+          2 <= x /\ 2 <= y /\ coprime(x,y) /\
+          ~(p = 0) /\ ~(q = 0) /\ ~(r = 0) /\
+          inv(&p) + inv(&q) + inv(&r) < &1 /\
+          x EXP p + y EXP q = z EXP r}

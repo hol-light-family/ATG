@@ -9,6 +9,8 @@
 (*   Beal's conjecture                                                       *)
 (*   Fermat's last theorem, without the finite checks of Beal's conjecture   *)
 (*   Catalan's conjecture                                                    *)
+(*   consequences of the abc conjecture                                      *)
+(*   Mazur's conjecture on the topology of rational points is false          *)
 (*                                                                           *)
 (* Start HOL Light in the root directory of this repository and say          *)
 (*                                                                           *)
@@ -46,3 +48,7 @@ needs "Beal/beal_conjecture.ml";;
 needs "Extras/beal_fermat_direct.ml";;
 
 needs "Extras/catalan_conjecture.ml";;
+
+needs "Extras/abc_consequences.ml";;
+
+needs "Extras/mazur_conjecture.ml";;

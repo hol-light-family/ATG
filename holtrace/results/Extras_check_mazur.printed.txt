@@ -1,0 +1,32 @@
+MAZUR_CONJECTURE_FALSE =
+  |- exists n ph.
+       (forall j. j IN zvars ph ==> j < n) /\
+       INFINITE
+       (connected_components_of
+       (subtopology (euclidean_space n)
+       (euclidean_space n closure_of
+        {x | x IN topspace (euclidean_space n) /\
+             (forall i. rational (x i)) /\
+             zval_real (\j. x (j + 1)) ph = &0})))
+hypotheses of the theorem: 0
+
+MAZUR_INTEGERS_POLYNOMIAL =
+  |- forall n ph.
+       (forall b.
+            integer b <=>
+            (exists x.
+                 (forall j. rational (x j)) /\ x 0 = b /\ zval_real x ph = &0)) /\
+       (forall j. j IN zvars ph ==> j < n)
+       ==> INFINITE
+           (connected_components_of
+           (subtopology (euclidean_space n)
+           (euclidean_space n closure_of
+            {x | x IN topspace (euclidean_space n) /\
+                 (forall i. rational (x i)) /\
+                 zval_real (\j. x (j + 1)) ph = &0})))
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

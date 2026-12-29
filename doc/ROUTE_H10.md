@@ -884,11 +884,13 @@ Not used:
 - A main theorem of complex multiplication beyond the congruence of 5.4; the
   field of definition of the Heegner points.
 - Of [BB1]: the definition by intervals (Definition 1.1, (1.3), Lemma 4.2),
-  Proposition 3.1, Corollary 1.2 (the recursively enumerable subsets of Q^r
-  are Diophantine; degree four; fields elementarily equivalent to Q;
-  varieties) and the remark on Mazur's conjecture. Of [BB2] only the steps
-  named in section 3 are used; its theorems on number fields are not part of
-  this proof.
+  Proposition 3.1 and Corollary 1.2 (the recursively enumerable subsets of
+  Q^r are Diophantine; degree four; fields elementarily equivalent to Q;
+  varieties). The remark on Mazur's conjecture is proved outside this
+  proof, from `H10Q_INTEGERS_POLYNOMIAL`: `MAZUR_CONJECTURE_FALSE`
+  (`Extras/mazur_conjecture.ml`; README.md has the statement and says what
+  is not formalized). Of [BB2] only the steps named in section 3 are used;
+  its theorems on number fields are not part of this proof.
 - An explicit definition: the base point of the model is fixed by the choice
   operator, the constants of the relations (m0, m1, N3, C, the multiple m of
   point 1) are given by existence statements, and the polynomial of
