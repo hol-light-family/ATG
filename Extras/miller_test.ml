@@ -88,17 +88,14 @@
 (* 0 and not 1. The rest is algebra.                                         *)
 (* - A proper subgroup of the units modulo q is in the kernel of a character *)
 (*   that is not principal (SUBGROUP_CHARACTER). This is proved by counting, *)
-(*   without the structure of the group. Let R be the set of the members of  *)
-(*   H below q. If a character chi is not 1 at some h in H, then             *)
-(*   multiplication by h modulo q permutes R, so the sum of chi over R is    *)
-(*   chi(h) times itself, hence 0; if chi is 1 on H, the sum is the number   *)
-(*   |R| of the elements of R. Suppose that the principal character is the   *)
-(*   only character that is 1 on H. Then the sum over all characters chi of  *)
-(*   the sums of chi over R is |R|. Summed over the characters first, it is  *)
-(*   phi(q): the sum of chi(a) over all chi is phi(q) for a = 1 and 0 for    *)
-(*   the other a < q (DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS of             *)
-(*   100/dirichlet.ml). So |R| = phi(q), but R is a proper subset of the set *)
-(*   of the phi(q) numbers below q that are prime to q.                      *)
+(*   without the structure of the group, in the form of the orthogonality of *)
+(*   the characters that are 1 on H: for every n the sum of chi(n) over the  *)
+(*   characters chi modulo q that are 1 on H is the index of H in the group  *)
+(*   of the units if n is in H, and 0 if not (PRS_SUBGROUP_CHARACTER_SUM of  *)
+(*   Extras/power_residue_sums.ml). Suppose that the principal character is  *)
+(*   the only character that is 1 on H. Then the sum at a number b that is   *)
+(*   prime to q and not in H is the value 1 of the principal character at b; *)
+(*   but it is 0.                                                            *)
 (* - The a of GRH_LEAST_CHARACTER_NONRESIDUE for this character is prime to  *)
 (*   q, as chi(a) is not 0, and not in H, as chi(a) is not 1:                *)
 (*   BACH_UNIT_GENERATORS.                                                   *)
@@ -139,8 +136,9 @@
 (*   MT_MILLER_RABIN_WRITTEN_OUT   the strong pseudoprime test for           *)
 (*                                 n - 1 = 2^s d                             *)
 (*                                                                           *)
-(* Needs: Extras/least_nonresidue.ml (GRH_LEAST_CHARACTER_NONRESIDUE). Of    *)
-(* HOL Light: Examples/miller_rabin.ml (miller_rabin_pseudoprime,            *)
+(* Needs: Extras/power_residue_sums.ml (PRS_SUBGROUP_CHARACTER_SUM) and      *)
+(* Extras/least_nonresidue.ml (GRH_LEAST_CHARACTER_NONRESIDUE). Of HOL       *)
+(* Light: Examples/miller_rabin.ml (miller_rabin_pseudoprime,                *)
 (* PRIME_IMP_MILLER_RABIN_PSEUDOPRIME) and Examples/pseudoprime.ml           *)
 (* (euler_jacobi_pseudoprime, EULER_JACOBI_PSEUDOPRIME_IMP_COPRIME,          *)
 (* PRIME_IMP_EULER_JACOBI_PSEUDOPRIME, ABSOLUTE_EULER_JACOBI_PSEUDOPRIME,    *)
@@ -148,17 +146,15 @@
 (* Riemann hypotheses do not load; Library/jacobi.ml (jacobi, JACOBI_LMUL,   *)
 (* JACOBI_CONG, JACOBI_1), which Extras/least_nonresidue.ml loads; and       *)
 (* 100/dirichlet.ml (dirichlet_character, chi_0, DIRICHLET_CHARACTER_CHI_0,  *)
-(* DIRICHLET_CHARACTER_EQ_0, DIRICHLET_CHARACTER_MUL,                        *)
-(* DIRICHLET_CHARACTER_CONG, FINITE_DIRICHLET_CHARACTERS,                    *)
-(* DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS), Library/pocklington.ml (phi,    *)
-(* PHI_ALT, PHI_FINITE_LEMMA, CONG_IMP_EQ, CONG_MULT_LCANCEL, CONG_COPRIME), *)
+(* DIRICHLET_CHARACTER_EQ_0), Library/pocklington.ml (CONG_COPRIME),         *)
 (* Library/prime.ml (INDEX_UNIQUE, PRIME_COPRIME_LT), Library/integer.ml     *)
-(* (INT_CONG_MUL, INT_CONG_POW), Multivariate/vectors.ml (VSUM_SWAP,         *)
-(* VSUM_INJECTION, VSUM_DELTA) and Multivariate/complex_algebra.ml           *)
-(* (VSUM_COMPLEX_LMUL, COMPLEX_RING), which they load.                       *)
+(* (INT_CONG_MUL, INT_CONG_POW), Multivariate/vectors.ml (VSUM_SING) and     *)
+(* Multivariate/complex_algebra.ml (CX_INJ), which they load.                *)
 (* Priority: real.                                                           *)
 (* ========================================================================= *)
 
+type_invention_error := false;;
+needs "Extras/power_residue_sums.ml";;
 type_invention_error := false;;
 needs "Extras/least_nonresidue.ml";;
 type_invention_error := false;;
@@ -175,22 +171,12 @@ type_invention_error := true;;
 (* natural numbers prime to q that contains 1 and is closed under products   *)
 (* and under congruence modulo q, and some b prime to q is not in it.        *)
 (*                                                                           *)
-(* Suppose that every character that is 1 on H is the principal one, and let *)
-(* R be the set of the members of H below q.                                 *)
-(* - For every character c the sum of c over R is |R| if c is principal and  *)
-(*   0 if not. For the principal character every term is 1. Otherwise some h *)
-(*   in H has c(h) not 1. The map r -> (h r) MOD q sends R into R and is     *)
-(*   injective there (CONG_MULT_LCANCEL, as h is prime to q), so the sum v   *)
-(*   of c over R is the sum of c((h r) MOD q) = c(h) c(r) over R             *)
-(*   (VSUM_INJECTION), that is, v = c(h) v, and v = 0.                       *)
-(* - |R| = phi(q): the sum over all characters of the sums over R is |R| by  *)
-(*   the first step; with the two sums exchanged (VSUM_SWAP) it is phi(q),   *)
-(*   as the sum of c(a) over all characters c is phi(q) if a = 1 (mod q) and *)
-(*   0 if not (DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS), and 1 is the only   *)
-(*   such a in R.                                                            *)
-(* - But R is a proper subset of the set of the numbers below q that are     *)
-(*   prime to q, which has phi(q) elements (PHI_ALT): b MOD q is in that set *)
-(*   and not in R. So |R| < phi(q) (CARD_PSUBSET).                           *)
+(* Suppose that every character that is 1 on H is the principal one. Then    *)
+(* the set of the characters that are 1 on H is {chi_0 q}, as the principal  *)
+(* character is 1 at the members of H, which are prime to q. So the sum of   *)
+(* c(b) over the characters c that are 1 on H is the value of chi_0 q at b   *)
+(* (VSUM_SING), which is 1, as b is prime to q. But this sum is 0, as b is   *)
+(* not in H (PRS_SUBGROUP_CHARACTER_SUM).                                    *)
 (* ------------------------------------------------------------------------- *)
 
 let SUBGROUP_CHARACTER = prove
@@ -204,94 +190,19 @@ let SUBGROUP_CHARACTER = prove
   REPEAT STRIP_TAC THEN
   REFUTE_THEN(ASSUME_TAC o REWRITE_RULE
    [NOT_EXISTS_THM; TAUT `~(a /\ ~b /\ c) <=> a /\ c ==> b`]) THEN
-  SUBGOAL_THEN `~(q = 0) /\ 1 <= q` STRIP_ASSUME_TAC THENL
-   [ASM_ARITH_TAC; ALL_TAC] THEN
-  ABBREV_TAC `R = {a:num | a < q} INTER H` THEN
+  MP_TAC(SPECL [`q:num`; `H:num->bool`; `b:num`]
+    PRS_SUBGROUP_CHARACTER_SUM) THEN
+  ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN
-   `FINITE(R:num->bool) /\ !a:num. a IN R <=> a < q /\ a IN H`
-  STRIP_ASSUME_TAC THENL
-   [EXPAND_TAC "R" THEN
-    SIMP_TAC[FINITE_INTER; FINITE_NUMSEG_LT; IN_INTER; IN_ELIM_THM];
-    ALL_TAC] THEN
-  SUBGOAL_THEN
-   `!c. dirichlet_character q c
-        ==> vsum R c = if c = chi_0 q then Cx(&(CARD(R:num->bool)))
-                       else Cx(&0)`
-  ASSUME_TAC THENL
-   [X_GEN_TAC `c:num->complex` THEN DISCH_TAC THEN COND_CASES_TAC THENL
-     [TRANS_TAC EQ_TRANS `vsum R (\a:num. Cx(&1))` THEN CONJ_TAC THENL
-       [MATCH_MP_TAC VSUM_EQ THEN ASM_REWRITE_TAC[chi_0] THEN
-        ASM_MESON_TAC[];
-        ASM_SIMP_TAC[VSUM_CONST; COMPLEX_CMUL; COMPLEX_MUL_RID]];
-      ALL_TAC] THEN
-    SUBGOAL_THEN `?h. h IN H /\ ~((c:num->complex) h = Cx(&1))`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
-    MATCH_MP_TAC(COMPLEX_RING
-     `!a. v = a * v /\ ~(a = Cx(&1)) ==> v = Cx(&0)`) THEN
-    EXISTS_TAC `(c:num->complex) h` THEN ASM_REWRITE_TAC[] THEN
-    MP_TAC(ISPECL [`c:num->complex`; `\r. (h * r) MOD q`; `R:num->bool`]
-      VSUM_INJECTION) THEN
-    ANTS_TAC THENL
-     [ASM_REWRITE_TAC[MOD_LT_EQ] THEN CONJ_TAC THENL
-       [X_GEN_TAC `r:num` THEN STRIP_TAC THEN
-        FIRST_X_ASSUM(MATCH_MP_TAC o SPECL [`h * r:num`; `(h * r) MOD q`]) THEN
-        ASM_SIMP_TAC[] THEN REWRITE_TAC[CONG; MOD_MOD_REFL];
-        REPEAT STRIP_TAC THEN MATCH_MP_TAC CONG_IMP_EQ THEN
-        EXISTS_TAC `q:num` THEN ASM_REWRITE_TAC[] THEN
-        MATCH_MP_TAC CONG_MULT_LCANCEL THEN EXISTS_TAC `h:num` THEN
-        ASM_SIMP_TAC[CONG]];
-      DISCH_THEN(fun th -> GEN_REWRITE_TAC LAND_CONV [SYM th])] THEN
-    ASM_SIMP_TAC[GSYM VSUM_COMPLEX_LMUL] THEN
-    MATCH_MP_TAC VSUM_EQ THEN X_GEN_TAC `r:num` THEN DISCH_TAC THEN
-    REWRITE_TAC[o_THM] THEN
-    TRANS_TAC EQ_TRANS `(c:num->complex) (h * r)` THEN CONJ_TAC THENL
-     [MATCH_MP_TAC DIRICHLET_CHARACTER_CONG THEN EXISTS_TAC `q:num` THEN
-      ASM_REWRITE_TAC[CONG; MOD_MOD_REFL];
-      ASM_MESON_TAC[DIRICHLET_CHARACTER_MUL]];
-    ALL_TAC] THEN
-  SUBGOAL_THEN `CARD(R:num->bool) = phi q` ASSUME_TAC THENL
-   [MP_TAC(ISPECL
-     [`\(c:num->complex) (a:num). c a`; `{c | dirichlet_character q c}`;
-      `R:num->bool`] VSUM_SWAP) THEN
-    ASM_REWRITE_TAC[FINITE_DIRICHLET_CHARACTERS; ETA_AX] THEN
-    SUBGOAL_THEN
-     `vsum {c | dirichlet_character q c} (vsum R) =
-      Cx(&(CARD(R:num->bool)))`
-    SUBST1_TAC THENL
-     [TRANS_TAC EQ_TRANS
-       `vsum {c | dirichlet_character q c}
-             (\c. if c = chi_0 q then Cx(&(CARD(R:num->bool)))
-                  else vec 0)` THEN
-      CONJ_TAC THENL
-       [MATCH_MP_TAC VSUM_EQ THEN REWRITE_TAC[IN_ELIM_THM; COMPLEX_VEC_0] THEN
-        ASM_SIMP_TAC[];
-        REWRITE_TAC[VSUM_DELTA; IN_ELIM_THM; DIRICHLET_CHARACTER_CHI_0]];
-      ALL_TAC] THEN
-    SUBGOAL_THEN
-     `vsum R (\a. vsum {c | dirichlet_character q c} (\c. c a)) =
-      Cx(&(phi q))`
-    SUBST1_TAC THENL
-     [TRANS_TAC EQ_TRANS
-       `vsum R (\a:num. if a = 1 then Cx(&(phi q)) else vec 0)` THEN
-      CONJ_TAC THENL
-       [MATCH_MP_TAC VSUM_EQ THEN X_GEN_TAC `a:num` THEN
-        ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
-        ASM_SIMP_TAC[DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS;
-                     COMPLEX_VEC_0] THEN
-        AP_THM_TAC THEN AP_THM_TAC THEN AP_TERM_TAC THEN
-        ASM_MESON_TAC[CONG_IMP_EQ; CONG_REFL];
-        ASM_REWRITE_TAC[VSUM_DELTA]];
-      REWRITE_TAC[CX_INJ; REAL_OF_NUM_EQ]];
-    ALL_TAC] THEN
-  MP_TAC(ISPECL [`R:num->bool`; `{m | coprime(m,q) /\ m < q}`]
-    CARD_PSUBSET) THEN
-  ASM_REWRITE_TAC[GSYM PHI_ALT; PHI_FINITE_LEMMA; LT_REFL] THEN
-  REWRITE_TAC[PSUBSET_ALT; SUBSET; IN_ELIM_THM] THEN ASM_REWRITE_TAC[] THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
-  EXISTS_TAC `b MOD q` THEN ASM_REWRITE_TAC[COPRIME_LMOD; MOD_LT_EQ] THEN
-  DISCH_TAC THEN UNDISCH_TAC `~((b:num) IN H)` THEN REWRITE_TAC[] THEN
-  FIRST_X_ASSUM(MATCH_MP_TAC o SPECL [`b MOD q`; `b:num`]) THEN
-  ASM_REWRITE_TAC[CONG; MOD_MOD_REFL]);;
+   `{c | dirichlet_character q c /\ !a. a IN H ==> c a = Cx(&1)} =
+    {chi_0 q}`
+  SUBST1_TAC THENL
+   [REWRITE_TAC[EXTENSION; IN_ELIM_THM; IN_SING] THEN
+    X_GEN_TAC `c:num->complex` THEN EQ_TAC THENL
+     [ASM_MESON_TAC[];
+      DISCH_THEN SUBST1_TAC THEN
+      ASM_SIMP_TAC[DIRICHLET_CHARACTER_CHI_0; chi_0]];
+    ASM_REWRITE_TAC[VSUM_SING; chi_0; CX_INJ] THEN REAL_ARITH_TAC]);;
 
 (* ------------------------------------------------------------------------- *)
 (* BACH_UNIT_GENERATORS: a proper subgroup H of the units modulo q misses a  *)

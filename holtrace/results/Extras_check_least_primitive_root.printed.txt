@@ -1,0 +1,36 @@
+LEAST_PRIMITIVE_ROOT_OMEGA =
+  |- exists C.
+       forall p.
+           prime p
+           ==> (exists g.
+                    prime g /\
+                    &g <=
+                    C *
+                    (&(CARD {l | prime l /\ l divides p - 1}) + &1) pow 6 *
+                    log (&p) pow 2 /\
+                    order p g = p - 1)
+hypotheses of the theorem: 0
+
+LEAST_PRIME_PRIMITIVE_ROOT =
+  |- exists C.
+       forall p.
+           prime p
+           ==> (exists g.
+                    prime g /\ &g <= C * log (&p) pow 8 /\ order p g = p - 1)
+hypotheses of the theorem: 0
+
+LEAST_PRIMITIVE_ROOT =
+  |- exists C.
+       forall p.
+           prime p
+           ==> (exists g.
+                    0 < g /\
+                    g < p /\
+                    &g <= C * log (&p) pow 8 /\
+                    order p g = p - 1)
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

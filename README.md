@@ -54,7 +54,7 @@ no lists of solutions, since the proof of abc is not effective. One stands on th
 Hilbert's tenth problem over Q, as its corollary: **Mazur's conjecture** on the topology of
 rational points is false.
 
-Five stand on the proof of the Riemann hypothesis. The first is **von Koch's theorem**, the
+Six stand on the proof of the Riemann hypothesis. The first is **von Koch's theorem**, the
 prime number theorem with the error term of the Riemann hypothesis:
 psi(x) = x + O(sqrt(x) log(x)^2), with the estimates for theta(x) and pi(x) that go with it,
 and with them **Mertens's theorems** on the sums of 1/p and of log(p)/p and on the product
@@ -68,9 +68,13 @@ bound O(log |t|) for zeta'/zeta to the right of the critical line; the bound O(x
 for the **Mertens function**, the sum of the Moebius function mu(n) over the n <= x, and for
 the sums of the **Liouville function**, with the convergence of the series of mu(n) / n^s to
 1 / zeta(s) for Re s > 1/2; and **Cramer's theorem** on the gaps between consecutive primes
-p < q: q - p = O(sqrt(p) log(p)).
+p < q: q - p = O(sqrt(p) log(p)). The sixth is the **Riemann-von Mangoldt formula** for the
+number N(T) of the zeros of zeta in the critical strip with 0 < Im s <= T, counted with their
+orders: N(T) = (T / 2 pi) log(T / 2 pi) - T / 2 pi + O(log T), and the same for the zeros on the
+critical line. In the books this formula has no hypothesis, and the classical proofs need none;
+the proof here uses the Riemann hypothesis.
 
-Five stand on the generalized Riemann hypothesis for Dirichlet L-functions, one of the
+Six stand on the generalized Riemann hypothesis for Dirichlet L-functions, one of the
 forms named above, and each of them is uniform in the modulus. The first is the distribution
 of the **primes in arithmetic progressions** with the error term of the hypothesis,
 psi(x; q, a) = x/phi(q) + O(sqrt(x) log(q x)^2) with one constant for all moduli q, and the
@@ -85,8 +89,10 @@ hypothesis in the modulus and in the height together, and |L(1, chi)| lies betwe
 1 / (C log q) and C log q. The fifth bounds **the least prime with a given quadratic
 character**: for a real character chi modulo q that is not principal some prime
 p <= C log(q)^2 has chi(p) = 1 and some has chi(p) = -1, so that every quadratic field
-Q(sqrt d) has a prime that splits and a prime that is inert up to C log(4 |d|)^2. The
-statements give no value for C.
+Q(sqrt d) has a prime that splits and a prime that is inert up to C log(4 |d|)^2. The sixth is
+**the least primitive root of a prime**: every prime p has a primitive root, and a prime one,
+that is at most C (omega(p - 1) + 1)^6 log(p)^2, where omega(p - 1) is the number of the primes
+that divide p - 1, and so at most C log(p)^8. The statements give no value for C.
 
 Three stand on the extended Riemann hypothesis for the Dedekind zeta functions. The first is
 the **prime ideal theorem** with the error term of the hypothesis. For a number field of
@@ -992,6 +998,71 @@ density estimate for the zeros of zeta). Here it comes from the Riemann hypothes
 rest: it follows from the gap x < p <= x + C sqrt(x) log(x)^2 that von Koch's estimate for theta
 gives at once (`PRIME_GAP_VON_KOCH`). The statement gives no value for N.
 
+### Extras: the Riemann-von Mangoldt formula
+
+```
+RIEMANN_VON_MANGOLDT =
+  |- exists C.
+       forall T.
+           &2 <= T
+           ==> abs
+               (sum
+                {z | riemann_zeta z = Cx (&0) /\
+                     &0 < Re z /\
+                     Re z < &1 /\
+                     &0 < Im z /\
+                     Im z <= T}
+                (\z.
+                     &(minimal k.
+                           ~(higher_complex_derivative k riemann_zeta z =
+                             Cx (&0)))) -
+                (T / (&2 * pi) * log (T / (&2 * pi)) - T / (&2 * pi))) <=
+               C * log T
+
+RIEMANN_VON_MANGOLDT_LINE =
+  |- exists C.
+       forall T.
+           &2 <= T
+           ==> abs
+               (sum
+                {t | &0 < t /\
+                     t <= T /\
+                     riemann_zeta (Cx (&1 / &2) + ii * Cx t) = Cx (&0)}
+                (\t.
+                     &(minimal k.
+                           ~(higher_complex_derivative k riemann_zeta
+                             (Cx (&1 / &2) + ii * Cx t) =
+                             Cx (&0)))) -
+                (T / (&2 * pi) * log (T / (&2 * pi)) - T / (&2 * pi))) <=
+               C * log T
+```
+
+The Riemann-von Mangoldt formula (`Extras/zero_counting.ml`). For T >= 2 let N(T) be the number
+of the zeros rho of the zeta function with 0 < Re rho < 1 and 0 < Im rho <= T, a zero of order m
+counted m times. Then N(T) = (T / 2 pi) log(T / 2 pi) - T / 2 pi + O(log T). The second
+statement is the same for the zeros on the critical line: it counts the t in (0,T] such that
+1/2 + i t is a zero, each with the order of its zero. By the Riemann hypothesis these are all
+the zeros of the first statement, and the two sums are equal. B. Riemann stated the formula in
+1859, and H. von Mangoldt proved it ("Zur Verteilung der Nullstellen der Riemannschen Funktion
+xi(t)", Mathematische Annalen 60, 1905).
+
+The statements have no hypothesis, and the classical proofs need none. The proof here uses the
+Riemann hypothesis, which is a theorem of this repository (`RH_MAIN_RIEMANN_HYPOTHESIS`): the
+zeros are counted by a contour integral over a rectangle whose left side lies on the line
+Re s = 9/20, to the left of all the zeros. The books have two more terms,
+N(T) = (T / 2 pi) log(T / 2 pi) - T / 2 pi + 7/8 + S(T) + O(1/T) with S(T) = O(log T); the
+statements here have the remainder O(log T) and say nothing more of S(T). They give no value for
+C.
+
+In the statements the order of a zero is written out, since it is not known whether the zeros
+are simple: `minimal k. P k` is the least natural number k with P k, and
+`higher_complex_derivative k f z` (`Multivariate/canal.ml` of HOL Light) is the k-th derivative
+of f at z, so the summand at z is the least k such that the k-th derivative of zeta at z is not
+0, which at a zero is its order. `riemann_zeta` is the zeta function of HOL Light on the whole
+plane. The set of the first statement is finite, and the map from t to 1/2 + i t takes the set
+of the second one-to-one onto it, so the sums are sums over the zeros. No constant is defined
+for the statements.
+
 ### Extras: primes in arithmetic progressions, the least quadratic non-residue, and Miller's test
 
 ```
@@ -1150,6 +1221,59 @@ classes. HOL Light's library has the facts that need no hypothesis (`Examples/mi
 a prime passes the test to every base prime to it (`PRIME_IMP_MILLER_RABIN_PSEUDOPRIME`), and an
 odd number that is not prime passes it to at most a quarter of the bases
 (`MILLER_RABIN_PSEUDOPRIME_BOUND`), which is M. O. Rabin's probabilistic test.
+
+### Extras: the least primitive root of a prime
+
+```
+LEAST_PRIMITIVE_ROOT_OMEGA =
+  |- exists C.
+       forall p.
+           prime p
+           ==> (exists g.
+                    prime g /\
+                    &g <=
+                    C *
+                    (&(CARD {l | prime l /\ l divides p - 1}) + &1) pow 6 *
+                    log (&p) pow 2 /\
+                    order p g = p - 1)
+
+LEAST_PRIME_PRIMITIVE_ROOT =
+  |- exists C.
+       forall p.
+           prime p
+           ==> (exists g.
+                    prime g /\ &g <= C * log (&p) pow 8 /\ order p g = p - 1)
+
+LEAST_PRIMITIVE_ROOT =
+  |- exists C.
+       forall p.
+           prime p
+           ==> (exists g.
+                    0 < g /\
+                    g < p /\
+                    &g <= C * log (&p) pow 8 /\
+                    order p g = p - 1)
+```
+
+The least primitive root (`Extras/least_primitive_root.ml`). There is a constant C such that
+every prime p has a prime primitive root g <= C (omega(p - 1) + 1)^6 log(p)^2, where
+omega(p - 1) is the number of the primes that divide p - 1. As omega(p - 1) <= log(p) / log 2,
+such a g is at most C log(p)^8 with another constant, and its remainder modulo p is a primitive
+root below p with the same bound: the second and the third statement.
+
+These are consequences of the generalized Riemann hypothesis for Dirichlet L-functions, which is
+a theorem of this repository (`ERH_GRH_DIRICHLET_L_CRITICAL_LINE`, `RH/grh_main.ml`), so the
+statements have no hypothesis. Y. Wang proved under the hypothesis that the least primitive root
+of p is O(omega(p - 1)^6 log(p)^2) ("On the least primitive root of a prime", 1959), and V.
+Shoup that it is O(omega^4 (log omega + 1)^4 log(p)^2) ("Searching for primitive roots in finite
+fields", 1992). What is proved here has Wang's exponents, not Shoup's. The primitive root is a
+prime because the argument counts with von Mangoldt's function. The statements give no value for
+C.
+
+In the statements `order p g` (`Library/pocklington.ml` of HOL Light) is the order of g modulo
+p, and 0 if g is not prime to p, so `order p g = p - 1` says that g is a primitive root modulo
+p. `CARD {l | prime l /\ l divides p - 1}` is omega(p - 1); for p = 2 the set is empty. The
+first two statements have no "g < p": the least prime primitive root of 2 is 3.
 
 ### Extras: the prime ideal theorem with the error term of the extended Riemann hypothesis
 
@@ -1856,6 +1980,9 @@ for all moduli, all characters and all d; no value is given for it.
   `cexp` and `pi` (`Multivariate/transcendentals.ml`), `sequentially` (`Multivariate/metric.ml`),
   and `has_real_derivative`, `atreal`, `real_continuous_on` and the limit of a real sequence
   (`Multivariate/realanalysis.ml`).
+  The statements on the least primitive root of a prime and of the Riemann-von Mangoldt formula
+  use constants of HOL Light alone as well: the first those named above, the second besides them
+  `minimal` of its core and `higher_complex_derivative` (`Multivariate/canal.ml`).
 
 ### What the check files print
 
@@ -1930,6 +2057,8 @@ HOL_CHECK=Extras/check_consecutive_fourfull.ml   HOL_ML_PATH=$PWD/init.ml /path/
 HOL_CHECK=Extras/check_kummer_fields.ml          HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 HOL_CHECK=Extras/check_artin.ml                  HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 HOL_CHECK=Extras/check_prime_ideals_short.ml     HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_least_primitive_root.ml   HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_zero_counting.ml          HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 ```
 
 The link of Hilbert's tenth problem over Q to logic is not part of these loads: `make.ml`,
@@ -1965,26 +2094,28 @@ blank lines):
 | the Lindelof hypothesis | `Extras/check_lindelof.ml` | 5 | 834 | 361,230 | 129 | 628,025 | 3,026 | 1.2 GB |
 | the Mertens function, the series of the Moebius function and the Liouville function | `Extras/check_mertens.ml` | 7 | 836 | 361,881 | 129 | 628,025 | 3,026 | 1.2 GB |
 | Cramer's theorem on the gaps between primes | `Extras/check_prime_gaps.ml` | 3 | 835 | 361,862 | 132 | 630,031 | 3,046 | 1.2 GB |
-| primes in arithmetic progressions | `Extras/check_primes_in_progressions.ml` | 5 | 1,207 | 591,512 | 179 | 716,800 | 5,067 | 1.5 GB |
-| the least quadratic non-residue | `Extras/check_least_nonresidue.ml` | 2 | 1,205 | 590,045 | 174 | 709,712 | 4,987 | 1.5 GB |
-| Miller's primality test | `Extras/check_miller.ml` | 4 | 1,206 | 590,520 | 176 | 711,460 | 5,007 | 1.5 GB |
+| primes in arithmetic progressions | `Extras/check_primes_in_progressions.ml` | 5 | 1,207 | 591,526 | 179 | 716,800 | 4,946 | 1.5 GB |
+| the least quadratic non-residue | `Extras/check_least_nonresidue.ml` | 2 | 1,205 | 590,158 | 174 | 709,712 | 4,886 | 1.5 GB |
+| Miller's primality test | `Extras/check_miller.ml` | 4 | 1,207 | 591,143 | 176 | 711,460 | 4,926 | 1.5 GB |
 | the prime ideal theorem and the theorem of Frobenius | `Extras/check_prime_ideal.ml` | 9 | 1,209 | 595,600 | 177 | 713,762 | 4,327 | 1.5 GB |
-| Dirichlet L-functions to the right of the critical line | `Extras/check_lindelof_lfunctions.ml` | 8 | 1,210 | 594,312 | 172 | 708,440 | 5,047 | 1.5 GB |
-| the least prime with a given quadratic character | `Extras/check_quadratic_field_primes.ml` | 8 | 1,209 | 592,565 | 182 | 719,588 | 5,107 | 1.5 GB |
+| Dirichlet L-functions to the right of the critical line | `Extras/check_lindelof_lfunctions.ml` | 8 | 1,210 | 594,425 | 172 | 708,440 | 4,906 | 1.6 GB |
+| the least prime with a given quadratic character | `Extras/check_quadratic_field_primes.ml` | 8 | 1,209 | 592,678 | 182 | 719,588 | 5,046 | 1.5 GB |
 | no two consecutive 4-full numbers | `Extras/check_consecutive_fourfull.ml` | 2 | 905 | 496,293 | 232 | 741,123 | 4,808 | 1.5 GB |
 | the Kummer fields | `Extras/check_kummer_fields.ml` | 5 | 3 | 1,908 | 92 | 510,741 | 1,146 | 1.1 GB |
 | Artin's conjecture on primitive roots for the number 2 | `Extras/check_artin.ml` | 4 | 1,212 | 597,455 | 186 | 721,821 | 4,287 | 1.5 GB |
 | prime ideals of degree one in short intervals | `Extras/check_prime_ideals_short.ml` | 6 | 1,210 | 597,495 | 173 | 709,526 | 5,067 | 1.5 GB |
-| all the proofs in one session | `check.ml` | 187 | 2,621 | 1,267,653 | 301 | 844,796 | 19,450 | 7.0 GB |
+| the least primitive root of a prime | `Extras/check_least_primitive_root.ml` | 3 | 1,206 | 591,935 | 180 | 716,635 | 4,986 | 1.5 GB |
+| the Riemann-von Mangoldt formula | `Extras/check_zero_counting.ml` | 2 | 836 | 363,160 | 129 | 628,025 | 3,026 | 1.1 GB |
+| all the proofs in one session | `check.ml` | 192 | 2,625 | 1,271,545 | 304 | 848,677 | 19,370 | 7.0 GB |
 | the link to logic (optional; after `H10/hilbert_tenth_over_q.ml`, which the load has first) | `H10/check_undecidability.ml` | 3 | 901 | 459,852 | 267 | 813,388 | 4,786 | 1.5 GB |
-| the files of the repository (`doc/LAYOUT.md`) | | | 2,626 | 1,349,282 | | | | |
+| the files of the repository (`doc/LAYOUT.md`) | | | 2,630 | 1,353,163 | | | | |
 | of them cut down | | | 1,244 | | | | | |
 
 HOL Light is kept working back to OCaml 4.05, and the proofs load there as well (OCaml 4.05.0
-with camlp5 7.10): each of the twenty-seven loads ends with the theorems printed above and the same
+with camlp5 7.10): each of the twenty-nine loads ends with the theorems printed above and the same
 three axioms. They need more memory there: between 15 and 30 GB for Beal's conjecture alone and
-for all the proofs in one session, and less than 6 GB for each of the other twenty-five.
-The twenty-seven loads have also been made on OCaml 5.4.0, the OCaml of the re-check with HOLTrace
+for all the proofs in one session, and less than 6 GB for each of the other twenty-seven.
+The twenty-nine loads have also been made on OCaml 5.4.0, the OCaml of the re-check with HOLTrace
 (below): the same theorems and axioms, in about the same time.
 
 The load of `H10/check.ml` contains the proof of the abc conjecture, and `RH/check.ml` loads
@@ -2011,16 +2142,16 @@ and two files of its own, the second the same and four files of its own, and the
 whole load of von Koch's theorem and two files of its own.
 The loads of `Extras/check_primes_in_progressions.ml`, `Extras/check_least_nonresidue.ml` and
 `Extras/check_miller.ml` contain those of `RH/riemann_hypothesis.ml` and of `RH/grh_lfun.ml`,
-which has the theorem for number fields under it, and take 146, 77 and 95 seconds more:
+which has the theorem for number fields under it, and take 145, 78 and 98 seconds more:
 beyond them the first reads eight files of `Extras/` and eight of HOL Light, the second six and
-three, and the third seven and five. Each reads `Extras/von_koch_cesaro.ml`, and the first all
+three, and the third eight and five. Each reads `Extras/von_koch_cesaro.ml`, and the first all
 four files of the proof of von Koch's theorem, the other two three of them.
 The load of `Extras/check_prime_ideal.ml` contains those of `RH/riemann_hypothesis.ml` and of
 `RH/extended_riemann_hypothesis.ml` and takes 152 seconds more: beyond them it reads
 five files of its own, five files of von Koch's theorem, four files of `RH/` with the theorem
 for number fields in the form that it cites, and nine files of HOL Light.
 The loads of `Extras/check_lindelof_lfunctions.ml` and `Extras/check_quadratic_field_primes.ml`
-contain those of `RH/riemann_hypothesis.ml` and of `RH/grh_lfun.ml` and take 93 and 172
+contain those of `RH/riemann_hypothesis.ml` and of `RH/grh_lfun.ml` and take 91 and 170
 seconds more; the first contains the loads of the Lindelof hypothesis and of the series of the
 Moebius function, the second those of von Koch's theorem and of the least quadratic non-residue.
 The load of `Extras/check_consecutive_fourfull.ml` is that of the proof of Catalan's conjecture
@@ -2030,7 +2161,13 @@ The loads of `Extras/check_artin.ml` and `Extras/check_prime_ideals_short.ml` co
 seconds more: beyond it the first reads five files of `Extras/`, the two files of the Kummer fields
 among them, and 13 files of HOL Light, the second three files of `Extras/`.
 The load of `Extras/check_kummer_fields.ml` contains no other load and none of the proofs: it reads
-two files of `Extras/` and 92 files of HOL Light. A
+two files of `Extras/` and 92 files of HOL Light.
+The load of `Extras/check_least_primitive_root.ml` contains those of `RH/riemann_hypothesis.ml` and
+of `RH/grh_lfun.ml` and takes 146 seconds more: beyond them it reads seven files of `Extras/`
+and nine files of HOL Light's `Sieve/`, among them `Sieve/linear.ml`, `Sieve/jurkat.ml` and
+`Sieve/dde.ml`, the files of the linear sieve.
+The load of `Extras/check_zero_counting.ml` contains that of `Extras/lindelof_hypothesis.ml`, the
+top file of the Lindelof hypothesis, and takes 10 seconds more, for two files of `Extras/`. A
 top file can also be loaded by itself (`needs "RH/riemann_hypothesis.ml";;`), and the
 proofs can be loaded from a running session of HOL Light that was started in the root of
 this repository, by `loadt "check.ml";;` or `loadt "RH/check.ml";;` and so on; that way
@@ -2317,6 +2454,31 @@ are counted, and they are few in a short interval (`PRIME_POWER_SUM_INTERVAL`):
 psi(x + H) - psi(x - H) is then at most 8 log(x)^2 (3 H / sqrt(x) + 1). For large x and H a large
 multiple of sqrt(x) log(x) the two bounds contradict each other, so the interval has a prime.
 
+**The Riemann-von Mangoldt formula** (`Extras/gamma_argument.ml`, `Extras/zero_counting.ml`).
+The count is by the argument principle for Z(s) = (s - 1) zeta(s). Let b >= 2 be a height such
+that Z has no zero with the imaginary part b in the half-plane Re s > 0. The integral of Z'/Z
+over the boundary of the rectangle with the corners 9/20 - i b and 2 + i b is 2 pi i times the
+number of the zeros of Z in that half-plane with |Im s| < b, each counted with its order
+(`RVM_COUNT_INTEGRAL`, from the residue theorem of the files of von Koch's theorem), and its
+imaginary part is the change of the argument of Z around the rectangle. On the right side,
+Re s = 2, the change is at most pi + 2 in absolute value, by the Dirichlet series of Z'/Z. On
+the lower and the upper side it is O(log b): near the height b the logarithmic derivative is, up
+to O(log b), a sum of O(log b) partial fractions 1/(s - rho), and each of them changes the
+argument along a segment by less than pi (`RVM_HORIZONTAL_ARG`); this is the estimate that the
+books state as S(T) = O(log T). On the left side, Re s = 9/20, the functional equation gives a
+logarithm of Z from one to the right of the critical line and from a logarithm of the factor
+(s/2) pi^(-s/2) Gamma(s/2) of Riemann's function xi, and Stirling's formula gives the imaginary
+part of the logarithm of the gamma function: Im log Gamma(x + i y) = y log |y| - y + O(1) for
+0 <= x <= 1 and |y| >= 1 (`GARG_IM_LGAMMA`, `Extras/gamma_argument.ml`, a file on HOL Light's
+library alone). So the left side gives 2 b log(b / 2 pi) - 2 b + O(log b) (`RVM_LEFT_SIDE`). The
+zeros come in conjugate pairs, so the number of those with 0 < Im s < b is half of the count, up
+to the order of Z at 1/2; a height b without a zero lies in every interval [T, T + 1], and the
+zeros between the heights T and b are O(log T). The Riemann hypothesis enters in the count by
+the contour, whose left side is to the left of all the zeros, in the logarithm of Z to the right
+of the critical line, which the left side takes, in the passage from the count on the rectangle
+to N(T), and in the second statement. The order of a zero is the least k such that the k-th
+derivative of zeta is not 0 there (`RVM_ORDER_DERIVATIVE`).
+
 **Primes in arithmetic progressions** (`Extras/primes_in_progressions.ml`,
 `Extras/least_prime_in_progression.ml`). The files of von Koch's theorem prove it for an entire
 function f in the place of (s - 1) zeta(s). Let K >= 1, let f be at most K (|s| + 1)^m in
@@ -2361,8 +2523,11 @@ not 1 is not a square modulo p.
 
 **Miller's primality test** (`Extras/miller_test.ml`). The analysis is in the theorem on the
 least non-residue of a character; the rest is algebra. A proper subgroup H of the units modulo q
-lies in the kernel of a character that is not principal (`SUBGROUP_CHARACTER`). This is proved by
-counting, with the sum of the values of all the characters at a number
+lies in the kernel of a character that is not principal (`SUBGROUP_CHARACTER`). This comes from
+the orthogonality of the characters that are 1 on H: the sum of their values at a number n is
+phi(q) divided by the number of the members of H below q if n is in H, and 0 if not
+(`PRS_SUBGROUP_CHARACTER_SUM`, `Extras/power_residue_sums.ml`). That is proved by counting, with
+the sum of the values of all the characters at a number
 (`DIRICHLET_CHARACTER_SUM_OVER_CHARACTERS`, of HOL Light), and without the structure of the
 group. The number that the theorem on the least non-residue gives for this character is prime to
 q and not in H (`BACH_UNIT_GENERATORS`). For an odd n the bases to which n is an Euler-Jacobi
@@ -2373,6 +2538,28 @@ pseudoprime test as well, since a strong pseudoprime is an Euler-Jacobi pseudopr
 (`MILLER_RABIN_IMP_EULER_JACOBI_PSEUDOPRIME`). A prime passes both tests to every base below it.
 `MILLER_PRIMALITY_TEST` is `MILLER_PRIMALITY_TEST_PSEUDOPRIME` with the definition of
 `miller_rabin_pseudoprime` written out for n - 1 = 2^s d.
+
+**The least primitive root** (`Extras/power_residue_sums.ml`, `Extras/least_primitive_root.ml`).
+Let p be a prime, x >= 1 and w(n) = Lambda(n) (1 - n/x) for n <= x. A number n prime to p is a
+primitive root modulo p exactly if it is an l-th power residue for no prime l that divides p - 1
+(`PRS_PRIMITIVE_ROOT_CRITERION`). For d dividing p - 1 the sum of w(n) over the n <= x prime to
+p that are d-th power residues is x / (2 d) up to C sqrt(x) log(2 p), with one constant for all
+d (`PRS_POWER_RESIDUE_SUM`): this is where the generalized Riemann hypothesis is used, for the d
+characters modulo p that are 1 at the d-th powers. They share the remainder, by a lemma on the
+weighted sums against a finite set of characters (`GCS_CESARO_CHARACTERS`,
+`Extras/grh_character_sums.ml`) and the orthogonality of the characters that are 1 on a subgroup
+(`PRS_SUBGROUP_CHARACTER_SUM`). The sum of w over the primitive roots is what is left when the
+l-th power residues are taken away for every prime l that divides p - 1. Inclusion and exclusion
+over all the products of these primes has too many remainders, so the primes l are split at a
+point z. Those below z are sifted by the linear sieve of HOL Light's library, the theorem of
+Jurkat and Richert for Rosser's sieve (`JURKAT_RICHERT`, `Sieve/jurkat.ml`), with the density
+1/l at the primes l that divide p - 1 and the level z^(5/2): the sifted sum is at least
+c x / log z - C z^(5/2) sqrt(x) log(2 p) (`PROOT_SIFTED_LOWER`). The primes l >= z are taken
+away one at a time: each takes at most x / (2 z) + C sqrt(x) log(2 p), and there are at most
+omega(p - 1) of them (`PROOT_LARGE_PRIMES`). With z of the size of k (1 + log k),
+k = omega(p - 1) + 1, the sum is positive as soon as x is a large multiple of k^6 log(2 p)^2
+(`PROOT_WEIGHTED_POSITIVE`). A positive sum has a term that is not 0: a power of a prime that is
+a primitive root, and then the prime is one (`PROOT_PRIME_POWER`).
 
 **The prime ideal theorem** (`Extras/prime_ideal_theorem.ml`, `Extras/least_prime_ideal.ml`).
 The general form of von Koch's theorem has a sharper form, with an error that is linear in log K
@@ -2596,6 +2783,15 @@ prime ideal theorem through one statement, the count of the primes that split co
 field that is Galois over Q, and takes von Koch's estimate for pi(x) for the density. The
 facts on the Kummer fields and the parts of Hooley's sieve that need no number field stand on
 none of the proofs of this repository: their files load HOL Light's library alone.
+The least primitive root stands on the same two proofs as the primes in arithmetic
+progressions, through the sums of von Mangoldt's function with the weight 1 - n/x against a
+finite set of characters (`GCS_CESARO_CHARACTERS`, `Extras/grh_character_sums.ml`): on the
+forms of the generalized Riemann hypothesis for the characters that are not principal, and on
+the Riemann hypothesis for the principal one; the linear sieve is taken from HOL Light's
+library. The Riemann-von Mangoldt formula stands on the proof of the Riemann hypothesis
+through `VK_XI_ZERO_HALF`, and its second statement cites the theorem itself; it takes lemmas
+of the files of von Koch's theorem and of the Lindelof hypothesis, and Stirling's formula for
+the gamma function from HOL Light's library.
 
 **Sources.** The foundation and the proofs of the Riemann hypothesis, of the theorem for
 number fields, of abc and of Beal's conjecture were formalized in December 2026 from the
@@ -2688,6 +2884,14 @@ take another way: the contour stays in the half-plane Re s > 0, the degree of th
 fields is found by ramification at 2, and the second range of Hooley's sieve ends at
 sqrt(x) / log(x)^3. The head of `Extras/prime_ideals_short.ml` compares its theorems with
 Corollary A.1 of the preprint on the extended Riemann hypothesis.
+The least primitive root is proved by the route that the head of its file describes: weighted
+sums over the power residues, and the linear sieve of Jurkat and Richert, as HOL Light's
+library has it, for the small primes that divide p - 1. The head names Wang (1959) and Shoup
+(1992) for the result; the bound has Wang's exponents. The Riemann-von Mangoldt formula is
+proved along the classical argument that the head of its file names (von Mangoldt, 1905;
+Davenport, chapter 15; Titchmarsh, chapter IX; Backlund, 1918, for the change of the argument
+on the horizontal sides), and the head says where the proof here takes another way: the count
+of the zeros uses the Riemann hypothesis.
 
 The classical number theory
 under the proofs is in HOL Light's library, in `Elliptic/` and `Modular/`, and in the files
@@ -2711,7 +2915,7 @@ their statements, and its notice says what was added.
 
 ## Independent re-checking
 
-`holtrace/` re-checks twenty-five of the loads with [HOLTrace](https://holtrace.cr.yp.to/) (D. J.
+`holtrace/` re-checks twenty-seven of the loads with [HOLTrace](https://holtrace.cr.yp.to/) (D. J.
 Bernstein): `RH/check.ml`, `ABC/check.ml`, `H10/check.ml`, `H10/check_undecidability.ml`,
 `Extras/check_fermat.ml`, `Extras/check_catalan.ml`, `Extras/check_abc_consequences.ml`,
 `Extras/check_mazur.ml`, `Extras/check_von_koch.ml`, `Extras/check_rh_forms.ml`,
@@ -2719,12 +2923,13 @@ Bernstein): `RH/check.ml`, `ABC/check.ml`, `H10/check.ml`, `H10/check_undecidabi
 `Extras/check_mertens.ml`, `Extras/check_prime_gaps.ml`, `Extras/check_primes_in_progressions.ml`,
 `Extras/check_least_nonresidue.ml`, `Extras/check_miller.ml`, `Extras/check_prime_ideal.ml`,
 `Extras/check_lindelof_lfunctions.ml`, `Extras/check_quadratic_field_primes.ml`,
-`Extras/check_consecutive_fourfull.ml`, `Extras/check_kummer_fields.ml`, `Extras/check_artin.ml` and
-`Extras/check_prime_ideals_short.ml`,
-that is 184 of the 187 theorems that `check.ml` prints and the three of
+`Extras/check_consecutive_fourfull.ml`, `Extras/check_kummer_fields.ml`, `Extras/check_artin.ml`,
+`Extras/check_prime_ideals_short.ml`, `Extras/check_least_primitive_root.ml` and
+`Extras/check_zero_counting.ml`,
+that is 189 of the 192 theorems that `check.ml` prints and the three of
 the link to logic. For each load one session of HOL Light loads the proof while a tracer
-records the inferences of the kernel, cut into segments: in all 1,534 segments, 84.4 GB,
-2,790,845,806 inferences, 53 h 33 min of tracing (OCaml 5.4.0). HOLTrace's C checker, which is
+records the inferences of the kernel, cut into segments: in all 1,657 segments, 91.1 GB,
+3,014,595,947 inferences, 57 h 16 min of tracing (OCaml 5.4.0). HOLTrace's C checker, which is
 independent of HOL Light, verified every segment; one fresh session of HOL Light with its
 kernel unchanged replayed the segments of each run through that kernel and restored the
 theorems without hypotheses, with the three axioms only and with the statements of the traced
@@ -2769,15 +2974,18 @@ load and no check by HOLTrace: the trace of the finite searches of that proof wo
   the extended Riemann hypothesis: the theorem of Frobenius with the same error term, prime ideals
   of degree one in short intervals, and Artin's conjecture on primitive roots for the number 2
   (after Hooley), with the Kummer fields Q(zeta_k, a^(1/k)), which stand on HOL Light's library
-  alone. The top files are `Extras/beal_fermat_direct.ml`, `Extras/catalan_conjecture.ml`,
-  `Extras/abc_consequences.ml`, `Extras/mazur_conjecture.ml`, `Extras/von_koch.ml`,
-  `Extras/riemann_hypothesis_forms.ml`, `Extras/abc_consequences_belyi.ml`,
+  alone, and two more: the least primitive root of a prime, a consequence of the generalized
+  Riemann hypothesis for Dirichlet L-functions, and the Riemann-von Mangoldt formula for the
+  number of the zeros of the zeta function. The top files are `Extras/beal_fermat_direct.ml`,
+  `Extras/catalan_conjecture.ml`, `Extras/abc_consequences.ml`, `Extras/mazur_conjecture.ml`,
+  `Extras/von_koch.ml`, `Extras/riemann_hypothesis_forms.ml`, `Extras/abc_consequences_belyi.ml`,
   `Extras/abc_app_szpiro.ml`, `Extras/lindelof_hypothesis.ml`, `Extras/mobius_series.ml`,
   `Extras/prime_gaps.ml`, `Extras/least_prime_in_progression.ml`, `Extras/least_nonresidue.ml`,
   `Extras/miller_test.ml`, `Extras/consecutive_fourfull.ml`, `Extras/least_prime_ideal.ml`,
   `Extras/mobius_character_sums.ml`, `Extras/quadratic_field_primes.ml`,
   `Extras/mertens_theorems.ml`, `Extras/liouville_function.ml`, `Extras/kummer_discriminant.ml`,
-  `Extras/artin_primitive_roots.ml`, `Extras/prime_ideals_short.ml` and `Extras/frobenius_erh.ml`.
+  `Extras/artin_primitive_roots.ml`, `Extras/prime_ideals_short.ml`, `Extras/frobenius_erh.ml`,
+  `Extras/least_primitive_root.ml` and `Extras/zero_counting.ml`.
 - `H10/`: the integers are a Diophantine subset of the rationals. The top file is
   `H10/hilbert_tenth_over_q.ml`; `H10/undecidability.ml` is the top file of the optional link
   to logic.
@@ -2811,12 +3019,13 @@ load and no check by HOLTrace: the trace of the finite searches of that proof wo
   `Extras/check_mertens.ml`, `Extras/check_prime_gaps.ml`, `Extras/check_primes_in_progressions.ml`,
   `Extras/check_least_nonresidue.ml`, `Extras/check_miller.ml`, `Extras/check_prime_ideal.ml`,
   `Extras/check_lindelof_lfunctions.ml`, `Extras/check_quadratic_field_primes.ml`,
-  `Extras/check_consecutive_fourfull.ml`, `Extras/check_kummer_fields.ml`, `Extras/check_artin.ml`
-  and `Extras/check_prime_ideals_short.ml` load one proof each, and
+  `Extras/check_consecutive_fourfull.ml`, `Extras/check_kummer_fields.ml`, `Extras/check_artin.ml`,
+  `Extras/check_prime_ideals_short.ml`, `Extras/check_least_primitive_root.ml` and
+  `Extras/check_zero_counting.ml` load one proof each, and
   `H10/check_undecidability.ml` the optional link to logic.
 - `doc/`: `ROUTES.md` and the six route documents; `LAYOUT.md`, the directories and the
   groups of files; `timing.tsv` and `timing_sessions.tsv`, the times of the loads.
-- `holtrace/`: the scripts that re-check twenty-five of the loads with HOLTrace, and the results of
+- `holtrace/`: the scripts that re-check twenty-seven of the loads with HOLTrace, and the results of
   our runs; see `holtrace/README.md`.
 
 ## Licence

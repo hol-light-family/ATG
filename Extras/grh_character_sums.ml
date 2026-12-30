@@ -71,6 +71,29 @@
 (*                                     Cx(&1 - &n / x)) - Cx(x / &2))        *)
 (*                      <= C * sqrt x * log(&2 * &q)                         *)
 (*                                                                           *)
+(* The two estimates with the weight 1 - n/x are put together for a finite   *)
+(* set X of characters modulo q that contains the principal one, each        *)
+(* character c with a coefficient k(c) of absolute value at most 1:          *)
+(*                                                                           *)
+(*   GCS_CESARO_CHARACTERS                                                   *)
+(*     |- ?C. !q X k x.                                                      *)
+(*            1 <= q /\ FINITE X /\ chi_0 q IN X /\                          *)
+(*            (!c. c IN X ==> dirichlet_character q c /\                     *)
+(*                            norm(k c) <= &1) /\ &1 <= x                    *)
+(*            ==> norm(vsum X                                                *)
+(*                      (\c. k c * vsum {n | 1 <= n /\ &n <= x}              *)
+(*                                      (\n. c n * Cx(mangoldt n) *          *)
+(*                                           Cx(&1 - &n / x))) -             *)
+(*                     k(chi_0 q) * Cx(x / &2))                              *)
+(*                <= &(CARD X) * C * sqrt x * log(&2 * &q)                   *)
+(*                                                                           *)
+(* The principal character gives the main term, and every character of X at  *)
+(* most C sqrt(x) log(2 q) to the remainder. With all the characters modulo  *)
+(* q and the coefficients cnj(chi(a)) this is used in                        *)
+(* Extras/least_prime_in_progression.ml, and with the characters that are 1  *)
+(* on the d-th power residues modulo a prime, and the coefficients 1, in     *)
+(* Extras/power_residue_sums.ml.                                             *)
+(*                                                                           *)
 (* The route. Von Koch's theorem is proved in Extras/von_koch_contour.ml for *)
 (* an entire function f in the place of (s - 1) zeta(s), and                 *)
 (* Extras/von_koch_cesaro.ml does the same with the weight 1 - n/x. Both ask *)
@@ -146,6 +169,11 @@
 (* GCS_CESARO_PRINCIPAL: 2 log q log x is at most log(q x)^2, and at most    *)
 (* 4 sqrt(x) log q as log x <= 2 sqrt(x) (LOG_POW_LE_SQRT of Sieve/nt.ml).   *)
 (*                                                                           *)
+(* GCS_CESARO_CHARACTERS is the triangle inequality over X                   *)
+(* (VSUM_NORM_BOUND): the term of the principal character is bounded by      *)
+(* GCS_CESARO_PRINCIPAL and each of the others by GRH_CESARO_CHARACTER,      *)
+(* where log q <= log(2 q).                                                  *)
+(*                                                                           *)
 (* Lemmas:                                                                   *)
 (*                                                                           *)
 (*   GCS_LFUN_GROWTH            |L(s, chi)| <= 11 q (|s| + 1)^2 for          *)
@@ -172,6 +200,8 @@
 (*                              Lambda                                       *)
 (*   GCS_PSI_PRINCIPAL          psi(x, chi_0) = x + O(sqrt(x) log(q x)^2)    *)
 (*   GCS_CESARO_PRINCIPAL       the same with the weight 1 - n/x             *)
+(*   GCS_CESARO_CHARACTERS      the sums with the weight 1 - n/x over a      *)
+(*                              finite set of characters                     *)
 (*                                                                           *)
 (* Needs: RH/grh_lfun.ml (ERH_GRH_DIRICHLET_L_ZEROS), which loads            *)
 (* Sieve/lfun_continuation.ml of this repository; Extras/von_koch_cesaro.ml  *)
@@ -836,6 +866,89 @@ let GCS_CESARO_PRINCIPAL = prove
                REAL_ARITH `&1 / &2 <= l ==> &0 <= l`] THEN
   MATCH_MP_TAC REAL_LE_MUL THEN
   ASM_SIMP_TAC[REAL_LE_MUL; REAL_ABS_POS] THEN ASM_REAL_ARITH_TAC);;
+
+(* ------------------------------------------------------------------------- *)
+(* GCS_CESARO_CHARACTERS: for a finite set X of characters modulo q that     *)
+(* contains chi_0 q, and coefficients k(c) with |k(c)| <= 1, the sum over    *)
+(* the c in X of k(c) times the sum of c(n) Lambda(n) (1 - n/x) over the     *)
+(* n <= x differs from k(chi_0 q) x/2 by at most |X| C sqrt(x) log(2 q). Let *)
+(* C1 and C2 be the constants of GCS_CESARO_PRINCIPAL and                    *)
+(* GRH_CESARO_CHARACTER; the constant is |C1| + |C2|. The term               *)
+(* k(chi_0 q) x/2 is written as a sum over X with one term (VSUM_DELTA), and *)
+(* the norm of the sum of the differences is at most |X| times a bound for   *)
+(* each of them (VSUM_NORM_BOUND). The difference at chi_0 q is k(chi_0 q)   *)
+(* times a number of absolute value at most C1 sqrt(x) log(2 q)              *)
+(* (GCS_CESARO_PRINCIPAL), and at every other c it is k(c) times a sum of    *)
+(* absolute value at most C2 sqrt(x) log q (GRH_CESARO_CHARACTER), where     *)
+(* 0 <= log q <= log(2 q).                                                   *)
+(* ------------------------------------------------------------------------- *)
+
+let GCS_CESARO_CHARACTERS = prove
+ (`?C. !q X k x.
+        1 <= q /\ FINITE X /\ chi_0 q IN X /\
+        (!c. c IN X ==> dirichlet_character q c /\ norm(k c) <= &1) /\
+        &1 <= x
+        ==> norm(vsum X (\c. k c * vsum {n | 1 <= n /\ &n <= x}
+                                     (\n. c n * Cx(mangoldt n) *
+                                          Cx(&1 - &n / x))) -
+                 k(chi_0 q) * Cx(x / &2))
+            <= &(CARD X) * C * sqrt x * log(&2 * &q)`,
+  X_CHOOSE_THEN `C1:real` (LABEL_TAC "prin") GCS_CESARO_PRINCIPAL THEN
+  X_CHOOSE_THEN `C2:real` (LABEL_TAC "nonp") GRH_CESARO_CHARACTER THEN
+  EXISTS_TAC `abs C1 + abs C2` THEN
+  MAP_EVERY X_GEN_TAC
+   [`q:num`; `X:(num->complex)->bool`; `k:(num->complex)->complex`;
+    `x:real`] THEN
+  STRIP_TAC THEN
+  SUBGOAL_THEN
+   `&0 <= sqrt x /\ &0 <= log(&q) /\ log(&q) <= log(&2 * &q)`
+  STRIP_ASSUME_TAC THENL
+   [REPEAT CONJ_TAC THENL
+     [MATCH_MP_TAC SQRT_POS_LE THEN ASM_REAL_ARITH_TAC;
+      MATCH_MP_TAC LOG_POS THEN ASM_REWRITE_TAC[REAL_OF_NUM_LE];
+      MATCH_MP_TAC LOG_MONO_LE_IMP THEN
+      RULE_ASSUM_TAC(REWRITE_RULE[GSYM REAL_OF_NUM_LE]) THEN
+      ASM_REAL_ARITH_TAC];
+    ALL_TAC] THEN
+  SUBGOAL_THEN
+   `k(chi_0 q) * Cx(x / &2) =
+    vsum X (\c:num->complex.
+              if c = chi_0 q then k(chi_0 q) * Cx(x / &2) else vec 0)`
+  SUBST1_TAC THENL [ASM_REWRITE_TAC[VSUM_DELTA]; ALL_TAC] THEN
+  ASM_SIMP_TAC[GSYM VSUM_SUB] THEN
+  MATCH_MP_TAC VSUM_NORM_BOUND THEN ASM_REWRITE_TAC[] THEN
+  X_GEN_TAC `c:num->complex` THEN DISCH_TAC THEN
+  SUBGOAL_THEN `norm((k:(num->complex)->complex) c) <= &1` ASSUME_TAC THENL
+   [ASM_SIMP_TAC[]; ALL_TAC] THEN
+  COND_CASES_TAC THENL
+   [FIRST_X_ASSUM SUBST_ALL_TAC THEN
+    REWRITE_TAC[GSYM COMPLEX_SUB_LDISTRIB; COMPLEX_NORM_MUL] THEN
+    MATCH_MP_TAC(REAL_ARITH
+     `a * n <= &1 * n /\ n <= b ==> a * n <= b`) THEN
+    CONJ_TAC THENL
+     [MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REWRITE_TAC[NORM_POS_LE];
+      ALL_TAC] THEN
+    REMOVE_THEN "prin" (MP_TAC o SPECL [`q:num`; `x:real`]) THEN
+    ASM_REWRITE_TAC[] THEN
+    MATCH_MP_TAC(REAL_ARITH `a <= b ==> n <= a ==> n <= b`) THEN
+    MATCH_MP_TAC REAL_LE_RMUL THEN CONJ_TAC THENL
+     [REAL_ARITH_TAC; MATCH_MP_TAC REAL_LE_MUL THEN ASM_REAL_ARITH_TAC];
+    REWRITE_TAC[COMPLEX_VEC_0; COMPLEX_SUB_RZERO; COMPLEX_NORM_MUL] THEN
+    MATCH_MP_TAC(REAL_ARITH
+     `a * n <= &1 * n /\ n <= b ==> a * n <= b`) THEN
+    CONJ_TAC THENL
+     [MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REWRITE_TAC[NORM_POS_LE];
+      ALL_TAC] THEN
+    REMOVE_THEN "nonp" (MP_TAC o SPECL
+     [`q:num`; `c:num->complex`; `x:real`]) THEN
+    ASM_SIMP_TAC[] THEN
+    MATCH_MP_TAC(REAL_ARITH `a <= b ==> n <= a ==> n <= b`) THEN
+    MATCH_MP_TAC REAL_LE_TRANS THEN
+    EXISTS_TAC `abs C2 * sqrt x * log(&q)` THEN CONJ_TAC THENL
+     [MATCH_MP_TAC REAL_LE_RMUL THEN ASM_SIMP_TAC[REAL_LE_MUL] THEN
+      REAL_ARITH_TAC;
+      MATCH_MP_TAC REAL_LE_MUL2 THEN
+      ASM_SIMP_TAC[REAL_LE_MUL; REAL_LE_LMUL] THEN REAL_ARITH_TAC]]);;
 
 prioritize_real();;
 prioritize_num();;

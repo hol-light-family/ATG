@@ -1,0 +1,41 @@
+RIEMANN_VON_MANGOLDT =
+  |- exists C.
+       forall T.
+           &2 <= T
+           ==> abs
+               (sum
+                {z | riemann_zeta z = Cx (&0) /\
+                     &0 < Re z /\
+                     Re z < &1 /\
+                     &0 < Im z /\
+                     Im z <= T}
+                (\z.
+                     &(minimal k.
+                           ~(higher_complex_derivative k riemann_zeta z =
+                             Cx (&0)))) -
+                (T / (&2 * pi) * log (T / (&2 * pi)) - T / (&2 * pi))) <=
+               C * log T
+hypotheses of the theorem: 0
+
+RIEMANN_VON_MANGOLDT_LINE =
+  |- exists C.
+       forall T.
+           &2 <= T
+           ==> abs
+               (sum
+                {t | &0 < t /\
+                     t <= T /\
+                     riemann_zeta (Cx (&1 / &2) + ii * Cx t) = Cx (&0)}
+                (\t.
+                     &(minimal k.
+                           ~(higher_complex_derivative k riemann_zeta
+                             (Cx (&1 / &2) + ii * Cx t) =
+                             Cx (&0)))) -
+                (T / (&2 * pi) * log (T / (&2 * pi)) - T / (&2 * pi))) <=
+               C * log T
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

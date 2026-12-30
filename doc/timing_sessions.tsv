@@ -22,17 +22,19 @@ load	Extras/check_szpiro.ml	2910	1.2	51288	48084	589	191
 load	Extras/check_lindelof.ml	2932	1.2	53304	49155	834	129
 load	Extras/check_mertens.ml	2896	1.2	53356	49173	836	129
 load	Extras/check_prime_gaps.ml	2934	1.4	53400	49232	835	132
-load	Extras/check_primes_in_progressions.ml	4709	1.6	67158	57547	1207	179
-load	Extras/check_least_nonresidue.ml	4622	1.6	66971	57414	1205	174
-load	Extras/check_miller.ml	4649	1.6	67061	57491	1206	176
+load	Extras/check_primes_in_progressions.ml	4634	1.6	67159	57548	1207	179
+load	Extras/check_least_nonresidue.ml	4594	1.6	66972	57415	1205	174
+load	Extras/check_miller.ml	4666	1.6	67079	57498	1207	176
 load	Extras/check_prime_ideal.ml	3918	1.6	67224	57480	1209	177
-load	Extras/check_lindelof_lfunctions.ml	4666	1.6	67060	57407	1210	172
-load	Extras/check_quadratic_field_primes.ml	4748	1.6	67338	57674	1209	182
+load	Extras/check_lindelof_lfunctions.ml	4605	1.6	67061	57408	1210	172
+load	Extras/check_quadratic_field_primes.ml	4678	1.6	67339	57675	1209	182
 load	Extras/check_consecutive_fourfull.ml	4133	1.6	64235	57035	905	232
 load	Extras/check_kummer_fields.ml	1054	1.2	25435	27596	3	92
 load	Extras/check_artin.ml	3862	1.8	67571	57722	1212	186
 load	Extras/check_prime_ideals_short.ml	4657	1.6	67169	57468	1210	173
-load	check.ml	19263	6.3	112287	87794	2621	301
+load	Extras/check_least_primitive_root.ml	4656	1.8	67228	57628	1206	180
+load	Extras/check_zero_counting.ml	2815	1.3	53383	49190	836	129
+load	check.ml	19279	6.3	112568	87979	2625	304
 optional load	H10/check_undecidability.ml	4616	1.6	63925	58094	901	267
 stage	H10	4557	-	-	-	-	-
 stage	Logic	58	-	-	-	-	-

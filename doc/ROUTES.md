@@ -11,7 +11,7 @@ checked.
 ## 1. What is proved
 
 Each theorem has no hypothesis; each load ends with the three axioms of HOL
-Light. (`check.ml` prints the theorems of the first twenty-seven items with
+Light. (`check.ml` prints the theorems of the first twenty-nine items with
 the number of their hypotheses, and the axioms.)
 
 - The Riemann hypothesis. `RH_MAIN_RIEMANN_HYPOTHESIS`
@@ -184,6 +184,22 @@ the number of their hypotheses, and the axioms.)
   n a prime lies between n^3 and (n + 1)^3; this is known without a
   hypothesis (Ingham) and follows here from von Koch's theorem. The
   statements give no value for C or N.
+- The Riemann-von Mangoldt formula. `RIEMANN_VON_MANGOLDT`
+  (`Extras/zero_counting.ml`): there is C such that for every real T >= 2 the
+  number N(T) of the zeros of zeta with 0 < Re s < 1 and 0 < Im s <= T, each
+  counted with its order, differs from (T / 2 pi) log(T / 2 pi) - T / 2 pi by
+  at most C log T. `RIEMANN_VON_MANGOLDT_LINE` is the same for the zeros
+  1/2 + i t on the critical line with 0 < t <= T, which by the Riemann
+  hypothesis are all the zeros of the first. Riemann stated the formula and
+  von Mangoldt proved it; it has no hypothesis in the books, and the classical
+  proofs need none. The proof here uses the Riemann hypothesis: it counts the
+  zeros by the argument principle on a rectangle whose left side is on the
+  line Re s = 9/20, to the left of all the zeros, and takes the functional
+  equation and Stirling's formula for the argument of the gamma function
+  (`GARG_IM_LGAMMA`, `Extras/gamma_argument.ml`) on that side. The order of a
+  zero is written out with the derivatives of zeta, since it is not known
+  whether the zeros are simple. The remainder is O(log T), and nothing more is
+  said of S(T). No value is given for C.
 - Primes in arithmetic progressions, with the error term of GRH.
   `GRH_PSI_PROGRESSION` (`Extras/primes_in_progressions.ml`): there is C such
   that the sum of von Mangoldt's function over the n <= x that are congruent
@@ -217,6 +233,19 @@ the number of their hypotheses, and the axioms.)
   theorem behind both: every proper subgroup of the units modulo q misses a
   number up to C log(q)^2 that is prime to q. From the least non-residue of a
   character, by algebra.
+- The least primitive root of a prime. `LEAST_PRIMITIVE_ROOT_OMEGA`
+  (`Extras/least_primitive_root.ml`): there is C such that every prime p has a
+  prime primitive root g <= C (omega(p - 1) + 1)^6 log(p)^2, where
+  omega(p - 1) is the number of the primes that divide p - 1.
+  `LEAST_PRIME_PRIMITIVE_ROOT`: a prime primitive root g <= C log(p)^8.
+  `LEAST_PRIMITIVE_ROOT`: a primitive root g < p with the same bound. From GRH
+  for Dirichlet L-functions (`ERH_GRH_DIRICHLET_L_CRITICAL_LINE`), with the
+  exponents of Wang (1959), not those of Shoup (1992). The proof takes the
+  sums of von Mangoldt's function with the weight 1 - n/x over the d-th power
+  residues modulo p (`PRS_POWER_RESIDUE_SUM`, `Extras/power_residue_sums.ml`),
+  sifts the primes below a point z that divide p - 1 by the linear sieve of
+  HOL Light's library (`JURKAT_RICHERT`, `Sieve/jurkat.ml`), and takes the
+  larger ones one at a time. No value is given for C.
 - The prime ideal theorem with the error term of ERH. `PRIME_IDEAL_THEOREM`
   (`Extras/prime_ideal_theorem.ml`): there is C such that for every number
   field k of degree n with the discriminant d and every real x >= 2 the
@@ -405,6 +434,13 @@ below:
   `VK_RIGHT_EDGE_SERIES`; the explicit formula with the zeros kept,
   `VK_EXPLICIT_ZEROS`), and Cramer's theorem takes `VON_KOCH_THETA`. Nothing
   of ERH.
+- The Riemann-von Mangoldt formula from RH, through files of von Koch's
+  theorem and of the Lindelof hypothesis: the lemma `VK_XI_ZERO_HALF`, the
+  residue theorem `VK_LD_RESIDUES` (`Extras/von_koch_contour.ml`), the local
+  formula for the logarithmic derivative (`Extras/von_koch_zeta.ml`) and the
+  logarithm `LH_LOG` (`Extras/lindelof_hypothesis.ml`); the second statement
+  cites `RH_MAIN_RIEMANN_HYPOTHESIS` itself. `Extras/gamma_argument.ml` stands
+  on HOL Light's library alone. Nothing of ERH.
 - Primes in arithmetic progressions, the least non-residue and Miller's test
   from the GRH forms and from RH: `ERH_GRH_DIRICHLET_L_ZEROS`
   (`RH/grh_lfun.ml`), cited once, for the characters that are not principal;
@@ -415,6 +451,13 @@ below:
   (`Extras/von_koch_cesaro.ml`): lemmas for an entire function with a growth
   bound, with the hypothesis that its zeros in Re s > 0 lie on the line.
   Miller's test takes the theorem on the least non-residue.
+- The least primitive root from the GRH forms and from RH, as the least prime
+  in a progression: through `GCS_CESARO_CHARACTERS`
+  (`Extras/grh_character_sums.ml`), the sums with the weight 1 - n/x against a
+  finite set of characters, which puts together `GRH_CESARO_CHARACTER` for the
+  characters that are not principal and `GCS_CESARO_PRINCIPAL` for the
+  principal one. The linear sieve is that of HOL Light's library
+  (`Sieve/linear.ml`, `Sieve/jurkat.ml`, `Sieve/dde.ml`).
 - The prime ideal theorem from ERH: `ERH_GRH_DEDEKIND_ZETA_ZEROS`
   (`RH/grh_strong_erh.ml`), cited once, and the functional equation of
   Tate's thesis with the growth of its entire factor, which
@@ -488,7 +531,7 @@ library of HOL Light (its core, which is loaded before, is not counted).
     Gaps    Extras/prime_gaps.ml                     966    834        132
     Progr   Extras/least_prime_in_progression.ml   1,385  1,206        179
     Nonres  Extras/least_nonresidue.ml             1,378  1,204        174
-    Miller  Extras/miller_test.ml                  1,381  1,205        176
+    Miller  Extras/miller_test.ml                  1,382  1,206        176
     Ideals  Extras/least_prime_ideal.ml            1,379  1,206        173
     Lfun    Extras/mobius_character_sums.ml        1,381  1,209        172
     Quad    Extras/quadratic_field_primes.ml       1,390  1,208        182
@@ -499,6 +542,8 @@ library of HOL Light (its core, which is loaded before, is not counted).
     Artin   Extras/artin_primitive_roots.ml        1,397  1,211        186
     Short   Extras/prime_ideals_short.ml           1,382  1,209        173
     Frob    Extras/frobenius_erh.ml                1,385  1,208        177
+    Proot   Extras/least_primitive_root.ml         1,385  1,205        180
+    Zeros   Extras/zero_counting.ml                  964    835        129
 
 The load of ERH contains 939 of the 956 files of the load of RH and adds
 406; the load of H10 contains that of abc. The line FLT is Fermat's Last
@@ -528,7 +573,7 @@ Miller are the primes in arithmetic progressions, the least quadratic
 non-residue and Miller's test. Each has the load of RH and the load of
 `RH/grh_lfun.ml`, which contains the load of ERH and `RH/grh_main.ml`,
 and beyond them: Progr 8 files of `Extras/` and 8 files of HOL Light,
-Nonres 6 and 3, Miller 7 and 5. The lines Ideals, Lfun and Quad are the
+Nonres 6 and 3, Miller 8 and 5. The lines Ideals, Lfun and Quad are the
 prime ideal theorem, the L-functions to the right of the critical line
 and the least prime with a given quadratic character. Ideals has the
 loads of RH and of ERH and beyond them 12 files of the repository, 4 of
@@ -548,11 +593,16 @@ it Artin 5 files of `Extras/`, the 2 of Kummer among them, and 13 files
 of HOL Light, Short 3 files of `Extras/`. The line Frob is the second
 top file of the check file of the prime ideal theorem, the theorem of
 Frobenius: the load of Ideals, 2 files of `Extras/` and 4 files of HOL
-Light. Of the 284 files of the foundation the
+Light. The lines Proot and Zeros are the least primitive root of a
+prime and the Riemann-von Mangoldt formula. Proot has the load of RH
+and the load of `RH/grh_lfun.ml` and beyond them 7 files of `Extras/`
+and 9 files of HOL Light, all of its `Sieve/`; Zeros has the load of LH
+and 2 files of `Extras/`. Of the 284 files of the foundation the
 RH family loads 265, and so do Progr, Nonres, Miller, Ideals, Lfun, Quad,
-Artin, Short and Frob; Koch, Forms, LH, Mertens, Gaps, MertThm and Liouv
-the 263 of the load of RH, abc, H10, Conseq, Mazur, Belyi and Szpiro 270,
-Beal, FLT, Catalan and 4-full 244, and Kummer none. The optional file
+Artin, Short, Frob and Proot; Koch, Forms, LH, Mertens, Gaps, MertThm,
+Liouv and Zeros the 263 of the load of RH, abc, H10, Conseq, Mazur,
+Belyi and Szpiro 270, Beal, FLT, Catalan and 4-full 244, and Kummer
+none. The optional file
 `H10/undecidability.ml` adds 7 files to the load of H10.
 
 ## 4. The documents

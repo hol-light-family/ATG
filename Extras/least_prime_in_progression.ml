@@ -65,7 +65,9 @@
 (*   Extras/grh_character_sums.ml: the Riemann hypothesis, and the primes    *)
 (*   that divide q). For each of the other characters it is at most          *)
 (*   C sqrt(x) log q (GRH_CESARO_CHARACTER of the same file: the generalized *)
-(*   Riemann hypothesis). There are phi(q) characters                        *)
+(*   Riemann hypothesis). GCS_CESARO_CHARACTERS of the same file puts the    *)
+(*   two together for a set of characters with coefficients of absolute      *)
+(*   value at most 1, and there are phi(q) characters                        *)
 (*   (CARD_DIRICHLET_CHARACTERS of Sieve/bilinear.ml).                       *)
 (* - The prime powers (LPP_PRIME_POWERS). If no prime p <= x is congruent to *)
 (*   a modulo q, the sum over the progression has only proper prime powers   *)
@@ -86,8 +88,8 @@
 (*                                                                           *)
 (* Needs: Extras/primes_in_progressions.ml (CHARACTER_SUM_PROGRESSION,       *)
 (* PRIME_POWER_SUM_SQRT), which is needed first and whose load reads all the *)
-(* others, and Extras/grh_character_sums.ml (GRH_CESARO_CHARACTER,           *)
-(* GCS_CESARO_PRINCIPAL); of HOL Light Sieve/bilinear.ml                     *)
+(* others, and Extras/grh_character_sums.ml (GCS_CESARO_CHARACTERS); of HOL  *)
+(* Light Sieve/bilinear.ml                                                   *)
 (* (CARD_DIRICHLET_CHARACTERS), Sieve/characters.ml                          *)
 (* (DIRICHLET_CHARACTER_NORM_LE), 100/dirichlet.ml (dirichlet_character,     *)
 (* chi_0, DIRICHLET_CHARACTER_CHI_0, FINITE_DIRICHLET_CHARACTERS),           *)
@@ -122,11 +124,11 @@ type_invention_error := true;;
 (* the weights Lambda(n) (1 - n/x)), phi(q) times the sum over the           *)
 (* n = a (mod q) is the sum over all characters chi modulo q of              *)
 (* cnj(chi(a)) times the sum of chi(n) Lambda(n) (1 - n/x) over the n <= x.  *)
-(* The principal character has chi_0(a) = 1 and gives x/2 with an error of   *)
-(* at most C sqrt(x) log(2 q) (GCS_CESARO_PRINCIPAL). Each of the others     *)
-(* gives at most C sqrt(x) log q (GRH_CESARO_CHARACTER), and there are fewer *)
-(* than phi(q) of them (CARD_DIRICHLET_CHARACTERS). The estimate follows on  *)
-(* dividing by phi(q).                                                       *)
+(* The coefficients cnj(chi(a)) are at most 1 in absolute value              *)
+(* (DIRICHLET_CHARACTER_NORM_LE), the principal character has chi_0(a) = 1,  *)
+(* and there are phi(q) characters (CARD_DIRICHLET_CHARACTERS): so this sum  *)
+(* differs from x/2 by at most phi(q) C sqrt(x) log(2 q)                     *)
+(* (GCS_CESARO_CHARACTERS). The estimate follows on dividing by phi(q).      *)
 (* ------------------------------------------------------------------------- *)
 
 let GRH_CESARO_PROGRESSION = prove
@@ -136,129 +138,28 @@ let GRH_CESARO_PROGRESSION = prove
                     (\n. mangoldt n * (&1 - &n / x)) -
                 x / (&2 * &(phi q)))
             <= C * sqrt x * log(&2 * &q)`,
-  X_CHOOSE_TAC `C1:real` GRH_CESARO_CHARACTER THEN
-  X_CHOOSE_TAC `C2:real` GCS_CESARO_PRINCIPAL THEN
-  EXISTS_TAC `abs C1 + abs C2` THEN REPEAT STRIP_TAC THEN
-  FIRST_X_ASSUM(MP_TAC o SPECL [`q:num`; `x:real`]) THEN
-  ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
-  FIRST_X_ASSUM(ASSUME_TAC o SPEC `q:num`) THEN
-  SUBGOAL_THEN
-   `&0 <= sqrt x /\ &0 <= log(&q) /\ log(&q) <= log(&2 * &q) /\
-    &1 <= &(phi q) /\ ~(&(phi q) = &0)`
-  STRIP_ASSUME_TAC THENL
-   [REWRITE_TAC[REAL_OF_NUM_LE; REAL_OF_NUM_EQ] THEN
-    ASM_SIMP_TAC[PHI_LOWERBOUND_1_STRONG;
-                 ARITH_RULE `1 <= n ==> ~(n = 0)`] THEN
-    REPEAT CONJ_TAC THENL
-     [MATCH_MP_TAC SQRT_POS_LE THEN ASM_REAL_ARITH_TAC;
-      MATCH_MP_TAC LOG_POS THEN ASM_REWRITE_TAC[REAL_OF_NUM_LE];
-      MATCH_MP_TAC LOG_MONO_LE_IMP THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[GSYM REAL_OF_NUM_LE]) THEN
-      ASM_REAL_ARITH_TAC];
-    ALL_TAC] THEN
+  X_CHOOSE_TAC `C:real` GCS_CESARO_CHARACTERS THEN EXISTS_TAC `C:real` THEN
+  REPEAT STRIP_TAC THEN
+  FIRST_X_ASSUM(MP_TAC o SPECL
+   [`q:num`; `{c | dirichlet_character q c}`;
+    `\c:num->complex. cnj(c a)`; `x:real`]) THEN
+  ASM_REWRITE_TAC[FINITE_DIRICHLET_CHARACTERS; IN_ELIM_THM;
+                  DIRICHLET_CHARACTER_CHI_0; COMPLEX_NORM_CNJ] THEN
+  ANTS_TAC THENL [MESON_TAC[DIRICHLET_CHARACTER_NORM_LE]; ALL_TAC] THEN
   MP_TAC(ISPECL
    [`q:num`; `a:num`; `\n:num. Cx(mangoldt n) * Cx(&1 - &n / x)`; `x:real`]
    CHARACTER_SUM_PROGRESSION) THEN
-  ASM_REWRITE_TAC[] THEN
-  SUBGOAL_THEN
-   `vsum {n | 1 <= n /\ &n <= x /\ (n == a) (mod q)}
-         (\n. Cx(mangoldt n) * Cx(&1 - &n / x)) =
-    Cx(sum {n | 1 <= n /\ &n <= x /\ (n == a) (mod q)}
-           (\n. mangoldt n * (&1 - &n / x)))`
-  SUBST1_TAC THENL [REWRITE_TAC[GSYM CX_MUL; VSUM_CX]; ALL_TAC] THEN
-  ABBREV_TAC
-   `S = sum {n | 1 <= n /\ &n <= x /\ (n == a) (mod q)}
-            (\n. mangoldt n * (&1 - &n / x))` THEN
-  ABBREV_TAC
-   `W = \c:num->complex.
-          cnj(c a) *
-          vsum {n | 1 <= n /\ &n <= x}
-               (\n. c n * Cx(mangoldt n) * Cx(&1 - &n / x))` THEN
-  DISCH_TAC THEN
-  MP_TAC(ISPECL
-   [`W:(num->complex)->complex`; `{c | dirichlet_character q c}`;
-    `chi_0 q`] VSUM_DELETE) THEN
-  ASM_REWRITE_TAC[FINITE_DIRICHLET_CHARACTERS; IN_ELIM_THM;
-                  DIRICHLET_CHARACTER_CHI_0] THEN
-  SUBGOAL_THEN
-   `W(chi_0 q) =
-    vsum {n | 1 <= n /\ &n <= x}
-         (\n. chi_0 q n * Cx(mangoldt n) * Cx(&1 - &n / x))`
-  SUBST1_TAC THENL
-   [EXPAND_TAC "W" THEN
-    ASM_REWRITE_TAC[chi_0; CNJ_CX; COMPLEX_MUL_LID];
-    ALL_TAC] THEN
-  MP_TAC(ISPECL
-   [`{c | dirichlet_character q c} DELETE chi_0 q`;
-    `W:(num->complex)->complex`; `abs C1 * sqrt x * log(&q)`]
-   VSUM_NORM_BOUND) THEN
-  REWRITE_TAC[FINITE_DELETE; FINITE_DIRICHLET_CHARACTERS; IN_DELETE;
-              IN_ELIM_THM] THEN
-  ANTS_TAC THENL
-   [X_GEN_TAC `c:num->complex` THEN STRIP_TAC THEN EXPAND_TAC "W" THEN
-    REWRITE_TAC[COMPLEX_NORM_MUL; COMPLEX_NORM_CNJ] THEN
-    MATCH_MP_TAC REAL_LE_TRANS THEN
-    EXISTS_TAC `&1 * C1 * sqrt x * log(&q)` THEN CONJ_TAC THENL
-     [MATCH_MP_TAC REAL_LE_MUL2 THEN ASM_SIMP_TAC[NORM_POS_LE] THEN
-      ASM_MESON_TAC[DIRICHLET_CHARACTER_NORM_LE];
-      REWRITE_TAC[REAL_MUL_LID] THEN MATCH_MP_TAC REAL_LE_RMUL THEN
-      ASM_SIMP_TAC[REAL_LE_MUL] THEN REAL_ARITH_TAC];
-    ALL_TAC] THEN
-  SUBGOAL_THEN
-   `&(CARD({c | dirichlet_character q c} DELETE chi_0 q)) <= &(phi q)`
-  MP_TAC THENL
-   [ASM_SIMP_TAC[CARD_DELETE; FINITE_DIRICHLET_CHARACTERS; IN_ELIM_THM;
-                 DIRICHLET_CHARACTER_CHI_0; CARD_DIRICHLET_CHARACTERS] THEN
-    REWRITE_TAC[REAL_OF_NUM_LE] THEN ARITH_TAC;
-    ALL_TAC] THEN
-  ABBREV_TAC `N = &(CARD({c | dirichlet_character q c} DELETE chi_0 q))` THEN
-  ABBREV_TAC
-   `T0 = vsum {n | 1 <= n /\ &n <= x}
-              (\n. chi_0 q n * Cx(mangoldt n) * Cx(&1 - &n / x))` THEN
-  DISCH_TAC THEN DISCH_TAC THEN DISCH_THEN SUBST_ALL_TAC THEN
-  SUBGOAL_THEN
-   `abs(&(phi q) * S - x / &2)
-    <= &(phi q) * (abs C1 + abs C2) * sqrt x * log(&2 * &q)`
-  MP_TAC THENL
-   [SUBGOAL_THEN
-     `abs(&(phi q) * S - x / &2) =
-      norm(Cx(&(phi q)) * Cx S - Cx(x / &2))`
-    SUBST1_TAC THENL
-     [REWRITE_TAC[GSYM CX_MUL; GSYM CX_SUB; COMPLEX_NORM_CX]; ALL_TAC] THEN
-    MATCH_MP_TAC(NORM_ARITH
-     `!t:complex a b.
-        norm(u - t) <= a /\ norm(t - v) <= b /\ a + b <= c
-        ==> norm(u - v) <= c`) THEN
-    MAP_EVERY EXISTS_TAC
-     [`T0:complex`; `N * abs C1 * sqrt x * log(&q)`;
-      `C2 * sqrt x * log(&2 * &q)`] THEN
-    ASM_REWRITE_TAC[] THEN
-    REWRITE_TAC[REAL_ARITH
-     `p * (c1 + c2) * r * l = p * c1 * r * l + p * c2 * r * l`] THEN
-    MATCH_MP_TAC REAL_LE_ADD2 THEN CONJ_TAC THENL
-     [MATCH_MP_TAC REAL_LE_MUL2 THEN ASM_REWRITE_TAC[] THEN
-      EXPAND_TAC "N" THEN REWRITE_TAC[REAL_POS] THEN CONJ_TAC THENL
-       [REPEAT(MATCH_MP_TAC REAL_LE_MUL THEN CONJ_TAC) THEN
-        ASM_REWRITE_TAC[REAL_ABS_POS];
-        REPEAT(MATCH_MP_TAC REAL_LE_LMUL THEN CONJ_TAC THENL
-          [ASM_REWRITE_TAC[REAL_ABS_POS]; ALL_TAC]) THEN
-        ASM_REWRITE_TAC[]];
-      MATCH_MP_TAC REAL_LE_TRANS THEN
-      EXISTS_TAC `&1 * abs C2 * sqrt x * log(&2 * &q)` THEN CONJ_TAC THENL
-       [REWRITE_TAC[REAL_MUL_LID] THEN MATCH_MP_TAC REAL_LE_RMUL THEN
-        CONJ_TAC THENL [REAL_ARITH_TAC; ALL_TAC] THEN
-        MATCH_MP_TAC REAL_LE_MUL THEN ASM_REAL_ARITH_TAC;
-        MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REWRITE_TAC[] THEN
-        REPEAT(MATCH_MP_TAC REAL_LE_MUL THEN CONJ_TAC) THEN
-        ASM_REAL_ARITH_TAC]];
-    ALL_TAC] THEN
-  SUBGOAL_THEN
-   `S - x / (&2 * &(phi q)) = (&(phi q) * S - x / &2) / &(phi q)`
-  SUBST1_TAC THENL
-   [UNDISCH_TAC `~(&(phi q) = &0)` THEN CONV_TAC REAL_FIELD; ALL_TAC] THEN
-  ASM_SIMP_TAC[REAL_ABS_DIV; REAL_LE_LDIV_EQ;
-               REAL_ARITH `&1 <= p ==> abs p = p /\ &0 < p`] THEN
-  REAL_ARITH_TAC);;
+  ASM_SIMP_TAC[CARD_DIRICHLET_CHARACTERS; chi_0; CNJ_CX; COMPLEX_MUL_LID] THEN
+  DISCH_THEN SUBST1_TAC THEN
+  REWRITE_TAC[GSYM CX_MUL; VSUM_CX; GSYM CX_SUB; COMPLEX_NORM_CX] THEN
+  SUBGOAL_THEN `&1 <= &(phi q)` MP_TAC THENL
+   [ASM_SIMP_TAC[REAL_OF_NUM_LE; PHI_LOWERBOUND_1_STRONG]; ALL_TAC] THEN
+  SPEC_TAC(`&(phi q)`,`f:real`) THEN GEN_TAC THEN DISCH_TAC THEN
+  SUBGOAL_THEN `!s. f * s - x / &2 = f * (s - x / (&2 * f))`
+   (fun th -> REWRITE_TAC[th])
+  THENL [POP_ASSUM MP_TAC THEN CONV_TAC REAL_FIELD; ALL_TAC] THEN
+  ASM_SIMP_TAC[REAL_ABS_MUL; REAL_LE_LMUL_EQ;
+               REAL_ARITH `&1 <= f ==> abs f = f /\ &0 < f`]);;
 
 (* ------------------------------------------------------------------------- *)
 (* If no prime p <= x is congruent to a modulo q, the Cesaro sum over the    *)
