@@ -269,7 +269,241 @@ with types:
     ((subfield_generated:((A)ring->((A->bool)->(A)ring)) k:(A)ring) EMPTY:(A->bool))) k:(A)ring))
     I:(A->A))))) (NUMERAL:(num->num) (BIT0:(num->num) (BIT1:(num->num) _0:num)))))))))))))))
 
-the 296 definitions under these 7 statements, as the last segment gives them:
+TOP FROBENIUS_DENSITY_ERH hypotheses=0
+  sha256=bb661103a180cf66ec41fc4e0d5136a7dd3777eb02a3321ef7c5d991a4545218
+  with its definitions: sha256=79052ce9448ce5608a860a1c33852346064a8dd0d3e0b66c46dff51fd56ef048 (292
+    constants, 17 types)
+|- (? (\C. (! (\h. (! (\k. (! (\l. (! (\a. (! (\x. ((==> ((/\ (number_field l)) ((/\
+    ((galois_extension ((, k) l)) h)) ((/\ ((IN a) (group_carrier ((galois_group ((, k) l)) h))))
+    ((real_le (real_of_num (NUMERAL (BIT0 (BIT1 _0))))) x))))) ((real_le (real_abs ((real_sub
+    (real_of_num (CARD (GSPEC (\GEN%PVAR%0. (? (\p. (((SETSPEC GEN%PVAR%0) ((/\ ((prime_ideal
+    (ring_of_integers k)) p)) ((/\ (~ ((= p) ((INSERT (ring_0 k)) EMPTY)))) ((/\ ((real_le
+    (real_of_num ((ideal_norm (ring_of_integers k)) p))) x)) ((/\ (((unramified ((,
+    (ring_of_integers k)) (ring_of_integers l))) h) p)) (? (\Q. (? (\g. ((/\ ((prime_ideal
+    (ring_of_integers l)) Q)) ((/\ ((SUBSET ((IMAGE h) p)) Q)) ((/\ ((IN g) (group_carrier
+    ((galois_group ((, k) l)) h)))) ((= (group_carrier ((subgroup_generated ((galois_group ((, k)
+    l)) h)) ((INSERT ((((frobenius_element ((, k) l)) h) (ring_of_integers l)) Q)) EMPTY)))) ((IMAGE
+    ((group_conjugation ((galois_group ((, k) l)) h)) g)) (group_carrier ((subgroup_generated
+    ((galois_group ((, k) l)) h)) ((INSERT a) EMPTY))))))))))))))))) p)))))))) ((real_mul ((real_div
+    (real_of_num (CARD (GSPEC (\GEN%PVAR%0. (? (\t. (((SETSPEC GEN%PVAR%0) ((/\ ((IN t)
+    (group_carrier ((galois_group ((, k) l)) h)))) (? (\g. ((/\ ((IN g) (group_carrier
+    ((galois_group ((, k) l)) h)))) ((= (group_carrier ((subgroup_generated ((galois_group ((, k)
+    l)) h)) ((INSERT t) EMPTY)))) ((IMAGE ((group_conjugation ((galois_group ((, k) l)) h)) g))
+    (group_carrier ((subgroup_generated ((galois_group ((, k) l)) h)) ((INSERT a) EMPTY))))))))))
+    t)))))))) (real_of_num (CARD (group_carrier ((galois_group ((, k) l)) h)))))) ((real_integral
+    (closed_real_interval ((CONS ((, (real_of_num (NUMERAL (BIT0 (BIT1 _0))))) x)) NIL))) (\t.
+    (real_inv (log t)))))))) ((real_mul C) ((real_mul (sqrt x)) (log ((real_mul (real_abs
+    (real_of_int (number_field_discriminant l)))) ((real_pow x) ((extension_degree ((,
+    ((subfield_generated l) EMPTY)) l)) I))))))))))))))))))))
+with types:
+|- (?:((real->bool)->bool) (\C:real. (!:(((A->B)->bool)->bool) (\h:(A->B).
+    (!:(((A)ring->bool)->bool) (\k:(A)ring. (!:(((B)ring->bool)->bool) (\l:(B)ring.
+    (!:(((B->B)->bool)->bool) (\a:(B->B). (!:((real->bool)->bool) (\x:real.
+    ((==>:(bool->(bool->bool)) ((/\:(bool->(bool->bool)) (number_field:((B)ring->bool) l:(B)ring))
+    ((/\:(bool->(bool->bool)) ((galois_extension:(((A)ring,(B)ring)prod->((A->B)->bool))
+    ((,:((A)ring->((B)ring->((A)ring,(B)ring)prod)) k:(A)ring) l:(B)ring)) h:(A->B)))
+    ((/\:(bool->(bool->bool)) ((IN:((B->B)->(((B->B)->bool)->bool)) a:(B->B))
+    (group_carrier:(((B->B))group->((B->B)->bool))
+    ((galois_group:(((A)ring,(B)ring)prod->((A->B)->((B->B))group))
+    ((,:((A)ring->((B)ring->((A)ring,(B)ring)prod)) k:(A)ring) l:(B)ring)) h:(A->B)))))
+    ((real_le:(real->(real->bool)) (real_of_num:(num->real) (NUMERAL:(num->num) (BIT0:(num->num)
+    (BIT1:(num->num) _0:num))))) x:real))))) ((real_le:(real->(real->bool)) (real_abs:(real->real)
+    ((real_sub:(real->(real->real)) (real_of_num:(num->real) (CARD:(((A->bool)->bool)->num)
+    (GSPEC:(((A->bool)->bool)->((A->bool)->bool)) (\GEN%PVAR%0:(A->bool).
+    (?:(((A->bool)->bool)->bool) (\p:(A->bool). (((SETSPEC:((A->bool)->(bool->((A->bool)->bool)))
+    GEN%PVAR%0:(A->bool)) ((/\:(bool->(bool->bool)) ((prime_ideal:((A)ring->((A->bool)->bool))
+    (ring_of_integers:((A)ring->(A)ring) k:(A)ring)) p:(A->bool))) ((/\:(bool->(bool->bool))
+    (~:(bool->bool) ((=:((A->bool)->((A->bool)->bool)) p:(A->bool))
+    ((INSERT:(A->((A->bool)->(A->bool))) (ring_0:((A)ring->A) k:(A)ring)) EMPTY:(A->bool)))))
+    ((/\:(bool->(bool->bool)) ((real_le:(real->(real->bool)) (real_of_num:(num->real)
+    ((ideal_norm:((A)ring->((A->bool)->num)) (ring_of_integers:((A)ring->(A)ring) k:(A)ring))
+    p:(A->bool)))) x:real)) ((/\:(bool->(bool->bool))
+    (((unramified:(((A)ring,(B)ring)prod->((A->B)->((A->bool)->bool)))
+    ((,:((A)ring->((B)ring->((A)ring,(B)ring)prod)) (ring_of_integers:((A)ring->(A)ring) k:(A)ring))
+    (ring_of_integers:((B)ring->(B)ring) l:(B)ring))) h:(A->B)) p:(A->bool)))
+    (?:(((B->bool)->bool)->bool) (\Q:(B->bool). (?:(((B->B)->bool)->bool) (\g:(B->B).
+    ((/\:(bool->(bool->bool)) ((prime_ideal:((B)ring->((B->bool)->bool))
+    (ring_of_integers:((B)ring->(B)ring) l:(B)ring)) Q:(B->bool))) ((/\:(bool->(bool->bool))
+    ((SUBSET:((B->bool)->((B->bool)->bool)) ((IMAGE:((A->B)->((A->bool)->(B->bool))) h:(A->B))
+    p:(A->bool))) Q:(B->bool))) ((/\:(bool->(bool->bool)) ((IN:((B->B)->(((B->B)->bool)->bool))
+    g:(B->B)) (group_carrier:(((B->B))group->((B->B)->bool))
+    ((galois_group:(((A)ring,(B)ring)prod->((A->B)->((B->B))group))
+    ((,:((A)ring->((B)ring->((A)ring,(B)ring)prod)) k:(A)ring) l:(B)ring)) h:(A->B)))))
+    ((=:(((B->B)->bool)->(((B->B)->bool)->bool)) (group_carrier:(((B->B))group->((B->B)->bool))
+    ((subgroup_generated:(((B->B))group->(((B->B)->bool)->((B->B))group))
+    ((galois_group:(((A)ring,(B)ring)prod->((A->B)->((B->B))group))
+    ((,:((A)ring->((B)ring->((A)ring,(B)ring)prod)) k:(A)ring) l:(B)ring)) h:(A->B)))
+    ((INSERT:((B->B)->(((B->B)->bool)->((B->B)->bool)))
+    ((((frobenius_element:(((A)ring,(B)ring)prod->((A->B)->((B)ring->((B->bool)->(B->B)))))
+    ((,:((A)ring->((B)ring->((A)ring,(B)ring)prod)) k:(A)ring) l:(B)ring)) h:(A->B))
+    (ring_of_integers:((B)ring->(B)ring) l:(B)ring)) Q:(B->bool))) EMPTY:((B->B)->bool)))))
+    ((IMAGE:(((B->B)->(B->B))->(((B->B)->bool)->((B->B)->bool)))
+    ((group_conjugation:(((B->B))group->((B->B)->((B->B)->(B->B))))
+    ((galois_group:(((A)ring,(B)ring)prod->((A->B)->((B->B))group))
+    ((,:((A)ring->((B)ring->((A)ring,(B)ring)prod)) k:(A)ring) l:(B)ring)) h:(A->B))) g:(B->B)))
+    (group_carrier:(((B->B))group->((B->B)->bool))
+    ((subgroup_generated:(((B->B))group->(((B->B)->bool)->((B->B))group))
+    ((galois_group:(((A)ring,(B)ring)prod->((A->B)->((B->B))group))
+    ((,:((A)ring->((B)ring->((A)ring,(B)ring)prod)) k:(A)ring) l:(B)ring)) h:(A->B)))
+    ((INSERT:((B->B)->(((B->B)->bool)->((B->B)->bool))) a:(B->B))
+    EMPTY:((B->B)->bool)))))))))))))))))) p:(A->bool))))))))) ((real_mul:(real->(real->real))
+    ((real_div:(real->(real->real)) (real_of_num:(num->real) (CARD:(((B->B)->bool)->num)
+    (GSPEC:(((B->B)->bool)->((B->B)->bool)) (\GEN%PVAR%0:(B->B). (?:(((B->B)->bool)->bool)
+    (\t:(B->B). (((SETSPEC:((B->B)->(bool->((B->B)->bool))) GEN%PVAR%0:(B->B))
+    ((/\:(bool->(bool->bool)) ((IN:((B->B)->(((B->B)->bool)->bool)) t:(B->B))
+    (group_carrier:(((B->B))group->((B->B)->bool))
+    ((galois_group:(((A)ring,(B)ring)prod->((A->B)->((B->B))group))
+    ((,:((A)ring->((B)ring->((A)ring,(B)ring)prod)) k:(A)ring) l:(B)ring)) h:(A->B)))))
+    (?:(((B->B)->bool)->bool) (\g:(B->B). ((/\:(bool->(bool->bool))
+    ((IN:((B->B)->(((B->B)->bool)->bool)) g:(B->B)) (group_carrier:(((B->B))group->((B->B)->bool))
+    ((galois_group:(((A)ring,(B)ring)prod->((A->B)->((B->B))group))
+    ((,:((A)ring->((B)ring->((A)ring,(B)ring)prod)) k:(A)ring) l:(B)ring)) h:(A->B)))))
+    ((=:(((B->B)->bool)->(((B->B)->bool)->bool)) (group_carrier:(((B->B))group->((B->B)->bool))
+    ((subgroup_generated:(((B->B))group->(((B->B)->bool)->((B->B))group))
+    ((galois_group:(((A)ring,(B)ring)prod->((A->B)->((B->B))group))
+    ((,:((A)ring->((B)ring->((A)ring,(B)ring)prod)) k:(A)ring) l:(B)ring)) h:(A->B)))
+    ((INSERT:((B->B)->(((B->B)->bool)->((B->B)->bool))) t:(B->B)) EMPTY:((B->B)->bool)))))
+    ((IMAGE:(((B->B)->(B->B))->(((B->B)->bool)->((B->B)->bool)))
+    ((group_conjugation:(((B->B))group->((B->B)->((B->B)->(B->B))))
+    ((galois_group:(((A)ring,(B)ring)prod->((A->B)->((B->B))group))
+    ((,:((A)ring->((B)ring->((A)ring,(B)ring)prod)) k:(A)ring) l:(B)ring)) h:(A->B))) g:(B->B)))
+    (group_carrier:(((B->B))group->((B->B)->bool))
+    ((subgroup_generated:(((B->B))group->(((B->B)->bool)->((B->B))group))
+    ((galois_group:(((A)ring,(B)ring)prod->((A->B)->((B->B))group))
+    ((,:((A)ring->((B)ring->((A)ring,(B)ring)prod)) k:(A)ring) l:(B)ring)) h:(A->B)))
+    ((INSERT:((B->B)->(((B->B)->bool)->((B->B)->bool))) a:(B->B)) EMPTY:((B->B)->bool)))))))))))
+    t:(B->B))))))))) (real_of_num:(num->real) (CARD:(((B->B)->bool)->num)
+    (group_carrier:(((B->B))group->((B->B)->bool))
+    ((galois_group:(((A)ring,(B)ring)prod->((A->B)->((B->B))group))
+    ((,:((A)ring->((B)ring->((A)ring,(B)ring)prod)) k:(A)ring) l:(B)ring)) h:(A->B)))))))
+    ((real_integral:((real->bool)->((real->real)->real))
+    (closed_real_interval:(((real,real)prod)list->(real->bool))
+    ((CONS:((real,real)prod->(((real,real)prod)list->((real,real)prod)list))
+    ((,:(real->(real->(real,real)prod)) (real_of_num:(num->real) (NUMERAL:(num->num)
+    (BIT0:(num->num) (BIT1:(num->num) _0:num))))) x:real)) NIL:((real,real)prod)list))) (\t:real.
+    (real_inv:(real->real) (log:(real->real) t:real)))))))) ((real_mul:(real->(real->real)) C:real)
+    ((real_mul:(real->(real->real)) (sqrt:(real->real) x:real)) (log:(real->real)
+    ((real_mul:(real->(real->real)) (real_abs:(real->real) (real_of_int:(int->real)
+    (number_field_discriminant:((B)ring->int) l:(B)ring)))) ((real_pow:(real->(num->real)) x:real)
+    ((extension_degree:(((B)ring,(B)ring)prod->((B->B)->num))
+    ((,:((B)ring->((B)ring->((B)ring,(B)ring)prod))
+    ((subfield_generated:((B)ring->((B->bool)->(B)ring)) l:(B)ring) EMPTY:(B->bool))) l:(B)ring))
+    I:(B->B)))))))))))))))))))))
+
+TOP FROBENIUS_DENSITY_ERH_FIELD hypotheses=0
+  sha256=8da1bef65475dedb005e9a7d4f01bab77921ab92b8bf35d30533d2978d083799
+  with its definitions: sha256=b6b30736d812fd678d7318f6f347fc2f93de3c51b578f462490e9aa21e7061a6 (270
+    constants, 16 types)
+|- (! (\h. (! (\k. (! (\l. (! (\a. ((==> ((/\ (number_field l)) ((/\ ((galois_extension ((, k) l))
+    h)) ((IN a) (group_carrier ((galois_group ((, k) l)) h)))))) (? (\C. (! (\x. ((==> ((real_le
+    (real_of_num (NUMERAL (BIT0 (BIT1 _0))))) x)) ((real_le (real_abs ((real_sub (real_of_num (CARD
+    (GSPEC (\GEN%PVAR%0. (? (\p. (((SETSPEC GEN%PVAR%0) ((/\ ((prime_ideal (ring_of_integers k)) p))
+    ((/\ (~ ((= p) ((INSERT (ring_0 k)) EMPTY)))) ((/\ ((real_le (real_of_num ((ideal_norm
+    (ring_of_integers k)) p))) x)) ((/\ (((unramified ((, (ring_of_integers k)) (ring_of_integers
+    l))) h) p)) (? (\Q. (? (\g. ((/\ ((prime_ideal (ring_of_integers l)) Q)) ((/\ ((SUBSET ((IMAGE
+    h) p)) Q)) ((/\ ((IN g) (group_carrier ((galois_group ((, k) l)) h)))) ((= (group_carrier
+    ((subgroup_generated ((galois_group ((, k) l)) h)) ((INSERT ((((frobenius_element ((, k) l)) h)
+    (ring_of_integers l)) Q)) EMPTY)))) ((IMAGE ((group_conjugation ((galois_group ((, k) l)) h))
+    g)) (group_carrier ((subgroup_generated ((galois_group ((, k) l)) h)) ((INSERT a)
+    EMPTY))))))))))))))))) p)))))))) ((real_mul ((real_div (real_of_num (CARD (GSPEC (\GEN%PVAR%0.
+    (? (\t. (((SETSPEC GEN%PVAR%0) ((/\ ((IN t) (group_carrier ((galois_group ((, k) l)) h)))) (?
+    (\g. ((/\ ((IN g) (group_carrier ((galois_group ((, k) l)) h)))) ((= (group_carrier
+    ((subgroup_generated ((galois_group ((, k) l)) h)) ((INSERT t) EMPTY)))) ((IMAGE
+    ((group_conjugation ((galois_group ((, k) l)) h)) g)) (group_carrier ((subgroup_generated
+    ((galois_group ((, k) l)) h)) ((INSERT a) EMPTY)))))))))) t)))))))) (real_of_num (CARD
+    (group_carrier ((galois_group ((, k) l)) h)))))) ((real_integral (closed_real_interval ((CONS
+    ((, (real_of_num (NUMERAL (BIT0 (BIT1 _0))))) x)) NIL))) (\t. (real_inv (log t))))))))
+    ((real_mul C) ((real_mul (sqrt x)) (log x))))))))))))))))))
+with types:
+|- (!:(((A->B)->bool)->bool) (\h:(A->B). (!:(((A)ring->bool)->bool) (\k:(A)ring.
+    (!:(((B)ring->bool)->bool) (\l:(B)ring. (!:(((B->B)->bool)->bool) (\a:(B->B).
+    ((==>:(bool->(bool->bool)) ((/\:(bool->(bool->bool)) (number_field:((B)ring->bool) l:(B)ring))
+    ((/\:(bool->(bool->bool)) ((galois_extension:(((A)ring,(B)ring)prod->((A->B)->bool))
+    ((,:((A)ring->((B)ring->((A)ring,(B)ring)prod)) k:(A)ring) l:(B)ring)) h:(A->B)))
+    ((IN:((B->B)->(((B->B)->bool)->bool)) a:(B->B)) (group_carrier:(((B->B))group->((B->B)->bool))
+    ((galois_group:(((A)ring,(B)ring)prod->((A->B)->((B->B))group))
+    ((,:((A)ring->((B)ring->((A)ring,(B)ring)prod)) k:(A)ring) l:(B)ring)) h:(A->B)))))))
+    (?:((real->bool)->bool) (\C:real. (!:((real->bool)->bool) (\x:real. ((==>:(bool->(bool->bool))
+    ((real_le:(real->(real->bool)) (real_of_num:(num->real) (NUMERAL:(num->num) (BIT0:(num->num)
+    (BIT1:(num->num) _0:num))))) x:real)) ((real_le:(real->(real->bool)) (real_abs:(real->real)
+    ((real_sub:(real->(real->real)) (real_of_num:(num->real) (CARD:(((A->bool)->bool)->num)
+    (GSPEC:(((A->bool)->bool)->((A->bool)->bool)) (\GEN%PVAR%0:(A->bool).
+    (?:(((A->bool)->bool)->bool) (\p:(A->bool). (((SETSPEC:((A->bool)->(bool->((A->bool)->bool)))
+    GEN%PVAR%0:(A->bool)) ((/\:(bool->(bool->bool)) ((prime_ideal:((A)ring->((A->bool)->bool))
+    (ring_of_integers:((A)ring->(A)ring) k:(A)ring)) p:(A->bool))) ((/\:(bool->(bool->bool))
+    (~:(bool->bool) ((=:((A->bool)->((A->bool)->bool)) p:(A->bool))
+    ((INSERT:(A->((A->bool)->(A->bool))) (ring_0:((A)ring->A) k:(A)ring)) EMPTY:(A->bool)))))
+    ((/\:(bool->(bool->bool)) ((real_le:(real->(real->bool)) (real_of_num:(num->real)
+    ((ideal_norm:((A)ring->((A->bool)->num)) (ring_of_integers:((A)ring->(A)ring) k:(A)ring))
+    p:(A->bool)))) x:real)) ((/\:(bool->(bool->bool))
+    (((unramified:(((A)ring,(B)ring)prod->((A->B)->((A->bool)->bool)))
+    ((,:((A)ring->((B)ring->((A)ring,(B)ring)prod)) (ring_of_integers:((A)ring->(A)ring) k:(A)ring))
+    (ring_of_integers:((B)ring->(B)ring) l:(B)ring))) h:(A->B)) p:(A->bool)))
+    (?:(((B->bool)->bool)->bool) (\Q:(B->bool). (?:(((B->B)->bool)->bool) (\g:(B->B).
+    ((/\:(bool->(bool->bool)) ((prime_ideal:((B)ring->((B->bool)->bool))
+    (ring_of_integers:((B)ring->(B)ring) l:(B)ring)) Q:(B->bool))) ((/\:(bool->(bool->bool))
+    ((SUBSET:((B->bool)->((B->bool)->bool)) ((IMAGE:((A->B)->((A->bool)->(B->bool))) h:(A->B))
+    p:(A->bool))) Q:(B->bool))) ((/\:(bool->(bool->bool)) ((IN:((B->B)->(((B->B)->bool)->bool))
+    g:(B->B)) (group_carrier:(((B->B))group->((B->B)->bool))
+    ((galois_group:(((A)ring,(B)ring)prod->((A->B)->((B->B))group))
+    ((,:((A)ring->((B)ring->((A)ring,(B)ring)prod)) k:(A)ring) l:(B)ring)) h:(A->B)))))
+    ((=:(((B->B)->bool)->(((B->B)->bool)->bool)) (group_carrier:(((B->B))group->((B->B)->bool))
+    ((subgroup_generated:(((B->B))group->(((B->B)->bool)->((B->B))group))
+    ((galois_group:(((A)ring,(B)ring)prod->((A->B)->((B->B))group))
+    ((,:((A)ring->((B)ring->((A)ring,(B)ring)prod)) k:(A)ring) l:(B)ring)) h:(A->B)))
+    ((INSERT:((B->B)->(((B->B)->bool)->((B->B)->bool)))
+    ((((frobenius_element:(((A)ring,(B)ring)prod->((A->B)->((B)ring->((B->bool)->(B->B)))))
+    ((,:((A)ring->((B)ring->((A)ring,(B)ring)prod)) k:(A)ring) l:(B)ring)) h:(A->B))
+    (ring_of_integers:((B)ring->(B)ring) l:(B)ring)) Q:(B->bool))) EMPTY:((B->B)->bool)))))
+    ((IMAGE:(((B->B)->(B->B))->(((B->B)->bool)->((B->B)->bool)))
+    ((group_conjugation:(((B->B))group->((B->B)->((B->B)->(B->B))))
+    ((galois_group:(((A)ring,(B)ring)prod->((A->B)->((B->B))group))
+    ((,:((A)ring->((B)ring->((A)ring,(B)ring)prod)) k:(A)ring) l:(B)ring)) h:(A->B))) g:(B->B)))
+    (group_carrier:(((B->B))group->((B->B)->bool))
+    ((subgroup_generated:(((B->B))group->(((B->B)->bool)->((B->B))group))
+    ((galois_group:(((A)ring,(B)ring)prod->((A->B)->((B->B))group))
+    ((,:((A)ring->((B)ring->((A)ring,(B)ring)prod)) k:(A)ring) l:(B)ring)) h:(A->B)))
+    ((INSERT:((B->B)->(((B->B)->bool)->((B->B)->bool))) a:(B->B))
+    EMPTY:((B->B)->bool)))))))))))))))))) p:(A->bool))))))))) ((real_mul:(real->(real->real))
+    ((real_div:(real->(real->real)) (real_of_num:(num->real) (CARD:(((B->B)->bool)->num)
+    (GSPEC:(((B->B)->bool)->((B->B)->bool)) (\GEN%PVAR%0:(B->B). (?:(((B->B)->bool)->bool)
+    (\t:(B->B). (((SETSPEC:((B->B)->(bool->((B->B)->bool))) GEN%PVAR%0:(B->B))
+    ((/\:(bool->(bool->bool)) ((IN:((B->B)->(((B->B)->bool)->bool)) t:(B->B))
+    (group_carrier:(((B->B))group->((B->B)->bool))
+    ((galois_group:(((A)ring,(B)ring)prod->((A->B)->((B->B))group))
+    ((,:((A)ring->((B)ring->((A)ring,(B)ring)prod)) k:(A)ring) l:(B)ring)) h:(A->B)))))
+    (?:(((B->B)->bool)->bool) (\g:(B->B). ((/\:(bool->(bool->bool))
+    ((IN:((B->B)->(((B->B)->bool)->bool)) g:(B->B)) (group_carrier:(((B->B))group->((B->B)->bool))
+    ((galois_group:(((A)ring,(B)ring)prod->((A->B)->((B->B))group))
+    ((,:((A)ring->((B)ring->((A)ring,(B)ring)prod)) k:(A)ring) l:(B)ring)) h:(A->B)))))
+    ((=:(((B->B)->bool)->(((B->B)->bool)->bool)) (group_carrier:(((B->B))group->((B->B)->bool))
+    ((subgroup_generated:(((B->B))group->(((B->B)->bool)->((B->B))group))
+    ((galois_group:(((A)ring,(B)ring)prod->((A->B)->((B->B))group))
+    ((,:((A)ring->((B)ring->((A)ring,(B)ring)prod)) k:(A)ring) l:(B)ring)) h:(A->B)))
+    ((INSERT:((B->B)->(((B->B)->bool)->((B->B)->bool))) t:(B->B)) EMPTY:((B->B)->bool)))))
+    ((IMAGE:(((B->B)->(B->B))->(((B->B)->bool)->((B->B)->bool)))
+    ((group_conjugation:(((B->B))group->((B->B)->((B->B)->(B->B))))
+    ((galois_group:(((A)ring,(B)ring)prod->((A->B)->((B->B))group))
+    ((,:((A)ring->((B)ring->((A)ring,(B)ring)prod)) k:(A)ring) l:(B)ring)) h:(A->B))) g:(B->B)))
+    (group_carrier:(((B->B))group->((B->B)->bool))
+    ((subgroup_generated:(((B->B))group->(((B->B)->bool)->((B->B))group))
+    ((galois_group:(((A)ring,(B)ring)prod->((A->B)->((B->B))group))
+    ((,:((A)ring->((B)ring->((A)ring,(B)ring)prod)) k:(A)ring) l:(B)ring)) h:(A->B)))
+    ((INSERT:((B->B)->(((B->B)->bool)->((B->B)->bool))) a:(B->B)) EMPTY:((B->B)->bool)))))))))))
+    t:(B->B))))))))) (real_of_num:(num->real) (CARD:(((B->B)->bool)->num)
+    (group_carrier:(((B->B))group->((B->B)->bool))
+    ((galois_group:(((A)ring,(B)ring)prod->((A->B)->((B->B))group))
+    ((,:((A)ring->((B)ring->((A)ring,(B)ring)prod)) k:(A)ring) l:(B)ring)) h:(A->B)))))))
+    ((real_integral:((real->bool)->((real->real)->real))
+    (closed_real_interval:(((real,real)prod)list->(real->bool))
+    ((CONS:((real,real)prod->(((real,real)prod)list->((real,real)prod)list))
+    ((,:(real->(real->(real,real)prod)) (real_of_num:(num->real) (NUMERAL:(num->num)
+    (BIT0:(num->num) (BIT1:(num->num) _0:num))))) x:real)) NIL:((real,real)prod)list))) (\t:real.
+    (real_inv:(real->real) (log:(real->real) t:real)))))))) ((real_mul:(real->(real->real)) C:real)
+    ((real_mul:(real->(real->real)) (sqrt:(real->real) x:real)) (log:(real->real)
+    x:real))))))))))))))))))
+
+the 312 definitions under these 9 statements, as the last segment gives them:
 DEFINITION !: ((= !) (\P. ((= P) (\x. T))))
 DEFINITION $: ((= $) (\x. (\i. ((dest_cart x) (finite_index i)))))
 DEFINITION %: ((= %) (\c. (\x. (lambda (\i. ((real_mul c) (($ x) i)))))))
@@ -534,11 +768,26 @@ DEFINITION free_basis: ((= free_basis) (\p. (\h. (\n. (\g. ((/\ (! (\i. ((==> ((
     p))))))) ((= (((ring_sum (SND p)) (GSPEC (\GEN%PVAR%0. (? (\i. (((SETSPEC GEN%PVAR%0) ((< i) n))
     i)))))) (\i. (((ring_mul (SND p)) (h (c i))) (g i))))) (ring_0 (SND p))))) (! (\i. ((==> ((< i)
     n)) ((= (c i)) (ring_0 (FST p))))))))))))))))
+DEFINITION frobenius_element: ((= frobenius_element) (\p. (\h. (\b. (\Q. (@ (\f. ((/\ ((IN f)
+    (group_carrier ((galois_group ((, (FST p)) (SND p))) h)))) ((/\ ((= ((IMAGE f) Q)) Q)) (! (\x.
+    ((==> ((IN x) (ring_carrier b))) ((IN (((ring_sub (SND p)) (f x)) (((ring_pow (SND p)) x) (CARD
+    (GSPEC (\GEN%PVAR%0. (? (\a. (((SETSPEC GEN%PVAR%0) ((/\ ((IN a) (ring_carrier (FST p)))) ((IN
+    (h a)) (ring_carrier b)))) (((ring_coset b) Q) (h a))))))))))) Q)))))))))))))
 DEFINITION from: ((= from) (\n. (GSPEC (\GEN%PVAR%0. (? (\m. (((SETSPEC GEN%PVAR%0) ((<= n) m))
     m)))))))
 DEFINITION galois_extension: ((= galois_extension) (\p. (\h. ((/\ ((normal_extension ((, (FST p))
     (SND p))) h)) ((separable_extension ((, (FST p)) (SND p))) h)))))
+DEFINITION galois_group: ((= galois_group) (\p. (\h. ((subgroup_generated (symmetric_group
+    (ring_carrier (SND p)))) (GSPEC (\GEN%PVAR%0. (? (\f. (((SETSPEC GEN%PVAR%0) ((/\
+    ((ring_automorphism (SND p)) f)) (! (\x. ((==> ((IN x) (ring_carrier (FST p)))) ((= (f (h x)))
+    (h x))))))) f)))))))))
 DEFINITION gauge: ((= gauge) (\d. (! (\x. ((/\ ((IN x) (d x))) (open (d x)))))))
+DEFINITION group_carrier: ((= group_carrier) (\g. (FST (group_operations g))))
+DEFINITION group_conjugation: ((= group_conjugation) (\G. (\a. (\x. (((group_mul G) a) (((group_mul
+    G) x) ((group_inv G) a)))))))
+DEFINITION group_id: ((= group_id) (\g. (FST (SND (group_operations g)))))
+DEFINITION group_inv: ((= group_inv) (\g. (FST (SND (SND (group_operations g))))))
+DEFINITION group_mul: ((= group_mul) (\g. (SND (SND (SND (group_operations g))))))
 DEFINITION has_integral: ((= has_integral) (\f. (\y. (\i. (((COND (? (\a. (? (\b. ((= i)
     (closed_interval ((CONS ((, a) b)) NIL)))))))) (((has_integral_compact_interval f) y) i)) (!
     (\e. ((==> ((real_lt (real_of_num (NUMERAL _0))) e)) (? (\B. ((/\ ((real_lt (real_of_num
@@ -602,6 +851,7 @@ DEFINITION interval_lowerbound: ((= interval_lowerbound) (\s. (lambda (\i. (inf 
     (? (\a. (((SETSPEC GEN%PVAR%0) (? (\x. ((/\ ((IN x) s)) ((= (($ x) i)) a))))) a))))))))))
 DEFINITION interval_upperbound: ((= interval_upperbound) (\s. (lambda (\i. (sup (GSPEC (\GEN%PVAR%0.
     (? (\a. (((SETSPEC GEN%PVAR%0) (? (\x. ((/\ ((IN x) s)) ((= (($ x) i)) a))))) a))))))))))
+DEFINITION inverse: ((= inverse) (\f. (\y. (@ (\x. ((= (f x)) y))))))
 DEFINITION is_nadd: ((= is_nadd) (\x. (? (\B. (! (\m. (! (\n. ((<= (dist ((, ((* m) (x n))) ((* n)
     (x m))))) ((* B) ((+ m) n)))))))))))
 DEFINITION iterate: ((= iterate) (\op. (\s. (\f. (((COND (FINITE (((support op) f) s))) (((ITSET
@@ -799,6 +1049,7 @@ DEFINITION residue_degree: ((= residue_degree) (\p. (\h. (\P. ((extension_degree
 DEFINITION ring_0: ((= ring_0) (\r. (FST (SND (ring_operations r)))))
 DEFINITION ring_1: ((= ring_1) (\r. (FST (SND (SND (ring_operations r))))))
 DEFINITION ring_add: ((= ring_add) (\r. (FST (SND (SND (SND (SND (ring_operations r))))))))
+DEFINITION ring_automorphism: ((= ring_automorphism) (\r. (\f. ((ring_isomorphism ((, r) r)) f))))
 DEFINITION ring_carrier: ((= ring_carrier) (\r. (FST (ring_operations r))))
 DEFINITION ring_char: ((= ring_char) ((@ (\p. (! (\tag. (! (\r. (! (\n. ((= ((= ((ring_of_num r) n))
     (ring_0 r))) ((num_divides ((p tag) r)) n)))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT0 (BIT0 (BIT1
@@ -835,6 +1086,12 @@ DEFINITION ring_irreducible: ((= ring_irreducible) (\r. (\p. ((/\ ((IN p) (ring_
     ((= p) (ring_0 r)))) ((/\ (~ ((ring_unit r) p))) (! (\a. (! (\b. ((==> ((/\ ((IN a)
     (ring_carrier r))) ((/\ ((IN b) (ring_carrier r))) ((= (((ring_mul r) a) b)) p)))) ((\/
     ((ring_unit r) a)) ((ring_unit r) b)))))))))))))
+DEFINITION ring_isomorphism: ((= ring_isomorphism) (\p. (\f. (? (\g. ((ring_isomorphisms ((, (FST
+    p)) (SND p))) ((, f) g)))))))
+DEFINITION ring_isomorphisms: ((= ring_isomorphisms) (\p0. (\p1. ((/\ ((ring_homomorphism ((, (FST
+    p0)) (SND p0))) (FST p1))) ((/\ ((ring_homomorphism ((, (SND p0)) (FST p0))) (SND p1))) ((/\ (!
+    (\x. ((==> ((IN x) (ring_carrier (FST p0)))) ((= ((SND p1) ((FST p1) x))) x))))) (! (\y. ((==>
+    ((IN y) (ring_carrier (SND p0)))) ((= ((FST p1) ((SND p1) y))) y))))))))))
 DEFINITION ring_matroid: ((= ring_matroid) (\p. (\h. (matroid ((, (ring_carrier (SND p)))
     ((ring_span ((, (FST p)) (SND p))) h))))))
 DEFINITION ring_monomorphism: ((= ring_monomorphism) (\p. (\f. ((/\ ((ring_homomorphism ((, (FST p))
@@ -914,6 +1171,12 @@ DEFINITION subfield_generated: ((= subfield_generated) (\r. (\s. (ring ((, (((CO
     r)) (ring_mul r))))))))))
 DEFINITION subfield_of: ((= subfield_of) (\s. (\r. ((/\ ((subring_of s) r)) (field
     ((subring_generated r) s))))))
+DEFINITION subgroup_generated: ((= subgroup_generated) (\G. (\s. (group ((, (INTERS (GSPEC
+    (\GEN%PVAR%0. (? (\h. (((SETSPEC GEN%PVAR%0) ((/\ ((subgroup_of h) G)) ((SUBSET ((INTER
+    (group_carrier G)) s)) h))) h))))))) ((, (group_id G)) ((, (group_inv G)) (group_mul G))))))))
+DEFINITION subgroup_of: ((= subgroup_of) (\s. (\G. ((/\ ((SUBSET s) (group_carrier G))) ((/\ ((IN
+    (group_id G)) s)) ((/\ (! (\x. ((==> ((IN x) s)) ((IN ((group_inv G) x)) s))))) (! (\x. (! (\y.
+    ((==> ((/\ ((IN x) s)) ((IN y) s))) ((IN (((group_mul G) x) y)) s))))))))))))
 DEFINITION subring_generated: ((= subring_generated) (\r. (\s. (ring ((, (INTERS (GSPEC
     (\GEN%PVAR%0. (? (\h. (((SETSPEC GEN%PVAR%0) ((/\ ((subring_of h) r)) ((SUBSET ((INTER
     (ring_carrier r)) s)) h))) h))))))) ((, (ring_0 r)) ((, (ring_1 r)) ((, (ring_neg r)) ((,
@@ -936,6 +1199,8 @@ DEFINITION swapseq: ((= swapseq) (\a0. (\a1. (! (\swapseq'. ((==> (! (\a0. (! (\
     ((= a0) (NUMERAL _0))) ((= a1) I))) (? (\a. (? (\b. (? (\p. (? (\n. ((/\ ((= a0) (SUC n))) ((/\
     ((= a1) ((o (swap ((, a) b))) p))) ((/\ ((swapseq' n) p)) (~ ((= a) b))))))))))))))) ((swapseq'
     a0) a1))))))) ((swapseq' a0) a1)))))))
+DEFINITION symmetric_group: ((= symmetric_group) (\s. (group ((, (GSPEC (\GEN%PVAR%0. (? (\p.
+    (((SETSPEC GEN%PVAR%0) ((permutes p) s)) p)))))) ((, I) ((, inverse) o))))))
 DEFINITION tagged_division_of: ((= tagged_division_of) (\s. (\i. ((/\ ((tagged_partial_division_of
     s) i)) ((= (UNIONS (GSPEC (\GEN%PVAR%0. (? (\k. (((SETSPEC GEN%PVAR%0) (? (\x. ((IN ((, x) k))
     s)))) k))))))) i)))))
@@ -963,6 +1228,11 @@ DEFINITION treal_mul: ((= treal_mul) (\p0. (\p1. ((, ((hreal_add ((hreal_mul (FS
     p0)) (FST p1)))))))
 DEFINITION treal_neg: ((= treal_neg) (\p. ((, (SND p)) (FST p))))
 DEFINITION treal_of_num: ((= treal_of_num) (\n. ((, (hreal_of_num n)) (hreal_of_num (NUMERAL _0)))))
+DEFINITION unramified: ((= unramified) (\p. (\h. (\p. (! (\P. ((==> ((/\ ((prime_ideal (SND p)) P))
+    ((SUBSET ((IMAGE h) p)) P))) ((/\ ((= (((ramification_index ((, (FST p)) (SND p))) h) P))
+    (NUMERAL (BIT1 _0)))) ((separable_extension ((, ((subring_generated ((quotient_ring (SND p)) P))
+    ((IMAGE ((o ((ring_coset (SND p)) P)) h)) (ring_carrier (FST p))))) ((quotient_ring (SND p))
+    P))) I)))))))))
 DEFINITION vec: ((= vec) (\n. (lambda (\i. (real_of_num n)))))
 DEFINITION vector: ((= vector) (\l. (lambda (\i. ((EL ((- i) (NUMERAL (BIT1 _0)))) l)))))
 DEFINITION vector_norm: ((= vector_norm) (\x. (sqrt ((dot x) x))))
@@ -975,6 +1245,16 @@ TYPE finite_image (abs finite_index, rep dest_finite_image, type variables A): t
     satisfy (\x. ((IN x) ((.. (NUMERAL (BIT1 _0))) (dimindex UNIV))))
 TYPE finite_sum (abs mk_finite_sum, rep dest_finite_sum, type variables A,B): the terms that satisfy
     (\x. ((IN x) ((.. (NUMERAL (BIT1 _0))) ((+ (dimindex UNIV)) (dimindex UNIV)))))
+TYPE group (abs group, rep group_operations, type variables A): the terms that satisfy (\z. ((/\
+    ((IN (FST (SND z))) (FST z))) ((/\ (! (\x. ((==> ((IN x) (FST z))) ((IN ((FST (SND (SND z))) x))
+    (FST z)))))) ((/\ (! (\x. (! (\y. ((==> ((/\ ((IN x) (FST z))) ((IN y) (FST z)))) ((IN (((SND
+    (SND (SND z))) x) y)) (FST z)))))))) ((/\ (! (\x. (! (\y. (! (\z. ((==> ((/\ ((IN x) (FST z)))
+    ((/\ ((IN y) (FST z))) ((IN z) (FST z))))) ((= (((SND (SND (SND z))) x) (((SND (SND (SND z))) y)
+    z))) (((SND (SND (SND z))) (((SND (SND (SND z))) x) y)) z)))))))))) ((/\ (! (\x. ((==> ((IN x)
+    (FST z))) ((/\ ((= (((SND (SND (SND z))) (FST (SND z))) x)) x)) ((= (((SND (SND (SND z))) x)
+    (FST (SND z)))) x)))))) (! (\x. ((==> ((IN x) (FST z))) ((/\ ((= (((SND (SND (SND z))) ((FST
+    (SND (SND z))) x)) x)) (FST (SND z)))) ((= (((SND (SND (SND z))) x) ((FST (SND (SND z))) x)))
+    (FST (SND z)))))))))))))
 TYPE hreal (abs mk_hreal, rep dest_hreal, type variables none): the terms that satisfy (\s. (? (\x.
     ((= s) (nadd_eq x)))))
 TYPE int (abs int_of_real, rep real_of_int, type variables none): the terms that satisfy (\x.

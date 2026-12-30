@@ -88,14 +88,33 @@ p <= C log(q)^2 has chi(p) = 1 and some has chi(p) = -1, so that every quadratic
 Q(sqrt d) has a prime that splits and a prime that is inert up to C log(4 |d|)^2. The
 statements give no value for C.
 
-One stands on the extended Riemann hypothesis for the Dedekind zeta functions: the **prime
-ideal theorem** with the error term of the hypothesis. For a number field of degree n with
-the discriminant d the number of the prime ideals of norm at most x is
+Three stand on the extended Riemann hypothesis for the Dedekind zeta functions. The first is
+the **prime ideal theorem** with the error term of the hypothesis. For a number field of
+degree n with the discriminant d the number of the prime ideals of norm at most x is
 Li(x) + O(sqrt(x) log(|d| x^n)), with one constant for all number fields; with it come a
 prime ideal of degree one of norm at most C (log |d| + n)^2 and, for a field that is Galois
-over Q, the count of the primes that split completely and such a prime up to the same bound.
-The prime ideal theorem itself is Landau's and needs no hypothesis; what the hypothesis
-gives is the error term.
+over Q, the count of the primes that split completely and such a prime up to the same bound,
+and the **theorem of Frobenius** with the same error term: in a Galois extension of number
+fields, the count of the unramified prime ideals whose Frobenius elements generate a
+conjugate of a given cyclic subgroup of the Galois group. The prime ideal theorem itself is
+Landau's and the density theorem Frobenius's, and they need no hypothesis; what the
+hypothesis gives is the error term. The second has the **prime ideals of degree one in short
+intervals**: for x >= 2 an interval from x to x + h with h <= x and h at least a constant
+times sqrt(x) (log |d| + n log x) contains at least h / (C log(2 x)) prime ideals whose norm
+is a prime number, and for a Galois extension the same bound holds, with the degree and the
+discriminant of the upper field, for its degree times the number of the prime ideals of
+degree one of the lower field that split completely. Corollary A.1 of the preprint on the
+extended Riemann hypothesis is a statement of this kind for a conjugacy class of the Galois
+group; the subsection below says in which forms its case of the class of the identity is
+proved here, and that no other class is. The third is **Artin's conjecture on primitive
+roots for the number 2**, after Hooley: the number of the primes p <= x for which 2 is a
+primitive root is A Li(x) + O(x log(log x) / log(x)^2), where A is Artin's constant, the
+product of 1 - 1/(q (q - 1)) over the primes q; so these primes have the density A among the
+primes, and there are infinitely many of them. C. Hooley proved this in 1967 under the
+Riemann hypothesis for the Dedekind zeta functions of the fields Q(zeta_k, 2^(1/k)), and
+that hypothesis is a theorem here. The conjecture for a number other than 2 is not proved
+here. The facts on these fields that the proof needs are proved from HOL Light's library
+alone and have a check file of their own.
 
 Every theorem named below has no hypothesis, and each proof assumes nothing beyond the three
 axioms of HOL Light (`ETA_AX`, `SELECT_AX`, `INFINITY_AX`): no axiom is added and no theorem
@@ -1234,6 +1253,390 @@ times log d, by Minkowski's bound for the discriminant, but that bound is not us
 and `totally_split` (`ANT/splitting_types.ml`) that the prime number p splits completely in k:
 every prime ideal above p has the ramification index 1 and the residue degree 1.
 
+The theorem of Frobenius with the same error term:
+
+```
+FROBENIUS_DENSITY_ERH =
+  |- exists C.
+       forall h k l a x.
+           number_field l /\
+           galois_extension (k,l) h /\
+           a IN group_carrier (galois_group (k,l) h) /\
+           &2 <= x
+           ==> abs
+               (&(CARD
+                 {p | prime_ideal (ring_of_integers k) p /\
+                      ~(p = {ring_0 k}) /\
+                      &(ideal_norm (ring_of_integers k) p) <= x /\
+                      unramified (ring_of_integers k,ring_of_integers l) h p /\
+                      (exists Q g.
+                           prime_ideal (ring_of_integers l) Q /\
+                           IMAGE h p SUBSET Q /\
+                           g IN group_carrier (galois_group (k,l) h) /\
+                           group_carrier
+                           (subgroup_generated (galois_group (k,l) h)
+                           {frobenius_element (k,l) h (ring_of_integers l) Q}) =
+                           IMAGE (group_conjugation (galois_group (k,l) h) g)
+                           (group_carrier
+                           (subgroup_generated (galois_group (k,l) h) {a})))}) -
+                &(CARD
+                 {t | t IN group_carrier (galois_group (k,l) h) /\
+                      (exists g.
+                           g IN group_carrier (galois_group (k,l) h) /\
+                           group_carrier
+                           (subgroup_generated (galois_group (k,l) h) {t}) =
+                           IMAGE (group_conjugation (galois_group (k,l) h) g)
+                           (group_carrier
+                           (subgroup_generated (galois_group (k,l) h) {a})))}) /
+                &(CARD (group_carrier (galois_group (k,l) h))) *
+                real_integral (real_interval [&2,x]) (\t. inv (log t))) <=
+               C *
+               sqrt x *
+               log
+               (abs (real_of_int (number_field_discriminant l)) *
+                x pow extension_degree (subfield_generated l {},l) I)
+```
+
+The theorem of Frobenius (`Extras/frobenius_erh.ml`). Let l be a number field that is Galois
+over a subfield k, with the group G; let d be the absolute value of the discriminant of l and n
+its degree over the rational numbers. A nonzero prime ideal p of k is unramified in l if every
+prime ideal Q of l above p has the ramification index 1; each such Q has a Frobenius element in
+G, and the Frobenius elements at the prime ideals above p are the conjugates of one of them. For
+an element a of G let pi_a(x) be the number of the unramified p of norm at most x such that the
+Frobenius element at some Q above p generates a conjugate of the cyclic group generated by a,
+and D_a the number of the t in G that generate a conjugate of that group; these t form the
+division of a. Then, for x >= 2, pi_a(x) = (D_a / #G) Li(x) + O(sqrt(x) log(d x^n)), with one
+constant for all extensions and all a. For one extension the error is O(sqrt(x) log x), with a
+constant that depends on the extension (`FROBENIUS_DENSITY_ERH_FIELD`). For the trivial
+extension, l = k, this is the prime ideal theorem above; for a = 1 the p in question are the
+prime ideals of norm at most x that split completely in l, and the density is 1 / [l:k].
+
+The density D_a / #G is that of the density theorem of G. Frobenius ("Ueber Beziehungen zwischen
+den Primidealen eines algebraischen Koerpers und den Substitutionen seiner Gruppe",
+Sitzungsberichte der Koeniglich Preussischen Akademie der Wissenschaften zu Berlin, 1896), which
+HOL Light proves for the Dirichlet density (`NUMBER_FIELD_FROBENIUS_DENSITY`,
+`ANT/frobenius_density.ml`); the set of the prime ideals and the density are written here as
+there, with the clause on the norm added. The statement is on the cyclic subgroups of G up to
+conjugacy. It is not Chebotarev's density theorem, which is on the conjugacy class of a: the
+division of a is a union of conjugacy classes. Chebotarev's theorem with this error term, the
+theorem of Lagarias and Odlyzko named above, implies the statement here; it is not proved here.
+What is proved needs no L-functions other than the Dedekind zeta functions: as in the proof of
+Frobenius's theorem, the prime ideal theorem for the fixed fields of the subgroups of the group
+generated by a is enough. The statement gives no value for C. In it `galois_group (k,l) h`
+(`Library/galois.ml`) is the group G of the automorphisms of l that fix the image of k, and
+`group_carrier` its set of elements; `subgroup_generated G {t}` (`Library/grouptheory.ml`) is
+the cyclic group generated by t, and `group_conjugation G g` the map that takes x to g x g^-1.
+`IMAGE h p SUBSET Q` says that the prime ideal Q of l lies above p, `unramified`
+(`ANT/splitting_types.ml`) that every prime ideal above p has the ramification index 1 and a
+separable extension of residue fields, and `frobenius_element` (`ANT/decomposition.ml`) is the
+Frobenius element at Q.
+
+### Extras: prime ideals of degree one in short intervals
+
+```
+PRIME_IDEALS_SHORT_SMOOTH =
+  |- exists C.
+       forall k w w1 w2 W x eta.
+           number_field k /\
+           (forall v. (w has_real_derivative w1 v) (atreal v)) /\
+           (forall v. (w1 has_real_derivative w2 v) (atreal v)) /\
+           w2 real_continuous_on (:real) /\
+           (forall v. v <= &0 \/ &1 <= v ==> w v = &0) /\
+           (forall v. abs (w v) <= W) /\
+           (forall v. abs (w2 v) <= W) /\
+           &2 <= x /\
+           &0 < eta /\
+           eta <= &1
+           ==> abs
+               (sum
+                {P | prime_ideal (ring_of_integers k) P /\
+                     ~(P = {ring_0 k}) /\
+                     prime (ideal_norm (ring_of_integers k) P) /\
+                     x <= &(ideal_norm (ring_of_integers k) P) /\
+                     &(ideal_norm (ring_of_integers k) P) <= x + eta * x}
+                (\P.
+                     w
+                     ((&(ideal_norm (ring_of_integers k) P) - x) / (eta * x)) *
+                     log (&(ideal_norm (ring_of_integers k) P))) -
+                eta * x * real_integral (real_interval [&0,&1]) w) <=
+               C *
+               W *
+               sqrt x *
+               (log (abs (real_of_int (number_field_discriminant k))) +
+                &(extension_degree (subfield_generated k {},k) I) *
+                (&1 + log (inv eta)))
+
+PRIME_IDEALS_SHORT_INTERVAL =
+  |- exists c.
+       &0 < c /\
+       (forall k x h.
+            number_field k /\
+            &2 <= x /\
+            &0 < h /\
+            h <= x /\
+            c *
+            sqrt x *
+            (log (&2 * abs (real_of_int (number_field_discriminant k))) +
+             &(extension_degree (subfield_generated k {},k) I) *
+             log (&3 * x / h)) <=
+            h
+            ==> h / log (&2 * x) <=
+                c *
+                &(CARD
+                 {P | prime_ideal (ring_of_integers k) P /\
+                      ~(P = {ring_0 k}) /\
+                      prime (ideal_norm (ring_of_integers k) P) /\
+                      x < &(ideal_norm (ring_of_integers k) P) /\
+                      &(ideal_norm (ring_of_integers k) P) < x + h}))
+
+PRIMES_SPLIT_SHORT_INTERVAL =
+  |- exists c.
+       &0 < c /\
+       (forall h k l x y.
+            number_field l /\
+            galois_extension (k,l) h /\
+            &2 <= x /\
+            &0 < y /\
+            y <= x /\
+            c *
+            sqrt x *
+            (log (&2 * abs (real_of_int (number_field_discriminant l))) +
+             &(extension_degree (subfield_generated l {},l) I) *
+             log (&3 * x / y)) <=
+            y
+            ==> y / log (&2 * x) <=
+                c *
+                &(extension_degree (k,l) h) *
+                &(CARD
+                 {p | prime_ideal (ring_of_integers k) p /\
+                      ~(p = {ring_0 k}) /\
+                      prime (ideal_norm (ring_of_integers k) p) /\
+                      x < &(ideal_norm (ring_of_integers k) p) /\
+                      &(ideal_norm (ring_of_integers k) p) < x + y /\
+                      ~(&(ideal_norm (ring_of_integers k) p) divides
+                        number_field_discriminant l) /\
+                      totally_split (ring_of_integers k,ring_of_integers l) h
+                      p}))
+```
+
+Prime ideals of degree one in short intervals (`Extras/prime_ideals_short.ml`). Let k be a
+number field of degree n over the rational numbers and d the absolute value of its discriminant;
+a nonzero prime ideal P of its ring of integers has the degree one if its norm N P is a prime
+number. Let w be a function on the real line with two derivatives, the second continuous, that
+vanishes outside the interval (0,1), and let W be a bound for |w| and for |w''|. Then, for
+x >= 2 and 0 < eta <= 1, the sum of w((N P - x) / (eta x)) log N P over the P of degree one with
+x <= N P <= x + eta x differs from eta x times the integral of w over [0,1] by at most
+C W sqrt(x) (log d + n (1 + log(1/eta))). And if 0 < h <= x and
+h >= c sqrt(x) (log(2 d) + n log(3 x/h)), the number of the P of degree one with x < N P < x + h
+is at least h / (c log(2 x)). So an interval (x, x + h) with h <= x and h at least a constant
+times sqrt(x) (log d + n log x) contains at least h / (c log(2 x)) prime ideals of degree one.
+For the field of the rational numbers, where n = 1 and d = 1, this is Cramer's theorem on the
+gaps between primes for large x, with a lower bound for the number of the primes in the
+interval. For h = x the count says that the interval (x, 2 x) contains at least x / (c log(2 x))
+prime ideals of degree one as soon as x >= c^2 (log(2 d) + n log 3)^2; that a prime ideal of
+degree one exists up to a bound of this size is `LEAST_PRIME_IDEAL`, with other constants, and
+the count says more.
+
+Let l be a number field that is Galois over a subfield k, with the degree [l:k], and let d and n
+be those of l. Then the same two statements hold for [l:k] times the sum over, and [l:k] times
+the number of, the prime ideals p of degree one of k that split completely in l
+(`PRIMES_SPLIT_SHORT_SMOOTH`, and the third statement above); in the count the p whose norm
+divides the discriminant of l are left out. If k is Galois over Q, they hold for n times the sum
+over, and n times the number of, the prime numbers p that split completely in k, with p in the
+place of N P (`SPLIT_PRIMES_SHORT_SMOOTH`, `SPLIT_PRIMES_SHORT_INTERVAL`). C and c are constants
+that depend on nothing: not on the fields, not on their degrees, and not on w. These are the
+estimates that the extended Riemann hypothesis for the Dedekind zeta function gives; the
+hypothesis is a theorem here (`ERH_GRH_DEDEKIND_ZETA_ZEROS`), so the statements have no
+hypothesis. They give no values for C and c.
+
+Appendix A of OpenAI's preprint "The extended Riemann hypothesis for Dedekind zeta functions"
+(edition of 11 December 2026) has a statement of this kind, Corollary A.1, for a Galois
+extension L of F with the group G and a conjugacy class C of G. With delta = |C| / |G|,
+n_L = [L:Q], D_L the absolute value of the discriminant of L, H_L = log(2 D_L), and P_C the set
+of the primes of F whose norm is a prime number that does not divide D_L and whose Frobenius
+lies in C, it states for x >= 2, 0 < eta <= 1 and a smooth w with compact support in (0,1) that
+the sum of w((N p - x) / (eta x)) log N p over the p of P_C, divided by delta, is eta x times
+the integral of w up to O_w(sqrt(x) (H_L + n_L log(1/eta))); in particular, that the number of
+the p of P_C with x < N p < x + h is at least a constant times delta h / log(2 x) whenever
+0 < h <= x and h >= c sqrt(x) (H_L + n_L log(x/h)); and that for h = x it suffices that
+x >= c^2 H_L^2. What is proved here is on the class of the identity alone, C = {1}, where
+delta = 1 / [L:F] and the Frobenius of p is the identity if and only if p splits completely in
+L. For a conjugacy class other than that of the identity the corollary is not proved here. For
+the class of the identity the theorems stand to it as follows. The first formula is proved for
+all the prime ideals of degree one of F that split completely in L, whether their norm divides
+D_L or not (`PRIMES_SPLIT_SHORT_SMOOTH`). If F is the field of the rational numbers, these are
+the primes of P_C, and `SPLIT_PRIMES_SHORT_SMOOTH` is on the sum of the corollary as it is
+written, with the error term and the weight that are said next; for another base field P_C can
+be smaller, and the first formula for P_C itself is not proved here. The error term is
+C W sqrt(x) (log D_L + n_L (1 + log(1/eta))), with log D_L + n_L in the place of H_L; n_L is at
+most a constant times H_L by Minkowski's lower bound for the discriminant, and that bound is not
+used here. The weight has two derivatives, the second continuous, and vanishes outside the
+interval (0,1); the constant in the error term is C W, with W a bound for |w| and |w''|, in the
+place of O_w. The "in particular" is proved for the set P_C itself
+(`PRIMES_SPLIT_SHORT_INTERVAL`), and for the base field Q in `SPLIT_PRIMES_SHORT_INTERVAL`; its
+hypothesis is h >= c sqrt(x) (log(2 D_L) + n_L log(3 x/h)), with log(3 x/h) in the place of
+log(x/h), and at h = x it reads x >= c^2 (H_L + n_L log 3)^2. The first two statements above are
+the case L = F: all the prime ideals of degree one of one field, without the condition on the
+discriminant; the other theorems are proved from the first of them.
+
+In the statements `(w has_real_derivative w1 v) (atreal v)` (`Multivariate/realanalysis.ml`)
+says that w has the derivative w1(v) at v, so that w1 is w' and w2 is w'', and
+`real_continuous_on` that w2 is continuous. The clause `~(P = {ring_0 k})` is not idle: the norm
+of the zero ideal is the number of the elements of an infinite set, which HOL Light leaves
+undetermined. `galois_extension (k,l) h` says that the homomorphism h makes l a Galois extension
+of the field k, and `totally_split (ring_of_integers k,ring_of_integers l) h p` that p splits
+completely in l; in the third statement h is that homomorphism, and the length of the interval
+is y.
+
+### Extras: Artin's conjecture on primitive roots for the number 2
+
+```
+ARTIN_PRIMITIVE_ROOT_2_HOOLEY =
+  |- exists A C.
+       &0 < A /\
+       ((\N. product {q | prime q /\ q <= N} (\q. &1 - inv (&q * (&q - &1)))) --->
+        A)
+       sequentially /\
+       (forall x.
+            &3 <= x
+            ==> abs
+                (&(CARD {p | prime p /\ &p <= x /\ order p 2 = p - 1}) -
+                 A * real_integral (real_interval [&2,x]) (\t. inv (log t))) <=
+                C * x * log (log x) / log x pow 2)
+
+ARTIN_PRIMITIVE_ROOT_2 =
+  |- exists A.
+       &0 < A /\
+       ((\N. product {q | prime q /\ q <= N} (\q. &1 - inv (&q * (&q - &1)))) --->
+        A)
+       sequentially /\
+       ((\n.
+             &(CARD {p | prime p /\ p <= n /\ order p 2 = p - 1}) *
+             log (&n) / &n) --->
+        A)
+       sequentially
+
+ARTIN_PRIMITIVE_ROOT_2_INFINITE =
+  |- INFINITE {p | prime p /\ order p 2 = p - 1}
+```
+
+Artin's conjecture on primitive roots for the number 2 (`Extras/artin_primitive_roots.ml`). Let
+N(x) be the number of the primes p <= x such that 2 is a primitive root modulo p, that is, such
+that the powers of 2 give every residue modulo p that is prime to p. Then, for all
+x >= 3, |N(x) - A Li(x)| <= C x log(log x) / log(x)^2, where Li(x) is the integral of 1 / log t
+from 2 to x and A is Artin's constant, the product of the numbers 1 - 1/(q (q - 1)) over all
+primes q. So N(n) log(n) / n tends to A: by the prime number theorem, 2 is a primitive root for
+the proportion A of the primes. In particular there are infinitely many such primes.
+
+E. Artin conjectured in 1927 that an integer a other than -1 and the squares is a primitive root
+modulo infinitely many primes, and that these primes have a density, which for a = 2 is the
+number A. C. Hooley proved this, with the formula above, from the Riemann hypothesis for the
+Dedekind zeta functions of the fields Q(zeta_k, a^(1/k)) ("On Artin's conjecture", Journal fuer
+die reine und angewandte Mathematik 225, 1967). The extended Riemann hypothesis for Dedekind
+zeta functions is a theorem of this repository, so the statements have no hypothesis: they are
+Hooley's theorem for a = 2, with its hypothesis discharged. Only the number 2 is treated: for no
+other a is Artin's conjecture proved here. The error term is Hooley's. The statements give no
+value for C, and they give A by its property and not as a number: it is positive, and it is the
+limit, as N grows, of the product of the 1 - 1/(q (q - 1)) over the primes q <= N.
+
+In the statements `order p 2` (`Library/pocklington.ml` of HOL Light) is the order of 2 in the
+group of the residues modulo p that are prime to p; for an odd prime p it is p - 1 exactly if 2
+is a primitive root modulo p, and `order 2 2` is 0, so the prime 2 is not counted. `product` is
+the product of real numbers over a finite set, `(s ---> A) sequentially` the convergence of a
+real sequence (`Multivariate/realanalysis.ml`), and the integral is Li(x). The first statement
+begins at 3: for x <= e the logarithm of log x is not positive.
+
+The primes that split completely in the fields Q(zeta_k, 2^(1/k)):
+
+```
+KUMMER_2_SPLIT_COUNT =
+  |- exists C.
+       forall k x.
+           squarefree k /\ &2 <= x
+           ==> abs
+               (&(CARD
+                 {p | prime p /\
+                      &p <= x /\
+                      (p == 1) (mod k) /\
+                      (2 EXP ((p - 1) DIV k) == 1) (mod p)}) -
+                real_integral (real_interval [&2,x]) (\t. inv (log t)) /
+                &(k * phi k)) <=
+               C * sqrt x * log (&k * x)
+```
+
+The hypothesis enters through one statement, `KUMMER_2_SPLIT_COUNT`
+(`Extras/kummer_split_primes.ml`): there is a constant C such that for every squarefree k >= 1
+and every real x >= 2 the number of the primes p <= x with p == 1 (mod k) and 2^((p - 1)/k) == 1
+(mod p) differs from Li(x) / (k phi(k)) by at most C sqrt(x) log(k x), where phi is Euler's
+function. For an odd prime p the two conditions together say that k divides the index
+(p - 1) / ord_p(2) of 2 modulo p. Apart from the primes that divide 2 k these are the primes
+that split completely in the field K = Q(zeta_k, 2^(1/k)), of degree k phi(k), and this is the
+estimate that Hooley's proof takes from the Riemann hypothesis for the Dedekind zeta functions
+of the fields K. Here it comes from the count of the primes that split completely in a field
+that is Galois over Q (`SPLIT_PRIMES_COUNT`, above), whose constant is the same for all fields.
+The statement names no field. For k = 1 it is the prime number theorem with the error term
+sqrt(x) log(x).
+
+The Kummer fields Q(zeta_k, a^(1/k)):
+
+```
+KUMMER_SPLIT =
+  |- forall K z t k a p.
+       number_field K /\
+       z IN ring_carrier K /\
+       ring_order K z = k /\
+       ~(k = 0) /\
+       t IN ring_carrier K /\
+       ring_pow K t k = ring_of_int K a /\
+       ~(a = &0) /\
+       subfield_generated K {z, t} = K /\
+       prime p /\
+       ~(&p divides &k * a)
+       ==> (totally_split (integer_ring,ring_of_integers K) (ring_of_int K)
+            (ideal_generated integer_ring {&p}) <=>
+            (p == 1) (mod k) /\ (a pow ((p - 1) DIV k) == &1) (mod &p))
+
+KUMMER_DISCRIMINANT =
+  |- forall K z t k a.
+       number_field K /\
+       z IN ring_carrier K /\
+       ring_order K z = k /\
+       ~(k = 0) /\
+       t IN ring_carrier K /\
+       ring_pow K t k = ring_of_int K a /\
+       ~(a = &0) /\
+       subfield_generated K {z, t} = K
+       ==> log (abs (real_of_int (number_field_discriminant K))) <=
+           &(extension_degree (subfield_generated K {},K) I) *
+           (&2 * log (&k) + log (abs (real_of_int a))) /\
+           (forall p.
+                prime p /\ &p divides number_field_discriminant K
+                ==> &p divides &k * a)
+```
+
+The Kummer fields (`Extras/kummer_fields.ml`, `Extras/kummer_discriminant.ml`). Let k >= 1, let
+a be an integer other than 0, and let K be a number field that is generated by a primitive k-th
+root of unity z and a k-th root t of a: K = Q(z, t), the splitting field of X^k - a. Then K is
+Galois over Q (`KUMMER_GALOIS`), and for a = 2 and k not divisible by 4 its degree is k phi(k)
+(`KUMMER_2_DEGREE`). A prime number p that does not divide k a splits completely in K if and
+only if p == 1 (mod k) and a^((p - 1)/k) == 1 (mod p); for p == 1 (mod k) the second condition
+says that a is a k-th power modulo p. The discriminant d of K has
+log |d| <= n (2 log k + log |a|), where n is the degree of K, and every prime number that
+divides d divides k a. For every k >= 1 the subfield of the complex numbers generated by
+exp(2 pi i / k) and the real k-th root of 2 is such a field for a = 2 (`KUMMER_2_COMPLEX`).
+These are the facts on the fields that Hooley's proof takes from Kummer theory, there for
+squarefree k, and the bound that it needs for the discriminant.
+
+These five theorems are proved from HOL Light's library alone. `Extras/check_kummer_fields.ml`
+loads the two files and no other file of this repository: its load has none of the proofs of the
+repository and no zeta function. In the statements K is any number field with such z and t, as
+in the cyclotomic theorems of HOL Light: `ring_order K z = k` says that z has the multiplicative
+order k, `ring_pow K t k = ring_of_int K a` that t^k is the image of the integer a in K, and
+`subfield_generated K {z, t} = K` that z and t generate K as a field. `totally_split`, as in the
+count of the primes that split completely above, says that every prime ideal of K that contains
+p has the ramification index 1 and the residue degree 1. `(p == 1) (mod k)` is a congruence of
+natural numbers, and the second congruence is one of integers.
+
 ### Extras: Dirichlet L-functions to the right of the critical line
 
 ```
@@ -1444,6 +1847,15 @@ for all moduli, all characters and all d; no value is given for it.
   `ideal_generated`, `integer_ring` and the other constants of rings (`Library/ringtheory.ml`).
   The first statement on the 4-full numbers uses only the arithmetic of the natural numbers; the
   second has one definition of this repository, `beal_full` (`Beal/beal_primitive_sum.ml`).
+  The statements on the theorem of Frobenius, on the prime ideals in short intervals, on Artin's
+  conjecture and on the Kummer fields use constants of HOL Light alone as well: besides those
+  named above, `order` (`Library/pocklington.ml`), `galois_group` (`Library/galois.ml`),
+  `group_carrier`, `subgroup_generated` and `group_conjugation` (`Library/grouptheory.ml`),
+  `frobenius_element` (`ANT/decomposition.ml`), `unramified` (`ANT/splitting_types.ml`),
+  `ring_order` (`Library/ringtheory.ml`), `complex_ring` (`Multivariate/complex_ring.ml`), `root`,
+  `cexp` and `pi` (`Multivariate/transcendentals.ml`), `sequentially` (`Multivariate/metric.ml`),
+  and `has_real_derivative`, `atreal`, `real_continuous_on` and the limit of a real sequence
+  (`Multivariate/realanalysis.ml`).
 
 ### What the check files print
 
@@ -1515,6 +1927,9 @@ HOL_CHECK=Extras/check_prime_ideal.ml            HOL_ML_PATH=$PWD/init.ml /path/
 HOL_CHECK=Extras/check_lindelof_lfunctions.ml    HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 HOL_CHECK=Extras/check_quadratic_field_primes.ml HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 HOL_CHECK=Extras/check_consecutive_fourfull.ml   HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_kummer_fields.ml          HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_artin.ml                  HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_prime_ideals_short.ml     HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 ```
 
 The link of Hilbert's tenth problem over Q to logic is not part of these loads: `make.ml`,
@@ -1543,30 +1958,33 @@ blank lines):
 | Catalan's conjecture | `Extras/check_catalan.ml` | 2 | 904 | 495,367 | 232 | 741,123 | 3,886 | 1.4 GB |
 | consequences of the abc conjecture | `Extras/check_abc_consequences.ml` | 9 | 538 | 254,990 | 128 | 626,598 | 2,305 | 1.0 GB |
 | Mazur's conjecture is false | `Extras/check_mazur.ml` | 2 | 896 | 452,910 | 266 | 812,682 | 4,806 | 1.4 GB |
-| von Koch's theorem and Mertens's theorems | `Extras/check_von_koch.ml` | 7 | 834 | 360,650 | 132 | 630,031 | 3,427 | 1.2 GB |
+| von Koch's theorem and Mertens's theorems | `Extras/check_von_koch.ml` | 7 | 834 | 360,651 | 132 | 630,031 | 3,026 | 1.2 GB |
 | two classical forms of the Riemann hypothesis | `Extras/check_rh_forms.ml` | 5 | 830 | 353,942 | 128 | 626,598 | 2,845 | 1.1 GB |
 | Roth's theorem, and Mordell's conjecture for hyperelliptic curves | `Extras/check_abc_consequences_belyi.ml` | 4 | 538 | 256,770 | 132 | 651,914 | 2,646 | 1.1 GB |
 | Szpiro's conjecture | `Extras/check_szpiro.ml` | 2 | 589 | 302,720 | 191 | 713,666 | 3,106 | 1.2 GB |
-| the Lindelof hypothesis | `Extras/check_lindelof.ml` | 5 | 834 | 361,229 | 129 | 628,025 | 3,387 | 1.2 GB |
-| the Mertens function, the series of the Moebius function and the Liouville function | `Extras/check_mertens.ml` | 7 | 836 | 361,880 | 129 | 628,025 | 3,407 | 1.1 GB |
-| Cramer's theorem on the gaps between primes | `Extras/check_prime_gaps.ml` | 3 | 835 | 361,861 | 132 | 630,031 | 3,427 | 1.2 GB |
-| primes in arithmetic progressions | `Extras/check_primes_in_progressions.ml` | 5 | 1,207 | 591,325 | 179 | 716,800 | 5,588 | 1.5 GB |
-| the least quadratic non-residue | `Extras/check_least_nonresidue.ml` | 2 | 1,205 | 589,858 | 174 | 709,712 | 5,508 | 1.5 GB |
-| Miller's primality test | `Extras/check_miller.ml` | 4 | 1,206 | 590,333 | 176 | 711,460 | 5,508 | 1.5 GB |
-| the prime ideal theorem | `Extras/check_prime_ideal.ml` | 7 | 1,207 | 593,179 | 173 | 709,526 | 4,648 | 1.5 GB |
-| Dirichlet L-functions to the right of the critical line | `Extras/check_lindelof_lfunctions.ml` | 8 | 1,210 | 594,125 | 172 | 708,440 | 5,508 | 1.5 GB |
-| the least prime with a given quadratic character | `Extras/check_quadratic_field_primes.ml` | 8 | 1,209 | 592,378 | 182 | 719,588 | 5,608 | 1.5 GB |
+| the Lindelof hypothesis | `Extras/check_lindelof.ml` | 5 | 834 | 361,230 | 129 | 628,025 | 3,026 | 1.2 GB |
+| the Mertens function, the series of the Moebius function and the Liouville function | `Extras/check_mertens.ml` | 7 | 836 | 361,881 | 129 | 628,025 | 3,026 | 1.2 GB |
+| Cramer's theorem on the gaps between primes | `Extras/check_prime_gaps.ml` | 3 | 835 | 361,862 | 132 | 630,031 | 3,046 | 1.2 GB |
+| primes in arithmetic progressions | `Extras/check_primes_in_progressions.ml` | 5 | 1,207 | 591,512 | 179 | 716,800 | 5,067 | 1.5 GB |
+| the least quadratic non-residue | `Extras/check_least_nonresidue.ml` | 2 | 1,205 | 590,045 | 174 | 709,712 | 4,987 | 1.5 GB |
+| Miller's primality test | `Extras/check_miller.ml` | 4 | 1,206 | 590,520 | 176 | 711,460 | 5,007 | 1.5 GB |
+| the prime ideal theorem and the theorem of Frobenius | `Extras/check_prime_ideal.ml` | 9 | 1,209 | 595,600 | 177 | 713,762 | 4,327 | 1.5 GB |
+| Dirichlet L-functions to the right of the critical line | `Extras/check_lindelof_lfunctions.ml` | 8 | 1,210 | 594,312 | 172 | 708,440 | 5,047 | 1.5 GB |
+| the least prime with a given quadratic character | `Extras/check_quadratic_field_primes.ml` | 8 | 1,209 | 592,565 | 182 | 719,588 | 5,107 | 1.5 GB |
 | no two consecutive 4-full numbers | `Extras/check_consecutive_fourfull.ml` | 2 | 905 | 496,293 | 232 | 741,123 | 4,808 | 1.5 GB |
-| all the proofs in one session | `check.ml` | 170 | 2,612 | 1,257,742 | 299 | 843,718 | 20,313 | 7.0 GB |
+| the Kummer fields | `Extras/check_kummer_fields.ml` | 5 | 3 | 1,908 | 92 | 510,741 | 1,146 | 1.1 GB |
+| Artin's conjecture on primitive roots for the number 2 | `Extras/check_artin.ml` | 4 | 1,212 | 597,455 | 186 | 721,821 | 4,287 | 1.5 GB |
+| prime ideals of degree one in short intervals | `Extras/check_prime_ideals_short.ml` | 6 | 1,210 | 597,495 | 173 | 709,526 | 5,067 | 1.5 GB |
+| all the proofs in one session | `check.ml` | 187 | 2,621 | 1,267,653 | 301 | 844,796 | 19,450 | 7.0 GB |
 | the link to logic (optional; after `H10/hilbert_tenth_over_q.ml`, which the load has first) | `H10/check_undecidability.ml` | 3 | 901 | 459,852 | 267 | 813,388 | 4,786 | 1.5 GB |
-| the files of the repository (`doc/LAYOUT.md`) | | | 2,617 | 1,339,396 | | | | |
+| the files of the repository (`doc/LAYOUT.md`) | | | 2,626 | 1,349,282 | | | | |
 | of them cut down | | | 1,244 | | | | | |
 
 HOL Light is kept working back to OCaml 4.05, and the proofs load there as well (OCaml 4.05.0
-with camlp5 7.10): each of the twenty-four loads ends with the theorems printed above and the same
+with camlp5 7.10): each of the twenty-seven loads ends with the theorems printed above and the same
 three axioms. They need more memory there: between 15 and 30 GB for Beal's conjecture alone and
-for all the proofs in one session, and less than 6 GB for each of the other twenty-two.
-The twenty-four loads have also been made on OCaml 5.4.0, the OCaml of the re-check with HOLTrace
+for all the proofs in one session, and less than 6 GB for each of the other twenty-five.
+The twenty-seven loads have also been made on OCaml 5.4.0, the OCaml of the re-check with HOLTrace
 (below): the same theorems and axioms, in about the same time.
 
 The load of `H10/check.ml` contains the proof of the abc conjecture, and `RH/check.ml` loads
@@ -1575,7 +1993,7 @@ The load of `Extras/check_abc_consequences.ml` is that of the proof of the abc c
 12 seconds more, and the load of `Extras/check_mazur.ml` that of the proof for
 Hilbert's tenth problem and less than a second more.
 The load of `Extras/check_von_koch.ml` is that of `RH/riemann_hypothesis.ml` and
-70 seconds more, for four files of HOL Light's `Sieve/`, the four files of the
+72 seconds more, for four files of HOL Light's `Sieve/`, the four files of the
 proof and the file of Mertens's theorems, and the load of `Extras/check_rh_forms.ml` that of
 `RH/riemann_hypothesis.ml` and about a second more.
 The load of `Extras/check_abc_consequences_belyi.ml` is that of the proof of the abc conjecture
@@ -1587,26 +2005,32 @@ The load of `Extras/check_szpiro.ml` is that of the proof of the abc conjecture 
 Hilbert's tenth problem loads as well, 47 of them of `Elliptic/`, 63 files of HOL Light and
 nine files of `Extras/`.
 The loads of `Extras/check_lindelof.ml`, `Extras/check_mertens.ml` and `Extras/check_prime_gaps.ml`
-are that of `RH/riemann_hypothesis.ml` and 60, 64 and 80 seconds more: the first
+are that of `RH/riemann_hypothesis.ml` and 62, 63 and 81 seconds more: the first
 reads three of the four files of the proof of von Koch's theorem, HOL Light's `Sieve/perron.ml`
 and two files of its own, the second the same and four files of its own, and the third the
 whole load of von Koch's theorem and two files of its own.
 The loads of `Extras/check_primes_in_progressions.ml`, `Extras/check_least_nonresidue.ml` and
 `Extras/check_miller.ml` contain those of `RH/riemann_hypothesis.ml` and of `RH/grh_lfun.ml`,
-which has the theorem for number fields under it, and take 151, 77 and 97 seconds more:
+which has the theorem for number fields under it, and take 146, 77 and 95 seconds more:
 beyond them the first reads eight files of `Extras/` and eight of HOL Light, the second six and
 three, and the third seven and five. Each reads `Extras/von_koch_cesaro.ml`, and the first all
 four files of the proof of von Koch's theorem, the other two three of them.
 The load of `Extras/check_prime_ideal.ml` contains those of `RH/riemann_hypothesis.ml` and of
-`RH/extended_riemann_hypothesis.ml` and takes 124 seconds more: beyond them it reads
-three files of its own, five files of von Koch's theorem, four files of `RH/` with the theorem
-for number fields in the form that it cites, and five files of HOL Light.
+`RH/extended_riemann_hypothesis.ml` and takes 152 seconds more: beyond them it reads
+five files of its own, five files of von Koch's theorem, four files of `RH/` with the theorem
+for number fields in the form that it cites, and nine files of HOL Light.
 The loads of `Extras/check_lindelof_lfunctions.ml` and `Extras/check_quadratic_field_primes.ml`
-contain those of `RH/riemann_hypothesis.ml` and of `RH/grh_lfun.ml` and take 92 and 169
+contain those of `RH/riemann_hypothesis.ml` and of `RH/grh_lfun.ml` and take 93 and 172
 seconds more; the first contains the loads of the Lindelof hypothesis and of the series of the
 Moebius function, the second those of von Koch's theorem and of the least quadratic non-residue.
 The load of `Extras/check_consecutive_fourfull.ml` is that of the proof of Catalan's conjecture
-and 71 seconds more, for one file. A
+and 70 seconds more, for one file.
+The loads of `Extras/check_artin.ml` and `Extras/check_prime_ideals_short.ml` contain that of
+`Extras/least_prime_ideal.ml`, the first top file of the prime ideal theorem, and take 96 and 22
+seconds more: beyond it the first reads five files of `Extras/`, the two files of the Kummer fields
+among them, and 13 files of HOL Light, the second three files of `Extras/`.
+The load of `Extras/check_kummer_fields.ml` contains no other load and none of the proofs: it reads
+two files of `Extras/` and 92 files of HOL Light. A
 top file can also be loaded by itself (`needs "RH/riemann_hypothesis.ml";;`), and the
 proofs can be loaded from a running session of HOL Light that was started in the root of
 this repository, by `loadt "check.ml";;` or `loadt "RH/check.ml";;` and so on; that way
@@ -1988,6 +2412,98 @@ splits completely or is ramified, and the ramified ones above p are at most as m
 exponent of p in the discriminant (`LPI_GALOIS_NORM_PRIME_CARD`): this gives the count and the
 least prime that splits completely.
 
+**The theorem of Frobenius** (`Extras/frobenius_erh.ml`, `Extras/ramified_primes.ml`). The route
+is that of the proof of the density theorem in HOL Light's `ANT/frobenius_density.ml`, with the
+numbers of the prime ideals of norm at most x in the place of Dirichlet series, the prime ideal
+theorem with its error term in the place of the pole of the Dedekind zeta function, and Moebius
+inversion in the place of an induction over the divisors. Let H be a subgroup of the Galois
+group G and M its fixed field. The prime ideals of M of a prime norm lie above the prime ideals
+p of k of that norm, and above an unramified p their number is that of the g in G that conjugate
+the Frobenius element of p into H, divided by the order of H (`FROB_SUBGROUP_IDENTITY`). So the
+prime ideal theorem for M counts these pairs of a prime ideal p and an element g, and as the
+degree and the logarithm of the discriminant of M, multiplied by the order of H, are at most
+those of l, the error is the same for every subgroup (`FROB_SUBGROUP_COUNT`). For the subgroups
+of the cyclic group generated by a, Moebius inversion gives the pairs for which the conjugate
+has the order of a, with the error multiplied by at most that order (`FROB_MOBIUS`); a count in
+the group turns the pairs into the prime ideals, divides by the order of the normalizer of that
+cyclic group, and so loses nothing in the constant (`FROB_COUNT_CYCLIC`). The ramified prime
+ideals are few: in a Galois extension the number of the prime ideals of norm q of the lower
+field that are not unramified, times the degree, is at most twice the exponent of q in the
+discriminant of the upper field (`RMP_GALOIS_RAMIFIED_CARD`, from Dedekind's theorem on the
+discriminant as HOL Light has it), and these exponents add up to little, so the error term needs
+no term for the primes that divide the discriminant.
+
+**Prime ideals in short intervals** (`Extras/von_koch_smooth.ml`,
+`Extras/prime_ideals_short.ml`). The general form of von Koch's theorem has a form for a weight
+on a window. Let f be an entire function as in the paragraph on the primes in arithmetic
+progressions, a(n) a sequence with |a(n)| <= (m + 1) Lambda(n) whose Dirichlet series is
+e/(s - 1) - f'/f(s), and w a function with two derivatives, the second continuous, that vanishes
+outside (0,1), with W a bound for |w| and |w''|. Then, for x >= 2 and 0 < eta <= 1, the sum of
+the a(n) w((n - x) / (eta x)) over the n of the window [x, x + eta x] is e eta x times the
+integral of w, up to C W sqrt(x) (log K + (m + 1) (1 + log(1/eta))) (`VON_KOCH_GENERAL_SMOOTH`,
+`Extras/von_koch_smooth.ml`; `VON_KOCH_GENERAL_WEIGHT` is its form for a weight on an interval).
+For the zeta function it says that the sum of Lambda(n) w((n - x) / (eta x)) is eta x times the
+integral of w up to O(sqrt(x) (1 + log(1/eta))). It stands on a theorem for a kernel
+(`VON_KOCH_GENERAL_KERNEL`, `Extras/von_koch_cesaro.ml`), of which the theorem with the weight
+1 - n/x of the paragraph on the prime ideal theorem is a case now: the explicit formula on a
+rectangle for a function k(s) that is holomorphic in Re s > 0 and at most A N / (N + |s|)^2 in
+absolute value on the lines Re s = 9/20 and Re s = 1/2, with an error of at most
+C A (log K + (m + 1) log(N + 1)). These three are lemmas, with the hypothesis on the zeros of f,
+and no check file prints them. N is the height up to which the kernel does not decay; the zeros
+up to that height are counted, and the others are summed with the decay. The Mellin transform of
+a weight with two derivatives on a window [x, x + eta x] is such a kernel, with N = 1/eta and A
+of the size of sqrt(x): two integrations by parts give the decay 1 / |s|^2, which is enough,
+since the sum of the 1 / |rho|^2 over the zeros converges. Perron's formula for it comes from
+that of the weights 1 - n/y by an integral over y, with one exchange of two integrals. The
+contour stays in the half-plane Re s > 0, as in the other files of von Koch's theorem: no
+functional equation and no gamma function. For a number field the function is that of the prime
+ideal theorem (`PIT_HYPOTHESES`), with log K at most log d plus a constant times n and with
+m = n + 1, and its zeros are on the line by the theorem for number fields: this gives the error
+with log d + n (1 + log(1/eta)), where the weight 1 - n/x alone would give 1/eta in the place of
+the logarithm. The prime ideals of degree one are those of the sum but for the powers of primes,
+which change it by at most 72 n W sqrt(x). The counts take the weight 64 max(v (1 - v),0)^3,
+which has two derivatives, lies between 0 and 1 and has the integral 16/35 (`PIS_BUMP`). For a
+Galois extension, the degree times the number of the prime ideals of norm q of the lower field
+that split completely differs from the number of the prime ideals of norm q of the upper field
+by at most the exponent of q in its discriminant (`RMP_GALOIS_NORM_PRIME_CARD`,
+`Extras/ramified_primes.ml`), and the sum of these exponents over the primes q >= x, times
+log x, is at most log d.
+
+**Artin's conjecture for the number 2** (`Extras/kummer_fields.ml`,
+`Extras/kummer_discriminant.ml`, `Extras/kummer_split_primes.ml`, `Extras/hooley_sieve.ml`,
+`Extras/artin_primitive_roots.ml`). For an odd prime p let i(p) = (p - 1) / ord_p(2) be the
+index of 2 modulo p. Then 2 is a primitive root modulo p exactly if i(p) = 1, and a number
+k >= 1 divides i(p) exactly if p == 1 (mod k) and 2^((p - 1)/k) == 1 (mod p) (`ARTIN_INDEX`);
+apart from the primes that divide 2 k these are the primes that split completely in
+K = Q(zeta_k, 2^(1/k)). The facts on K come from HOL Light's algebraic number theory. K is
+generated by the k roots of X^k - 2, so it is Galois over Q. Its degree over the cyclotomic
+field is k, by ramification at 2 and without a criterion of irreducibility: X^k - 2 is an
+Eisenstein polynomial at 2, so the ramification index over 2 of every prime ideal above 2 is a
+multiple of k, and the cyclotomic field is not ramified at 2 when 4 does not divide k. At a
+prime ideal above a prime p that does not divide 2 k the inertia group is trivial, and the
+Frobenius element is the identity exactly if it fixes zeta_k and the root, which are the two
+congruences (`KUMMER_SPLIT`). The different of K over the cyclotomic field contains the
+derivative of X^k - a at the root t and so k a, and with the discriminant of the cyclotomic
+field this gives |d| <= (k^2 |a|)^n (`KUMMER_DISCRIMINANT_LE`). With that bound the count of the
+primes that split completely in a field that is Galois over Q (`SPLIT_PRIMES_COUNT`) gives the
+number of the primes p <= x with k | i(p) as Li(x) / (k phi(k)) + O(sqrt(x) log(k x)), uniformly
+in the squarefree k (`KUMMER_2_SPLIT_COUNT`): this is the one place where the extended Riemann
+hypothesis enters. The rest is Hooley's sieve, which sorts the primes q that may divide i(p),
+for p <= x, into four ranges. For q <= log(x) / 6 it is inclusion and exclusion over the
+squarefree numbers k composed of these q (`ARTIN_SIEVE_IDENTITY`): they are at most x^(1/4) in
+number, and the main terms add up to Li(x) times the product of the 1 - 1/(q (q - 1)) over these
+q. For q up to sqrt(x) / log(x)^3 the counts for k = q are added up. For q up to sqrt(x) log(x)
+only p == 1 (mod q) is used, with the theorem of Brun and Titchmarsh for each q and Mertens's
+theorem for the sum of the 1/q, both of HOL Light's library (`ARTIN_RANGE_3`); the factor
+log(log x) of the error term comes from this range. For larger q the order of 2 modulo p is at
+most sqrt(x) / log(x), and p divides one of the numbers 2^j - 1 with j up to that bound
+(`ARTIN_RANGE_4`). Hooley divides the second range from the third at sqrt(x) / log(x)^2; with
+the cube the number of the primes q of the second range needs no estimate. The products over the
+primes up to m decrease to a limit A > 0 and exceed it by at most 1/m (`ARTIN_CONSTANT`), which
+gives the formula; the density follows with the prime number theorem and von Koch's estimate for
+pi(x). `Extras/hooley_sieve.ml` has the parts of the sieve that need no number field and no zeta
+function: like the two files on the fields, it stands on HOL Light's library alone.
+
 **Dirichlet L-functions to the right of the critical line** (`Extras/lindelof_lfunctions.ml`,
 `Extras/mobius_character_sums.ml`). The general theorems are those of the files for the zeta
 function, which are stated there for functions with the properties that the proofs use. The
@@ -2071,6 +2587,15 @@ character stand on the forms of the generalized Riemann hypothesis for Dirichlet
 as the three results before them: the first through the general forms of the lemmas on the
 Lindelof hypothesis and on the Mertens function, the second through the theorem on the least
 non-residue of a character and, for the principal character, through the Riemann hypothesis.
+The theorem of Frobenius and the prime ideals in short intervals stand on the theorem for
+number fields as the prime ideal theorem does: the first through the prime ideal theorem
+itself, for the fixed fields of the cyclic subgroups, the second through the same function
+for the Dedekind zeta function and a theorem of von Koch's kind for a weight on a window, a
+lemma with the hypothesis on the zeros. Artin's conjecture for the number 2 stands on the
+prime ideal theorem through one statement, the count of the primes that split completely in a
+field that is Galois over Q, and takes von Koch's estimate for pi(x) for the density. The
+facts on the Kummer fields and the parts of Hooley's sieve that need no number field stand on
+none of the proofs of this repository: their files load HOL Light's library alone.
 
 **Sources.** The foundation and the proofs of the Riemann hypothesis, of the theorem for
 number fields, of abc and of Beal's conjecture were formalized in December 2026 from the
@@ -2153,6 +2678,16 @@ general forms of the lemmas of von Koch's theorem, of the Lindelof hypothesis an
 Mertens function. The proof that no two consecutive numbers are both 4-full is not from the
 literature: it is made as the proof of Catalan's conjecture here, from one bound of the proof
 of Beal's conjecture and a certified search.
+The theorem of Frobenius with the error term, the prime ideals in short intervals and Artin's
+conjecture for the number 2 are proved along the arguments that the heads of their files name
+(Frobenius, 1896, and the proof of his density theorem in HOL Light's library; Iwaniec and
+Kowalski, Analytic number theory, chapter 5, for the explicit formula with a smooth weight;
+Dedekind, 1882, and Hilbert, 1894, for the ramified primes; Hooley, 1967, for Artin's
+conjecture; Lang and Neukirch for the Kummer fields), and the heads say where the proofs here
+take another way: the contour stays in the half-plane Re s > 0, the degree of the Kummer
+fields is found by ramification at 2, and the second range of Hooley's sieve ends at
+sqrt(x) / log(x)^3. The head of `Extras/prime_ideals_short.ml` compares its theorems with
+Corollary A.1 of the preprint on the extended Riemann hypothesis.
 
 The classical number theory
 under the proofs is in HOL Light's library, in `Elliptic/` and `Modular/`, and in the files
@@ -2176,19 +2711,20 @@ their statements, and its notice says what was added.
 
 ## Independent re-checking
 
-`holtrace/` re-checks twenty-two of the loads with [HOLTrace](https://holtrace.cr.yp.to/) (D. J.
+`holtrace/` re-checks twenty-five of the loads with [HOLTrace](https://holtrace.cr.yp.to/) (D. J.
 Bernstein): `RH/check.ml`, `ABC/check.ml`, `H10/check.ml`, `H10/check_undecidability.ml`,
 `Extras/check_fermat.ml`, `Extras/check_catalan.ml`, `Extras/check_abc_consequences.ml`,
 `Extras/check_mazur.ml`, `Extras/check_von_koch.ml`, `Extras/check_rh_forms.ml`,
 `Extras/check_abc_consequences_belyi.ml`, `Extras/check_szpiro.ml`, `Extras/check_lindelof.ml`,
 `Extras/check_mertens.ml`, `Extras/check_prime_gaps.ml`, `Extras/check_primes_in_progressions.ml`,
 `Extras/check_least_nonresidue.ml`, `Extras/check_miller.ml`, `Extras/check_prime_ideal.ml`,
-`Extras/check_lindelof_lfunctions.ml`, `Extras/check_quadratic_field_primes.ml` and
-`Extras/check_consecutive_fourfull.ml`,
-that is 167 of the 170 theorems that `check.ml` prints and the three of
+`Extras/check_lindelof_lfunctions.ml`, `Extras/check_quadratic_field_primes.ml`,
+`Extras/check_consecutive_fourfull.ml`, `Extras/check_kummer_fields.ml`, `Extras/check_artin.ml` and
+`Extras/check_prime_ideals_short.ml`,
+that is 184 of the 187 theorems that `check.ml` prints and the three of
 the link to logic. For each load one session of HOL Light loads the proof while a tracer
-records the inferences of the kernel, cut into segments: in all 1,373 segments, 75.7 GB,
-2,498,320,179 inferences, 47 h 49 min of tracing (OCaml 5.4.0). HOLTrace's C checker, which is
+records the inferences of the kernel, cut into segments: in all 1,534 segments, 84.4 GB,
+2,790,845,806 inferences, 53 h 33 min of tracing (OCaml 5.4.0). HOLTrace's C checker, which is
 independent of HOL Light, verified every segment; one fresh session of HOL Light with its
 kernel unchanged replayed the segments of each run through that kernel and restored the
 theorems without hypotheses, with the three axioms only and with the statements of the traced
@@ -2229,15 +2765,19 @@ load and no check by HOLTrace: the trace of the finite searches of that proof wo
   and three more consequences of the extended and the generalized Riemann hypothesis: the prime
   ideal theorem with the error term of the hypothesis, uniform in the field, Dirichlet L-functions
   to the right of the critical line, and the least prime with a given quadratic character, with
-  the least prime that splits and the least that is inert in a quadratic field. The top files are
-  `Extras/beal_fermat_direct.ml`, `Extras/catalan_conjecture.ml`, `Extras/abc_consequences.ml`,
-  `Extras/mazur_conjecture.ml`, `Extras/von_koch.ml`, `Extras/riemann_hypothesis_forms.ml`,
-  `Extras/abc_consequences_belyi.ml`, `Extras/abc_app_szpiro.ml`, `Extras/lindelof_hypothesis.ml`,
-  `Extras/mobius_series.ml`, `Extras/prime_gaps.ml`, `Extras/least_prime_in_progression.ml`,
-  `Extras/least_nonresidue.ml`, `Extras/miller_test.ml`, `Extras/consecutive_fourfull.ml`,
-  `Extras/least_prime_ideal.ml`, `Extras/mobius_character_sums.ml`,
-  `Extras/quadratic_field_primes.ml`, `Extras/mertens_theorems.ml` and
-  `Extras/liouville_function.ml`.
+  the least prime that splits and the least that is inert in a quadratic field, and three more on
+  the extended Riemann hypothesis: the theorem of Frobenius with the same error term, prime ideals
+  of degree one in short intervals, and Artin's conjecture on primitive roots for the number 2
+  (after Hooley), with the Kummer fields Q(zeta_k, a^(1/k)), which stand on HOL Light's library
+  alone. The top files are `Extras/beal_fermat_direct.ml`, `Extras/catalan_conjecture.ml`,
+  `Extras/abc_consequences.ml`, `Extras/mazur_conjecture.ml`, `Extras/von_koch.ml`,
+  `Extras/riemann_hypothesis_forms.ml`, `Extras/abc_consequences_belyi.ml`,
+  `Extras/abc_app_szpiro.ml`, `Extras/lindelof_hypothesis.ml`, `Extras/mobius_series.ml`,
+  `Extras/prime_gaps.ml`, `Extras/least_prime_in_progression.ml`, `Extras/least_nonresidue.ml`,
+  `Extras/miller_test.ml`, `Extras/consecutive_fourfull.ml`, `Extras/least_prime_ideal.ml`,
+  `Extras/mobius_character_sums.ml`, `Extras/quadratic_field_primes.ml`,
+  `Extras/mertens_theorems.ml`, `Extras/liouville_function.ml`, `Extras/kummer_discriminant.ml`,
+  `Extras/artin_primitive_roots.ml`, `Extras/prime_ideals_short.ml` and `Extras/frobenius_erh.ml`.
 - `H10/`: the integers are a Diophantine subset of the rationals. The top file is
   `H10/hilbert_tenth_over_q.ml`; `H10/undecidability.ml` is the top file of the optional link
   to logic.
@@ -2270,12 +2810,13 @@ load and no check by HOLTrace: the trace of the finite searches of that proof wo
   `Extras/check_abc_consequences_belyi.ml`, `Extras/check_szpiro.ml`, `Extras/check_lindelof.ml`,
   `Extras/check_mertens.ml`, `Extras/check_prime_gaps.ml`, `Extras/check_primes_in_progressions.ml`,
   `Extras/check_least_nonresidue.ml`, `Extras/check_miller.ml`, `Extras/check_prime_ideal.ml`,
-  `Extras/check_lindelof_lfunctions.ml`, `Extras/check_quadratic_field_primes.ml` and
-  `Extras/check_consecutive_fourfull.ml` load one proof each, and
+  `Extras/check_lindelof_lfunctions.ml`, `Extras/check_quadratic_field_primes.ml`,
+  `Extras/check_consecutive_fourfull.ml`, `Extras/check_kummer_fields.ml`, `Extras/check_artin.ml`
+  and `Extras/check_prime_ideals_short.ml` load one proof each, and
   `H10/check_undecidability.ml` the optional link to logic.
 - `doc/`: `ROUTES.md` and the six route documents; `LAYOUT.md`, the directories and the
   groups of files; `timing.tsv` and `timing_sessions.tsv`, the times of the loads.
-- `holtrace/`: the scripts that re-check twenty-two of the loads with HOLTrace, and the results of
+- `holtrace/`: the scripts that re-check twenty-five of the loads with HOLTrace, and the results of
   our runs; see `holtrace/README.md`.
 
 ## Licence

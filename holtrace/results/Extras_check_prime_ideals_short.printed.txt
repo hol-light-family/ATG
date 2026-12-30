@@ -1,0 +1,188 @@
+PRIME_IDEALS_SHORT_SMOOTH =
+  |- exists C.
+       forall k w w1 w2 W x eta.
+           number_field k /\
+           (forall v. (w has_real_derivative w1 v) (atreal v)) /\
+           (forall v. (w1 has_real_derivative w2 v) (atreal v)) /\
+           w2 real_continuous_on (:real) /\
+           (forall v. v <= &0 \/ &1 <= v ==> w v = &0) /\
+           (forall v. abs (w v) <= W) /\
+           (forall v. abs (w2 v) <= W) /\
+           &2 <= x /\
+           &0 < eta /\
+           eta <= &1
+           ==> abs
+               (sum
+                {P | prime_ideal (ring_of_integers k) P /\
+                     ~(P = {ring_0 k}) /\
+                     prime (ideal_norm (ring_of_integers k) P) /\
+                     x <= &(ideal_norm (ring_of_integers k) P) /\
+                     &(ideal_norm (ring_of_integers k) P) <= x + eta * x}
+                (\P.
+                     w
+                     ((&(ideal_norm (ring_of_integers k) P) - x) / (eta * x)) *
+                     log (&(ideal_norm (ring_of_integers k) P))) -
+                eta * x * real_integral (real_interval [&0,&1]) w) <=
+               C *
+               W *
+               sqrt x *
+               (log (abs (real_of_int (number_field_discriminant k))) +
+                &(extension_degree (subfield_generated k {},k) I) *
+                (&1 + log (inv eta)))
+hypotheses of the theorem: 0
+
+PRIME_IDEALS_SHORT_INTERVAL =
+  |- exists c.
+       &0 < c /\
+       (forall k x h.
+            number_field k /\
+            &2 <= x /\
+            &0 < h /\
+            h <= x /\
+            c *
+            sqrt x *
+            (log (&2 * abs (real_of_int (number_field_discriminant k))) +
+             &(extension_degree (subfield_generated k {},k) I) *
+             log (&3 * x / h)) <=
+            h
+            ==> h / log (&2 * x) <=
+                c *
+                &(CARD
+                 {P | prime_ideal (ring_of_integers k) P /\
+                      ~(P = {ring_0 k}) /\
+                      prime (ideal_norm (ring_of_integers k) P) /\
+                      x < &(ideal_norm (ring_of_integers k) P) /\
+                      &(ideal_norm (ring_of_integers k) P) < x + h}))
+hypotheses of the theorem: 0
+
+PRIMES_SPLIT_SHORT_SMOOTH =
+  |- exists C.
+       forall h k l w w1 w2 W x eta.
+           number_field l /\
+           galois_extension (k,l) h /\
+           (forall v. (w has_real_derivative w1 v) (atreal v)) /\
+           (forall v. (w1 has_real_derivative w2 v) (atreal v)) /\
+           w2 real_continuous_on (:real) /\
+           (forall v. v <= &0 \/ &1 <= v ==> w v = &0) /\
+           (forall v. abs (w v) <= W) /\
+           (forall v. abs (w2 v) <= W) /\
+           &2 <= x /\
+           &0 < eta /\
+           eta <= &1
+           ==> abs
+               (&(extension_degree (k,l) h) *
+                sum
+                {p | prime_ideal (ring_of_integers k) p /\
+                     ~(p = {ring_0 k}) /\
+                     prime (ideal_norm (ring_of_integers k) p) /\
+                     x <= &(ideal_norm (ring_of_integers k) p) /\
+                     &(ideal_norm (ring_of_integers k) p) <= x + eta * x /\
+                     totally_split (ring_of_integers k,ring_of_integers l) h
+                     p}
+                (\p.
+                     w
+                     ((&(ideal_norm (ring_of_integers k) p) - x) / (eta * x)) *
+                     log (&(ideal_norm (ring_of_integers k) p))) -
+                eta * x * real_integral (real_interval [&0,&1]) w) <=
+               C *
+               W *
+               sqrt x *
+               (log (abs (real_of_int (number_field_discriminant l))) +
+                &(extension_degree (subfield_generated l {},l) I) *
+                (&1 + log (inv eta)))
+hypotheses of the theorem: 0
+
+PRIMES_SPLIT_SHORT_INTERVAL =
+  |- exists c.
+       &0 < c /\
+       (forall h k l x y.
+            number_field l /\
+            galois_extension (k,l) h /\
+            &2 <= x /\
+            &0 < y /\
+            y <= x /\
+            c *
+            sqrt x *
+            (log (&2 * abs (real_of_int (number_field_discriminant l))) +
+             &(extension_degree (subfield_generated l {},l) I) *
+             log (&3 * x / y)) <=
+            y
+            ==> y / log (&2 * x) <=
+                c *
+                &(extension_degree (k,l) h) *
+                &(CARD
+                 {p | prime_ideal (ring_of_integers k) p /\
+                      ~(p = {ring_0 k}) /\
+                      prime (ideal_norm (ring_of_integers k) p) /\
+                      x < &(ideal_norm (ring_of_integers k) p) /\
+                      &(ideal_norm (ring_of_integers k) p) < x + y /\
+                      ~(&(ideal_norm (ring_of_integers k) p) divides
+                        number_field_discriminant l) /\
+                      totally_split (ring_of_integers k,ring_of_integers l) h
+                      p}))
+hypotheses of the theorem: 0
+
+SPLIT_PRIMES_SHORT_SMOOTH =
+  |- exists C.
+       forall k w w1 w2 W x eta.
+           number_field k /\
+           galois_extension (subfield_generated k {},k) I /\
+           (forall v. (w has_real_derivative w1 v) (atreal v)) /\
+           (forall v. (w1 has_real_derivative w2 v) (atreal v)) /\
+           w2 real_continuous_on (:real) /\
+           (forall v. v <= &0 \/ &1 <= v ==> w v = &0) /\
+           (forall v. abs (w v) <= W) /\
+           (forall v. abs (w2 v) <= W) /\
+           &2 <= x /\
+           &0 < eta /\
+           eta <= &1
+           ==> abs
+               (&(extension_degree (subfield_generated k {},k) I) *
+                sum
+                {p | prime p /\
+                     x <= &p /\
+                     &p <= x + eta * x /\
+                     totally_split (integer_ring,ring_of_integers k)
+                     (ring_of_int k)
+                     (ideal_generated integer_ring {&p})}
+                (\p. w ((&p - x) / (eta * x)) * log (&p)) -
+                eta * x * real_integral (real_interval [&0,&1]) w) <=
+               C *
+               W *
+               sqrt x *
+               (log (abs (real_of_int (number_field_discriminant k))) +
+                &(extension_degree (subfield_generated k {},k) I) *
+                (&1 + log (inv eta)))
+hypotheses of the theorem: 0
+
+SPLIT_PRIMES_SHORT_INTERVAL =
+  |- exists c.
+       &0 < c /\
+       (forall k x h.
+            number_field k /\
+            galois_extension (subfield_generated k {},k) I /\
+            &2 <= x /\
+            &0 < h /\
+            h <= x /\
+            c *
+            sqrt x *
+            (log (&2 * abs (real_of_int (number_field_discriminant k))) +
+             &(extension_degree (subfield_generated k {},k) I) *
+             log (&3 * x / h)) <=
+            h
+            ==> h / log (&2 * x) <=
+                c *
+                &(extension_degree (subfield_generated k {},k) I) *
+                &(CARD
+                 {p | prime p /\
+                      x < &p /\
+                      &p < x + h /\
+                      totally_split (integer_ring,ring_of_integers k)
+                      (ring_of_int k)
+                      (ideal_generated integer_ring {&p})}))
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

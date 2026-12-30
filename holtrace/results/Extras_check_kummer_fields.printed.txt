@@ -1,0 +1,101 @@
+KUMMER_GALOIS =
+  |- forall K z t k a.
+       number_field K /\
+       z IN ring_carrier K /\
+       ring_order K z = k /\
+       ~(k = 0) /\
+       t IN ring_carrier K /\
+       ring_pow K t k = ring_of_int K a /\
+       ~(a = &0) /\
+       subfield_generated K {z, t} = K
+       ==> galois_extension (subfield_generated K {},K) I
+hypotheses of the theorem: 0
+
+KUMMER_2_DEGREE =
+  |- forall K z t k.
+       number_field K /\
+       z IN ring_carrier K /\
+       ring_order K z = k /\
+       ~(k = 0) /\
+       t IN ring_carrier K /\
+       ring_pow K t k = ring_of_num K 2 /\
+       subfield_generated K {z, t} = K /\
+       ~(4 divides k)
+       ==> extension_degree (subfield_generated K {},K) I = k * phi k
+hypotheses of the theorem: 0
+
+KUMMER_SPLIT =
+  |- forall K z t k a p.
+       number_field K /\
+       z IN ring_carrier K /\
+       ring_order K z = k /\
+       ~(k = 0) /\
+       t IN ring_carrier K /\
+       ring_pow K t k = ring_of_int K a /\
+       ~(a = &0) /\
+       subfield_generated K {z, t} = K /\
+       prime p /\
+       ~(&p divides &k * a)
+       ==> (totally_split (integer_ring,ring_of_integers K) (ring_of_int K)
+            (ideal_generated integer_ring {&p}) <=>
+            (p == 1) (mod k) /\ (a pow ((p - 1) DIV k) == &1) (mod &p))
+hypotheses of the theorem: 0
+
+KUMMER_DISCRIMINANT =
+  |- forall K z t k a.
+       number_field K /\
+       z IN ring_carrier K /\
+       ring_order K z = k /\
+       ~(k = 0) /\
+       t IN ring_carrier K /\
+       ring_pow K t k = ring_of_int K a /\
+       ~(a = &0) /\
+       subfield_generated K {z, t} = K
+       ==> log (abs (real_of_int (number_field_discriminant K))) <=
+           &(extension_degree (subfield_generated K {},K) I) *
+           (&2 * log (&k) + log (abs (real_of_int a))) /\
+           (forall p.
+                prime p /\ &p divides number_field_discriminant K
+                ==> &p divides &k * a)
+hypotheses of the theorem: 0
+
+KUMMER_2_COMPLEX =
+  |- forall k.
+       ~(k = 0)
+       ==> number_field
+           (subfield_generated complex_ring
+           {cexp (Cx (&2) * Cx pi * ii / Cx (&k)), Cx (root k (&2))}) /\
+           cexp (Cx (&2) * Cx pi * ii / Cx (&k)) IN
+           ring_carrier
+           (subfield_generated complex_ring
+           {cexp (Cx (&2) * Cx pi * ii / Cx (&k)), Cx (root k (&2))}) /\
+           ring_order
+           (subfield_generated complex_ring
+           {cexp (Cx (&2) * Cx pi * ii / Cx (&k)), Cx (root k (&2))})
+           (cexp (Cx (&2) * Cx pi * ii / Cx (&k))) =
+           k /\
+           Cx (root k (&2)) IN
+           ring_carrier
+           (subfield_generated complex_ring
+           {cexp (Cx (&2) * Cx pi * ii / Cx (&k)), Cx (root k (&2))}) /\
+           ring_pow
+           (subfield_generated complex_ring
+           {cexp (Cx (&2) * Cx pi * ii / Cx (&k)), Cx (root k (&2))})
+           (Cx (root k (&2)))
+           k =
+           ring_of_num
+           (subfield_generated complex_ring
+           {cexp (Cx (&2) * Cx pi * ii / Cx (&k)), Cx (root k (&2))})
+           2 /\
+           subfield_generated
+           (subfield_generated complex_ring
+           {cexp (Cx (&2) * Cx pi * ii / Cx (&k)), Cx (root k (&2))})
+           {cexp (Cx (&2) * Cx pi * ii / Cx (&k)), Cx (root k (&2))} =
+           subfield_generated complex_ring
+           {cexp (Cx (&2) * Cx pi * ii / Cx (&k)), Cx (root k (&2))}
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

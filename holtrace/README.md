@@ -26,15 +26,19 @@ consecutive primes), `Extras/check_primes_in_progressions.ml` (5: primes in arit
 progressions with the error term of the generalized Riemann hypothesis, and the least prime
 in a progression), `Extras/check_least_nonresidue.ml` (2: Ankeny's theorem on the least
 quadratic non-residue), `Extras/check_miller.ml` (4: Miller's primality test),
-`Extras/check_prime_ideal.ml` (7: the prime ideal theorem with the error term of the extended
-Riemann hypothesis, the least prime ideal of degree one, and the primes that split completely
-in a field that is Galois over Q), `Extras/check_lindelof_lfunctions.ml` (8: Dirichlet
-L-functions to the right of the critical line, with the Lindelof hypothesis for them),
-`Extras/check_quadratic_field_primes.ml` (8: the least prime with a given quadratic
-character, and the least split and the least inert prime of a quadratic field) and
-`Extras/check_consecutive_fourfull.ml` (2: no two consecutive numbers are both 4-full). These
-are 167 of the 170 headline theorems that the joint load `check.ml` of the main README
-prints.
+`Extras/check_prime_ideal.ml` (9: the prime ideal theorem with the error term of the extended
+Riemann hypothesis, the least prime ideal of degree one, the primes that split completely in
+a field that is Galois over Q, and the theorem of Frobenius with the same error term),
+`Extras/check_lindelof_lfunctions.ml` (8: Dirichlet L-functions to the right of the critical
+line, with the Lindelof hypothesis for them), `Extras/check_quadratic_field_primes.ml` (8:
+the least prime with a given quadratic character, and the least split and the least inert
+prime of a quadratic field), `Extras/check_consecutive_fourfull.ml` (2: no two consecutive
+numbers are both 4-full), `Extras/check_kummer_fields.ml` (5: the Kummer fields Q(zeta_k,
+a^(1/k)), from HOL Light's library alone), `Extras/check_artin.ml` (4: Artin's conjecture on
+primitive roots for the number 2, after Hooley) and `Extras/check_prime_ideals_short.ml` (6:
+prime ideals of degree one in short intervals, with the error term of the extended Riemann
+hypothesis). These are 184 of the 187 headline theorems that the joint load `check.ml` of the
+main README prints.
 
 NOT RE-CHECKED: `Beal/check.ml`, that is `BEAL_CONJECTURE`, `BEAL_FERMAT` and
 `BEAL_SPECTRAL_INEQUALITY`, and with it the joint load `check.ml`. These three theorems have
@@ -92,11 +96,11 @@ theorems.
 HOLTrace's tracer keeps every type, term and theorem of a session in its tables until the
 session ends, and so do the C checker and the replay while they read a trace: memory grows
 with the trace. The loads of this repository write from 2.5 GB of trace (the abc conjecture)
-upward (the tables of the results have them). The README of the Fermat repository tells what
-one file of 6.27 GB needed there: 129 GiB for the tracing session, 38 GiB for the C checker, 35
-GiB for the replay of the pruned trace. With segments the memory no longer grows with the
-trace: the three processes of the run of `RH/check.ml`, which wrote 3.7 GB, needed 2.9, 2.0
-and 0.9 GiB at their peaks.
+upward, and one that reads HOL Light's library alone 1.2 GB (the tables of the results have
+them). The README of the Fermat repository tells what one file of 6.27 GB needed there:
+129 GiB for the tracing session, 38 GiB for the C checker, 35 GiB for the replay of the
+pruned trace. With segments the memory no longer grows with the trace: the three processes of
+the run of `RH/check.ml`, which wrote 3.7 GB, needed 2.9, 2.0 and 0.9 GiB at their peaks.
 
 The files of a load call one another through `needs`, to a great depth and between their own
 proofs, so a load cannot be split into parts that are traced each in a session of its own. One
@@ -108,7 +112,7 @@ The tracer `holtrace_save_cut.ml` is HOLTrace's `holtrace_save.ml` with one addi
 A cut falls between two phrases of a file: the loader `holtrace_loader.ml` asks behind every
 phrase whether the open segment has reached its size (`HT_SEGMENT_MB`, 50 MB). A segment that
 reaches three times that size inside one phrase is cut there, at the entry of a rule
-(`HT_HARD_MB`). Two phrases of the 22 loads write so much: the proof of `CATALAN_CONJ_EVAL`
+(`HT_HARD_MB`). Two phrases of the 25 loads write so much: the proof of `CATALAN_CONJ_EVAL`
 in `Extras/catalan_conjecture.ml`, which evaluates 1,583 numbers, and the proof of
 `FOURFULL_CANDIDATES` in `Extras/consecutive_fourfull.ml`, a search through the odd 4-full
 numbers below 2^63. The run of `Extras/check_catalan.ml` was cut once inside the first; the
@@ -159,7 +163,7 @@ another order, and so is every finite partial function of HOL Light with terms a
 them make their inferences in another order: the traces of the two kernels differ from the
 arithmetic of `real.ml` in HOL Light's core onward (the same theorems by other steps). A proof
 SEARCH that takes its candidates from such a structure can take another course altogether.
-HOL Light's `smt.ml` does (its tactics `SMT_TAC` and `ASM_SMT_TAC` are called 44,237 times in
+HOL Light's `smt.ml` does (its tactics `SMT_TAC` and `ASM_SMT_TAC` are called 44,259 times in
 this repository), and two loads met it when we traced them with the patched kernel:
 
 - `RH/check.ml`: in `RH/rh_pressure_pl_cvx.ml` the proof of `RH_PL_IS_REC_SUP` (one call of
@@ -172,14 +176,15 @@ in `Beal/beal_profile_support_lsc.ml` that goes on and on). The loads of
 `Extras/check_catalan.ml` and `Extras/check_consecutive_fourfull.ml`, which read that file
 too, were not tried with the patched kernel; nor were the loads of
 `Extras/check_abc_consequences.ml` and `Extras/check_mazur.ml`, which read the files of
-`ABC/check.ml` and of `H10/check.ml`, nor the eleven loads of `Extras/` that read
-`RH/riemann_hypothesis.ml` and with it `RH/rh_pressure_pl_cvx.ml`, nor those of
-`Extras/check_abc_consequences_belyi.ml` and `Extras/check_szpiro.ml`, which read the files
-of `ABC/check.ml` too. Nothing is wrong in either kernel: the rules are the same, and every
-proof of this repository goes through in HOL Light as it is. What depends on the order is how
-some automatic proofs are FOUND. A traced session should be the load that a reader knows, so
-the script traces in a copy of HOL Light whose KERNEL FILE IS UNCHANGED, where every proof
-runs exactly as in a load without HOLTrace.
+`ABC/check.ml` and of `H10/check.ml`, nor the thirteen loads of `Extras/` that read
+`RH/riemann_hypothesis.ml` and with it `RH/rh_pressure_pl_cvx.ml`, nor that of
+`Extras/check_kummer_fields.ml`, which reads HOL Light's library and three files of its own,
+nor those of `Extras/check_abc_consequences_belyi.ml` and `Extras/check_szpiro.ml`, which
+read the files of `ABC/check.ml` too. Nothing is wrong in either kernel: the rules are the
+same, and every proof of this repository goes through in HOL Light as it is. What depends on
+the order is how some automatic proofs are FOUND. A traced session should be the load that a
+reader knows, so the script traces in a copy of HOL Light whose KERNEL FILE IS UNCHANGED,
+where every proof runs exactly as in a load without HOLTrace.
 
 Without the hash in the kernel's terms the tracer needs another way to find what it has
 written. OCaml's generic hash tables, which HOLTrace's plain install falls back on, hash a
@@ -279,9 +284,9 @@ structure as it is. The lines then depend on the statement and its definitions a
 else of the session: a theorem that two check files both print has the same line in both loads.
 (We laid the 88 lines of a load of `check.ml` without tracing, the five proofs in one session,
 beside the lines of the loads of the single check files: the same, byte for byte. That was
-before `check.ml` loaded the seventeen other proofs of `Extras/`, from Catalan's conjecture
-on: the 88 statements have not changed since, and for the 82 theorems of those seventeen
-there are the lines of the loads of their seventeen check files of `Extras/` alone.)
+before `check.ml` loaded the twenty other proofs of `Extras/`, from Catalan's conjecture on:
+the 88 statements have not changed since, and for the 99 theorems of those twenty there are
+the lines of the loads of their twenty check files of `Extras/` alone.)
 
 The line is computed three times, from three sources:
 
@@ -355,14 +360,17 @@ inferences are the count of the C checker):
 | `Extras/check_lindelof.ml` | 3.04 | 1.20 | 39 % | 100,178,522 | 35,392,113 | 35 % |
 | `Extras/check_mertens.ml` | 3.04 | 1.20 | 39 % | 100,189,572 | 35,425,802 | 35 % |
 | `Extras/check_prime_gaps.ml` | 3.04 | 1.20 | 40 % | 100,344,042 | 35,561,943 | 35 % |
-| `Extras/check_primes_in_progressions.ml` | 3.70 | 1.54 | 41 % | 123,341,886 | 46,507,889 | 38 % |
-| `Extras/check_least_nonresidue.ml` | 3.69 | 1.51 | 41 % | 122,861,434 | 46,046,667 | 37 % |
-| `Extras/check_miller.ml` | 3.70 | 1.52 | 41 % | 123,079,359 | 46,109,888 | 37 % |
-| `Extras/check_prime_ideal.ml` | 3.68 | 1.48 | 40 % | 122,752,639 | 44,941,167 | 37 % |
-| `Extras/check_lindelof_lfunctions.ml` | 3.69 | 1.49 | 40 % | 122,901,802 | 45,135,055 | 37 % |
-| `Extras/check_quadratic_field_primes.ml` | 3.71 | 1.52 | 41 % | 123,556,786 | 46,180,729 | 37 % |
+| `Extras/check_primes_in_progressions.ml` | 3.70 | 1.54 | 41 % | 123,354,568 | 46,518,178 | 38 % |
+| `Extras/check_least_nonresidue.ml` | 3.69 | 1.51 | 41 % | 122,874,095 | 46,054,772 | 37 % |
+| `Extras/check_miller.ml` | 3.70 | 1.52 | 41 % | 123,091,978 | 46,117,968 | 37 % |
+| `Extras/check_prime_ideal.ml` | 3.69 | 1.49 | 40 % | 123,103,947 | 45,141,870 | 37 % |
+| `Extras/check_lindelof_lfunctions.ml` | 3.69 | 1.49 | 40 % | 122,914,430 | 45,135,055 | 37 % |
+| `Extras/check_quadratic_field_primes.ml` | 3.71 | 1.52 | 41 % | 123,569,471 | 46,188,914 | 37 % |
 | `Extras/check_consecutive_fourfull.ml` | 4.82 | 2.43 | 50 % | 149,358,298 | 67,866,340 | 45 % |
-| all | 75.72 | 30.44 | 40 % | 2,498,320,179 | 903,903,781 | 36 % |
+| `Extras/check_kummer_fields.ml` | 1.21 | 0.14 | 12 % | 44,531,257 | 4,954,818 | 11 % |
+| `Extras/check_artin.ml` | 3.72 | 1.56 | 42 % | 123,863,470 | 46,901,318 | 38 % |
+| `Extras/check_prime_ideals_short.ml` | 3.72 | 1.47 | 39 % | 123,716,317 | 44,538,238 | 36 % |
+| all | 84.37 | 33.62 | 40 % | 2,790,845,806 | 1,000,533,517 | 36 % |
 
 The pruning itself (cpu time of `holtrace-prune` over all segments and its peak memory) and the
 three checks of the pruned segments (cpu time, peak memory in GiB):
@@ -381,16 +389,19 @@ three checks of the pruned segments (cpu time, peak memory in GiB):
 | `Extras/check_rh_forms.ml` | 36 s, 0.3 | 17 s, 0.6 | 12 min, 1.4 | 163 s, 0.3 |
 | `Extras/check_abc_consequences_belyi.ml` | 32 s, 0.3 | 15 s, 0.6 | 11 min, 1.3 | 139 s, 0.3 |
 | `Extras/check_szpiro.ml` | 31 s, 0.3 | 15 s, 0.6 | 11 min, 1.3 | 139 s, 0.3 |
-| `Extras/check_lindelof.ml` | 38 s, 0.3 | 18 s, 0.6 | 12 min, 1.4 | 165 s, 0.3 |
-| `Extras/check_mertens.ml` | 38 s, 0.3 | 18 s, 0.6 | 12 min, 1.4 | 163 s, 0.3 |
-| `Extras/check_prime_gaps.ml` | 38 s, 0.3 | 19 s, 0.6 | 12 min, 1.4 | 163 s, 0.3 |
-| `Extras/check_primes_in_progressions.ml` | 50 s, 0.3 | 24 s, 0.6 | 16 min, 1.3 | 210 s, 0.3 |
-| `Extras/check_least_nonresidue.ml` | 49 s, 0.3 | 24 s, 0.6 | 16 min, 1.3 | 202 s, 0.3 |
-| `Extras/check_miller.ml` | 50 s, 0.3 | 24 s, 0.6 | 16 min, 1.3 | 208 s, 0.3 |
-| `Extras/check_prime_ideal.ml` | 49 s, 0.2 | 24 s, 0.6 | 16 min, 1.3 | 200 s, 0.3 |
-| `Extras/check_lindelof_lfunctions.ml` | 49 s, 0.3 | 23 s, 0.6 | 16 min, 1.3 | 199 s, 0.3 |
-| `Extras/check_quadratic_field_primes.ml` | 49 s, 0.3 | 24 s, 0.6 | 17 min, 1.3 | 206 s, 0.3 |
+| `Extras/check_lindelof.ml` | 38 s, 0.3 | 18 s, 0.6 | 12 min, 1.4 | 164 s, 0.3 |
+| `Extras/check_mertens.ml` | 39 s, 0.3 | 18 s, 0.6 | 12 min, 1.4 | 165 s, 0.3 |
+| `Extras/check_prime_gaps.ml` | 38 s, 0.3 | 18 s, 0.6 | 12 min, 1.4 | 165 s, 0.3 |
+| `Extras/check_primes_in_progressions.ml` | 49 s, 0.3 | 23 s, 0.6 | 16 min, 1.3 | 205 s, 0.3 |
+| `Extras/check_least_nonresidue.ml` | 49 s, 0.3 | 23 s, 0.6 | 16 min, 1.3 | 203 s, 0.3 |
+| `Extras/check_miller.ml` | 49 s, 0.3 | 24 s, 0.6 | 16 min, 1.3 | 205 s, 0.3 |
+| `Extras/check_prime_ideal.ml` | 48 s, 0.2 | 23 s, 0.6 | 15 min, 1.3 | 198 s, 0.3 |
+| `Extras/check_lindelof_lfunctions.ml` | 48 s, 0.3 | 23 s, 0.6 | 16 min, 1.3 | 199 s, 0.3 |
+| `Extras/check_quadratic_field_primes.ml` | 49 s, 0.3 | 23 s, 0.6 | 16 min, 1.3 | 204 s, 0.3 |
 | `Extras/check_consecutive_fourfull.ml` | 61 s, 0.4 | 37 s, 1.0 | 21 min, 2.9 | 342 s, 0.5 |
+| `Extras/check_kummer_fields.ml` | 9 s, 0.1 | 2 s, 0.1 | 99 s, 0.4 | 20 s, 0.1 |
+| `Extras/check_artin.ml` | 49 s, 0.2 | 24 s, 0.6 | 16 min, 1.3 | 209 s, 0.3 |
+| `Extras/check_prime_ideals_short.ml` | 50 s, 0.3 | 23 s, 0.6 | 15 min, 1.4 | 197 s, 0.3 |
 
 Of the segments that hold HOL Light's library a quarter to a third is kept, of the segments
 of the proofs themselves a half to two thirds. In the runs of
@@ -399,10 +410,11 @@ first 48, which hold the end of the proof of the abc conjecture and what these l
 beyond it, keep about a tenth (11 and 9 per cent). In the run of
 `Extras/check_consecutive_fourfull.ml` the eight segments of the search (the proof of
 `FOURFULL_CANDIDATES`) keep 95 per cent: the pruned segments of that run are half of its
-trace. In every run the replay and the link check of the pruned segments gave the headline
-lines of the traced session, and the five controls, made from the pruned segments, were
-refused as before. Pruned twice, the segments are the same, byte for byte (tried on
-`ABC/check.ml`).
+trace. Of the run of `Extras/check_kummer_fields.ml`, whose load is HOL Light's library with
+three files of its own, 12 per cent is kept. In every run the replay and the link check of
+the pruned segments gave the headline lines of the traced session, and the five controls,
+made from the pruned segments, were refused as before. Pruned twice, the segments are the
+same, byte for byte (tried on `ABC/check.ml`).
 
 Pruning through the cuts keeps what pruning a whole trace keeps. On a load that is small
 enough for one trace file (HOL Light's core and one file of its library, pruned to six
@@ -426,29 +438,32 @@ holtrace/prune_segments.sh /path/to/work ABC_check
 ```
 
 The first command re-checks one load and must end with the line `GOOD END`. `ABC/check.ml` is
-the shortest: 1 h 36 min here, the tracing session 2.5 GiB at its peak, 2.7 GB of segments
-under `/path/to/work/run/ABC_check`. The second command is optional: it prunes the segments
-of that run to its headline theorems and checks the pruned segments in the same three ways
-(15 minutes and 1.0 GB more). `Extras/check_abc_consequences.ml` reads the files of
-`ABC/check.ml` and eleven more; its run, on a later day, took 1 h 28 min.
+one of the shortest: 1 h 36 min here, the tracing session 2.5 GiB at its peak, 2.7 GB of
+segments under `/path/to/work/run/ABC_check`. The second command is optional: it prunes the
+segments of that run to its headline theorems and checks the pruned segments in the same
+three ways (15 minutes and 1.0 GB more). `Extras/check_abc_consequences.ml` reads the files
+of `ABC/check.ml` and eleven more; its run, on a later day, took 1 h 28 min.
 `Extras/check_von_koch.ml`, `Extras/check_rh_forms.ml`, `Extras/check_lindelof.ml`,
 `Extras/check_mertens.ml` and `Extras/check_prime_gaps.ml` read the files of
 `RH/riemann_hypothesis.ml`, with which `RH/check.ml` begins, and ten, two, seven, nine and
-eleven more; the run of `Extras/check_rh_forms.ml` took 1 h 43 min, the four others, on a
-busy machine, 2 h 12 min to 2 h 24 min. `Extras/check_primes_in_progressions.ml`,
-`Extras/check_least_nonresidue.ml`, `Extras/check_miller.ml`,
-`Extras/check_lindelof_lfunctions.ml` and `Extras/check_quadratic_field_primes.ml` read the
-files of `RH/check.ml` but eight, in another order, and seventeen, ten, thirteen, thirteen
-and 22 more; `Extras/check_prime_ideal.ml` reads them but eleven, and fourteen more.
+eleven more; the run of `Extras/check_rh_forms.ml` took 1 h 43 min.
+`Extras/check_primes_in_progressions.ml`, `Extras/check_least_nonresidue.ml`,
+`Extras/check_miller.ml`, `Extras/check_lindelof_lfunctions.ml` and
+`Extras/check_quadratic_field_primes.ml` read the files of `RH/check.ml` but eight, in
+another order, and seventeen, ten, thirteen, thirteen and 22 more;
+`Extras/check_prime_ideal.ml` and `Extras/check_prime_ideals_short.ml` read them but eleven,
+and twenty and seventeen more; `Extras/check_artin.ml` reads them but ten, and 31 more.
 `Extras/check_consecutive_fourfull.ml` reads the files of `Extras/check_catalan.ml` and two
 more. `Extras/check_abc_consequences_belyi.ml` reads the files of `ABC/check.ml` and fifteen
 more; its run took 1 h 40 min. `Extras/check_szpiro.ml` reads them and 125 more; its run took
 1 h 49 min. The other loads are `RH/check.ml`, `H10/check.ml`, `H10/check_undecidability.ml`,
 `Extras/check_fermat.ml`, `Extras/check_catalan.ml` and `Extras/check_mazur.ml`; the runs of
-the last five took 2 h to 3 h each. The runs of `RH/check.ml`, of the six loads that read its
-files but some, and of `Extras/check_consecutive_fourfull.ml` were made together on
-2026-12-30, on a busy machine: they took 3 h 40 min to 3 h 55 min. A check file must be
-named; `Beal/check.ml` and `check.ml` are refused (above).
+the last five took 2 h to 3 h each. The fifteen runs of 2026-12-30 (`RH/check.ml` and
+fourteen loads of `Extras/`) were made beside other loads, thirteen of them at low priority:
+they took 2 h 41 min to 5 h 00 min, which is no measure of a run by itself; the cpu times of
+their sessions are in the tables below. The shortest load is `Extras/check_kummer_fields.ml`,
+which reads HOL Light's library and three files of its own: 47 min of cpu for its traced
+load. A check file must be named; `Beal/check.ml` and `check.ml` are refused (above).
 
 ## Files
 
@@ -461,8 +476,9 @@ named; `Beal/check.ml` and `check.ml` are refused (above).
   `Extras/check_lindelof.ml`, `Extras/check_mertens.ml`, `Extras/check_prime_gaps.ml`,
   `Extras/check_primes_in_progressions.ml`, `Extras/check_least_nonresidue.ml`,
   `Extras/check_miller.ml`, `Extras/check_prime_ideal.ml`,
-  `Extras/check_lindelof_lfunctions.ml`, `Extras/check_quadratic_field_primes.ml` and
-  `Extras/check_consecutive_fourfull.ml`;
+  `Extras/check_lindelof_lfunctions.ml`, `Extras/check_quadratic_field_primes.ml`,
+  `Extras/check_consecutive_fourfull.ml`, `Extras/check_kummer_fields.ml`,
+  `Extras/check_artin.ml` and `Extras/check_prime_ideals_short.ml`;
   there is no default. `Beal/check.ml` and `check.ml` are refused with a message (the variable
   `HT_BEAL_SEARCHES=yes` lifts the refusal for whoever means to try). The script:
   1. downloads HOLTrace 20261122, checks its SHA-256 and builds the C checker;
@@ -560,21 +576,24 @@ python3 -I holtrace/seglink.py --headlines "NAME1 NAME2 ..." --statements FILE \
 | `Extras/check_catalan.ml` | 58 min | 2 h 08 min | 36 min | 56 s | 484 s |
 | `Extras/check_abc_consequences.ml` | 34 min | 1 h 25 min | 24 min | 41 s | 369 s |
 | `Extras/check_mazur.ml` | 1 h 13 min | 2 h 27 min | 1 h 06 min | 59 s | 507 s |
-| `Extras/check_von_koch.ml` | 47 min | 1 h 50 min | 28 min | 48 s | 405 s |
+| `Extras/check_von_koch.ml` | 45 min | 1 h 52 min | 29 min | 49 s | 406 s |
 | `Extras/check_rh_forms.ml` | 43 min | 1 h 41 min | 27 min | 46 s | 402 s |
 | `Extras/check_abc_consequences_belyi.ml` | 40 min | 1 h 38 min | 28 min | 44 s | 387 s |
 | `Extras/check_szpiro.ml` | 47 min | 1 h 47 min | 28 min | 47 s | 402 s |
-| `Extras/check_lindelof.ml` | 47 min | 1 h 48 min | 28 min | 49 s | 403 s |
-| `Extras/check_mertens.ml` | 46 min | 1 h 49 min | 28 min | 48 s | 407 s |
-| `Extras/check_prime_gaps.ml` | 47 min | 1 h 49 min | 28 min | 48 s | 413 s |
-| `Extras/check_primes_in_progressions.ml` | 1 h 16 min | 2 h 36 min | 37 min | 59 s | 495 s |
-| `Extras/check_least_nonresidue.ml` | 1 h 15 min | 2 h 36 min | 37 min | 59 s | 505 s |
-| `Extras/check_miller.ml` | 1 h 17 min | 2 h 36 min | 36 min | 59 s | 506 s |
-| `Extras/check_prime_ideal.ml` | 1 h 04 min | 2 h 24 min | 35 min | 59 s | 489 s |
-| `Extras/check_lindelof_lfunctions.ml` | 1 h 17 min | 2 h 36 min | 36 min | 59 s | 496 s |
-| `Extras/check_quadratic_field_primes.ml` | 1 h 16 min | 2 h 36 min | 37 min | 60 s | 508 s |
+| `Extras/check_lindelof.ml` | 44 min | 1 h 51 min | 28 min | 49 s | 408 s |
+| `Extras/check_mertens.ml` | 45 min | 1 h 51 min | 28 min | 49 s | 414 s |
+| `Extras/check_prime_gaps.ml` | 44 min | 1 h 52 min | 29 min | 49 s | 407 s |
+| `Extras/check_primes_in_progressions.ml` | 1 h 14 min | 2 h 35 min | 37 min | 60 s | 491 s |
+| `Extras/check_least_nonresidue.ml` | 1 h 12 min | 2 h 35 min | 37 min | 60 s | 494 s |
+| `Extras/check_miller.ml` | 1 h 13 min | 2 h 33 min | 37 min | 60 s | 491 s |
+| `Extras/check_prime_ideal.ml` | 1 h 02 min | 2 h 23 min | 35 min | 60 s | 490 s |
+| `Extras/check_lindelof_lfunctions.ml` | 1 h 14 min | 2 h 34 min | 36 min | 60 s | 487 s |
+| `Extras/check_quadratic_field_primes.ml` | 1 h 15 min | 2 h 36 min | 37 min | 60 s | 494 s |
 | `Extras/check_consecutive_fourfull.ml` | 1 h 05 min | 2 h 41 min | 44 min | 75 s | 10 min |
-| all 22 | 21 h 56 min | 47 h 49 min | 13 h 42 min | 19 min | 2 h 49 min |
+| `Extras/check_kummer_fields.ml` | 18 min | 47 min | 11 min | 20 s | 161 s |
+| `Extras/check_artin.ml` | 1 h 03 min | 2 h 19 min | 35 min | 59 s | 487 s |
+| `Extras/check_prime_ideals_short.ml` | 1 h 14 min | 2 h 35 min | 36 min | 59 s | 489 s |
+| all 25 | 24 h 10 min | 53 h 33 min | 15 h 08 min | 22 min | 3 h 07 min |
 | `Beal/check.ml` | 2 h 58 min | NOT RE-CHECKED | | | |
 
   The peak memory:
@@ -593,16 +612,19 @@ python3 -I holtrace/seglink.py --headlines "NAME1 NAME2 ..." --statements FILE \
 | `Extras/check_rh_forms.ml` | 1.2 GiB | 2.8 GiB | 2.0 GiB | 0.9 GiB | 0.4 GiB |
 | `Extras/check_abc_consequences_belyi.ml` | 1.2 GiB | 2.6 GiB | 1.8 GiB | 0.7 GiB | 0.3 GiB |
 | `Extras/check_szpiro.ml` | 1.2 GiB | 2.7 GiB | 1.8 GiB | 0.7 GiB | 0.4 GiB |
-| `Extras/check_lindelof.ml` | 1.2 GiB | 2.9 GiB | 2.0 GiB | 0.9 GiB | 0.4 GiB |
-| `Extras/check_mertens.ml` | 1.3 GiB | 2.9 GiB | 2.0 GiB | 0.9 GiB | 0.4 GiB |
-| `Extras/check_prime_gaps.ml` | 1.3 GiB | 2.9 GiB | 2.0 GiB | 0.9 GiB | 0.4 GiB |
+| `Extras/check_lindelof.ml` | 1.3 GiB | 2.9 GiB | 2.0 GiB | 0.9 GiB | 0.4 GiB |
+| `Extras/check_mertens.ml` | 1.3 GiB | 2.8 GiB | 2.0 GiB | 0.9 GiB | 0.4 GiB |
+| `Extras/check_prime_gaps.ml` | 1.3 GiB | 3.0 GiB | 2.0 GiB | 0.9 GiB | 0.4 GiB |
 | `Extras/check_primes_in_progressions.ml` | 1.5 GiB | 2.7 GiB | 1.8 GiB | 0.7 GiB | 0.3 GiB |
 | `Extras/check_least_nonresidue.ml` | 1.5 GiB | 2.7 GiB | 1.8 GiB | 0.7 GiB | 0.3 GiB |
-| `Extras/check_miller.ml` | 1.5 GiB | 2.8 GiB | 1.8 GiB | 0.7 GiB | 0.3 GiB |
-| `Extras/check_prime_ideal.ml` | 1.6 GiB | 2.7 GiB | 1.8 GiB | 0.6 GiB | 0.3 GiB |
-| `Extras/check_lindelof_lfunctions.ml` | 1.5 GiB | 2.7 GiB | 1.8 GiB | 0.7 GiB | 0.3 GiB |
-| `Extras/check_quadratic_field_primes.ml` | 1.5 GiB | 2.8 GiB | 1.8 GiB | 0.7 GiB | 0.3 GiB |
+| `Extras/check_miller.ml` | 1.6 GiB | 2.8 GiB | 1.8 GiB | 0.7 GiB | 0.3 GiB |
+| `Extras/check_prime_ideal.ml` | 1.6 GiB | 2.6 GiB | 1.8 GiB | 0.6 GiB | 0.3 GiB |
+| `Extras/check_lindelof_lfunctions.ml` | 1.5 GiB | 2.8 GiB | 1.8 GiB | 0.7 GiB | 0.3 GiB |
+| `Extras/check_quadratic_field_primes.ml` | 1.5 GiB | 2.7 GiB | 1.8 GiB | 0.7 GiB | 0.3 GiB |
 | `Extras/check_consecutive_fourfull.ml` | 1.5 GiB | 3.7 GiB | 3.1 GiB | 1.0 GiB | 0.5 GiB |
+| `Extras/check_kummer_fields.ml` | 1.3 GiB | 2.2 GiB | 1.2 GiB | 0.4 GiB | 0.2 GiB |
+| `Extras/check_artin.ml` | 1.6 GiB | 2.6 GiB | 1.8 GiB | 0.6 GiB | 0.3 GiB |
+| `Extras/check_prime_ideals_short.ml` | 1.5 GiB | 2.9 GiB | 2.1 GiB | 0.9 GiB | 0.4 GiB |
 | `Beal/check.ml` | 6.7 GiB | NOT RE-CHECKED | | | |
 
 - The memory of a run does not grow with the length of the load. The tracing session needs
@@ -613,10 +635,10 @@ python3 -I holtrace/seglink.py --headlines "NAME1 NAME2 ..." --statements FILE \
   patched kernel: the three processes peaked at 6.5, 6.0 and 2.1 GiB. With segments of 50 MB
   (and the unchanged kernel) they peak at 2.6, 1.8 and 0.7 GiB, for 8 per cent more bytes of
   trace and 13 per cent more time in the replay.
-- Tracing costs the load about once more: the traced load takes 2.0 to 2.5 times the cpu time
+- Tracing costs the load about once more: the traced load takes 2.0 to 2.7 times the cpu time
   of the load without tracing; the replay takes a quarter to a half of the traced load.
 - Disk: the segments of a run stay in its run directory (their sizes are in the next
-  section); the pruned segments, if they are made, add 33 to 50 per cent. `WORK_DIR` itself
+  section); the pruned segments, if they are made, add 12 to 50 per cent. `WORK_DIR` itself
   (HOLTrace and two copies of HOL Light) has 220 MB.
 - A trial before a whole run, HOL Light's core and the first 33 files of a load,
   `HT_FILES=33 holtrace/run_holtrace.sh HOL_LIGHT_DIR WORK_DIR ABC/check.ml`, took 31 minutes
@@ -629,9 +651,9 @@ HOL Light commit `c5a0d88b2`, OCaml 5.4.0, HOLTrace 20261122; the runs of `ABC/c
 `H10/check.ml` and `H10/check_undecidability.ml` on 2026-12-27, of `Extras/check_fermat.ml`
 and `Extras/check_catalan.ml` on 2026-12-28, of `Extras/check_abc_consequences.ml`,
 `Extras/check_mazur.ml`, `Extras/check_rh_forms.ml`, `Extras/check_abc_consequences_belyi.ml`
-and `Extras/check_szpiro.ml` on 2026-12-29, and the twelve others on 2026-12-30; the kernel
+and `Extras/check_szpiro.ml` on 2026-12-29, and the fifteen others on 2026-12-30; the kernel
 file unchanged; segments of 50 MB. Each line is one run of `run_holtrace.sh` with its check
-file; the 22 runs ended with `GOOD END`. The run of `Extras/check_catalan.ml` cut one segment
+file; the 25 runs ended with `GOOD END`. The run of `Extras/check_catalan.ml` cut one segment
 inside a phrase, the proof of `CATALAN_CONJ_EVAL` (above): it has 152 MB. The run of
 `Extras/check_consecutive_fourfull.ml` cut nine: one inside that proof and eight inside the
 proof of `FOURFULL_CANDIDATES` (above); they have 150 MB each. No other run cut a segment
@@ -648,7 +670,7 @@ scripts only the list of the loads and a comment in `run_holtrace.sh` and eleven
 in `core_statements.txt` have changed since), wrote the same 49 segments, byte for byte, and
 ended with `GOOD END`; so did the pruning of its segments, with the same pruned segments. A
 second run of `Extras/check_catalan.ml`, in a new work directory and from a fresh copy of the
-repository as it stood before the last sixteen loads (of the scripts only the list of the
+repository as it stood before the last nineteen loads (of the scripts only the list of the
 loads and a comment in `run_holtrace.sh` and nine statements in `core_statements.txt` have
 changed since), wrote the same 66 segments, byte for byte, and ended with `GOOD END`.
 
@@ -669,18 +691,21 @@ changed since), wrote the same 66 segments, byte for byte, and ended with `GOOD 
 | `Extras/check_lindelof.ml` | 5 | 55 | 3.04 GB | 100,178,522 |
 | `Extras/check_mertens.ml` | 7 | 55 | 3.04 GB | 100,189,572 |
 | `Extras/check_prime_gaps.ml` | 3 | 55 | 3.04 GB | 100,344,042 |
-| `Extras/check_primes_in_progressions.ml` | 5 | 68 | 3.70 GB | 123,341,886 |
-| `Extras/check_least_nonresidue.ml` | 2 | 68 | 3.69 GB | 122,861,434 |
-| `Extras/check_miller.ml` | 4 | 68 | 3.70 GB | 123,079,359 |
-| `Extras/check_prime_ideal.ml` | 7 | 68 | 3.68 GB | 122,752,639 |
-| `Extras/check_lindelof_lfunctions.ml` | 8 | 68 | 3.69 GB | 122,901,802 |
-| `Extras/check_quadratic_field_primes.ml` | 8 | 68 | 3.71 GB | 123,556,786 |
+| `Extras/check_primes_in_progressions.ml` | 5 | 68 | 3.70 GB | 123,354,568 |
+| `Extras/check_least_nonresidue.ml` | 2 | 68 | 3.69 GB | 122,874,095 |
+| `Extras/check_miller.ml` | 4 | 68 | 3.70 GB | 123,091,978 |
+| `Extras/check_prime_ideal.ml` | 9 | 68 | 3.69 GB | 123,103,947 |
+| `Extras/check_lindelof_lfunctions.ml` | 8 | 68 | 3.69 GB | 122,914,430 |
+| `Extras/check_quadratic_field_primes.ml` | 8 | 68 | 3.71 GB | 123,569,471 |
 | `Extras/check_consecutive_fourfull.ml` | 2 | 73 | 4.82 GB | 149,358,298 |
-| all 22 | 197 | 1,373 | 75.72 GB | 2,498,320,179 |
+| `Extras/check_kummer_fields.ml` | 5 | 24 | 1.21 GB | 44,531,257 |
+| `Extras/check_artin.ml` | 4 | 69 | 3.72 GB | 123,863,470 |
+| `Extras/check_prime_ideals_short.ml` | 6 | 68 | 3.72 GB | 123,716,317 |
+| all 25 | 214 | 1,534 | 84.37 GB | 2,790,845,806 |
 | `Beal/check.ml` | 3 | NOT RE-CHECKED | | |
 
-The 197 lines of the 22 runs are 186 different theorems (the 11 of `H10/check.ml` are among
-the 14 of `H10/check_undecidability.ml`): 167 of the 170 that the joint load `check.ml`
+The 214 lines of the 25 runs are 203 different theorems (the 11 of `H10/check.ml` are among
+the 14 of `H10/check_undecidability.ml`): 184 of the 187 that the joint load `check.ml`
 prints, the 3 that `H10/check_undecidability.ml` alone prints, and the 16 definitions that
 `Extras/check_szpiro.ml` prints under its two theorems. The joint load is not traced: it
 loads `Beal/check.ml`.
@@ -792,13 +817,16 @@ segments (2.64 GB) with the run of `ABC/check.ml`, and the run of `Extras/check_
 first 71 (3.85 GB) with the run of `H10/check.ml`: all but the last. The runs of
 `Extras/check_von_koch.ml`, `Extras/check_rh_forms.ml`, `Extras/check_lindelof.ml`,
 `Extras/check_mertens.ml` and `Extras/check_prime_gaps.ml` share their first 54 segments
-(3.01 GB) with the run of `RH/check.ml` and with each other: all but their last. The runs of
+(3.01 GB) with the run of `RH/check.ml` and with each other: all but their last. The run of
+`Extras/check_prime_ideals_short.ml` shares these 54 too. The runs of
 `Extras/check_primes_in_progressions.ml`, `Extras/check_least_nonresidue.ml`,
 `Extras/check_miller.ml`, `Extras/check_lindelof_lfunctions.ml` and
 `Extras/check_quadratic_field_primes.ml` read the files of `RH/check.ml` in another order
 behind the common foundation: they share their first 30 segments (1.57 GB) with its run, and
 their first 67 (3.67 GB) with each other: all but their last. The run of
-`Extras/check_prime_ideal.ml` shares the first 30 with them. The run of
+`Extras/check_prime_ideal.ml` shares the first 30 with them, and its first 67 (3.66 GB) with
+the run of `Extras/check_artin.ml`. The run of `Extras/check_kummer_fields.ml` shares no
+segment with another run: behind HOL Light's core its load goes its own way. The run of
 `Extras/check_consecutive_fourfull.ml` shares its first 61 segments (3.35 GB) with the run of
 `Extras/check_fermat.ml`: all but the last of that run. The runs of
 `Extras/check_abc_consequences_belyi.ml` and `Extras/check_szpiro.ml` share their first 48

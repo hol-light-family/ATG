@@ -233,7 +233,10 @@
 (*   A (M + 1) sqrt(x) / log x. Here w(m) is the number of the P of norm m   *)
 (*   (PIT_THETA_SUM, PIT_PI_SUM) and M = C log(x) log(d x^n).                *)
 (* - One field: log(d x^n) <= (log d / log 2 + n) log x for x >= 2           *)
-(*   (PIT_LOG_FIELD).                                                        *)
+(*   (PIT_LOG_FIELD). So a bound C s(x) log(d x^n) for the x >= 2, with a    *)
+(*   factor s(x) >= 0, gives the bound |C| (log d / log 2 + n) s(x) log x    *)
+(*   (PIT_FIELD_BOUND); the factor is sqrt(x) for pi and sqrt(x) log(x) for  *)
+(*   psi.                                                                    *)
 (*                                                                           *)
 (* The inequalities between real numbers with which these estimates end are  *)
 (* lemmas of their own (PIT_LOG_PSI, PIT_LOG_CESARO, PIT_LOG_MONO,           *)
@@ -290,6 +293,8 @@
 (*   PIT_LOG_PSI, PIT_LOG_CESARO, PIT_LOG_MONO, PIT_LOG_PI, PIT_LOG_FIELD    *)
 (*                                inequalities between real numbers for the  *)
 (*                                error terms                                *)
+(*   PIT_FIELD_BOUND              from a bound C s(x) log(d x^n) for x >= 2  *)
+(*                                to a bound K s(x) log x, for one field     *)
 (*                                                                           *)
 (* Needs: Extras/dedekind_zeta_growth.ml (DEDEKIND_ZETA_ADMISSIBLE,          *)
 (* DEDEKIND_ZETA_ZERO_HALF, DZG_DISCRIMINANT_GE_1);                          *)
@@ -1463,6 +1468,47 @@ let PIT_LOG_FIELD = prove
     ASM_SIMP_TAC[REAL_DIV_RMUL; REAL_LT_IMP_NZ] THEN REAL_ARITH_TAC]);;
 
 (* ------------------------------------------------------------------------- *)
+(* The passage to one number field. If f(x) <= C s(x) log(d x^n) for the     *)
+(* x >= 2, with a factor s(x) >= 0, then f(x) <= K s(x) log x for them, with *)
+(* K = |C| (log d / log 2 + n): log(d x^n) = log d + n log x                 *)
+(* (PIT_LOG_DISCRIMINANT) is at most (log d / log 2 + n) log x               *)
+(* (PIT_LOG_FIELD).                                                          *)
+(* ------------------------------------------------------------------------- *)
+
+let PIT_FIELD_BOUND = prove
+ (`!(k:A ring) C s f.
+        number_field k /\
+        (!x. &2 <= x
+             ==> &0 <= s x /\
+                 f x <= C * s x *
+                        log(abs(real_of_int(number_field_discriminant k)) *
+                            x pow extension_degree
+                                    (subfield_generated k {},k) I))
+        ==> ?K. !x. &2 <= x ==> f x <= K * s x * log x`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  EXISTS_TAC
+   `abs C *
+    (log(abs(real_of_int(number_field_discriminant (k:A ring)))) / log(&2) +
+     &(extension_degree (subfield_generated k {},k) I))` THEN
+  X_GEN_TAC `x:real` THEN DISCH_TAC THEN
+  FIRST_X_ASSUM(MP_TAC o SPEC `x:real`) THEN
+  MP_TAC(SPECL [`k:A ring`; `x:real`] PIT_LOG_DISCRIMINANT) THEN
+  ASM_SIMP_TAC[REAL_ARITH `&2 <= x ==> &0 < x`] THEN
+  DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC
+   (CONJUNCTS_THEN2 ASSUME_TAC SUBST1_TAC)) THEN
+  DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
+  MATCH_MP_TAC(REAL_ARITH `b <= c ==> a <= b ==> a <= c`) THEN
+  REWRITE_TAC[REAL_ARITH `(c * f) * s * l = c * s * f * l`] THEN
+  MATCH_MP_TAC REAL_LE_LMUL_ABS THEN CONJ_TAC THENL
+   [MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[] THEN
+    MATCH_MP_TAC REAL_LE_ADD THEN ASM_REWRITE_TAC[] THEN
+    MATCH_MP_TAC REAL_LE_MUL THEN
+    ASM_SIMP_TAC[REAL_POS; LOG_POS; REAL_ARITH `&2 <= x ==> &1 <= x`];
+    MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[] THEN
+    MATCH_MP_TAC PIT_LOG_FIELD THEN
+    ASM_SIMP_TAC[LOG_MONO_LE_IMP; REAL_ARITH `&0 < &2`]]);;
+
+(* ------------------------------------------------------------------------- *)
 (* The theorems with one constant for all number fields.                     *)
 (*                                                                           *)
 (* PRIME_IDEAL_THEOREM_PSI: by PIT_HYPOTHESES and VON_KOCH_GENERAL_SHARP     *)
@@ -1665,8 +1711,8 @@ let PRIME_IDEAL_THEOREM = prove
   ASM_REWRITE_TAC[REAL_ABS_POS]);;
 
 (* ------------------------------------------------------------------------- *)
-(* One number field: log(d x^n) <= (log d / log 2 + n) log x for x >= 2      *)
-(* (PIT_LOG_FIELD), so the constant C (log d / log 2 + n) serves.            *)
+(* One number field: by PIT_FIELD_BOUND the constant |C| (log d / log 2 + n) *)
+(* serves, with the factor sqrt(x) for pi and sqrt(x) log(x) for psi.        *)
 (* ------------------------------------------------------------------------- *)
 
 let PRIME_IDEAL_THEOREM_FIELD = prove
@@ -1682,33 +1728,8 @@ let PRIME_IDEAL_THEOREM_FIELD = prove
                         <= C * sqrt x * log x`,
   X_GEN_TAC `k:A ring` THEN DISCH_TAC THEN
   X_CHOOSE_TAC `C:real` PRIME_IDEAL_THEOREM THEN
-  EXISTS_TAC
-   `abs C *
-    (log(abs(real_of_int(number_field_discriminant (k:A ring)))) / log(&2) +
-     &(extension_degree (subfield_generated k {},k) I))` THEN
-  X_GEN_TAC `x:real` THEN DISCH_TAC THEN
-  FIRST_X_ASSUM(MP_TAC o SPECL [`k:A ring`; `x:real`]) THEN
-  MP_TAC(SPECL [`k:A ring`; `x:real`] PIT_LOG_DISCRIMINANT) THEN
-  ASM_SIMP_TAC[REAL_ARITH `&2 <= x ==> &0 < x`] THEN
-  DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC
-   (CONJUNCTS_THEN2 ASSUME_TAC SUBST1_TAC)) THEN
-  MATCH_MP_TAC(REAL_ARITH `b <= c ==> a <= b ==> a <= c`) THEN
-  REWRITE_TAC[REAL_ARITH `(c * f) * s * l = c * s * f * l`] THEN
-  MATCH_MP_TAC REAL_LE_LMUL_ABS THEN
-  SUBGOAL_THEN `&0 <= sqrt x /\ log(&2) <= log x /\ &0 <= log x`
-  STRIP_ASSUME_TAC THENL
-   [ASM_SIMP_TAC[LOG_POS; SQRT_POS_LE; LOG_MONO_LE_IMP; REAL_ARITH `&0 < &2`;
-                 REAL_ARITH `&2 <= x ==> &0 <= x /\ &1 <= x`];
-    ALL_TAC] THEN
-  MP_TAC(SPECL
-   [`log(abs(real_of_int(number_field_discriminant (k:A ring))))`;
-    `&(extension_degree (subfield_generated (k:A ring) {},k) I)`; `log x`]
-   PIT_LOG_FIELD) THEN
-  ASM_REWRITE_TAC[] THEN DISCH_TAC THEN CONJ_TAC THENL
-   [MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[] THEN
-    MATCH_MP_TAC REAL_LE_ADD THEN ASM_REWRITE_TAC[] THEN
-    MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[REAL_POS];
-    MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[]]);;
+  MATCH_MP_TAC(ISPECL [`k:A ring`; `C:real`] PIT_FIELD_BOUND) THEN
+  ASM_SIMP_TAC[SQRT_POS_LE; REAL_ARITH `&2 <= x ==> &0 <= x`]);;
 
 let PRIME_IDEAL_THEOREM_PSI_FIELD = prove
  (`!k:A ring.
@@ -1724,34 +1745,10 @@ let PRIME_IDEAL_THEOREM_PSI_FIELD = prove
                         <= C * sqrt x * log x pow 2`,
   X_GEN_TAC `k:A ring` THEN DISCH_TAC THEN
   X_CHOOSE_TAC `C:real` PRIME_IDEAL_THEOREM_PSI THEN
-  EXISTS_TAC
-   `abs C *
-    (log(abs(real_of_int(number_field_discriminant (k:A ring)))) / log(&2) +
-     &(extension_degree (subfield_generated k {},k) I))` THEN
-  X_GEN_TAC `x:real` THEN DISCH_TAC THEN
-  FIRST_X_ASSUM(MP_TAC o SPECL [`k:A ring`; `x:real`]) THEN
-  MP_TAC(SPECL [`k:A ring`; `x:real`] PIT_LOG_DISCRIMINANT) THEN
-  ASM_SIMP_TAC[REAL_ARITH `&2 <= x ==> &0 < x`] THEN
-  DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC
-   (CONJUNCTS_THEN2 ASSUME_TAC SUBST1_TAC)) THEN
-  MATCH_MP_TAC(REAL_ARITH `b <= c ==> a <= b ==> a <= c`) THEN
-  REWRITE_TAC[REAL_ARITH `(c * f) * s * l pow 2 = c * s * l * f * l`] THEN
-  MATCH_MP_TAC REAL_LE_LMUL_ABS THEN
-  SUBGOAL_THEN `&0 <= sqrt x /\ log(&2) <= log x /\ &0 <= log x`
-  STRIP_ASSUME_TAC THENL
-   [ASM_SIMP_TAC[LOG_POS; SQRT_POS_LE; LOG_MONO_LE_IMP; REAL_ARITH `&0 < &2`;
-                 REAL_ARITH `&2 <= x ==> &0 <= x /\ &1 <= x`];
-    ALL_TAC] THEN
-  MP_TAC(SPECL
-   [`log(abs(real_of_int(number_field_discriminant (k:A ring))))`;
-    `&(extension_degree (subfield_generated (k:A ring) {},k) I)`; `log x`]
-   PIT_LOG_FIELD) THEN
-  ASM_REWRITE_TAC[] THEN DISCH_TAC THEN CONJ_TAC THENL
-   [REPEAT(MATCH_MP_TAC REAL_LE_MUL THEN CONJ_TAC) THEN
-    ASM_REWRITE_TAC[] THEN MATCH_MP_TAC REAL_LE_ADD THEN
-    ASM_REWRITE_TAC[] THEN MATCH_MP_TAC REAL_LE_MUL THEN
-    ASM_REWRITE_TAC[REAL_POS];
-    REPEAT(MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[])]);;
+  REWRITE_TAC[REAL_ARITH `c * s * l pow 2 = c * (s * l) * l`] THEN
+  MATCH_MP_TAC(ISPECL [`k:A ring`; `C:real`] PIT_FIELD_BOUND) THEN
+  ASM_SIMP_TAC[GSYM REAL_MUL_ASSOC; REAL_LE_MUL; SQRT_POS_LE; LOG_POS;
+               REAL_ARITH `&2 <= x ==> &0 <= x /\ &1 <= x`]);;
 
 prioritize_real();;
 prioritize_num();;

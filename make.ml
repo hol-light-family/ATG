@@ -26,6 +26,8 @@
 (*   the least prime with a given quadratic character                        *)
 (*   Mertens's theorems with the error term of the Riemann hypothesis        *)
 (*   the Liouville function                                                  *)
+(*   Artin's conjecture on primitive roots for the number 2                  *)
+(*   prime ideals in short intervals, and the theorem of Frobenius           *)
 (*                                                                           *)
 (* Start HOL Light in the root directory of this repository and say          *)
 (*                                                                           *)
@@ -97,3 +99,9 @@ needs "Extras/quadratic_field_primes.ml";;
 needs "Extras/mertens_theorems.ml";;
 
 needs "Extras/liouville_function.ml";;
+
+needs "Extras/artin_primitive_roots.ml";;
+
+needs "Extras/prime_ideals_short.ml";;
+
+needs "Extras/frobenius_erh.ml";;

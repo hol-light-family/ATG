@@ -1,0 +1,50 @@
+ARTIN_PRIMITIVE_ROOT_2_HOOLEY =
+  |- exists A C.
+       &0 < A /\
+       ((\N. product {q | prime q /\ q <= N} (\q. &1 - inv (&q * (&q - &1)))) --->
+        A)
+       sequentially /\
+       (forall x.
+            &3 <= x
+            ==> abs
+                (&(CARD {p | prime p /\ &p <= x /\ order p 2 = p - 1}) -
+                 A * real_integral (real_interval [&2,x]) (\t. inv (log t))) <=
+                C * x * log (log x) / log x pow 2)
+hypotheses of the theorem: 0
+
+ARTIN_PRIMITIVE_ROOT_2 =
+  |- exists A.
+       &0 < A /\
+       ((\N. product {q | prime q /\ q <= N} (\q. &1 - inv (&q * (&q - &1)))) --->
+        A)
+       sequentially /\
+       ((\n.
+             &(CARD {p | prime p /\ p <= n /\ order p 2 = p - 1}) *
+             log (&n) / &n) --->
+        A)
+       sequentially
+hypotheses of the theorem: 0
+
+ARTIN_PRIMITIVE_ROOT_2_INFINITE =
+  |- INFINITE {p | prime p /\ order p 2 = p - 1}
+hypotheses of the theorem: 0
+
+KUMMER_2_SPLIT_COUNT =
+  |- exists C.
+       forall k x.
+           squarefree k /\ &2 <= x
+           ==> abs
+               (&(CARD
+                 {p | prime p /\
+                      &p <= x /\
+                      (p == 1) (mod k) /\
+                      (2 EXP ((p - 1) DIV k) == 1) (mod p)}) -
+                real_integral (real_interval [&2,x]) (\t. inv (log t)) /
+                &(k * phi k)) <=
+               C * sqrt x * log (&k * x)
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

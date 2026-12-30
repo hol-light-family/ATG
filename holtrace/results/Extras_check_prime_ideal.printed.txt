@@ -123,6 +123,102 @@ LEAST_SPLIT_PRIME =
                     2)
 hypotheses of the theorem: 0
 
+FROBENIUS_DENSITY_ERH =
+  |- exists C.
+       forall h k l a x.
+           number_field l /\
+           galois_extension (k,l) h /\
+           a IN group_carrier (galois_group (k,l) h) /\
+           &2 <= x
+           ==> abs
+               (&(CARD
+                 {p | prime_ideal (ring_of_integers k) p /\
+                      ~(p = {ring_0 k}) /\
+                      &(ideal_norm (ring_of_integers k) p) <= x /\
+                      unramified (ring_of_integers k,ring_of_integers l) h p /\
+                      (exists Q g.
+                           prime_ideal (ring_of_integers l) Q /\
+                           IMAGE h p SUBSET Q /\
+                           g IN group_carrier (galois_group (k,l) h) /\
+                           group_carrier
+                           (subgroup_generated (galois_group (k,l) h)
+                           {frobenius_element (k,l) h (ring_of_integers l) Q}) =
+                           IMAGE (group_conjugation (galois_group (k,l) h) g)
+                           (group_carrier
+                           (subgroup_generated (galois_group (k,l) h) {a})))}) -
+                &(CARD
+                 {t | t IN group_carrier (galois_group (k,l) h) /\
+                      (exists g.
+                           g IN group_carrier (galois_group (k,l) h) /\
+                           group_carrier
+                           (subgroup_generated (galois_group (k,l) h) {t}) =
+                           IMAGE (group_conjugation (galois_group (k,l) h) g)
+                           (group_carrier
+                           (subgroup_generated (galois_group (k,l) h) {a})))}) /
+                &(CARD (group_carrier (galois_group (k,l) h))) *
+                real_integral (real_interval [&2,x]) (\t. inv (log t))) <=
+               C *
+               sqrt x *
+               log
+               (abs (real_of_int (number_field_discriminant l)) *
+                x pow extension_degree (subfield_generated l {},l) I)
+hypotheses of the theorem: 0
+
+FROBENIUS_DENSITY_ERH_FIELD =
+  |- forall h k l a.
+       number_field l /\
+       galois_extension (k,l) h /\
+       a IN group_carrier (galois_group (k,l) h)
+       ==> (exists C.
+                forall x.
+                    &2 <= x
+                    ==> abs
+                        (&(CARD
+                          {p | prime_ideal (ring_of_integers k) p /\
+                               ~(p = {ring_0 k}) /\
+                               &(ideal_norm (ring_of_integers k) p) <= x /\
+                               unramified
+                               (ring_of_integers k,ring_of_integers l)
+                               h
+                               p /\
+                               (exists Q g.
+                                    prime_ideal (ring_of_integers l) Q /\
+                                    IMAGE h p SUBSET Q /\
+                                    g IN group_carrier (galois_group (k,l) h) /\
+                                    group_carrier
+                                    (subgroup_generated
+                                     (galois_group (k,l) h)
+                                    {frobenius_element (k,l) h
+                                     (ring_of_integers l)
+                                     Q}) =
+                                    IMAGE
+                                    (group_conjugation (galois_group (k,l) h)
+                                    g)
+                                    (group_carrier
+                                    (subgroup_generated
+                                     (galois_group (k,l) h)
+                                    {a})))}) -
+                         &(CARD
+                          {t | t IN group_carrier (galois_group (k,l) h) /\
+                               (exists g.
+                                    g IN group_carrier (galois_group (k,l) h) /\
+                                    group_carrier
+                                    (subgroup_generated
+                                     (galois_group (k,l) h)
+                                    {t}) =
+                                    IMAGE
+                                    (group_conjugation (galois_group (k,l) h)
+                                    g)
+                                    (group_carrier
+                                    (subgroup_generated
+                                     (galois_group (k,l) h)
+                                    {a})))}) /
+                         &(CARD (group_carrier (galois_group (k,l) h))) *
+                         real_integral (real_interval [&2,x])
+                         (\t. inv (log t))) <=
+                        C * sqrt x * log x)
+hypotheses of the theorem: 0
+
 axioms of the session: 3
   |- exists f. ONE_ONE f /\ ~ONTO f
   |- forall P x. P x ==> P ((@) P)

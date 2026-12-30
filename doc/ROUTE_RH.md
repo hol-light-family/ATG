@@ -1288,8 +1288,20 @@ other proofs of the repository need them, or they load files.
   `Extras/prime_ideal_theorem.ml` and `Extras/least_prime_ideal.ml` have
   the prime ideal theorem with the error term of ERH, uniform in the
   field, and the least prime ideal (`PRIME_IDEAL_THEOREM`,
-  `LEAST_PRIME_IDEAL`): steps towards that corollary, which is not proved
-  here.
+  `LEAST_PRIME_IDEAL`). Corollary A.1 itself is not proved for a general
+  conjugacy class C: `Extras/prime_ideals_short.ml` is on the class of the
+  identity only, the primes that split completely, and the other classes
+  are not treated. For that class its first formula is proved for all
+  the prime ideals of degree one of the base field that split completely
+  (`PRIMES_SPLIT_SHORT_SMOOTH`); this is the sum of the corollary as it
+  is written if the base field is Q (`SPLIT_PRIMES_SHORT_SMOOTH`), and
+  for another base field the formula for the set of the corollary is not
+  proved. Its "in particular", the count in an interval, is proved for
+  the set of the corollary (`PRIMES_SPLIT_SHORT_INTERVAL`). The error
+  terms have log D_L + n_L in the place of H_L, the hypothesis of the
+  count has log(3 x / h) in the place of log(x / h), and the weight has
+  two derivatives. The head of the file says how each theorem stands to
+  the corollary; README.md has the statements.
 - By the theorem of this file: the hypothesis for any other field or
   L-function. Theorem 1.1 of [ERH] for every number field and what this
   repository has of Corollary 1.2 are in the ERH document.

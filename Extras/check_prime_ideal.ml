@@ -5,7 +5,8 @@
 (*   The prime ideal theorem with the error term of the extended Riemann     *)
 (*   hypothesis, with one constant for all number fields; the least prime    *)
 (*   ideal of degree one; the primes that split completely in a field that   *)
-(*   is Galois over Q: their number up to x and the least of them            *)
+(*   is Galois over Q: their number up to x and the least of them; the       *)
+(*   theorem of Frobenius with the same error term                           *)
 (*                                                                           *)
 (* Start HOL Light in the root directory of this repository and say          *)
 (*                                                                           *)
@@ -24,6 +25,7 @@
 Gc.set { (Gc.get ()) with Gc.space_overhead = 40 };;
 
 needs "Extras/least_prime_ideal.ml";;
+needs "Extras/frobenius_erh.ml";;
 
 let print_headline_theorems l =
   List.iter (fun (name,th) ->
@@ -37,7 +39,9 @@ print_headline_theorems
   "PRIME_IDEAL_THEOREM_FIELD",PRIME_IDEAL_THEOREM_FIELD;
   "LEAST_PRIME_IDEAL",LEAST_PRIME_IDEAL;
   "SPLIT_PRIMES_COUNT",SPLIT_PRIMES_COUNT;
-  "LEAST_SPLIT_PRIME",LEAST_SPLIT_PRIME];;
+  "LEAST_SPLIT_PRIME",LEAST_SPLIT_PRIME;
+  "FROBENIUS_DENSITY_ERH",FROBENIUS_DENSITY_ERH;
+  "FROBENIUS_DENSITY_ERH_FIELD",FROBENIUS_DENSITY_ERH_FIELD];;
 
 Printf.printf "\naxioms of the session: %d\n%!" (List.length (axioms()));;
 List.iter (fun th -> Printf.printf "  %s\n%!" (string_of_thm th)) (axioms());;

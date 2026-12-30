@@ -209,7 +209,9 @@
 (* prime number is not the zero ideal), LPI_PRIME_POWER_TERM (mangoldt m -   *)
 (* log m at a prime m and mangoldt m at the other m are not negative, and    *)
 (* mangoldt p = log p), LPI_SUM_PRIMES (a sum over the primes up to x as a   *)
-(* sum over the numbers up to x).                                            *)
+(* sum over the numbers up to x), LPI_DISCRIMINANT_NUM (the absolute value   *)
+(* of the discriminant as a natural number: it is not 0, as a real number it *)
+(* is d, and a natural number that divides the discriminant divides it).     *)
 (*                                                                           *)
 (* Needs: Extras/prime_ideal_theorem.ml (PRIME_IDEAL_THEOREM,                *)
 (* PRIME_IDEAL_CESARO, DEDEKIND_MANGOLDT_BOUND, PIT_PSI_SUM_WEIGHT,          *)
@@ -814,10 +816,12 @@ let LEAST_PRIME_IDEAL = prove
 (* otherwise D = q E with a prime q, v_q(D) = v_q(E) + 1 and                 *)
 (* v_p(D) = v_p(E) for the other primes (INDEX_MUL, INDEX_PRIME), and        *)
 (* log D = log q + log E. On the primes p >= x >= 1 the weight log p is at   *)
-(* least log x (LPI_LOG_INDEX_SUM). For D = d, the absolute value of the     *)
-(* discriminant as a natural number: the sum of v_p(d) over the primes       *)
-(* p <= y is at most 2 log d, as log 2 >= 1/2, and the sum of v_p(d) log p   *)
-(* is at most log d (LPI_DISCRIMINANT_INDEX_SUM).                            *)
+(* least log x (LPI_LOG_INDEX_SUM). The absolute value of the discriminant   *)
+(* as a natural number, num_of_int(abs(number_field_discriminant k)), is not *)
+(* 0, as a real number it is d, and a natural number that divides the        *)
+(* discriminant divides it (LPI_DISCRIMINANT_NUM). For D = d: the sum of     *)
+(* v_p(d) over the primes p <= y is at most 2 log d, as log 2 >= 1/2, and    *)
+(* the sum of v_p(d) log p is at most log d (LPI_DISCRIMINANT_INDEX_SUM).    *)
 (* ------------------------------------------------------------------------- *)
 
 let LPI_LOG_FACTORIZATION_LE = prove
@@ -887,6 +891,26 @@ let LPI_LOG_INDEX_SUM = prove
     MATCH_MP_TAC LOG_POS THEN REWRITE_TAC[REAL_OF_NUM_LE] THEN
     FIRST_ASSUM(MP_TAC o MATCH_MP PRIME_GE_2) THEN ARITH_TAC]);;
 
+let LPI_DISCRIMINANT_NUM = prove
+ (`!k:A ring.
+        number_field k
+        ==> ~(num_of_int(abs(number_field_discriminant k)) = 0) /\
+            &(num_of_int(abs(number_field_discriminant k))) =
+            abs(real_of_int(number_field_discriminant k)) /\
+            (!q. (&q:int) divides number_field_discriminant k
+                 ==> q divides num_of_int(abs(number_field_discriminant k)))`,
+  GEN_TAC THEN
+  DISCH_THEN(MP_TAC o MATCH_MP NUMBER_FIELD_DISCRIMINANT_NONZERO) THEN
+  MP_TAC(SPEC `abs(number_field_discriminant (k:A ring))`
+    INT_OF_NUM_OF_INT) THEN
+  REWRITE_TAC[INT_ABS_POS; GSYM int_abs_th] THEN
+  ONCE_REWRITE_TAC[GSYM INT_DIVIDES_RABS] THEN
+  SPEC_TAC(`num_of_int(abs(number_field_discriminant (k:A ring)))`,
+           `D:num`) THEN
+  GEN_TAC THEN ONCE_REWRITE_TAC[GSYM INT_ABS_ZERO] THEN
+  DISCH_THEN(SUBST1_TAC o SYM) THEN
+  REWRITE_TAC[int_of_num_th; INT_OF_NUM_EQ; GSYM num_divides]);;
+
 let LPI_DISCRIMINANT_INDEX_SUM = prove
  (`!(k:A ring) y.
         number_field k
@@ -900,14 +924,9 @@ let LPI_DISCRIMINANT_INDEX_SUM = prove
                      log(&p))
             <= log(abs(real_of_int(number_field_discriminant k)))`,
   REPEAT GEN_TAC THEN DISCH_TAC THEN
-  FIRST_ASSUM(MP_TAC o MATCH_MP NUMBER_FIELD_DISCRIMINANT_NONZERO) THEN
-  MP_TAC(SPEC `abs(number_field_discriminant (k:A ring))`
-    INT_OF_NUM_OF_INT) THEN
-  REWRITE_TAC[INT_ABS_POS; GSYM int_abs_th] THEN
+  FIRST_ASSUM(MP_TAC o MATCH_MP LPI_DISCRIMINANT_NUM) THEN
   ABBREV_TAC `D = num_of_int(abs(number_field_discriminant (k:A ring)))` THEN
-  ONCE_REWRITE_TAC[GSYM INT_ABS_ZERO] THEN
-  DISCH_THEN(SUBST1_TAC o SYM) THEN
-  REWRITE_TAC[int_of_num_th; INT_OF_NUM_EQ] THEN DISCH_TAC THEN
+  DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (SUBST1_TAC o SYM o CONJUNCT1)) THEN
   ASM_SIMP_TAC[LPI_LOG_FACTORIZATION_LE] THEN
   MP_TAC(SPECL [`D:num`; `&2`; `y:real`] LPI_LOG_INDEX_SUM) THEN
   ASM_REWRITE_TAC[REAL_OF_NUM_LE; ARITH] THEN
