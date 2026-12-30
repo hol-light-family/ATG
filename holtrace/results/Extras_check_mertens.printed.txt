@@ -23,6 +23,44 @@ MOBIUS_SERIES_AT_1_REAL =
   |- ((\n. mobius n / &n) real_sums &0) (from 1)
 hypotheses of the theorem: 0
 
+MOBIUS_RECIPROCAL_SUM_BOUND =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall x.
+                    &1 <= x
+                    ==> abs (sum {n | 1 <= n /\ &n <= x} (\n. mobius n / &n)) <=
+                        C * x rpow (e - &1 / &2))
+hypotheses of the theorem: 0
+
+LIOUVILLE_MULTIPLICATIVE_BOUND =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall f x.
+                    (forall m n. 1 <= m /\ 1 <= n ==> f (m * n) = f m * f n) /\
+                    f 1 = &1 /\
+                    (forall p. prime p ==> f p = -- &1) /\
+                    &1 <= x
+                    ==> abs (sum {n | 1 <= n /\ &n <= x} f) <=
+                        C * x rpow (&1 / &2 + e))
+hypotheses of the theorem: 0
+
+LIOUVILLE_FUNCTION_BOUND =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall x.
+                    &1 <= x
+                    ==> abs
+                        (sum {n | 1 <= n /\ &n <= x}
+                        (\n.
+                             -- &1 pow
+                             nsum {p | prime p /\ p divides n}
+                             (\p. index p n))) <=
+                        C * x rpow (&1 / &2 + e))
+hypotheses of the theorem: 0
+
 axioms of the session: 3
   |- exists f. ONE_ONE f /\ ~ONTO f
   |- forall P x. P x ==> P ((@) P)

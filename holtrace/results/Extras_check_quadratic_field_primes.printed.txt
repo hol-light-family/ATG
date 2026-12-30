@@ -1,0 +1,110 @@
+GRH_LEAST_PRIME_CHARACTER_ONE =
+  |- exists C.
+       forall q c.
+           dirichlet_character q c /\
+           ~(c = chi_0 q) /\
+           (forall n. real (c n))
+           ==> (exists p.
+                    prime p /\ &p <= C * log (&q) pow 2 /\ c p = Cx (&1))
+hypotheses of the theorem: 0
+
+GRH_LEAST_PRIME_CHARACTER_NONRESIDUE =
+  |- exists C.
+       forall q c.
+           dirichlet_character q c /\ ~(c = chi_0 q)
+           ==> (exists p.
+                    prime p /\
+                    p < q /\
+                    &p <= C * log (&q) pow 2 /\
+                    ~(c p = Cx (&0)) /\
+                    ~(c p = Cx (&1)))
+hypotheses of the theorem: 0
+
+LEAST_PRIME_QUADRATIC_RESIDUE =
+  |- exists C.
+       forall p.
+           prime p /\ ~(p = 2)
+           ==> (exists r.
+                    prime r /\
+                    ~(r = p) /\
+                    &r <= C * log (&p) pow 2 /\
+                    (exists x. (x EXP 2 == r) (mod p)))
+hypotheses of the theorem: 0
+
+LEAST_PRIME_QUADRATIC_NONRESIDUE =
+  |- exists C.
+       forall p.
+           prime p /\ ~(p = 2)
+           ==> (exists r.
+                    prime r /\
+                    r < p /\
+                    &r <= C * log (&p) pow 2 /\
+                    ~(exists x. (x EXP 2 == r) (mod p)))
+hypotheses of the theorem: 0
+
+QUADRATIC_FIELD_LEAST_SPLIT_PRIME =
+  |- exists C.
+       forall d.
+           ~(exists m. d = m pow 2)
+           ==> (exists p.
+                    prime p /\
+                    ~(p = 2) /\
+                    ~(&p divides d) /\
+                    &p <= C * log (&4 * abs (real_of_int d)) pow 2 /\
+                    (exists x. (x pow 2 == d) (mod &p)))
+hypotheses of the theorem: 0
+
+QUADRATIC_FIELD_LEAST_INERT_PRIME =
+  |- exists C.
+       forall d.
+           ~(exists m. d = m pow 2)
+           ==> (exists p.
+                    prime p /\
+                    ~(p = 2) /\
+                    &p <= C * log (&4 * abs (real_of_int d)) pow 2 /\
+                    ~(exists x. (x pow 2 == d) (mod &p)))
+hypotheses of the theorem: 0
+
+QUADRATIC_FIELD_LEAST_SPLIT_PRIME_IDEAL =
+  |- exists C.
+       forall k x d.
+           number_field k /\
+           extension_degree (subfield_generated k {},k) I = 2 /\
+           x IN ring_carrier k /\
+           ring_pow k x 2 = ring_of_int k d /\
+           squarefree (num_of_int (abs d)) /\
+           ~(d = &1)
+           ==> (exists p.
+                    prime p /\
+                    ~(p = 2) /\
+                    &p <= C * log (&4 * abs (real_of_int d)) pow 2 /\
+                    (exists P Q.
+                         prime_ideal (ring_of_integers k) P /\
+                         prime_ideal (ring_of_integers k) Q /\
+                         ~(P = Q) /\
+                         ideal_generated (ring_of_integers k)
+                         {ring_of_num k p} =
+                         ideal_prod (ring_of_integers k) P Q))
+hypotheses of the theorem: 0
+
+QUADRATIC_FIELD_LEAST_INERT_PRIME_IDEAL =
+  |- exists C.
+       forall k x d.
+           number_field k /\
+           extension_degree (subfield_generated k {},k) I = 2 /\
+           x IN ring_carrier k /\
+           ring_pow k x 2 = ring_of_int k d /\
+           squarefree (num_of_int (abs d)) /\
+           ~(d = &1)
+           ==> (exists p.
+                    prime p /\
+                    ~(p = 2) /\
+                    &p <= C * log (&4 * abs (real_of_int d)) pow 2 /\
+                    prime_ideal (ring_of_integers k)
+                    (ideal_generated (ring_of_integers k) {ring_of_num k p}))
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

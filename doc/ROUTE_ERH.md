@@ -1130,7 +1130,15 @@ what the library lacks:
   zero of the dual one) is used" (header of the file). [L] avoids the
   same evaluation in another way, by comparing the zeta integral of an
   arbitrary test function with the standard one (header of
-  Zeta/Reflection.lean).
+  Zeta/Reflection.lean). Three theorems were added to the file for the
+  prime ideal theorem of `Extras/`: `ERH_TATE_POLAR_UPPER_BOUNDED`,
+  `ERH_TATE_POLAR_ALGEBRA_EXPLICIT` and
+  `ERH_TATE_POLAR_TRIVIAL_DATA_GROWTH` state what the argument above has
+  inside it, the functional equation with the discriminant in it and the
+  growth of its entire factor in vertical strips; two theorems of the
+  proof (`ERH_TATE_POLAR_ALGEBRA_ENTIRE`,
+  `ERH_TATE_POLAR_TRIVIAL_DATA_ENTIRE`) are now derived from them, with
+  their statements unchanged.
 - `RH/erh_hecke_land.ml`: L(om,1) is not 0 for a nontrivial character
   (`ERH_HECKE_LAND_ONE_NONZERO`), by Landau positivity on the product of
   the L-functions of the powers of om, with the cone of functions on a
@@ -1989,6 +1997,11 @@ on the real segment (1/2,1) (`RH_RIEMANN_ZETA_REAL_NE_ZERO`).
   these proofs, and not from that appendix, `Extras/prime_gaps.ml` derives
   Cramer's theorem on the gaps between primes from the Riemann hypothesis
   (`CRAMER_PRIME_GAP`; README.md has the statement).
+  `Extras/prime_ideal_theorem.ml` and `Extras/least_prime_ideal.ml` have
+  the prime ideal theorem with the error term of ERH, uniform in the
+  field, and the least prime ideal (`PRIME_IDEAL_THEOREM`,
+  `LEAST_PRIME_IDEAL`): steps towards that corollary, which is not proved
+  here.
 - Not covered, and not following from ERH: Hecke characters of infinite
   order, automorphic L-functions of GL(n) for n >= 2.
 - The classical theory in the generality of the literature. The files of

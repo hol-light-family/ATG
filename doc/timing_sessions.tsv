@@ -1,13 +1,13 @@
 kind	load	seconds	peak_memory_GB	phrases	theorems	files_of_the_repository	files_of_hol_light
-load	RH/check.ml	4363	1.6	66738	57227	1206	171
-top file	RH/riemann_hypothesis.ml	2619	-	-	-	-	-
-top file	RH/extended_riemann_hypothesis.ml	4328	-	-	-	-	-
-top file	RH/grh_main.ml	4338	-	-	-	-	-
-top file	RH/grh_lfun.ml	4354	-	-	-	-	-
-top file	RH/grh_strong_erh.ml	4355	-	-	-	-	-
-top file	RH/grh_sharp_zero.ml	4357	-	-	-	-	-
-top file	RH/grh_hecke_rat.ml	4359	-	-	-	-	-
-top file	RH/grh_abelian.ml	4363	-	-	-	-	-
+load	RH/check.ml	4583	1.6	66740	57230	1206	171
+top file	RH/riemann_hypothesis.ml	2736	-	-	-	-	-
+top file	RH/extended_riemann_hypothesis.ml	4546	-	-	-	-	-
+top file	RH/grh_main.ml	4556	-	-	-	-	-
+top file	RH/grh_lfun.ml	4573	-	-	-	-	-
+top file	RH/grh_strong_erh.ml	4574	-	-	-	-	-
+top file	RH/grh_sharp_zero.ml	4576	-	-	-	-	-
+top file	RH/grh_hecke_rat.ml	4578	-	-	-	-	-
+top file	RH/grh_abelian.ml	4582	-	-	-	-	-
 load	ABC/check.ml	2072	1.1	46109	44297	528	128
 load	H10/check.ml	4546	1.6	63115	57355	895	266
 load	Beal/check.ml	10528	6.7	67262	58269	1050	180
@@ -15,17 +15,21 @@ load	Extras/check_fermat.ml	3420	1.6	62957	56033	902	178
 load	Extras/check_catalan.ml	3553	1.6	64188	57011	904	232
 load	Extras/check_abc_consequences.ml	2120	1.2	46285	44378	538	128
 load	Extras/check_mazur.ml	4628	1.4	63125	57363	896	266
-load	Extras/check_von_koch.ml	2778	1.3	53324	49189	833	132
+load	Extras/check_von_koch.ml	2822	1.4	53360	49208	834	132
 load	Extras/check_rh_forms.ml	2683	1.2	53079	49010	830	128
 load	Extras/check_abc_consequences_belyi.ml	2455	1.2	47443	45493	538	132
 load	Extras/check_szpiro.ml	2910	1.2	51288	48084	589	191
-load	Extras/check_lindelof.ml	2735	1.2	53176	49057	833	128
-load	Extras/check_mertens.ml	2785	1.3	53325	49156	835	129
-load	Extras/check_prime_gaps.ml	2788	1.4	53392	49224	835	132
-load	Extras/check_primes_in_progressions.ml	4612	1.8	67145	57535	1207	179
-load	Extras/check_least_nonresidue.ml	4497	1.6	66961	57405	1205	174
-load	Extras/check_miller.ml	4617	1.6	67051	57482	1206	176
-load	check.ml	18145	6.3	111445	87418	2602	299
+load	Extras/check_lindelof.ml	2829	1.2	53304	49155	834	129
+load	Extras/check_mertens.ml	2846	1.3	53356	49173	836	129
+load	Extras/check_prime_gaps.ml	2835	1.4	53400	49232	835	132
+load	Extras/check_primes_in_progressions.ml	4760	1.6	67156	57546	1207	179
+load	Extras/check_least_nonresidue.ml	4651	1.6	66969	57413	1205	174
+load	Extras/check_miller.ml	4716	1.6	67059	57490	1206	176
+load	Extras/check_prime_ideal.ml	3902	1.8	67033	57403	1207	173
+load	Extras/check_lindelof_lfunctions.ml	4692	1.6	67058	57406	1210	172
+load	Extras/check_quadratic_field_primes.ml	4734	1.6	67336	57673	1209	182
+load	Extras/check_consecutive_fourfull.ml	4016	1.8	64235	57035	905	232
+load	check.ml	20014	6.3	111871	87612	2612	299
 optional load	H10/check_undecidability.ml	4616	1.6	63925	58094	901	267
 stage	H10	4557	-	-	-	-	-
 stage	Logic	58	-	-	-	-	-

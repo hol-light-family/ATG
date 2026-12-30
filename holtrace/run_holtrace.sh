@@ -17,6 +17,9 @@
 #                  Extras/check_lindelof.ml  Extras/check_mertens.ml  Extras/check_prime_gaps.ml
 #                  Extras/check_primes_in_progressions.ml  Extras/check_least_nonresidue.ml
 #                  Extras/check_miller.ml
+#                  Extras/check_prime_ideal.ml  Extras/check_lindelof_lfunctions.ml
+#                  Extras/check_quadratic_field_primes.ml
+#                  Extras/check_consecutive_fourfull.ml
 #                  Beal/check.ml, and check.ml, which loads it, are REFUSED: the finite searches
 #                  of Beal's conjecture are not re-checked with HOLTrace (README.md, "What is
 #                  re-checked and what is not")
@@ -28,9 +31,11 @@
 #   HOLTRACE_TARBALL  a local copy of holtrace-20261122.tar.gz (otherwise it is downloaded)
 #   HT_SEGMENT_MB     the size in MB at which a segment is cut between two phrases (default 50)
 #   HT_HARD_MB        the size in MB at which a segment is cut inside a phrase (default: 3 times
-#                     HT_SEGMENT_MB). One phrase of the eighteen loads above reaches it, the
-#                     proof of CATALAN_CONJ_EVAL in the load of Extras/check_catalan.ml:
-#                     the run of that load has one segment cut inside it
+#                     HT_SEGMENT_MB). Two phrases of the loads above reach it: the proof of
+#                     CATALAN_CONJ_EVAL in the loads of Extras/check_catalan.ml and
+#                     Extras/check_consecutive_fourfull.ml (one segment of each run is cut
+#                     inside it), and the proof of FOURFULL_CANDIDATES in the second of
+#                     these loads (eight segments of its run are cut inside it)
 #   HT_BEAL_SEARCHES  yes: do not refuse Beal/check.ml and check.ml. By our measurements their
 #                     trace is 1.3 to 2 TB, the traced load takes 9 to 17 days, and the replay
 #                     as it is does not finish (README.md)
@@ -60,6 +65,9 @@ LOADS="$LOADS Extras/check_abc_consequences_belyi.ml Extras/check_szpiro.ml"
 LOADS="$LOADS Extras/check_lindelof.ml Extras/check_mertens.ml Extras/check_prime_gaps.ml"
 LOADS="$LOADS Extras/check_primes_in_progressions.ml Extras/check_least_nonresidue.ml"
 LOADS="$LOADS Extras/check_miller.ml"
+LOADS="$LOADS Extras/check_prime_ideal.ml Extras/check_lindelof_lfunctions.ml"
+LOADS="$LOADS Extras/check_quadratic_field_primes.ml"
+LOADS="$LOADS Extras/check_consecutive_fourfull.ml"
 [ $# -eq 3 ] || { [ $# -eq 2 ] && [ -n "$SETUP_ONLY" ]; } ||
   { echo "usage: $0 HOL_LIGHT_DIR WORK_DIR CHECK_FILE" >&2
     echo "  CHECK_FILE: one of $LOADS" >&2; exit 2; }

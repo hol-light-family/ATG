@@ -9,6 +9,7 @@
 (*   Beal's conjecture                                                       *)
 (*   Fermat's last theorem, without the finite checks of Beal's conjecture   *)
 (*   Catalan's conjecture                                                    *)
+(*   no two consecutive numbers are both 4-full                              *)
 (*   consequences of the abc conjecture                                      *)
 (*   Mazur's conjecture on the topology of rational points is false          *)
 (*   von Koch's theorem: the prime number theorem with its sharp error term  *)
@@ -20,6 +21,11 @@
 (*   Cramer's theorem on the gaps between primes                             *)
 (*   primes in arithmetic progressions with the error term of GRH            *)
 (*   the least quadratic non-residue, and Miller's primality test            *)
+(*   the prime ideal theorem with the error term of ERH                      *)
+(*   Dirichlet L-functions to the right of the critical line                 *)
+(*   the least prime with a given quadratic character                        *)
+(*   Mertens's theorems with the error term of the Riemann hypothesis        *)
+(*   the Liouville function                                                  *)
 (*                                                                           *)
 (* Start HOL Light in the root directory of this repository and say          *)
 (*                                                                           *)
@@ -58,6 +64,8 @@ needs "Extras/beal_fermat_direct.ml";;
 
 needs "Extras/catalan_conjecture.ml";;
 
+needs "Extras/consecutive_fourfull.ml";;
+
 needs "Extras/abc_consequences.ml";;
 
 needs "Extras/mazur_conjecture.ml";;
@@ -79,3 +87,13 @@ needs "Extras/prime_gaps.ml";;
 needs "Extras/least_prime_in_progression.ml";;
 
 needs "Extras/miller_test.ml";;
+
+needs "Extras/least_prime_ideal.ml";;
+
+needs "Extras/mobius_character_sums.ml";;
+
+needs "Extras/quadratic_field_primes.ml";;
+
+needs "Extras/mertens_theorems.ml";;
+
+needs "Extras/liouville_function.ml";;

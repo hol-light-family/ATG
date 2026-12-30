@@ -1285,6 +1285,11 @@ other proofs of the repository need them, or they load files.
   proof, and not from that appendix, `Extras/prime_gaps.ml` derives
   Cramer's theorem on the gaps between primes from the Riemann hypothesis
   (`CRAMER_PRIME_GAP`; README.md has the statement).
+  `Extras/prime_ideal_theorem.ml` and `Extras/least_prime_ideal.ml` have
+  the prime ideal theorem with the error term of ERH, uniform in the
+  field, and the least prime ideal (`PRIME_IDEAL_THEOREM`,
+  `LEAST_PRIME_IDEAL`): steps towards that corollary, which is not proved
+  here.
 - By the theorem of this file: the hypothesis for any other field or
   L-function. Theorem 1.1 of [ERH] for every number field and what this
   repository has of Corollary 1.2 are in the ERH document.

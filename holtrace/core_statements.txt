@@ -51,3 +51,6 @@ ABC_APP_FERMAT_CATALAN
 PRIMES_BETWEEN_CUBES
   ?(N:num). !(n:num). N <= n
      ==> ?(p:num). prime p /\ n EXP 3 < p /\ p < (n + 1) EXP 3
+CONSECUTIVE_FOURFULL
+  !(n:num). 1 <= n /\ (!(p:num). prime p /\ p divides n ==> p EXP 4 divides n)
+     ==> ?(p:num). prime p /\ p divides n + 1 /\ ~(p EXP 4 divides n + 1)

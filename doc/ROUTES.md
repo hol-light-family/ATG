@@ -11,7 +11,7 @@ checked.
 ## 1. What is proved
 
 Each theorem has no hypothesis; each load ends with the three axioms of HOL
-Light. (`check.ml` prints the theorems of the first twenty items with the
+Light. (`check.ml` prints the theorems of the first twenty-four items with the
 number of their hypotheses, and the axioms.)
 
 - The Riemann hypothesis. `RH_MAIN_RIEMANN_HYPOTHESIS`
@@ -63,6 +63,14 @@ number of their hypotheses, and the axioms.)
   one height bound of the proof of Beal's conjecture and classical number
   theory, most of it in the library of HOL Light, with none of the finite
   searches of that proof; the head of the file has its route.
+- No two consecutive 4-full numbers. `CONSECUTIVE_FOURFULL`
+  (`Extras/consecutive_fourfull.ml`): if n >= 1 and every prime that divides
+  n divides it at least four times, then some prime divides n + 1 and its
+  fourth power does not. `CONSECUTIVE_FOURFULL_BEAL` is the same with
+  `beal_full`. The proof takes one bound of the proof of Beal's conjecture
+  (n + 1 < 2^63) and none of its searches, and a search over 43,057 numbers
+  whose every step is checked in the logic. The question whether three
+  pairwise coprime 4-full numbers can add up is not settled.
 - Consequences of the abc conjecture. Nine classical ones, each from the
   theorem `ABC_RATIONAL_REDUCTION` (`Extras/abc_consequences.ml` loads
   their seven files), among them `ABC_APP_PILLAI` (for every k > 0 the
@@ -92,6 +100,14 @@ number of their hypotheses, and the axioms.)
   cited as the theorem `RH_MAIN_RIEMANN_HYPOTHESIS`, in one lemma; the rest
   is Perron's formula, the residue theorem on a rectangle and function theory
   on a disc (the heads of the four files have the route).
+  `RH_MERTENS_RECIP`, `RH_MERTENS_PRODUCT` and `RH_MERTENS_FIRST`
+  (`Extras/mertens_theorems.ml`) are Mertens's theorems with the error
+  terms of the hypothesis: the sum of 1/p over the primes p <= x is
+  log log x + M + O(log(x) / sqrt(x)), the product of 1 - 1/p times log x
+  is c + O(log(x) / sqrt(x)), and the sum of log(p)/p is
+  log x + E + O(log(x)^2 / sqrt(x)); the statements say that such
+  constants M, c > 0 and E exist and do not name them. From `VON_KOCH_THETA`
+  by partial summation.
 - Two classical forms of the Riemann hypothesis. `RH_XI_ZEROS`
   (`Extras/riemann_hypothesis_forms.ml`): every zero of Riemann's function xi
   has Re s = 1/2 (`RH_XI_REAL_ROOTS`: the roots t of xi(1/2 + t i) = 0 are
@@ -138,6 +154,8 @@ number of their hypotheses, and the axioms.)
   a logarithm and, on the critical line, by a monotonicity in the real part
   in the place of the convexity theorem of Phragmen and Lindelof; no
   functional equation is used. The statements give no value for C.
+  `RH_ZETA_LOGDERIV_BOUND`: for every d > 0, zeta'/zeta(s) is at most
+  C log(|t| + 2) in absolute value for Re s >= 1/2 + d and |t| >= 1.
 - The Mertens function. `MERTENS_FUNCTION_BOUND`
   (`Extras/mertens_function.ml`): for every e > 0 there is C such that the
   sum of the Moebius function mu(n) over the n <= x is at most C x^(1/2 + e)
@@ -149,6 +167,12 @@ number of their hypotheses, and the axioms.)
   the third is a theorem of von Mangoldt that needs no hypothesis, and comes
   here with the rest. The proofs are Perron's formula and Cauchy's theorem on
   a rectangle with no pole, then partial summation and analytic continuation.
+  `MOBIUS_RECIPROCAL_SUM_BOUND`: the sums of mu(n) / n up to x are at most
+  C x^(e - 1/2). `LIOUVILLE_FUNCTION_BOUND` (`Extras/liouville_function.ml`):
+  the sum of the Liouville function over the n <= x is at most
+  C x^(1/2 + e), a bound that is equivalent to the Riemann hypothesis as
+  that for the Mertens function is; `LIOUVILLE_MULTIPLICATIVE_BOUND` is the
+  same for every completely multiplicative f with f(p) = -1 at the primes.
 - Cramer's theorem on the gaps between primes. `CRAMER_PRIME_GAP`
   (`Extras/prime_gaps.ml`): there is C such that for every real x >= 2 a
   prime p has x < p <= x + C sqrt(x) log(x). `CRAMER_CONSECUTIVE_PRIMES`:
@@ -193,6 +217,52 @@ number of their hypotheses, and the axioms.)
   theorem behind both: every proper subgroup of the units modulo q misses a
   number up to C log(q)^2 that is prime to q. From the least non-residue of a
   character, by algebra.
+- The prime ideal theorem with the error term of ERH. `PRIME_IDEAL_THEOREM`
+  (`Extras/prime_ideal_theorem.ml`): there is C such that for every number
+  field k of degree n with the discriminant d and every real x >= 2 the
+  number of the prime ideals of norm at most x differs from the integral of
+  1 / log t from 2 to x by at most C sqrt(x) log(|d| x^n).
+  `PRIME_IDEAL_THEOREM_PSI` and `PRIME_IDEAL_THEOREM_THETA` are the forms
+  with log N P, `PRIME_IDEAL_THEOREM_FIELD` the form for one field.
+  `LEAST_PRIME_IDEAL` (`Extras/least_prime_ideal.ml`): some prime ideal of
+  degree one has a norm of at most C (log |d| + n)^2. `SPLIT_PRIMES_COUNT`
+  and `LEAST_SPLIT_PRIME`: in a field that is Galois over Q, the count of
+  the primes that split completely, and such a prime up to
+  C (log |d| + n)^2. One constant serves all number fields. The prime ideal
+  theorem is Landau's and needs no hypothesis; the error term is that of
+  ERH for the Dedekind zeta function (`ERH_GRH_DEDEKIND_ZETA_ZEROS`), in the
+  uniform form of Lagarias and Odlyzko. The statements give no value for C.
+- Dirichlet L-functions to the right of the critical line.
+  `GRH_LFUNCTION_HALFPLANE_BOUND` (`Extras/lindelof_lfunctions.ml`): for a
+  character chi modulo q that is not principal, L(s, chi) and 1/L(s, chi)
+  are at most C (q (|t| + 2))^e in absolute value for Re s >= 1/2 + d.
+  `GRH_LINDELOF_HALFPLANE` and `GRH_LINDELOF`: the same bound for L(s, chi)
+  in Re s >= 1/2 and on the critical line, the Lindelof hypothesis in the
+  modulus and in the height. `GRH_LFUNCTION_LOGDERIV_BOUND`: L'/L(s, chi) is
+  at most C log(q (|t| + 2)) for Re s >= 1/2 + d.
+  `GRH_LFUNCTION_AT_1_BOUNDS` and `GRH_LFUNCTION_AT_1_LOWER`: |L(1, chi)|
+  lies between 1 / (C log q) and C log q. `GRH_MOBIUS_CHARACTER_SUM` and
+  `GRH_MOBIUS_CHARACTER_SERIES` (`Extras/mobius_character_sums.ml`): the
+  sums of mu(n) chi(n) up to x are at most C q^e x^(1/2 + e), and the series
+  of mu(n) chi(n) / n^s converges to 1/L(s, chi) for Re s > 1/2. From GRH
+  for Dirichlet L-functions, by the lemmas of the Lindelof hypothesis and of
+  the Mertens function in a general form. No values are given for the
+  constants.
+- The least prime with a given quadratic character.
+  `GRH_LEAST_PRIME_CHARACTER_ONE` (`Extras/least_prime_residue.ml`): there is
+  C such that for every real character chi modulo q that is not principal
+  some prime p <= C log(q)^2 has chi(p) = 1.
+  `GRH_LEAST_PRIME_CHARACTER_NONRESIDUE`: for every character that is not
+  principal some prime p <= C log(q)^2 has chi(p) other than 0 and 1.
+  `LEAST_PRIME_QUADRATIC_RESIDUE` and `LEAST_PRIME_QUADRATIC_NONRESIDUE` are
+  their cases for the Legendre symbol modulo an odd prime.
+  `QUADRATIC_FIELD_LEAST_SPLIT_PRIME` and `QUADRATIC_FIELD_LEAST_INERT_PRIME`
+  (`Extras/quadratic_field_primes.ml`): for every integer d that is not a
+  square some odd prime p <= C log(4 |d|)^2 not dividing d has d as a square
+  modulo p, and some has not; `QUADRATIC_FIELD_LEAST_SPLIT_PRIME_IDEAL` and
+  `QUADRATIC_FIELD_LEAST_INERT_PRIME_IDEAL` say it with the prime ideals of
+  a quadratic field. From GRH for Dirichlet L-functions, by the method of
+  Ankeny's theorem. No value is given for C.
 - The foundation, arithmetic tensor geometry. `RH_COLD_PRICE_EXISTS_PF`
   (`Tensor/rh_price_global.ml`): one cold price (a geometric tensor
   functional) on the algebraic numbers has the product formula for every
@@ -280,6 +350,25 @@ below:
   (`Extras/von_koch_cesaro.ml`): lemmas for an entire function with a growth
   bound, with the hypothesis that its zeros in Re s > 0 lie on the line.
   Miller's test takes the theorem on the least non-residue.
+- The prime ideal theorem from ERH: `ERH_GRH_DEDEKIND_ZETA_ZEROS`
+  (`RH/grh_strong_erh.ml`), cited once, and the functional equation of
+  Tate's thesis with the growth of its entire factor, which
+  `RH/erh_tate_polar.ml` states for it (`ERH_TATE_POLAR_TRIVIAL_DATA_GROWTH`).
+  From the files of von Koch's theorem it takes the sharp general theorems
+  `VON_KOCH_GENERAL_SHARP` (`Extras/von_koch_contour.ml`) and
+  `VON_KOCH_GENERAL_CESARO_SHARP` (`Extras/von_koch_cesaro.ml`), lemmas with
+  the hypothesis on the zeros, and no statement on the zeta function.
+- The L-functions to the right of the critical line and the least prime
+  with a given quadratic character from the GRH forms, as the primes in
+  arithmetic progressions: the first through the general lemmas of
+  `Extras/zeta_halfplane.ml`, `Extras/lindelof_hypothesis.ml`,
+  `Extras/mertens_function.ml` and `Extras/mobius_series.ml`, the second
+  through the theorem on the least non-residue of a character and the sums
+  with the weight 1 - n/x. Mertens's theorems take `VON_KOCH_THETA`, the
+  bound for the Liouville function `MERTENS_FUNCTION_BOUND`. The statement
+  on the 4-full numbers stands on the proof of Beal's conjecture, through
+  one lemma (`BEAL_CYCLIC_FIBER_ON_PRIM_SUM`), and takes a lemma and a
+  tactic of the proof of Catalan's conjecture.
 
 The proofs of abc and of Beal's conjecture do not rest on the Riemann
 hypothesis, and that of Beal's conjecture does not rest on abc: the load of
@@ -314,12 +403,18 @@ library of HOL Light (its core, which is loaded before, is not counted).
     Forms   Extras/riemann_hypothesis_forms.ml       957    829        128
     Belyi   Extras/abc_consequences_belyi.ml         669    537        132
     Szpiro  Extras/abc_app_szpiro.ml                 779    588        191
-    LH      Extras/lindelof_hypothesis.ml            960    832        128
+    LH      Extras/lindelof_hypothesis.ml            962    833        129
     Mertens Extras/mobius_series.ml                  963    834        129
     Gaps    Extras/prime_gaps.ml                     966    834        132
     Progr   Extras/least_prime_in_progression.ml   1,385  1,206        179
     Nonres  Extras/least_nonresidue.ml             1,378  1,204        174
     Miller  Extras/miller_test.ml                  1,381  1,205        176
+    Ideals  Extras/least_prime_ideal.ml            1,379  1,206        173
+    Lfun    Extras/mobius_character_sums.ml        1,381  1,209        172
+    Quad    Extras/quadratic_field_primes.ml       1,390  1,208        182
+    4-full  Extras/consecutive_fourfull.ml         1,136    904        232
+    MertThm Extras/mertens_theorems.ml               965    833        132
+    Liouv   Extras/liouville_function.ml             963    834        129
 
 The load of ERH contains 939 of the 956 files of the load of RH and adds
 406; the load of H10 contains that of abc. The line FLT is Fermat's Last
@@ -339,8 +434,9 @@ Light; it has none of the seven files of the nine consequences. The
 line Szpiro is Szpiro's conjecture: the load of abc, 52 files of the
 repository that the load of H10 has as well (47 of them of `Elliptic/`),
 9 files of `Extras/` and 63 files of HOL Light. The line LH is the
-Lindelof hypothesis: the load of RH and 4 files of `Extras/`, 2 of them
-of the load of Koch. The line Mertens is the Mertens function: the load
+Lindelof hypothesis: the load of RH, 5 files of `Extras/`, 3 of them of
+the load of Koch, and 1 file of HOL Light, of its `Sieve/`. The line
+Mertens is the Mertens function: the load
 of RH, 6 files of `Extras/`, 3 of them of the load of Koch, and 1 file
 of HOL Light, of its `Sieve/`. The line Gaps is Cramer's theorem: the
 load of Koch and 2 files of `Extras/`. The lines Progr, Nonres and
@@ -348,10 +444,23 @@ Miller are the primes in arithmetic progressions, the least quadratic
 non-residue and Miller's test. Each has the load of RH and the load of
 `RH/grh_lfun.ml`, which contains the load of ERH and `RH/grh_main.ml`,
 and beyond them: Progr 8 files of `Extras/` and 8 files of HOL Light,
-Nonres 6 and 3, Miller 7 and 5. Of the 284 files of the foundation the
-RH family loads 265, and so do Progr, Nonres and Miller; Koch, Forms,
-LH, Mertens and Gaps the 263 of the load of RH, abc, H10, Conseq, Mazur,
-Belyi and Szpiro 270, Beal, FLT and Catalan 244. The optional file
+Nonres 6 and 3, Miller 7 and 5. The lines Ideals, Lfun and Quad are the
+prime ideal theorem, the L-functions to the right of the critical line
+and the least prime with a given quadratic character. Ideals has the
+loads of RH and of ERH and beyond them 12 files of the repository, 4 of
+them of `RH/` and 8 of `Extras/`, and 5 files of HOL Light; Lfun and
+Quad have the load of RH and the load of `RH/grh_lfun.ml` and beyond
+them 11 files of `Extras/` and 1 file of HOL Light, and 10 and 11. The
+line 4-full is the statement on consecutive 4-full numbers: the load of
+Catalan and its top file. The lines MertThm and Liouv are the second top
+files of the check files of von Koch's theorem and of the Mertens
+function: the load of Koch and its top file; and the load of RH, 6
+files of `Extras/`, 3 of them of the load of Koch, and 1 file of HOL
+Light. Of the 284 files of the foundation the
+RH family loads 265, and so do Progr, Nonres, Miller, Ideals, Lfun and
+Quad; Koch, Forms, LH, Mertens, Gaps, MertThm and Liouv the 263 of the
+load of RH, abc, H10, Conseq, Mazur, Belyi and Szpiro 270, Beal, FLT,
+Catalan and 4-full 244. The optional file
 `H10/undecidability.ml` adds 7 files to the load of H10.
 
 ## 4. The documents

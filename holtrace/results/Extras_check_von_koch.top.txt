@@ -92,7 +92,76 @@ with types:
     _0:num)))) (real_of_num:(num->real) (NUMERAL:(num->num) (BIT0:(num->num) (BIT1:(num->num)
     _0:num)))))) e:real))))))))))))
 
-the 181 definitions under these 4 statements, as the last segment gives them:
+TOP RH_MERTENS_RECIP hypotheses=0
+  sha256=cdfa2fc29895d0892a3caecf0c1402f5bea8302b539e52c5a92e94ca20ba6d7b
+  with its definitions: sha256=46b96e084cee81304f1fb746f31da5c02695a1d2bf7b4f2f6d150e33641f2857 (135
+    constants, 14 types)
+|- (? (\M. (? (\C. (! (\x. ((==> ((real_le (real_of_num (NUMERAL (BIT0 (BIT1 _0))))) x)) ((real_le
+    (real_abs ((real_sub ((real_sub ((sum (GSPEC (\GEN%PVAR%0. (? (\p. (((SETSPEC GEN%PVAR%0) ((/\
+    (prime p)) ((real_le (real_of_num p)) x))) p)))))) (\p. (real_inv (real_of_num p))))) (log (log
+    x)))) M))) ((real_mul C) ((real_div (log x)) (sqrt x)))))))))))
+with types:
+|- (?:((real->bool)->bool) (\M:real. (?:((real->bool)->bool) (\C:real. (!:((real->bool)->bool)
+    (\x:real. ((==>:(bool->(bool->bool)) ((real_le:(real->(real->bool)) (real_of_num:(num->real)
+    (NUMERAL:(num->num) (BIT0:(num->num) (BIT1:(num->num) _0:num))))) x:real))
+    ((real_le:(real->(real->bool)) (real_abs:(real->real) ((real_sub:(real->(real->real))
+    ((real_sub:(real->(real->real)) ((sum:((num->bool)->((num->real)->real))
+    (GSPEC:((num->bool)->(num->bool)) (\GEN%PVAR%0:num. (?:((num->bool)->bool) (\p:num.
+    (((SETSPEC:(num->(bool->(num->bool))) GEN%PVAR%0:num) ((/\:(bool->(bool->bool))
+    (prime:(num->bool) p:num)) ((real_le:(real->(real->bool)) (real_of_num:(num->real) p:num))
+    x:real))) p:num)))))) (\p:num. (real_inv:(real->real) (real_of_num:(num->real) p:num)))))
+    (log:(real->real) (log:(real->real) x:real)))) M:real))) ((real_mul:(real->(real->real)) C:real)
+    ((real_div:(real->(real->real)) (log:(real->real) x:real)) (sqrt:(real->real) x:real)))))))))))
+
+TOP RH_MERTENS_PRODUCT hypotheses=0
+  sha256=df4b425df1ebc0d1220e773f732bac5ed4d68afcd0ff7a35aea6b14a85590341
+  with its definitions: sha256=c26f8e49fa0126750466c802a852619043ca188400977045169bf278ccdf6c45 (136
+    constants, 14 types)
+|- (? (\c. (? (\C. ((/\ ((real_lt (real_of_num (NUMERAL _0))) c)) (! (\x. ((==> ((real_le
+    (real_of_num (NUMERAL (BIT0 (BIT1 _0))))) x)) ((real_le (real_abs ((real_sub ((real_mul
+    ((product (GSPEC (\GEN%PVAR%0. (? (\p. (((SETSPEC GEN%PVAR%0) ((/\ (prime p)) ((real_le
+    (real_of_num p)) x))) p)))))) (\p. ((real_sub (real_of_num (NUMERAL (BIT1 _0)))) (real_inv
+    (real_of_num p)))))) (log x))) c))) ((real_mul C) ((real_div (log x)) (sqrt x))))))))))))
+with types:
+|- (?:((real->bool)->bool) (\c:real. (?:((real->bool)->bool) (\C:real. ((/\:(bool->(bool->bool))
+    ((real_lt:(real->(real->bool)) (real_of_num:(num->real) (NUMERAL:(num->num) _0:num))) c:real))
+    (!:((real->bool)->bool) (\x:real. ((==>:(bool->(bool->bool)) ((real_le:(real->(real->bool))
+    (real_of_num:(num->real) (NUMERAL:(num->num) (BIT0:(num->num) (BIT1:(num->num) _0:num)))))
+    x:real)) ((real_le:(real->(real->bool)) (real_abs:(real->real) ((real_sub:(real->(real->real))
+    ((real_mul:(real->(real->real)) ((product:((num->bool)->((num->real)->real))
+    (GSPEC:((num->bool)->(num->bool)) (\GEN%PVAR%0:num. (?:((num->bool)->bool) (\p:num.
+    (((SETSPEC:(num->(bool->(num->bool))) GEN%PVAR%0:num) ((/\:(bool->(bool->bool))
+    (prime:(num->bool) p:num)) ((real_le:(real->(real->bool)) (real_of_num:(num->real) p:num))
+    x:real))) p:num)))))) (\p:num. ((real_sub:(real->(real->real)) (real_of_num:(num->real)
+    (NUMERAL:(num->num) (BIT1:(num->num) _0:num)))) (real_inv:(real->real) (real_of_num:(num->real)
+    p:num)))))) (log:(real->real) x:real))) c:real))) ((real_mul:(real->(real->real)) C:real)
+    ((real_div:(real->(real->real)) (log:(real->real) x:real)) (sqrt:(real->real) x:real))))))))))))
+
+TOP RH_MERTENS_FIRST hypotheses=0
+  sha256=0683a27a586598066ad283f4efffe595e2259b517b52c6ec25d573d3e78a024c
+  with its definitions: sha256=920e811eecd9abcb477d5ce08f9e48ec97152f84ff0f8b037d28d4ccbc8b901d (135
+    constants, 14 types)
+|- (? (\E. (? (\C. (! (\x. ((==> ((real_le (real_of_num (NUMERAL (BIT0 (BIT1 _0))))) x)) ((real_le
+    (real_abs ((real_sub ((real_sub ((sum (GSPEC (\GEN%PVAR%0. (? (\p. (((SETSPEC GEN%PVAR%0) ((/\
+    (prime p)) ((real_le (real_of_num p)) x))) p)))))) (\p. ((real_div (log (real_of_num p)))
+    (real_of_num p))))) (log x))) E))) ((real_mul C) ((real_div ((real_pow (log x)) (NUMERAL (BIT0
+    (BIT1 _0))))) (sqrt x)))))))))))
+with types:
+|- (?:((real->bool)->bool) (\E:real. (?:((real->bool)->bool) (\C:real. (!:((real->bool)->bool)
+    (\x:real. ((==>:(bool->(bool->bool)) ((real_le:(real->(real->bool)) (real_of_num:(num->real)
+    (NUMERAL:(num->num) (BIT0:(num->num) (BIT1:(num->num) _0:num))))) x:real))
+    ((real_le:(real->(real->bool)) (real_abs:(real->real) ((real_sub:(real->(real->real))
+    ((real_sub:(real->(real->real)) ((sum:((num->bool)->((num->real)->real))
+    (GSPEC:((num->bool)->(num->bool)) (\GEN%PVAR%0:num. (?:((num->bool)->bool) (\p:num.
+    (((SETSPEC:(num->(bool->(num->bool))) GEN%PVAR%0:num) ((/\:(bool->(bool->bool))
+    (prime:(num->bool) p:num)) ((real_le:(real->(real->bool)) (real_of_num:(num->real) p:num))
+    x:real))) p:num)))))) (\p:num. ((real_div:(real->(real->real)) (log:(real->real)
+    (real_of_num:(num->real) p:num))) (real_of_num:(num->real) p:num))))) (log:(real->real)
+    x:real))) E:real))) ((real_mul:(real->(real->real)) C:real) ((real_div:(real->(real->real))
+    ((real_pow:(real->(num->real)) (log:(real->real) x:real)) (NUMERAL:(num->num) (BIT0:(num->num)
+    (BIT1:(num->num) _0:num))))) (sqrt:(real->real) x:real)))))))))))
+
+the 181 definitions under these 7 statements, as the last segment gives them:
 DEFINITION !: ((= !) (\P. ((= P) (\x. T))))
 DEFINITION $: ((= $) (\x. (\i. ((dest_cart x) (finite_index i)))))
 DEFINITION %: ((= %) (\c. (\x. (lambda (\i. ((real_mul c) (($ x) i)))))))

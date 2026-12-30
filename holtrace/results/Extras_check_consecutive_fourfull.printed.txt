@@ -1,0 +1,14 @@
+CONSECUTIVE_FOURFULL =
+  |- forall n.
+       1 <= n /\ (forall p. prime p /\ p divides n ==> p EXP 4 divides n)
+       ==> (exists p. prime p /\ p divides n + 1 /\ ~(p EXP 4 divides n + 1))
+hypotheses of the theorem: 0
+
+CONSECUTIVE_FOURFULL_BEAL =
+  |- forall n. ~(beal_full 4 n /\ beal_full 4 (n + 1))
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

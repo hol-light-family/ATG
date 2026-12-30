@@ -35,6 +35,17 @@ LINDELOF_HYPOTHESIS =
                         C * abs t rpow e)
 hypotheses of the theorem: 0
 
+RH_ZETA_LOGDERIV_BOUND =
+  |- forall d.
+       &0 < d
+       ==> (exists C.
+                forall s.
+                    &1 / &2 + d <= Re s /\ &1 <= abs (Im s)
+                    ==> norm
+                        (complex_derivative riemann_zeta s / riemann_zeta s) <=
+                        C * log (abs (Im s) + &2))
+hypotheses of the theorem: 0
+
 axioms of the session: 3
   |- exists f. ONE_ONE f /\ ~ONTO f
   |- forall P x. P x ==> P ((@) P)

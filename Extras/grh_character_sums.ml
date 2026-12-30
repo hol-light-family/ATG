@@ -107,14 +107,14 @@
 (*   nowhere else: they are uniform in q because the general theorems are    *)
 (*   uniform in K.                                                           *)
 (*                                                                           *)
-(* - (2) For Re s > 1, |L(s, chi)| = exp(Re(dseries_log c s))                *)
-(*   (NORM_DSERIES_EXP of Sieve/dseries.ml), where dseries_log c s is the    *)
-(*   sum of the Dirichlet series with the coefficients                       *)
-(*   chi(n) Lambda(n) / log n. These are at most 1 in absolute value, and    *)
-(*   the first is 0: on the line Re s = 2 the series is at most the sum of   *)
-(*   1 / n^2 over n >= 2, which is at most 1 (DSERIES_NORM_BOUND;            *)
-(*   SUM_INV_SQUARE_TAIL of Sieve/nt.ml). So |L(s, chi)| >= exp(-1) >= 1/4   *)
-(*   there, for every character (GCS_LFUN_LOWER).                            *)
+(* - (2) In the half-plane Re s >= 2 the series of chi(n) / n^s converges    *)
+(*   absolutely, and its coefficients are at most 1 in absolute value, the   *)
+(*   first of them being 1: so |L(s, chi) - 1| is at most the sum of 1 / n^2 *)
+(*   over n >= 2, which is at most 1/4 + 1/2 (GCS_DSERIES_RIGHT;             *)
+(*   SUM_INV_SQUARE_TAIL of Sieve/nt.ml). So 1/4 <= |L(s, chi)| <= 7/4       *)
+(*   there, for every character (GCS_LFUN_RIGHT; the two bounds in the       *)
+(*   whole half-plane are what Extras/lindelof_lfunctions.ml asks for), and  *)
+(*   (2) is the lower bound on the line Re s = 2 (GCS_LFUN_LOWER).           *)
 (*                                                                           *)
 (* - (3) is the generalized Riemann hypothesis (GRH_LFUNCTION_ZERO_HALF): by *)
 (*   ERH_GRH_DIRICHLET_L_ZEROS a zero of dirichlet_lfunction q c has the     *)
@@ -150,6 +150,9 @@
 (*                                                                           *)
 (*   GCS_LFUN_GROWTH            |L(s, chi)| <= 11 q (|s| + 1)^2 for          *)
 (*                              Re s >= 1/10                                 *)
+(*   GCS_DSERIES_RIGHT          |D(s) - a(1)| <= 3/4 for Re s >= 2, for the  *)
+(*                              Dirichlet series D of a with |a(n)| <= 1     *)
+(*   GCS_LFUN_RIGHT             1/4 <= |L(s, chi)| <= 7/4 for Re s >= 2      *)
 (*   GCS_LFUN_LOWER             |L(2 + i t, chi)| >= 1/4                     *)
 (*   GRH_LFUNCTION_ADMISSIBLE   dirichlet_lfunction q c is admissible with   *)
 (*                              the exponent 2 and the constant 11 q         *)
@@ -206,12 +209,15 @@ type_invention_error := true;;
 (* (NONPRINCIPAL_PARTIAL_SUM_BOUND), so DSERIES_TAIL with one term gives     *)
 (* |L(s) - 1| <= q (2 + |s| / Re s), and |s| / Re s <= 10 |s| for            *)
 (* Re s >= 1/10.                                                             *)
-(* GCS_LFUN_LOWER: on the line Re s = 2, for every character, |L(s)| is      *)
-(* exp(Re(dseries_log c s)) (NORM_DSERIES_EXP), and the series of            *)
-(* dseries_log has the coefficients c(n) mangoldt(n) / log n, at most 1 in   *)
-(* absolute value and 0 at n = 1: it is at most the sum of 1 / n^2 over      *)
-(* n >= 2, at most 1 (DSERIES_NORM_BOUND, SUM_INV_SQUARE_TAIL). So           *)
-(* |L(s)| >= exp(-1) >= 1/4.                                                 *)
+(* GCS_DSERIES_RIGHT: for a sequence a with |a(n)| <= 1 and Re s >= 2 the    *)
+(* series converges absolutely (DSERIES_SUMS_ABS), and without its first     *)
+(* term it is at most the sum of 1 / n^2 over n >= 2, at most 1/4 + 1/2      *)
+(* (SUM_INV_SQUARE_TAIL). This is DSERIES_NEAR_ONE of Sieve/dseries.ml with  *)
+(* the constant 3/4 where that has 2^(2 - Re s), which is 1 on the line      *)
+(* Re s = 2.                                                                 *)
+(* GCS_LFUN_RIGHT: so 1/4 <= |L(s)| <= 7/4 for Re s >= 2, for every          *)
+(* character, as c(1) = 1.                                                   *)
+(* GCS_LFUN_LOWER: the lower bound on the line Re s = 2.                     *)
 (* ------------------------------------------------------------------------- *)
 
 let GCS_LFUN_GROWTH = prove
@@ -255,64 +261,65 @@ let GCS_LFUN_GROWTH = prove
   REWRITE_TAC[COMPLEX_NORM_CX; REAL_ABS_NUM] THEN
   ASM_REAL_ARITH_TAC);;
 
+let GCS_DSERIES_RIGHT = prove
+ (`!a s. (!n. 1 <= n ==> norm(a n) <= &1) /\ &2 <= Re s
+         ==> norm(dseries a s - a 1) <= &3 / &4`,
+  REPEAT STRIP_TAC THEN
+  MP_TAC(SPECL [`a:num->complex`; `&1`; `0`; `s:complex`]
+    DSERIES_SUMS_ABS) THEN
+  ANTS_TAC THENL
+   [ASM_REWRITE_TAC[real_pow; REAL_MUL_RID] THEN ASM_REAL_ARITH_TAC;
+    ALL_TAC] THEN
+  REWRITE_TAC[sums; FROM_INTER_NUMSEG] THEN DISCH_TAC THEN
+  MATCH_MP_TAC(ISPEC `sequentially` LIM_NORM_UBOUND) THEN
+  EXISTS_TAC `\N. vsum(1..N) (\n. a n / Cx(&n) cpow s) - a 1` THEN
+  REWRITE_TAC[TRIVIAL_LIMIT_SEQUENTIALLY] THEN CONJ_TAC THENL
+   [MATCH_MP_TAC LIM_SUB THEN ASM_REWRITE_TAC[LIM_CONST]; ALL_TAC] THEN
+  REWRITE_TAC[EVENTUALLY_SEQUENTIALLY] THEN EXISTS_TAC `2` THEN
+  X_GEN_TAC `N:num` THEN DISCH_TAC THEN
+  ASM_SIMP_TAC[VSUM_CLAUSES_LEFT; ARITH_RULE `2 <= N ==> 1 <= N`] THEN
+  REWRITE_TAC[CPOW_1; COMPLEX_DIV_1; ARITH] THEN
+  REWRITE_TAC[VECTOR_ARITH `(x + y) - x:real^N = y`] THEN
+  MATCH_MP_TAC REAL_LE_TRANS THEN
+  EXISTS_TAC `sum(2..N) (\k. inv(&k pow 2))` THEN
+  CONJ_TAC THENL
+   [MATCH_MP_TAC VSUM_NORM_LE THEN REWRITE_TAC[FINITE_NUMSEG; IN_NUMSEG] THEN
+    X_GEN_TAC `n:num` THEN STRIP_TAC THEN
+    ASM_SIMP_TAC[NORM_DIV_CPOW_NUM; ARITH_RULE `2 <= n ==> 1 <= n`] THEN
+    MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `&1 * &n rpow --Re s` THEN
+    CONJ_TAC THENL
+     [MATCH_MP_TAC REAL_LE_RMUL THEN
+      ASM_SIMP_TAC[RPOW_POS_LE; REAL_POS; ARITH_RULE `2 <= n ==> 1 <= n`];
+      ALL_TAC] THEN
+    REWRITE_TAC[REAL_MUL_LID; GSYM RPOW_POW; GSYM RPOW_NEG] THEN
+    MATCH_MP_TAC RPOW_MONO_LE THEN
+    REWRITE_TAC[REAL_OF_NUM_LE] THEN
+    CONJ_TAC THENL [ASM_ARITH_TAC; ASM_REAL_ARITH_TAC];
+    ALL_TAC] THEN
+  ASM_SIMP_TAC[SUM_CLAUSES_LEFT] THEN
+  MP_TAC(SPECL [`2`; `N:num`] SUM_INV_SQUARE_TAIL) THEN
+  CONV_TAC NUM_REDUCE_CONV THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN
+  REAL_ARITH_TAC);;
+
+let GCS_LFUN_RIGHT = prove
+ (`!q c s. dirichlet_character q c /\ &2 <= Re s
+           ==> &1 / &4 <= norm(dseries c s) /\ norm(dseries c s) <= &7 / &4`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  MP_TAC(SPECL [`c:num->complex`; `s:complex`] GCS_DSERIES_RIGHT) THEN
+  ANTS_TAC THENL
+   [ASM_MESON_TAC[DIRICHLET_CHARACTER_NORM_LE]; ALL_TAC] THEN
+  FIRST_ASSUM(SUBST1_TAC o MATCH_MP DIRICHLET_CHARACTER_EQ_1) THEN
+  MP_TAC(ISPECL [`dseries c s`; `Cx(&1)`] NORM_TRIANGLE_SUB) THEN
+  MP_TAC(ISPECL [`Cx(&1)`; `dseries c s`] NORM_TRIANGLE_SUB) THEN
+  REWRITE_TAC[COMPLEX_NORM_CX; NORM_SUB] THEN REAL_ARITH_TAC);;
+
 let GCS_LFUN_LOWER = prove
  (`!q c t. dirichlet_character q c
            ==> &1 / &4 <= norm(dseries c (Cx(&2) + ii * Cx t))`,
   REPEAT STRIP_TAC THEN
-  ABBREV_TAC `s = Cx(&2) + ii * Cx t` THEN
-  SUBGOAL_THEN `Re s = &2` ASSUME_TAC THENL
-   [EXPAND_TAC "s" THEN REWRITE_TAC[RE_ADD; RE_CX; RE_MUL_II; IM_CX] THEN
-    REAL_ARITH_TAC;
-    ALL_TAC] THEN
-  MP_TAC(ISPECL [`c:num->complex`; `s:complex`] NORM_DSERIES_EXP) THEN
-  ANTS_TAC THENL
-   [ASM_REWRITE_TAC[] THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN
-    ASM_MESON_TAC[DIRICHLET_CHARACTER_DSERIES_HYPS];
-    DISCH_THEN SUBST1_TAC] THEN
-  SUBGOAL_THEN
-   `!n. 1 <= n
-        ==> norm(Cx(mangoldt n / log(&n)) * (c:num->complex) n) <= &1`
-  ASSUME_TAC THENL
-   [X_GEN_TAC `n:num` THEN DISCH_TAC THEN
-    REWRITE_TAC[COMPLEX_NORM_MUL; COMPLEX_NORM_CX] THEN
-    GEN_REWRITE_TAC RAND_CONV [GSYM REAL_MUL_LID] THEN
-    MATCH_MP_TAC REAL_LE_MUL2 THEN REWRITE_TAC[REAL_ABS_POS; NORM_POS_LE] THEN
-    CONJ_TAC THENL
-     [MP_TAC(SPEC `n:num` MANGOLDT_DIV_LOG_BOUNDS) THEN ASM_REWRITE_TAC[] THEN
-      REAL_ARITH_TAC;
-      ASM_MESON_TAC[DIRICHLET_CHARACTER_NORM_LE]];
-    ALL_TAC] THEN
-  SUBGOAL_THEN `norm(dseries_log c s) <= &1` ASSUME_TAC THENL
-   [REWRITE_TAC[dseries_log] THEN MATCH_MP_TAC DSERIES_NORM_BOUND THEN
-    MAP_EVERY EXISTS_TAC [`&1`; `0`] THEN
-    ASM_REWRITE_TAC[real_pow; REAL_MUL_RID] THEN
-    CONV_TAC REAL_RAT_REDUCE_CONV THEN X_GEN_TAC `N:num` THEN
-    ASM_CASES_TAC `N = 0` THENL
-     [ASM_REWRITE_TAC[SUM_CLAUSES_NUMSEG; ARITH] THEN REAL_ARITH_TAC;
-      ALL_TAC] THEN
-    ASM_SIMP_TAC[SUM_CLAUSES_LEFT; ARITH_RULE `~(N = 0) ==> 1 <= N`] THEN
-    REWRITE_TAC[MANGOLDT_1; real_div; REAL_MUL_LZERO; COMPLEX_MUL_LZERO;
-                COMPLEX_NORM_0; REAL_ADD_LID] THEN
-    MATCH_MP_TAC REAL_LE_TRANS THEN
-    EXISTS_TAC `sum(1+1..N) (\k. inv(&k pow 2))` THEN CONJ_TAC THENL
-     [MATCH_MP_TAC SUM_LE_NUMSEG THEN X_GEN_TAC `n:num` THEN STRIP_TAC THEN
-      REWRITE_TAC[RPOW_NEG; RPOW_POW] THEN
-      GEN_REWRITE_TAC RAND_CONV [GSYM REAL_MUL_LID] THEN
-      MATCH_MP_TAC REAL_LE_RMUL THEN
-      REWRITE_TAC[REAL_LE_INV_EQ; REAL_LE_POW_2] THEN
-      FIRST_X_ASSUM(MP_TAC o SPEC `n:num`) THEN
-      ANTS_TAC THENL [ASM_ARITH_TAC; REWRITE_TAC[real_div]];
-      MP_TAC(SPECL [`1`; `N:num`] SUM_INV_SQUARE_TAIL) THEN
-      CONV_TAC NUM_REDUCE_CONV THEN CONV_TAC REAL_RAT_REDUCE_CONV];
-    ALL_TAC] THEN
-  MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `exp(-- &1)` THEN CONJ_TAC THENL
-   [REWRITE_TAC[REAL_EXP_NEG] THEN
-    GEN_REWRITE_TAC LAND_CONV [REAL_ARITH `&1 / &4 = inv(&4)`] THEN
-    MATCH_MP_TAC REAL_LE_INV2 THEN
-    REWRITE_TAC[REAL_EXP_POS_LT; REAL_EXP_1_LE_4];
-    REWRITE_TAC[REAL_EXP_MONO_LE] THEN
-    MP_TAC(SPEC `dseries_log c s` COMPLEX_NORM_GE_RE_IM) THEN
-    ASM_REAL_ARITH_TAC]);;
+  MP_TAC(SPECL [`q:num`; `c:num->complex`; `Cx(&2) + ii * Cx t`]
+    GCS_LFUN_RIGHT) THEN
+  ASM_SIMP_TAC[RE_ADD; RE_CX; RE_MUL_II; IM_CX] THEN REAL_ARITH_TAC);;
 
 (* ------------------------------------------------------------------------- *)
 (* The entire function dirichlet_lfunction q c of a non-principal character  *)

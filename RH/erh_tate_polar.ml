@@ -26,6 +26,9 @@
 (*       cases of ERH_HECKE_L_EXISTS and ERH_HECKE_L_ORDER_ONE, S = {}).     *)
 (*   ERH_TATE_CONTINUATION_REFLECTS   exactly the statement of               *)
 (*       ERH_HECKE_CONTINUATION_REFLECTS.                                    *)
+(*   ERH_TATE_POLAR_TRIVIAL_DATA_GROWTH   the continuation of                *)
+(*       (s - 1) zeta_k(s) with the functional equation and the growth of    *)
+(*       its factor Zt (used in Extras/dedekind_zeta_growth.ml).             *)
 (*                                                                           *)
 (* Auxiliary lemmas, in the order of the file (the first two stand in        *)
 (* FLT/tateglobal_zeta.ml, above their corollary TATE_ZETA_LOWER):           *)
@@ -37,10 +40,14 @@
 (*       (real s by the norm integral formula                                *)
 (*       EXISTS_IDELE_FUNDAMENTAL_DOMAIN_NORM_INTEGRAL_EQ_MUL, then          *)
 (*       holomorphy in s and analytic continuation);                         *)
+(*   ERH_TATE_POLAR_UPPER_BOUNDED   the upper part of the zeta integral      *)
+(*       (over the ideles of norm >= 1) is bounded on every half-plane       *)
+(*       Re s <= b;                                                          *)
 (*   ERH_TATE_POLAR_ZETA_FE   the functional equation of the zeta integral   *)
 (*       for the trivial character: entire Ef, Eg and V > 0 with             *)
 (*       Z_f(s) = Ef(s) + V (cf/vol g(0)/(s - 1) - f(0)/s), the same for g,  *)
-(*       vol Ef(1 - s) = cf Eg(s), cf cg = vol^2;                            *)
+(*       vol Ef(1 - s) = cf Eg(s), cf cg = vol^2; Ef and Eg are bounded in   *)
+(*       every vertical strip;                                               *)
 (*   ERH_TATE_POLAR_STANDARD_FE   the same for the standard pair of          *)
 (*       FLT/artinfe.ml;                                                     *)
 (*   ERH_TATE_POLAR_EULER_DEDEKIND   the Euler product of the trivial        *)
@@ -55,11 +62,18 @@
 (*       h(s)/(s - 1) the Euler product, Q = 1/(s Gamma factor) nonzero on   *)
 (*       Re s > 0, cv Zt(1 - s) = cw(s) Zt(s) with cv not 0), a part of      *)
 (*       ERH_TATE_POLAR_TRIVIAL_DATA_ENTIRE, which says also that Q and Zt   *)
-(*       are entire and gives the formula for Q off 0; that form is proved   *)
-(*       from ERH_TATE_POLAR_ALGEBRA_ENTIRE, the Euler product               *)
+(*       are entire and gives the formula for Q off 0. Both are parts of     *)
+(*       ERH_TATE_POLAR_TRIVIAL_DATA_GROWTH, which has the factor of the     *)
+(*       functional equation, cv Zt(1 - s) = cd D^s Zt(s) with D the         *)
+(*       absolute value of the discriminant of k, and the growth of Zt,      *)
+(*       |Zt(s)| <= B (|s| + 1)^2 in every vertical strip. That form is      *)
+(*       proved from ERH_TATE_POLAR_ALGEBRA_EXPLICIT (the algebra, with the  *)
+(*       formulas for Zt and for the factor; ERH_TATE_POLAR_ALGEBRA_ENTIRE   *)
+(*       is its part without them), the Euler product                        *)
 (*       ERH_TATE_EULER_STANDARD_PRODUCT (RH/erh_tate_euler.ml), the Gamma   *)
 (*       factor of RH/erh_tate_arch.ml, ERH_TATE_POLAR_STANDARD_FE and       *)
-(*       TATE_ZETA_STANDARD_DUAL.                                            *)
+(*       TATE_ZETA_STANDARD_DUAL, in which the finite idele 1 has the        *)
+(*       norm 1.                                                             *)
 (*                                                                           *)
 (* The reflection uses the dual side of the standard function                *)
 (* (TATE_ZETA_STANDARD_DUAL: the zeta integral of the transform is a         *)
@@ -69,7 +83,9 @@
 (*                                                                           *)
 (* Overload priority: prioritize_complex (stated in the preamble).           *)
 (* ========================================================================= *)
-(* Pruned for this repository: 15 of the 18 theorems of this file are kept.  *)
+(* Pruned for this repository: 15 of the 18 theorems of this file are kept;  *)
+(* ERH_TATE_POLAR_UPPER_BOUNDED, ERH_TATE_POLAR_ALGEBRA_EXPLICIT and         *)
+(* ERH_TATE_POLAR_TRIVIAL_DATA_GROWTH were added to them.                    *)
 
 type_invention_error := false;;
 needs "FLT/tateglobal_zeta.ml";;
@@ -279,6 +295,66 @@ let ERH_TATE_POLAR_NORM_INTEGRAL = prove
     ASM_SIMP_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
+(* The upper part of the zeta integral (over the ideles whose norm lies in   *)
+(* a set u of numbers >= 1) is bounded on every half-plane Re s <= b: it is  *)
+(* dominated there by the integral of the absolute values at s = b.          *)
+(* ------------------------------------------------------------------------- *)
+
+let ERH_TATE_POLAR_UPPER_BOUNDED = prove
+ (`!(k:A ring) mi (om:adele->complex) (f:adele->complex) c hh u b.
+     number_field k /\
+     haar_measure (unit_group(adele_ring k)) (idele_topology k) mi /\
+     unitary_hecke_character k om /\ f IN adelic_schwartz_bruhat k /\
+     &0 < c /\ (!y. &0 <= hh y) /\
+     schwartz_bruhat (finite_adele_topology (ring_of_integers k))
+                     (\y. Cx(hh y)) /\
+     (!x. x IN ring_carrier(adele_ring k)
+          ==> norm(f x) <=
+              exp(--c * sum (complex_embeddings k)
+                            (\e. norm(FST x e) pow 2)) * hh(SND x)) /\
+     {x | ring_unit (adele_ring k) x /\ idele_norm k x IN u}
+     IN measure_sets mi /\
+     (!r. &0 < r /\ r IN u ==> &1 <= r)
+     ==> ?B. !s. Re s <= b
+                 ==> norm(measure_integral mi
+                           (\x. if idele_norm k x IN u
+                                then f x * om x * Cx(idele_norm k x) cpow s
+                                else Cx(&0))) <= B`,
+  REPEAT STRIP_TAC THEN
+  EXISTS_TAC
+   `measure_real_integral mi
+     (\x:adele. norm(if idele_norm (k:A ring) x IN u
+                     then (f:adele->complex) x * om x *
+                          Cx(idele_norm k x) cpow Cx b
+                     else Cx(&0)))` THEN
+  X_GEN_TAC `s:complex` THEN DISCH_TAC THEN
+  MATCH_MP_TAC MEASURE_INTEGRAL_NORM_LE_DOMINATED THEN
+  REPEAT CONJ_TAC THENL
+   [MATCH_MP_TAC TATE_ZETA_UPPER_INTEGRABLE THEN
+    MAP_EVERY EXISTS_TAC [`c:real`; `hh:finite_adele->real`] THEN
+    ASM_REWRITE_TAC[];
+    MATCH_MP_TAC MEASURE_REAL_INTEGRABLE_NORM_OF_INTEGRABLE THEN
+    MATCH_MP_TAC TATE_ZETA_UPPER_INTEGRABLE THEN
+    MAP_EVERY EXISTS_TAC [`c:real`; `hh:finite_adele->real`] THEN
+    ASM_REWRITE_TAC[];
+    X_GEN_TAC `a:adele` THEN DISCH_TAC THEN REWRITE_TAC[] THEN
+    ASM_CASES_TAC `idele_norm (k:A ring) a IN u` THEN
+    ASM_REWRITE_TAC[REAL_LE_REFL] THEN
+    SUBGOAL_THEN `&0 < idele_norm (k:A ring) a /\ &1 <= idele_norm k a`
+    STRIP_ASSUME_TAC THENL
+     [MATCH_MP_TAC(TAUT `a /\ (a ==> b) ==> a /\ b`) THEN CONJ_TAC THENL
+       [MATCH_MP_TAC IDELE_NORM_POS THEN ASM_REWRITE_TAC[] THEN
+        FIRST_ASSUM(MP_TAC o MATCH_MP IDELE_HAAR_MEASURE_CARRIER) THEN
+        UNDISCH_TAC `(a:adele) IN measure_carrier mi` THEN SET_TAC[];
+        ASM_MESON_TAC[]];
+      ALL_TAC] THEN
+    REWRITE_TAC[COMPLEX_NORM_MUL] THEN
+    REPEAT(MATCH_MP_TAC REAL_LE_LMUL THEN REWRITE_TAC[NORM_POS_LE]) THEN
+    ASM_SIMP_TAC[NORM_CPOW; REAL_CX; RE_CX; COMPLEX_NORM_CX;
+                 REAL_ARITH `&0 < x ==> abs x = x`] THEN
+    MATCH_MP_TAC RPOW_MONO_LE THEN ASM_REWRITE_TAC[]]);;
+
+(* ------------------------------------------------------------------------- *)
 (* The functional equation of Tate's zeta integral for the trivial           *)
 (* character, with the polar terms (which vanish, by TATE_ZETA_POLAR_ZERO    *)
 (* of FLT/tateglobal_zeta.ml, for characters that are not 1 at some idele    *)
@@ -334,6 +410,8 @@ let ERH_TATE_POLAR_ZETA_FE = prove
            &0 < V /\
            (!s. Cx(measure_value m (adelic_box k wb)) * Ef(Cx(&1) - s) =
                 cf * Eg s) /\
+           (!b. ?B. !s. abs(Re s) <= b
+                        ==> norm(Ef s) <= B /\ norm(Eg s) <= B) /\
            (!s. &1 < Re s
                 ==> measure_integrable mi
                       (\x. f x * Cx(idele_norm k x) cpow s) /\
@@ -413,6 +491,43 @@ let ERH_TATE_POLAR_ZETA_FE = prove
     REWRITE_TAC[COMPLEX_RING `Cx(&1) - (Cx(&1) - s) = s`] THEN
     UNDISCH_TAC `cf * cg = vol pow 2` THEN UNDISCH_TAC `~(vol = Cx(&0))` THEN
     CONV_TAC COMPLEX_FIELD;
+    (* The two upper parts are bounded on Re s <= b + 1. *)
+    X_GEN_TAC `b:real` THEN
+    MAP_EVERY (fun (l,u,vl,B) ->
+      MP_TAC(ISPECL [`k:A ring`; `mi:adele measure_space`; `\x:adele. Cx(&1)`;
+        u; `c:real`; `hh:finite_adele->real`; vl; `b + &1`]
+       ERH_TATE_POLAR_UPPER_BOUNDED) THEN
+      ASM_SIMP_TAC[IN_ELIM_THM; COMPLEX_MUL_LID] THEN
+      DISCH_THEN(X_CHOOSE_THEN B (LABEL_TAC l)))
+     ["bf",`f:adele->complex`,`{r:real | &1 <= r}`,`Bf:real`;
+      "bg",`g:adele->complex`,`{r:real | inv r < &1}`,`Bg:real`] THEN
+    EXISTS_TAC `(Bf + Bg) + (norm(cf:complex) * norm(inv vol) * Bg +
+                             norm(cg:complex) * norm(inv vol) * Bf)` THEN
+    X_GEN_TAC `s:complex` THEN DISCH_TAC THEN
+    SUBGOAL_THEN `Re s <= b + &1 /\ Re(Cx(&1) - s) <= b + &1`
+    STRIP_ASSUME_TAC THENL
+     [REWRITE_TAC[RE_SUB; RE_CX] THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+    MAP_EVERY (fun l -> REMOVE_THEN l (fun th ->
+      MP_TAC(SPEC `s:complex` th) THEN MP_TAC(SPEC `Cx(&1) - s` th)))
+     ["bf"; "bg"] THEN
+    ASM_REWRITE_TAC[] THEN REPEAT DISCH_TAC THEN
+    SUBGOAL_THEN `&0 <= Bf /\ &0 <= Bg` STRIP_ASSUME_TAC THENL
+     [CONJ_TAC THEN
+      FIRST_ASSUM(MATCH_MP_TAC o MATCH_MP (REAL_ARITH
+       `n <= b ==> &0 <= n ==> &0 <= b`)) THEN
+      REWRITE_TAC[NORM_POS_LE];
+      ALL_TAC] THEN
+    CONJ_TAC THEN
+    W(MP_TAC o PART_MATCH lhand NORM_TRIANGLE o lhand o snd) THEN
+    REWRITE_TAC[COMPLEX_NORM_MUL] THEN
+    MATCH_MP_TAC(REAL_ARITH `u <= v ==> n <= u ==> n <= v`) THENL
+     [MATCH_MP_TAC(REAL_ARITH
+       `a <= x /\ c <= y /\ &0 <= x' /\ &0 <= y'
+        ==> a + c <= (x + x') + (y + y')`);
+      MATCH_MP_TAC(REAL_ARITH
+       `a <= x' /\ c <= y' /\ &0 <= x /\ &0 <= y
+        ==> a + c <= (x + x') + (y + y')`)] THEN
+    ASM_SIMP_TAC[REAL_LE_LMUL; REAL_LE_MUL; NORM_POS_LE];
     ALL_TAC] THEN
   X_GEN_TAC `s:complex` THEN DISCH_TAC THEN
   SUBGOAL_THEN `&0 < Re s /\ &0 < Re(s - Cx(&1))` STRIP_ASSUME_TAC THENL
@@ -526,6 +641,8 @@ let ERH_TATE_POLAR_STANDARD_FE = prove
            &0 < V /\ ~(cv = Cx(&0)) /\ &0 < c1 /\ &0 < c2 /\
            Cx c1 * Cx c2 = cv pow 2 /\
            (!s. cv * Ef(Cx(&1) - s) = Cx c1 * Eg s) /\
+           (!b. ?B. !s. abs(Re s) <= b
+                        ==> norm(Ef s) <= B /\ norm(Eg s) <= B) /\
            (!s. &1 < Re s
                 ==> measure_integrable mi
                       (\x. f0 x * Cx(idele_norm k x) cpow s) /\
@@ -690,11 +807,13 @@ let ERH_TATE_POLAR_GAMMA_ZERO = prove
 (* dual relation and the Euler product with its Gamma factor to an entire    *)
 (* h = Q Zt with h(s) / (s - 1) the Euler product, Q nonzero on Re s > 0 and *)
 (* Zt(1 - s) a multiple of Zt(s) (the integrals are abstracted as Zf, Zg).   *)
-(* The first form says in addition that Q and Zt are entire and that         *)
-(* Q s = 1 / (c0 s G(s)) off 0; the second is its part without these.        *)
+(* The first form gives Zt and the factor of its functional equation,        *)
+(* c1 cd N^s, as formulas; the second is its part without the formulas: Q    *)
+(* and Zt are entire, Q s = 1 / (c0 s G(s)) off 0, and                       *)
+(* cv Zt(1 - s) = cw(s) Zt(s).                                               *)
 (* ------------------------------------------------------------------------- *)
 
-let ERH_TATE_POLAR_ALGEBRA_ENTIRE = prove
+let ERH_TATE_POLAR_ALGEBRA_EXPLICIT = prove
  (`!(Ef:complex->complex) (Eg:complex->complex) (Zf:complex->complex)
     (Zg:complex->complex) (G:complex->complex) V cv c1 c2 f00 g00 c0 cd N
     (fam:complex->B->complex) (X:B->bool).
@@ -711,8 +830,7 @@ let ERH_TATE_POLAR_ALGEBRA_ENTIRE = prove
               ?w. (fam s family_products w) X /\ Zf s = Cx c0 * G s * w) /\
      (\s. inv(G s)) holomorphic_on (:complex) /\ G(Cx(&0)) = Cx(&0) /\
      (!s. &0 < Re s ==> ~(G s = Cx(&0)))
-     ==> ?(h:complex->complex) (Q:complex->complex) (Zt:complex->complex)
-          (cw:complex->complex).
+     ==> ?(h:complex->complex) (Q:complex->complex) (Zt:complex->complex).
            h holomorphic_on (:complex) /\
            Q holomorphic_on (:complex) /\
            Zt holomorphic_on (:complex) /\
@@ -722,7 +840,10 @@ let ERH_TATE_POLAR_ALGEBRA_ENTIRE = prove
            (!s. ~(s = Cx(&0)) ==> Q s = inv(Cx c0 * G s) / s) /\
            (!s. &1 < Re s
                 ==> (fam s family_products (h s / (s - Cx(&1)))) X) /\
-           (!s. cv * Zt(Cx(&1) - s) = cw s * Zt s)`,
+           (!s. cv * Zt(Cx(&1) - s) = (Cx c1 * cd) * Cx N cpow s * Zt s) /\
+           (!s. Zt s = s * (s - Cx(&1)) * Ef s +
+                       Cx V * (Cx c1 * inv cv * g00 * s -
+                               f00 * (s - Cx(&1))))`,
   REPEAT GEN_TAC THEN
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC
    (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC
@@ -790,7 +911,7 @@ let ERH_TATE_POLAR_ALGEBRA_ENTIRE = prove
    [ASM_SIMP_TAC[CX_INJ; REAL_LT_IMP_NZ]; ALL_TAC] THEN
   MAP_EVERY EXISTS_TAC
    [`\s:complex. (Q:complex->complex) s * Zt s`; `Q:complex->complex`;
-    `Zt:complex->complex`; `\s:complex. Cx c1 * cd * Cx N cpow s`] THEN
+    `Zt:complex->complex`] THEN
   REWRITE_TAC[] THEN REPEAT CONJ_TAC THEN TRY(FIRST_ASSUM ACCEPT_TAC) THENL
    [MATCH_MP_TAC HOLOMORPHIC_ON_MUL THEN ASM_REWRITE_TAC[];
     ASM_SMT_TAC[RE_CX; COMPLEX_SUB_REFL; COMPLEX_ADD_LID;
@@ -818,23 +939,62 @@ let ERH_TATE_POLAR_ALGEBRA_ENTIRE = prove
     MAP_EVERY EXPAND_TAC ["Zt"; "Zgt"] THEN
     UNDISCH_TAC `Cx c1 * Cx c2 = cv pow 2` THEN
     UNDISCH_TAC `~(cv = Cx(&0))` THEN
-    CONV_TAC COMPLEX_FIELD]);;
+    CONV_TAC COMPLEX_FIELD;
+    GEN_TAC THEN EXPAND_TAC "Zt" THEN REWRITE_TAC[]]);;
+
+let ERH_TATE_POLAR_ALGEBRA_ENTIRE = prove
+ (`!(Ef:complex->complex) (Eg:complex->complex) (Zf:complex->complex)
+    (Zg:complex->complex) (G:complex->complex) V cv c1 c2 f00 g00 c0 cd N
+    (fam:complex->B->complex) (X:B->bool).
+     Ef holomorphic_on (:complex) /\ Eg holomorphic_on (:complex) /\
+     &0 < V /\ ~(cv = Cx(&0)) /\ &0 < c1 /\ Cx c1 * Cx c2 = cv pow 2 /\
+     ~(g00 = Cx(&0)) /\ &0 < c0 /\
+     (!s. cv * Ef(Cx(&1) - s) = Cx c1 * Eg s) /\
+     (!s. &1 < Re s
+          ==> Zf s = Ef s + Cx V * (Cx c1 * inv cv * g00 / (s - Cx(&1)) -
+                                    f00 / s) /\
+              Zg s = Eg s + Cx V * (Cx c2 * inv cv * f00 / (s - Cx(&1)) -
+                                    g00 / s) /\
+              Zg s = cd * Cx N cpow s * Zf s /\
+              ?w. (fam s family_products w) X /\ Zf s = Cx c0 * G s * w) /\
+     (\s. inv(G s)) holomorphic_on (:complex) /\ G(Cx(&0)) = Cx(&0) /\
+     (!s. &0 < Re s ==> ~(G s = Cx(&0)))
+     ==> ?(h:complex->complex) (Q:complex->complex) (Zt:complex->complex)
+          (cw:complex->complex).
+           h holomorphic_on (:complex) /\
+           Q holomorphic_on (:complex) /\
+           Zt holomorphic_on (:complex) /\
+           (!s. h s = Q s * Zt s) /\
+           ~(h(Cx(&1)) = Cx(&0)) /\
+           (!s. &0 < Re s ==> ~(Q s = Cx(&0))) /\
+           (!s. ~(s = Cx(&0)) ==> Q s = inv(Cx c0 * G s) / s) /\
+           (!s. &1 < Re s
+                ==> (fam s family_products (h s / (s - Cx(&1)))) X) /\
+           (!s. cv * Zt(Cx(&1) - s) = cw s * Zt s)`,
+  REPEAT GEN_TAC THEN
+  DISCH_THEN(MP_TAC o MATCH_MP ERH_TATE_POLAR_ALGEBRA_EXPLICIT) THEN
+  REPEAT(MATCH_MP_TAC MONO_EXISTS THEN GEN_TAC) THEN STRIP_TAC THEN
+  EXISTS_TAC `\s:complex. (Cx c1 * cd) * Cx N cpow s` THEN
+  ASM_REWRITE_TAC[COMPLEX_MUL_ASSOC]);;
 
 (* ------------------------------------------------------------------------- *)
 (* The continuation data of the trivial character: the standard pair for     *)
 (* the standard additive character and the conductor idele 1, its Euler      *)
 (* product (ERH_TATE_EULER_STANDARD_PRODUCT), the polar functional equation  *)
 (* and the dual side (TATE_ZETA_STANDARD_DUAL), through the algebra lemma.   *)
-(* The first form has Q and Zt entire and Q s = 1 / (c0 s G(s)) off 0 with   *)
-(* G = erh_tate_arch_gamma k {} and c0 > 0; the second is its part without   *)
+(* The first form has the factor of the functional equation, cd D^s with D   *)
+(* the absolute value of the discriminant of k, and the growth of Zt in      *)
+(* vertical strips, from the bound of Ef in ERH_TATE_POLAR_STANDARD_FE. The  *)
+(* second has Q and Zt entire and Q s = 1 / (c0 s G(s)) off 0 with           *)
+(* G = erh_tate_arch_gamma k {} and c0 > 0; the third is its part without    *)
 (* these.                                                                    *)
 (* ------------------------------------------------------------------------- *)
 
-let ERH_TATE_POLAR_TRIVIAL_DATA_ENTIRE = prove
+let ERH_TATE_POLAR_TRIVIAL_DATA_GROWTH = prove
  (`!k:A ring.
         number_field k
         ==> ?(h:complex->complex) (Q:complex->complex) (Zt:complex->complex)
-             (cv:complex) (cw:complex->complex) (c0:real).
+             (cv:complex) (cd:complex) (c0:real).
               h holomorphic_on (:complex) /\
               Q holomorphic_on (:complex) /\
               Zt holomorphic_on (:complex) /\
@@ -849,7 +1009,11 @@ let ERH_TATE_POLAR_TRIVIAL_DATA_ENTIRE = prove
                         family_products (h s / (s - Cx(&1))))
                        (tr_arith_fin_place k)) /\
               ~(cv = Cx(&0)) /\
-              (!s. cv * Zt(Cx(&1) - s) = cw s * Zt s)`,
+              (!s. cv * Zt(Cx(&1) - s) =
+                   cd * Cx(abs(real_of_int(number_field_discriminant k)))
+                        cpow s * Zt s) /\
+              (!b. ?B. !s. abs(Re s) <= b
+                           ==> norm(Zt s) <= B * (norm s + &1) pow 2)`,
   GEN_TAC THEN DISCH_TAC THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o MATCH_MP ERH_TATE_POLAR_ONE_FACTS) THEN
   MP_TAC(SPEC_ALL EXISTS_HAAR_MEASURE_IDELE_NUMBER_FIELD) THEN
@@ -885,7 +1049,8 @@ let ERH_TATE_POLAR_TRIVIAL_DATA_ENTIRE = prove
    (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC
    (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC
    (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC
-   (CONJUNCTS_THEN2 (LABEL_TAC "fe") (LABEL_TAC "zf"))))))))))))))))))) THEN
+   (CONJUNCTS_THEN2 (LABEL_TAC "fe") (CONJUNCTS_THEN2 MP_TAC
+   (LABEL_TAC "zf")))))))))))))))))))) THEN
   (* The Euler product. *)
   MP_TAC(ISPECL [`k:A ring`; `mi:adele measure_space`; `\x:adele. Cx(&1)`;
     `ring_1(finite_adele_ring(ring_of_integers (k:A ring)))`]
@@ -894,12 +1059,21 @@ let ERH_TATE_POLAR_TRIVIAL_DATA_ENTIRE = prove
                   COMPLEX_MUL_LID] THEN
   DISCH_THEN(X_CHOOSE_THEN `c0:real`
    (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "ep"))) THEN
-  (* The dual side. *)
+  (* The dual side: the finite idele 1 has the norm 1, so the factor of the *)
+  (* dual relation is the absolute value of the discriminant to the s.     *)
+  SUBGOAL_THEN
+   `finite_idele_norm (ring_of_integers (k:A ring))
+      (ring_1(finite_adele_ring(ring_of_integers k))) = &1`
+  ASSUME_TAC THENL
+   [MATCH_MP_TAC FINITE_IDELE_NORM_INTEGRAL_UNITS THEN
+    ASM_SIMP_TAC[DEDEKIND_RING_OF_INTEGERS] THEN
+    MESON_TAC[RING_UNIT_1; SUBRING_GENERATED];
+    ALL_TAC] THEN
   MP_TAC(ISPECL [`k:A ring`; `mi:adele measure_space`;
     `standard_adelic_character (k:A ring)`; `\x:adele. Cx(&1)`;
     `ring_1(finite_adele_ring(ring_of_integers (k:A ring)))`]
    TATE_ZETA_STANDARD_DUAL) THEN
-  ASM_REWRITE_TAC[HECKE_CHARACTER_TRIVIAL; COMPLEX_MUL_LID] THEN
+  ASM_REWRITE_TAC[HECKE_CHARACTER_TRIVIAL; COMPLEX_MUL_LID; REAL_DIV_1] THEN
   ANTS_TAC THENL
    [ASM_SIMP_TAC[tr_arith_fin_place; IN_ELIM_THM];
     DISCH_THEN(X_CHOOSE_THEN `cd:complex` (LABEL_TAC "dual"))] THEN
@@ -923,22 +1097,86 @@ let ERH_TATE_POLAR_TRIVIAL_DATA_ENTIRE = prove
     `(f0:adele->complex) (ring_0(adele_ring (k:A ring)))`;
     `(g0:adele->complex) (ring_0(adele_ring (k:A ring)))`;
     `c0:real`; `cd:complex`;
-    `abs(real_of_int(number_field_discriminant (k:A ring))) /
-     finite_idele_norm (ring_of_integers k)
-      (ring_1 (finite_adele_ring (ring_of_integers k)))`;
+    `abs(real_of_int(number_field_discriminant (k:A ring)))`;
     `\s P. inv(erh_hecke_euler_den (k:A ring) (\x. Cx(&1)) P s)`;
-    `tr_arith_fin_place (k:A ring)`] ERH_TATE_POLAR_ALGEBRA_ENTIRE) THEN
+    `tr_arith_fin_place (k:A ring)`] ERH_TATE_POLAR_ALGEBRA_EXPLICIT) THEN
   REWRITE_TAC[] THEN ANTS_TAC THENL
    [REPEAT CONJ_TAC THEN ASM_SMT_TAC[ERH_TATE_ARCH_GAMMA_INV_HOLOMORPHIC;
      ERH_TATE_POLAR_GAMMA_ZERO; ERH_TATE_ARCH_GAMMA_NONZERO];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `h:complex->complex`
    (X_CHOOSE_THEN `Q:complex->complex` (X_CHOOSE_THEN `Zt:complex->complex`
-     (X_CHOOSE_THEN `cw:complex->complex` STRIP_ASSUME_TAC)))) THEN
+     STRIP_ASSUME_TAC))) THEN
+  DISCH_THEN(LABEL_TAC "bd") THEN
   MAP_EVERY EXISTS_TAC
    [`h:complex->complex`; `Q:complex->complex`; `Zt:complex->complex`;
-    `cv:complex`; `cw:complex->complex`; `c0:real`] THEN
+    `cv:complex`; `Cx c1 * cd`; `c0:real`] THEN
+  ASM_REWRITE_TAC[] THEN
+  (* The growth of Zt, from the bound of Ef in vertical strips. *)
+  MAP_EVERY (fun (t,v) -> SPEC_TAC(t,v))
+   [`(g0:adele->complex) (ring_0(adele_ring (k:A ring)))`,`g00:complex`;
+    `(f0:adele->complex) (ring_0(adele_ring (k:A ring)))`,`f00:complex`] THEN
+  MAP_EVERY X_GEN_TAC [`f00:complex`; `g00:complex`; `b:real`] THEN
+  USE_THEN "bd" (X_CHOOSE_THEN `B:real` (LABEL_TAC "B") o SPEC `b:real`) THEN
+  EXISTS_TAC `B + norm(Cx V * Cx c1 * inv cv * g00) + norm(Cx V * f00)` THEN
+  X_GEN_TAC `s:complex` THEN DISCH_TAC THEN
+  USE_THEN "B" (MP_TAC o CONJUNCT1 o C MP (ASSUME `abs(Re s) <= b`) o
+    SPEC `s:complex`) THEN
+  SPEC_TAC(`(Ef:complex->complex) s`,`e:complex`) THEN GEN_TAC THEN
+  DISCH_TAC THEN
+  SUBGOAL_THEN
+   `norm(s:complex) <= norm s + &1 /\ norm(s - Cx(&1)) <= norm s + &1 /\
+    norm s <= (norm s + &1) pow 2 /\
+    norm(s - Cx(&1)) <= (norm s + &1) pow 2`
+  STRIP_ASSUME_TAC THENL
+   [MP_TAC(SPEC `norm(s:complex)` REAL_LE_SQUARE) THEN
+    MP_TAC(ISPEC `s:complex` NORM_POS_LE) THEN
+    MP_TAC(NORM_ARITH `norm(s - Cx(&1)) <= norm s + norm(Cx(&1))`) THEN
+    REWRITE_TAC[COMPLEX_NORM_CX] THEN REAL_ARITH_TAC;
+    ALL_TAC] THEN
+  GEN_REWRITE_TAC (LAND_CONV o RAND_CONV o RAND_CONV)
+   [COMPLEX_SUB_LDISTRIB] THEN
+  REWRITE_TAC[REAL_ADD_RDISTRIB] THEN
+  MATCH_MP_TAC(NORM_ARITH
+   `norm x <= a /\ norm y <= b /\ norm z <= c
+    ==> norm(x + (y - z):complex) <= a + b + c`) THEN
+  REWRITE_TAC[COMPLEX_NORM_MUL; GSYM REAL_MUL_ASSOC] THEN
+  REPEAT CONJ_TAC THENL
+   [ONCE_REWRITE_TAC[REAL_RING `(b:real) * m pow 2 = m * m * b`] THEN
+    ASM_SIMP_TAC[REAL_LE_MUL2; REAL_LE_MUL; NORM_POS_LE];
+    ALL_TAC; ALL_TAC] THEN
+  REPEAT(MATCH_MP_TAC REAL_LE_LMUL THEN REWRITE_TAC[NORM_POS_LE]) THEN
   ASM_REWRITE_TAC[]);;
+
+let ERH_TATE_POLAR_TRIVIAL_DATA_ENTIRE = prove
+ (`!k:A ring.
+        number_field k
+        ==> ?(h:complex->complex) (Q:complex->complex) (Zt:complex->complex)
+             (cv:complex) (cw:complex->complex) (c0:real).
+              h holomorphic_on (:complex) /\
+              Q holomorphic_on (:complex) /\
+              Zt holomorphic_on (:complex) /\
+              (!s. h s = Q s * Zt s) /\
+              ~(h(Cx(&1)) = Cx(&0)) /\
+              (!s. &0 < Re s ==> ~(Q s = Cx(&0))) /\
+              &0 < c0 /\
+              (!s. ~(s = Cx(&0))
+                   ==> Q s = inv(Cx c0 * erh_tate_arch_gamma k {} s) / s) /\
+              (!s. &1 < Re s
+                   ==> ((\P. inv(erh_hecke_euler_den k (\x. Cx(&1)) P s))
+                        family_products (h s / (s - Cx(&1))))
+                       (tr_arith_fin_place k)) /\
+              ~(cv = Cx(&0)) /\
+              (!s. cv * Zt(Cx(&1) - s) = cw s * Zt s)`,
+  GEN_TAC THEN
+  DISCH_THEN(MP_TAC o MATCH_MP ERH_TATE_POLAR_TRIVIAL_DATA_GROWTH) THEN
+  REPEAT(MATCH_MP_TAC MONO_EXISTS THEN GEN_TAC) THEN
+  DISCH_THEN(X_CHOOSE_THEN `cd:complex` (X_CHOOSE_THEN `c0:real`
+    STRIP_ASSUME_TAC)) THEN
+  MAP_EVERY EXISTS_TAC
+   [`\s. cd * Cx(abs(real_of_int(number_field_discriminant (k:A ring))))
+              cpow s`; `c0:real`] THEN
+  ASM_REWRITE_TAC[COMPLEX_MUL_ASSOC]);;
 
 let ERH_TATE_POLAR_TRIVIAL_DATA = prove
  (`!k:A ring.

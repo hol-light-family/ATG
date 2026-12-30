@@ -107,15 +107,15 @@
 (*   |(u + 1)^s - u^s| <= |s| / sqrt(u) (PG_CPOW_STEP). Both bounds for K    *)
 (*   are PG_KERNEL_SECOND; for 2 H <= x they are at most 2 H^2 / sqrt(x) and *)
 (*   16 x sqrt(x) / |s|^2 (PG_KERNEL_SECOND_SQRT).                           *)
-(* - The zeros. The sum of m(rho) / |rho| over the zeros with                *)
-(*   k <= |Im rho| < k + 1 is at most C log(k + 3) / (k + 1) (VK_ZERO_RING   *)
-(*   of Extras/von_koch_contour.ml). There k <= |rho| <= k + 2, so the sum   *)
-(*   of m(rho) is at most 2 C log(k + 3) and, for k >= 1, the sum of         *)
-(*   m(rho) / |rho|^2 at most 2 C log(k + 3) (1/k - 1/(k + 1))               *)
-(*   (PG_ZERO_RING). Adding the rings up,                                    *)
+(* - The zeros. For an admissible function with its zeros on the critical    *)
+(*   line, Extras/von_koch_contour.ml counts the zeros up to a height N,     *)
+(*   with their orders, and bounds the sum of the m(rho) / |rho|^2 from a    *)
+(*   height N on (VK_LD_ZERO_COUNT, VK_LD_ZERO_TAIL). For Z, where m = 2 and *)
+(*   K = 12, and as log 12 + 3 log(N + 2) <= 7 log(N + 2) (PG_ZERO_LOG),     *)
+(*   these are                                                               *)
 (*       sum of m(rho) over |Im rho| < N  <=  C N log(N + 2)                 *)
 (*   (PG_ZERO_COUNT: the number of the zeros up to the height N, with their  *)
-(*   orders), and, as the terms 1/k - 1/(k + 1) telescope,                   *)
+(*   orders), and                                                            *)
 (*       sum of m(rho) / |rho|^2 over N <= |Im rho| < Th                     *)
 (*         <=  C log(Th + 3) / N   for 1 <= N <= Th                          *)
 (*   (PG_ZERO_TAIL).                                                         *)
@@ -129,8 +129,9 @@
 (* - The theorem. The weights H - |n - x| lie between 0 and H, so            *)
 (*   S <= H (psi(x + H) - psi(x - H)), and S >= H^2 - 2 H E - the sum over   *)
 (*   the zeros, with E = C x^(9/20) log(x)^2.                                *)
-(* The Riemann hypothesis is used for the size of K at the zeros and of the  *)
-(* zeros in the rings (VK_XI_ZERO_HALF), and in the theorems of              *)
+(* The Riemann hypothesis is used for the size of K at the zeros             *)
+(* (VK_XI_ZERO_HALF), as the hypothesis on the zeros in the two statements   *)
+(* on admissible functions, and in the theorems of                           *)
 (* Extras/von_koch_contour.ml and Extras/von_koch_zeta.ml that are cited.    *)
 (*                                                                           *)
 (* Lemmas:                                                                   *)
@@ -142,12 +143,14 @@
 (*                         number                                            *)
 (*   PG_ZERO_SPLIT         a sum over the zeros with a <= |Im rho| < c, cut  *)
 (*                         at a height b between a and c                     *)
+(*   PG_ZERO_LOG           log 12 + 3 log(N + 2) <= 7 log(N + 2)             *)
 (*   PG_PAIR_SUM           the sum of f(x + j) - f(x - H + j) over j < H,    *)
 (*                         for |f| <= E                                      *)
 (*                                                                           *)
 (* Needs: Extras/von_koch_contour.ml (vk_kernel, VK_EXPLICIT_ZEROS,          *)
-(* VK_LEFT_EDGE, VK_ZERO_RING, VK_ZEROS_FINITE, VK_LOG_LE, VK_EXP_HALF_LOG), *)
-(* Extras/von_koch_zeta.ml (VK_XI_ZERO_HALF, VK_XI_LD_GOOD_HEIGHT),          *)
+(* VK_LEFT_EDGE, VK_LD_ZERO_COUNT, VK_LD_ZERO_TAIL, VK_ZEROS_FINITE,         *)
+(* VK_LOG_LE, VK_EXP_HALF_LOG), Extras/von_koch_zeta.ml (VK_XI_ADMISSIBLE,   *)
+(* VK_XI_ZERO_HALF, VK_XI_ORDER, VK_LOG_12, VK_XI_LD_GOOD_HEIGHT),           *)
 (* RH/rh_primes_zeta.ml (rh_primes_zeta_order) and RH/rh_rational.ml         *)
 (* (rh_zeta_continuation). Of HOL Light: Sieve/nt.ml (FINITE_NUM_RANGE_LE),  *)
 (* Examples/mangoldt.ml (mangoldt, MANGOLDT_POS_LE, LOG_2_BOUNDS),           *)
@@ -427,12 +430,6 @@ let PG_KERNEL_SECOND_SQRT = prove
 (* PG_ZEROS_FINITE: these zeros are finite in number (VK_ZEROS_FINITE).      *)
 (* PG_ZERO_SPLIT: for a <= b <= c the zeros with a <= |Im s| < c are those   *)
 (* with a <= |Im s| < b and those with b <= |Im s| < c.                      *)
-(* PG_ZERO_RING: a zero rho with k <= |Im rho| < k + 1 has Re rho = 1/2, so  *)
-(* 0 < |rho| and k <= |rho| <= k + 2. Hence m(rho) <= (k + 2) m(rho) / |rho| *)
-(* and, for k >= 1, m(rho) / |rho|^2 <= (1/k) m(rho) / |rho|. The sum of     *)
-(* m(rho) / |rho| over the ring is at most C log(k + 3) / (k + 1)            *)
-(* (VK_ZERO_RING); (k + 2) / (k + 1) <= 2 and                                *)
-(* 1 / (k (k + 1)) = 1/k - 1/(k + 1).                                        *)
 (* ------------------------------------------------------------------------- *)
 
 let PG_ZEROS_FINITE = prove
@@ -462,123 +459,41 @@ let PG_ZERO_SPLIT = prove
   ASM_CASES_TAC `rh_zeta_continuation z = Cx(&0)` THEN ASM_REWRITE_TAC[] THEN
   ASM_REAL_ARITH_TAC);;
 
-let PG_ZERO_RING = prove
- (`?C. &0 <= C /\
-        !k. sum {z | rh_zeta_continuation z = Cx(&0) /\ &0 < Re z /\
-                     &k <= abs(Im z) /\ abs(Im z) < &k + &1}
-                (\z. &(rh_primes_zeta_order z))
-            <= C * log(&k + &3) /\
-            (1 <= k
-             ==> sum {z | rh_zeta_continuation z = Cx(&0) /\ &0 < Re z /\
-                          &k <= abs(Im z) /\ abs(Im z) < &k + &1}
-                     (\z. &(rh_primes_zeta_order z) / norm z pow 2)
-                 <= C * log(&k + &3) * (inv(&k) - inv(&k + &1)))`,
-  X_CHOOSE_THEN `C:real` STRIP_ASSUME_TAC VK_ZERO_RING THEN
-  EXISTS_TAC `&2 * C` THEN CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-  X_GEN_TAC `k:num` THEN
-  FIRST_X_ASSUM(STRIP_ASSUME_TAC o SPEC `k:num`) THEN
-  ABBREV_TAC
-   `R = {z | rh_zeta_continuation z = Cx(&0) /\ &0 < Re z /\
-             &k <= abs(Im z) /\ abs(Im z) < &k + &1}` THEN
-  ABBREV_TAC `Sr = sum R (\z. &(rh_primes_zeta_order z) / norm z)` THEN
-  SUBGOAL_THEN `&0 <= &k /\ &0 <= log(&k + &3)` STRIP_ASSUME_TAC THENL
-   [REWRITE_TAC[REAL_POS] THEN MATCH_MP_TAC LOG_POS THEN
-    MP_TAC(SPEC `k:num` REAL_POS) THEN REAL_ARITH_TAC;
-    ALL_TAC] THEN
-  SUBGOAL_THEN
-   `!z:complex.
-        z IN R ==> &0 < norm z /\ &k <= norm z /\ norm z <= &k + &2`
-  ASSUME_TAC THENL
-   [EXPAND_TAC "R" THEN REWRITE_TAC[IN_ELIM_THM] THEN
-    X_GEN_TAC `z:complex` THEN STRIP_TAC THEN
-    MP_TAC(SPEC `z:complex` COMPLEX_NORM_GE_RE_IM) THEN
-    MP_TAC(SPEC `z:complex` COMPLEX_NORM_LE_RE_IM) THEN
-    MP_TAC(SPEC `z:complex` VK_XI_ZERO_HALF) THEN ASM_REWRITE_TAC[] THEN
-    ASM_REAL_ARITH_TAC;
-    ALL_TAC] THEN
-  CONJ_TAC THENL
-   [MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `(&k + &2) * Sr` THEN
-    CONJ_TAC THENL
-     [EXPAND_TAC "Sr" THEN REWRITE_TAC[GSYM SUM_LMUL] THEN
-      MATCH_MP_TAC SUM_LE THEN ASM_REWRITE_TAC[] THEN
-      X_GEN_TAC `z:complex` THEN DISCH_TAC THEN
-      FIRST_X_ASSUM(MP_TAC o SPEC `z:complex`) THEN ASM_REWRITE_TAC[] THEN
-      STRIP_TAC THEN
-      ASM_SIMP_TAC[REAL_ARITH `a * m / n:real = (m * a) / n`;
-                   REAL_LE_RDIV_EQ] THEN
-      MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[REAL_POS];
-      MATCH_MP_TAC REAL_LE_TRANS THEN
-      EXISTS_TAC `(&k + &2) * C * log(&k + &3) / (&k + &1)` THEN
-      CONJ_TAC THENL
-       [MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-      REWRITE_TAC[REAL_ARITH
-       `a * C * l / b <= (&2 * C) * l <=>
-        (C * l) * a / b <= (C * l) * &2`] THEN
-      MATCH_MP_TAC REAL_LE_LMUL THEN ASM_SIMP_TAC[REAL_LE_MUL] THEN
-      ASM_SIMP_TAC[REAL_LE_LDIV_EQ; REAL_ARITH `&0 <= k ==> &0 < k + &1`] THEN
-      ASM_REAL_ARITH_TAC];
-    DISCH_TAC THEN
-    SUBGOAL_THEN `&1 <= &k` ASSUME_TAC THENL
-     [ASM_REWRITE_TAC[REAL_OF_NUM_LE]; ALL_TAC] THEN
-    MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `inv(&k) * Sr` THEN
-    CONJ_TAC THENL
-     [EXPAND_TAC "Sr" THEN REWRITE_TAC[GSYM SUM_LMUL] THEN
-      MATCH_MP_TAC SUM_LE THEN ASM_REWRITE_TAC[] THEN
-      X_GEN_TAC `z:complex` THEN DISCH_TAC THEN
-      FIRST_X_ASSUM(MP_TAC o SPEC `z:complex`) THEN ASM_REWRITE_TAC[] THEN
-      STRIP_TAC THEN
-      REWRITE_TAC[real_div; REAL_POW_2; REAL_INV_MUL; REAL_ARITH
-       `m * i * i <= k * m * i <=> (m * i) * i <= (m * i) * k`] THEN
-      MATCH_MP_TAC REAL_LE_LMUL THEN
-      ASM_SIMP_TAC[REAL_LE_MUL; REAL_POS; REAL_LE_INV_EQ; NORM_POS_LE] THEN
-      MATCH_MP_TAC REAL_LE_INV2 THEN ASM_REAL_ARITH_TAC;
-      MATCH_MP_TAC REAL_LE_TRANS THEN
-      EXISTS_TAC `inv(&k) * C * log(&k + &3) / (&k + &1)` THEN
-      CONJ_TAC THENL
-       [MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[REAL_LE_INV_EQ];
-        ALL_TAC] THEN
-      SUBGOAL_THEN `inv(&k) - inv(&k + &1) = inv(&k) * inv(&k + &1)`
-      SUBST1_TAC THENL
-       [UNDISCH_TAC `&1 <= &k` THEN CONV_TAC REAL_FIELD; ALL_TAC] THEN
-      REWRITE_TAC[real_div; REAL_ARITH
-       `i * C * l * j <= (&2 * C) * l * i * j <=>
-        &0 <= C * l * i * j`] THEN
-      REPEAT(MATCH_MP_TAC REAL_LE_MUL THEN CONJ_TAC) THEN
-      ASM_REWRITE_TAC[REAL_LE_INV_EQ] THEN ASM_REAL_ARITH_TAC]]);;
-
 (* ------------------------------------------------------------------------- *)
 (* The number of the zeros up to a height, and the sum of m(rho) / |rho|^2   *)
-(* from a height on.                                                         *)
-(* PG_ZERO_COUNT: induction on N. The zeros with |Im rho| < N + 1 are those  *)
-(* with |Im rho| < N and those of the ring k = N.                            *)
-(* PG_ZERO_TAIL: for natural numbers 1 <= N <= M the sum over                *)
-(* N <= |Im rho| < M is at most C log(M + 2) (1/N - 1/M), by induction on M; *)
-(* for a real Th >= N take M = floor Th + 1, so that Th < M <= Th + 1.       *)
+(* from a height on: the case f = Z, m = 2, K = 12 of VK_LD_ZERO_COUNT and   *)
+(* of VK_LD_ZERO_TAIL of Extras/von_koch_contour.ml (VK_XI_ADMISSIBLE,       *)
+(* VK_XI_ZERO_HALF; the order of a zero of Z is rh_primes_zeta_order,        *)
+(* VK_XI_ORDER).                                                             *)
+(* PG_ZERO_LOG: log 12 + 3 log(N + 2) is log(12 (N + 2)) + 2 log(N + 2), and *)
+(* log(12 a) <= 5 log a for a >= 2 (VK_LOG_12).                              *)
+(* PG_ZERO_COUNT: the constant is 7 times the one of the general statement.  *)
+(* PG_ZERO_TAIL: the same, and log(N + 2) <= log(Th + 3) as N <= Th.         *)
 (* ------------------------------------------------------------------------- *)
+
+let PG_ZERO_LOG = prove
+ (`!N. &0 <= log(&12) + (&2 + &1) * log(&N + &2) /\
+       log(&12) + (&2 + &1) * log(&N + &2) <= &7 * log(&N + &2)`,
+  GEN_TAC THEN MP_TAC(SPEC `&N + &2` VK_LOG_12) THEN
+  MP_TAC(SPEC `&N + &2` LOG_POS) THEN MP_TAC(SPEC `N:num` REAL_POS) THEN
+  SIMP_TAC[LOG_MUL; REAL_ARITH `&0 < &12`;
+           REAL_ARITH `&0 <= n ==> &0 < n + &2`] THEN
+  REAL_ARITH_TAC);;
 
 let PG_ZERO_COUNT = prove
  (`?C. !N. sum {z | rh_zeta_continuation z = Cx(&0) /\ &0 < Re z /\
                     abs(Im z) < &N}
                (\z. &(rh_primes_zeta_order z))
            <= C * &N * log(&N + &2)`,
-  X_CHOOSE_THEN `C:real` STRIP_ASSUME_TAC PG_ZERO_RING THEN
-  EXISTS_TAC `C:real` THEN INDUCT_TAC THENL
-   [REWRITE_TAC[REAL_ARITH `~(abs x < &0)`; EMPTY_GSPEC; SUM_CLAUSES;
-                REAL_MUL_LZERO; REAL_MUL_RZERO; REAL_LE_REFL];
-    ALL_TAC] THEN
-  MP_TAC(ISPECL
-   [`\z:complex. &(rh_primes_zeta_order z)`; `&0`; `&N`; `&N + &1`]
-   PG_ZERO_SPLIT) THEN
-  REWRITE_TAC[REAL_ABS_POS; REAL_POS; REAL_ARITH `n <= n + &1`;
-              GSYM REAL_OF_NUM_SUC] THEN
-  DISCH_THEN SUBST1_TAC THEN POP_ASSUM MP_TAC THEN
-  FIRST_X_ASSUM(MP_TAC o CONJUNCT1 o SPEC `N:num`) THEN
-  SUBGOAL_THEN `C * &N * log(&N + &2) <= C * &N * log(&N + &3)` MP_TAC THENL
-   [MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[] THEN
-    MATCH_MP_TAC REAL_LE_LMUL THEN REWRITE_TAC[REAL_POS] THEN
-    MATCH_MP_TAC LOG_MONO_LE_IMP THEN MP_TAC(SPEC `N:num` REAL_POS) THEN
-    REAL_ARITH_TAC;
-    REWRITE_TAC[REAL_ARITH `(n + &1) + &2 = n + &3`] THEN REAL_ARITH_TAC]);;
+  X_CHOOSE_TAC `C:real` VK_LD_ZERO_COUNT THEN EXISTS_TAC `&7 * abs C` THEN
+  X_GEN_TAC `N:num` THEN
+  FIRST_X_ASSUM(MP_TAC o SPECL [`2`; `&12`; `rh_zeta_continuation`]) THEN
+  REWRITE_TAC[VK_XI_ADMISSIBLE; VK_XI_ZERO_HALF; VK_XI_ORDER] THEN
+  DISCH_THEN(MP_TAC o SPEC `N:num`) THEN
+  MATCH_MP_TAC(REAL_ARITH `a <= b ==> s <= a ==> s <= b`) THEN
+  REWRITE_TAC[REAL_ARITH `(&7 * a) * n * l = a * n * &7 * l`] THEN
+  MATCH_MP_TAC REAL_LE_LMUL_ABS THEN
+  SIMP_TAC[REAL_LE_MUL; REAL_LE_LMUL; REAL_POS; PG_ZERO_LOG]);;
 
 let PG_ZERO_TAIL = prove
  (`?C. !N Th. 1 <= N /\ &N <= Th
@@ -586,82 +501,22 @@ let PG_ZERO_TAIL = prove
                            &N <= abs(Im z) /\ abs(Im z) < Th}
                       (\z. &(rh_primes_zeta_order z) / norm z pow 2)
                   <= C * log(Th + &3) / &N`,
-  X_CHOOSE_THEN `C:real` STRIP_ASSUME_TAC PG_ZERO_RING THEN
-  EXISTS_TAC `C:real` THEN
-  SUBGOAL_THEN
-   `!N M. 1 <= N /\ N <= M
-          ==> sum {z | rh_zeta_continuation z = Cx(&0) /\ &0 < Re z /\
-                       &N <= abs(Im z) /\ abs(Im z) < &M}
-                  (\z. &(rh_primes_zeta_order z) / norm z pow 2)
-              <= C * log(&M + &2) * (inv(&N) - inv(&M))`
-  ASSUME_TAC THENL
-   [GEN_TAC THEN INDUCT_TAC THEN
-    REWRITE_TAC[ARITH_RULE `~(1 <= N /\ N <= 0)`] THEN STRIP_TAC THEN
-    ASM_CASES_TAC `N = SUC M` THENL
-     [ASM_REWRITE_TAC[REAL_ARITH `~(a <= x /\ x < a)`; EMPTY_GSPEC;
-                      SUM_CLAUSES; REAL_SUB_REFL; REAL_MUL_RZERO;
-                      REAL_LE_REFL];
-      ALL_TAC] THEN
-    SUBGOAL_THEN `N <= M /\ &0 < &N /\ &N <= &M` STRIP_ASSUME_TAC THENL
-     [REWRITE_TAC[REAL_OF_NUM_LE; REAL_OF_NUM_LT] THEN ASM_ARITH_TAC;
-      ALL_TAC] THEN
-    MP_TAC(ISPECL
-     [`\z:complex. &(rh_primes_zeta_order z) / norm z pow 2`;
-      `&N`; `&M`; `&M + &1`] PG_ZERO_SPLIT) THEN
-    ASM_REWRITE_TAC[REAL_ARITH `n <= n + &1`; GSYM REAL_OF_NUM_SUC] THEN
-    DISCH_THEN SUBST1_TAC THEN
-    FIRST_X_ASSUM(MP_TAC o check (is_imp o concl)) THEN
-    ASM_REWRITE_TAC[] THEN
-    FIRST_X_ASSUM(MP_TAC o CONJUNCT2 o SPEC `M:num`) THEN
-    ANTS_TAC THENL [ASM_ARITH_TAC; ALL_TAC] THEN
-    SUBGOAL_THEN
-     `C * log(&M + &2) * (inv(&N) - inv(&M))
-      <= C * log(&M + &3) * (inv(&N) - inv(&M))`
-    MP_TAC THENL
-     [MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[] THEN
-      MATCH_MP_TAC REAL_LE_RMUL THEN CONJ_TAC THENL
-       [MATCH_MP_TAC LOG_MONO_LE_IMP THEN MP_TAC(SPEC `M:num` REAL_POS) THEN
-        REAL_ARITH_TAC;
-        REWRITE_TAC[REAL_SUB_LE] THEN MATCH_MP_TAC REAL_LE_INV2 THEN
-        ASM_REWRITE_TAC[]];
-      REWRITE_TAC[REAL_ARITH `(m + &1) + &2 = m + &3`] THEN REAL_ARITH_TAC];
-    ALL_TAC] THEN
+  X_CHOOSE_TAC `C:real` VK_LD_ZERO_TAIL THEN EXISTS_TAC `&7 * abs C` THEN
   MAP_EVERY X_GEN_TAC [`N:num`; `Th:real`] THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&1 <= &N` ASSUME_TAC THENL
-   [ASM_REWRITE_TAC[REAL_OF_NUM_LE]; ALL_TAC] THEN
-  MP_TAC(SPEC `Th:real` FLOOR_POS) THEN
-  ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-  DISCH_THEN(X_CHOOSE_TAC `K:num`) THEN
-  MP_TAC(SPEC `Th:real` FLOOR) THEN ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
-  SUBGOAL_THEN `N <= K + 1 /\ &N <= &K + &1` STRIP_ASSUME_TAC THENL
-   [REWRITE_TAC[GSYM REAL_OF_NUM_LE; GSYM REAL_OF_NUM_ADD] THEN
+  FIRST_X_ASSUM(MP_TAC o SPECL [`2`; `&12`; `rh_zeta_continuation`]) THEN
+  REWRITE_TAC[VK_XI_ADMISSIBLE; VK_XI_ZERO_HALF; VK_XI_ORDER] THEN
+  DISCH_THEN(MP_TAC o SPECL [`N:num`; `Th:real`]) THEN ASM_REWRITE_TAC[] THEN
+  MATCH_MP_TAC(REAL_ARITH `a <= b ==> s <= a ==> s <= b`) THEN
+  REWRITE_TAC[REAL_ARITH `(&7 * a) * l / n = a * (&7 * l) / n`] THEN
+  MATCH_MP_TAC REAL_LE_LMUL_ABS THEN
+  SUBGOAL_THEN `&0 < &N /\ log(&N + &2) <= log(Th + &3)`
+  STRIP_ASSUME_TAC THENL
+   [ASM_SIMP_TAC[REAL_OF_NUM_LT; ARITH_RULE `1 <= N ==> 0 < N`] THEN
+    MATCH_MP_TAC LOG_MONO_LE_IMP THEN MP_TAC(SPEC `N:num` REAL_POS) THEN
     ASM_REAL_ARITH_TAC;
-    ALL_TAC] THEN
-  MATCH_MP_TAC REAL_LE_TRANS THEN
-  EXISTS_TAC
-   `sum {z | rh_zeta_continuation z = Cx(&0) /\ &0 < Re z /\
-             &N <= abs(Im z) /\ abs(Im z) < &(K + 1)}
-        (\z. &(rh_primes_zeta_order z) / norm z pow 2)` THEN
-  CONJ_TAC THENL
-   [MATCH_MP_TAC SUM_SUBSET_SIMPLE THEN REWRITE_TAC[PG_ZEROS_FINITE] THEN
-    SIMP_TAC[REAL_LE_DIV; REAL_POS; REAL_LE_POW_2] THEN
-    REWRITE_TAC[SUBSET; IN_ELIM_THM; GSYM REAL_OF_NUM_ADD] THEN
-    GEN_TAC THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC;
-    ALL_TAC] THEN
-  FIRST_X_ASSUM(MP_TAC o SPECL [`N:num`; `K + 1`]) THEN
-  ASM_REWRITE_TAC[GSYM REAL_OF_NUM_ADD] THEN
-  MATCH_MP_TAC(REAL_ARITH `b <= c ==> a <= b ==> a <= c`) THEN
-  REWRITE_TAC[real_div] THEN MATCH_MP_TAC REAL_LE_LMUL THEN
-  ASM_REWRITE_TAC[] THEN MATCH_MP_TAC REAL_LE_MUL2 THEN
-  REWRITE_TAC[REAL_SUB_LE; REAL_ARITH `a - b <= a <=> &0 <= b`;
-              REAL_LE_INV_EQ] THEN
-  REPEAT CONJ_TAC THENL
-   [MATCH_MP_TAC LOG_POS THEN MP_TAC(SPEC `K:num` REAL_POS) THEN
-    REAL_ARITH_TAC;
-    MATCH_MP_TAC LOG_MONO_LE_IMP THEN MP_TAC(SPEC `K:num` REAL_POS) THEN
-    ASM_REAL_ARITH_TAC;
-    MATCH_MP_TAC REAL_LE_INV2 THEN ASM_REAL_ARITH_TAC;
-    MP_TAC(SPEC `K:num` REAL_POS) THEN REAL_ARITH_TAC]);;
+    ASM_SIMP_TAC[REAL_LE_DIV; REAL_LT_IMP_LE; PG_ZERO_LOG;
+                 REAL_LE_DIV2_EQ] THEN
+    MP_TAC(SPEC `N:num` PG_ZERO_LOG) THEN ASM_REAL_ARITH_TAC]);;
 
 (* ------------------------------------------------------------------------- *)
 (* The sum of m(rho) |K(rho)| over the zeros with |Im rho| < Th.             *)

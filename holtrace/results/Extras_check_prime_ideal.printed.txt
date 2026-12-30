@@ -1,0 +1,129 @@
+PRIME_IDEAL_THEOREM =
+  |- exists C.
+       forall k x.
+           number_field k /\ &2 <= x
+           ==> abs
+               (&(CARD
+                 {P | prime_ideal (ring_of_integers k) P /\
+                      ~(P = {ring_0 k}) /\
+                      &(ideal_norm (ring_of_integers k) P) <= x}) -
+                real_integral (real_interval [&2,x]) (\t. inv (log t))) <=
+               C *
+               sqrt x *
+               log
+               (abs (real_of_int (number_field_discriminant k)) *
+                x pow extension_degree (subfield_generated k {},k) I)
+hypotheses of the theorem: 0
+
+PRIME_IDEAL_THEOREM_PSI =
+  |- exists C.
+       forall k x.
+           number_field k /\ &2 <= x
+           ==> abs
+               (sum
+                {P,j | prime_ideal (ring_of_integers k) P /\
+                       ~(P = {ring_0 k}) /\
+                       1 <= j /\
+                       &(ideal_norm (ring_of_integers k) P EXP j) <= x}
+                (\(P,j). log (&(ideal_norm (ring_of_integers k) P))) -
+                x) <=
+               C *
+               sqrt x *
+               log x *
+               log
+               (abs (real_of_int (number_field_discriminant k)) *
+                x pow extension_degree (subfield_generated k {},k) I)
+hypotheses of the theorem: 0
+
+PRIME_IDEAL_THEOREM_THETA =
+  |- exists C.
+       forall k x.
+           number_field k /\ &2 <= x
+           ==> abs
+               (sum
+                {P | prime_ideal (ring_of_integers k) P /\
+                     ~(P = {ring_0 k}) /\
+                     &(ideal_norm (ring_of_integers k) P) <= x}
+                (\P. log (&(ideal_norm (ring_of_integers k) P))) -
+                x) <=
+               C *
+               sqrt x *
+               log x *
+               log
+               (abs (real_of_int (number_field_discriminant k)) *
+                x pow extension_degree (subfield_generated k {},k) I)
+hypotheses of the theorem: 0
+
+PRIME_IDEAL_THEOREM_FIELD =
+  |- forall k.
+       number_field k
+       ==> (exists C.
+                forall x.
+                    &2 <= x
+                    ==> abs
+                        (&(CARD
+                          {P | prime_ideal (ring_of_integers k) P /\
+                               ~(P = {ring_0 k}) /\
+                               &(ideal_norm (ring_of_integers k) P) <= x}) -
+                         real_integral (real_interval [&2,x])
+                         (\t. inv (log t))) <=
+                        C * sqrt x * log x)
+hypotheses of the theorem: 0
+
+LEAST_PRIME_IDEAL =
+  |- exists C.
+       forall k.
+           number_field k
+           ==> (exists P.
+                    prime_ideal (ring_of_integers k) P /\
+                    ~(P = {ring_0 k}) /\
+                    prime (ideal_norm (ring_of_integers k) P) /\
+                    &(ideal_norm (ring_of_integers k) P) <=
+                    C *
+                    (log (abs (real_of_int (number_field_discriminant k))) +
+                     &(extension_degree (subfield_generated k {},k) I)) pow
+                    2)
+hypotheses of the theorem: 0
+
+SPLIT_PRIMES_COUNT =
+  |- exists C.
+       forall k x.
+           number_field k /\
+           galois_extension (subfield_generated k {},k) I /\
+           &2 <= x
+           ==> abs
+               (&(extension_degree (subfield_generated k {},k) I) *
+                &(CARD
+                 {p | prime p /\
+                      &p <= x /\
+                      totally_split (integer_ring,ring_of_integers k)
+                      (ring_of_int k)
+                      (ideal_generated integer_ring {&p})}) -
+                real_integral (real_interval [&2,x]) (\t. inv (log t))) <=
+               C *
+               sqrt x *
+               log
+               (abs (real_of_int (number_field_discriminant k)) *
+                x pow extension_degree (subfield_generated k {},k) I)
+hypotheses of the theorem: 0
+
+LEAST_SPLIT_PRIME =
+  |- exists C.
+       forall k.
+           number_field k /\ galois_extension (subfield_generated k {},k) I
+           ==> (exists p.
+                    prime p /\
+                    totally_split (integer_ring,ring_of_integers k)
+                    (ring_of_int k)
+                    (ideal_generated integer_ring {&p}) /\
+                    &p <=
+                    C *
+                    (log (abs (real_of_int (number_field_discriminant k))) +
+                     &(extension_degree (subfield_generated k {},k) I)) pow
+                    2)
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

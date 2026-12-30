@@ -23,6 +23,38 @@
 (* Mangoldt function in Re s > 1. It is made for every function with such    *)
 (* properties:                                                               *)
 (*                                                                           *)
+(*   VON_KOCH_GENERAL_SHARP                                                  *)
+(*     |- ?C. !f a e m K.                                                    *)
+(*          f holomorphic_on (:complex) /\ &1 <= K /\                        *)
+(*          (!s. &1 / &10 <= Re s                                            *)
+(*               ==> norm(f s) <= K * (norm s + &1) pow m) /\                *)
+(*          (!t. &1 / &4 <= norm(f(Cx(&2) + ii * Cx t))) /\                  *)
+(*          (!s. f s = Cx(&0) /\ &0 < Re s ==> Re s = &1 / &2) /\            *)
+(*          abs e <= &1 /\                                                   *)
+(*          (!n. 1 <= n ==> norm(a n) <= (&m + &1) * mangoldt n) /\          *)
+(*          (!s. &1 < Re s                                                   *)
+(*               ==> Cx e / (s - Cx(&1)) - complex_derivative f s / f s =    *)
+(*                   dseries a s)                                            *)
+(*          ==> !x. &2 <= x                                                  *)
+(*                  ==> norm(vsum {n | 1 <= n /\ &n <= x} a - Cx(e * x))     *)
+(*                      <= C * sqrt x * log x *                              *)
+(*                         (log K + (&m + &1) * log x)                       *)
+(*                                                                           *)
+(* The first four hypotheses say that f is admissible with the exponent m    *)
+(* and the constant K (they are vk_admissible m K f of                       *)
+(* Extras/von_koch_zeta.ml, written out). The sequence a has                 *)
+(* |a(n)| <= (m + 1) Lambda(n), and its Dirichlet series (dseries,           *)
+(* Sieve/dseries.ml) is e/(s - 1) - f'/f(s) in Re s > 1, where e is a real   *)
+(* number with |e| <= 1, the residue of the series at 1. Then the sum of     *)
+(* the a(n) over the n <= x is                                               *)
+(* e x + O(sqrt(x) log x (log K + (m + 1) log x)), and the constant C does   *)
+(* not depend on f, a, e, m or K. The error term is linear in log K and in   *)
+(* m. This is the form that the zeta function of a number field asks for,    *)
+(* where log K has the size of the logarithm of the discriminant and m that  *)
+(* of the degree, and the coefficients are at most the degree times          *)
+(* Lambda(n). As log x (log K + (m + 1) log x) <= ((m + 1) log(K x))^2, a    *)
+(* sequence a with |a(n)| <= Lambda(n) has the weaker estimate               *)
+(*                                                                           *)
 (*   VON_KOCH_GENERAL                                                        *)
 (*     |- ?C. !f a e m K.                                                    *)
 (*          f holomorphic_on (:complex) /\ &1 <= K /\                        *)
@@ -39,17 +71,9 @@
 (*                  ==> norm(vsum {n | 1 <= n /\ &n <= x} a - Cx(e * x))     *)
 (*                      <= C * sqrt x * ((&m + &1) * log(K * x)) pow 2       *)
 (*                                                                           *)
-(* The first four hypotheses say that f is admissible with the exponent m    *)
-(* and the constant K (they are vk_admissible m K f of                       *)
-(* Extras/von_koch_zeta.ml, written out). The sequence a has                 *)
-(* |a(n)| <= Lambda(n), and its Dirichlet series (dseries,                   *)
-(* Sieve/dseries.ml) is e/(s - 1) - f'/f(s) in Re s > 1, where e is a real   *)
-(* number with |e| <= 1, the residue of the series at 1. Then the sum of     *)
-(* the a(n) over the n <= x is e x + O(sqrt(x) (m + 1)^2 log^2(K x)), and    *)
-(* the constant C does not depend on f, a, e, m or K. VON_KOCH_PSI is the    *)
-(* case f = Z, a = Lambda, e = 1, m = 2, K = 12.                             *)
+(* VON_KOCH_PSI is the case f = Z, a = Lambda, e = 1, m = 2, K = 12 of it.   *)
 (*                                                                           *)
-(* Both come from an explicit formula, truncated at a height Th, here in     *)
+(* They come from an explicit formula, truncated at a height Th, here in     *)
 (* the form of an inequality, for any kernel k that is holomorphic in        *)
 (* Re s > 0 (the notation is explained below; B bounds f'/f and X bounds k   *)
 (* on the upper and the lower side of a rectangle that has no zero of f on   *)
@@ -91,15 +115,15 @@
 (* zeros rho, up to the integrals over the other three sides. A formula of   *)
 (* Perron then evaluates the integral over the right side. For the kernel    *)
 (* of this file, vk_kernel x, it gives the sum of the a(n) against the       *)
-(* weight that is 1 up to x and falls linearly to 0 at x + 1, and the        *)
-(* formula becomes                                                           *)
+(* weight that is 1 up to x and falls linearly to 0 at x + 1. If             *)
+(* |a(n)| <= A Lambda(n) with a number A >= 0, the formula becomes           *)
 (*                                                                           *)
 (*   VK_LD_EXPLICIT_SUM                                                      *)
-(*     |- !m K f a e x Th B.                                                 *)
+(*     |- !m K f a e A x Th B.                                               *)
 (*          vk_admissible m K f /\                                           *)
 (*          (!s. f s = Cx(&0) /\ &0 < Re s ==> Re s = &1 / &2) /\            *)
-(*          abs e <= &1 /\                                                   *)
-(*          (!n. 1 <= n ==> norm(a n) <= mangoldt n) /\                      *)
+(*          abs e <= &1 /\ &0 <= A /\                                        *)
+(*          (!n. 1 <= n ==> norm(a n) <= A * mangoldt n) /\                  *)
 (*          (!s. &1 < Re s                                                   *)
 (*               ==> Cx e / (s - Cx(&1)) - complex_derivative f s / f s =    *)
 (*                   dseries a s) /\                                         *)
@@ -112,7 +136,7 @@
 (*                   norm(complex_derivative f (Cx u - ii * Cx Th) /         *)
 (*                        f(Cx u - ii * Cx Th)) <= B)                        *)
 (*          ==> norm(vsum {n | 1 <= n /\ &n <= x} a - Cx(e * x))             *)
-(*              <= &768 * (x + &1) pow 3 / Th +                              *)
+(*              <= &768 * A * (x + &1) pow 3 / Th +                          *)
 (*                 &8 * (B + &1) * (x + &1) pow 3 / Th pow 2 +               *)
 (*                 norm(path_integral                                        *)
 (*                       (linepath(Cx(&9 / &20) + ii * Cx Th,                *)
@@ -120,17 +144,17 @@
 (*                       (\s. (Cx e / (s - Cx(&1)) -                         *)
 (*                             complex_derivative f s / f s) *               *)
 (*                            vk_kernel x s)) +                              *)
-(*                 sqrt(x + &1) *                                            *)
 (*                 sum {z | f z = Cx(&0) /\ &0 < Re z /\ abs(Im z) < Th}     *)
-(*                     (\z. &(vk_order f z) / norm z) +                      *)
-(*                 log(x + &1) + &1 / &2                                     *)
+(*                     (\z. &(vk_order f z) * norm(vk_kernel x z)) +         *)
+(*                 A * log(x + &1) + &1 / &2                                 *)
 (*                                                                           *)
 (* VK_LD_EXPLICIT_ZEROS is the same formula with the sum over the zeros      *)
 (* kept, and with the sum of the a(n) against the weight written as          *)
 (* P(x + 1) - P(x), where P(y) is the sum of a(n) (y - n) over the n <= y.   *)
-(* For the zeta function they are the next two theorems. There a             *)
-(* hypothesis on the upper side of the rectangle is enough, as Z commutes    *)
-(* with complex conjugation, and the integrand is the constant               *)
+(* For the zeta function they are the next two theorems, where A = 1 and,    *)
+(* in the first, the kernel at a zero rho is at most sqrt(x + 1) / |rho|.    *)
+(* There a hypothesis on the upper side of the rectangle is enough, as Z     *)
+(* commutes with complex conjugation, and the integrand is the constant      *)
 (* vk_integrand x:                                                           *)
 (*                                                                           *)
 (*   VK_EXPLICIT                                                             *)
@@ -195,10 +219,10 @@
 (*                                    (\n. a n * Cx(x - &n))))               *)
 (*                         <= &64 * B * (x + &1) pow 3 / Th                  *)
 (*                                                                           *)
-(* For a sequence a with |a(n)| <= Lambda(n), where A = k = 1 and B = 12,    *)
-(* whose Dirichlet series is e/(s - 1) - f'/f(s) in Re s > 1, this is        *)
-(* VK_LD_RIGHT_EDGE, with (e/(s - 1) - f'/f(s)) vk_kernel x s for the        *)
-(* integrand.                                                                *)
+(* For a sequence a with |a(n)| <= A Lambda(n), A >= 0, where k = 1 and      *)
+(* B = 12 A, whose Dirichlet series is e/(s - 1) - f'/f(s) in Re s > 1,      *)
+(* this is VK_LD_RIGHT_EDGE, with (e/(s - 1) - f'/f(s)) vk_kernel x s for    *)
+(* the integrand.                                                            *)
 (*                                                                           *)
 (* The second is the difference of the two sums of that formula, the sum of  *)
 (* a against the weight: it is the sum of the a(n) over the n <= x and one   *)
@@ -214,15 +238,52 @@
 (*                      vsum {n | 1 <= n /\ &n <= x} a +                     *)
 (*                      a(m + 1) * Cx(x - &m)                                *)
 (*                                                                           *)
+(* Three theorems count the zeros of an admissible f whose zeros in          *)
+(* Re s > 0 have the real part 1/2, each with its order vk_order f z: the    *)
+(* zeros up to a height N, the sum of the 1/|z| over them, and the sum of    *)
+(* the 1/|z|^2 from a height N on, which does not depend on where it ends.   *)
+(* All three are linear in log K and in m:                                   *)
+(*                                                                           *)
+(*   VK_LD_ZERO_COUNT                                                        *)
+(*     |- ?C. !m K f.                                                        *)
+(*          vk_admissible m K f /\                                           *)
+(*          (!s. f s = Cx(&0) /\ &0 < Re s ==> Re s = &1 / &2)               *)
+(*          ==> !N. sum {z | f z = Cx(&0) /\ &0 < Re z /\ abs(Im z) < &N}    *)
+(*                      (\z. &(vk_order f z))                                *)
+(*                  <= C * &N * (log K + (&m + &1) * log(&N + &2))           *)
+(*                                                                           *)
+(*   VK_LD_ZERO_HEAD                                                         *)
+(*     |- ?C. !m K f.                                                        *)
+(*          vk_admissible m K f /\                                           *)
+(*          (!s. f s = Cx(&0) /\ &0 < Re s ==> Re s = &1 / &2)               *)
+(*          ==> !N. sum {z | f z = Cx(&0) /\ &0 < Re z /\ abs(Im z) < &N}    *)
+(*                      (\z. &(vk_order f z) / norm z)                       *)
+(*                  <= C * (log K * log(&N + &2) +                           *)
+(*                          (&m + &1) * log(&N + &2) pow 2)                  *)
+(*                                                                           *)
+(*   VK_LD_ZERO_TAIL                                                         *)
+(*     |- ?C. !m K f.                                                        *)
+(*          vk_admissible m K f /\                                           *)
+(*          (!s. f s = Cx(&0) /\ &0 < Re s ==> Re s = &1 / &2)               *)
+(*          ==> !N Th. 1 <= N /\ &N <= Th                                    *)
+(*                     ==> sum {z | f z = Cx(&0) /\ &0 < Re z /\             *)
+(*                                  &N <= abs(Im z) /\ abs(Im z) < Th}       *)
+(*                             (\z. &(vk_order f z) / norm z pow 2)          *)
+(*                         <= C * (log K + (&m + &1) * log(&N + &2)) / &N    *)
+(*                                                                           *)
 (* The general forms are used by Extras/von_koch_cesaro.ml (VK_LD_EXPLICIT   *)
-(* with VK_PERRON, VK_LD_BOUND_LEFT, VK_LD_ZERO_RING, VK_LD_RING_SUM and     *)
-(* other lemmas, for the kernel x^s / (s (s + 1)) of the weight 1 - n/x), by *)
-(* Extras/grh_character_sums.ml (VON_KOCH_GENERAL, for the L-function of a   *)
-(* non-principal Dirichlet character modulo q, where e = 0, m = 2 and        *)
-(* K = 11 q: the estimate is then uniform in q), by                          *)
-(* Extras/mertens_function.ml (VK_RIGHT_EDGE_SERIES and                      *)
-(* VK_TRAPEZOID_SERIES, for the Moebius function) and by                     *)
-(* Extras/prime_gaps_explicit.ml (VK_EXPLICIT_ZEROS).                        *)
+(* with VK_PERRON, VK_LD_LEFT_CUT, VK_LD_LEFT_PIECE, VK_LD_ZERO_HEAD,        *)
+(* VK_LD_ZERO_TAIL and other lemmas, for the kernel x^s / (s (s + 1)) of the *)
+(* weight 1 - n/x), by Extras/grh_character_sums.ml (VON_KOCH_GENERAL, for   *)
+(* the L-function of a non-principal Dirichlet character modulo q, where     *)
+(* e = 0, m = 2 and K = 11 q: the estimate is then uniform in q), by         *)
+(* Extras/prime_ideal_theorem.ml (VON_KOCH_GENERAL_SHARP, for the Dedekind   *)
+(* zeta function of a number field of degree n and discriminant d, where     *)
+(* e = 1, m = n + 1 and log K <= log |d| + C n: the estimate is then         *)
+(* uniform in the field), by Extras/mertens_function.ml                      *)
+(* (VK_RIGHT_EDGE_SERIES and VK_TRAPEZOID_SERIES, for the Moebius function)  *)
+(* and by Extras/prime_gaps_explicit.ml (VK_EXPLICIT_ZEROS, and              *)
+(* VK_LD_ZERO_COUNT and VK_LD_ZERO_TAIL for the zeros of Z).                 *)
 (*                                                                           *)
 (* Notation. f is an entire function that is admissible with the exponent m  *)
 (* and the constant K, e is a real number with |e| <= 1,                     *)
@@ -238,7 +299,10 @@
 (* theorems of Extras/von_koch_zeta.ml on an admissible function; by         *)
 (* VK_XI_ADMISSIBLE, VK_XI_ORDER and VK_XI_ZERO_HALF of that file Z is       *)
 (* admissible with m = 2 and K = 12, rh_primes_zeta_order is vk_order of     *)
-(* Z, and the zeros of Z in Re s > 0 have the real part 1/2.                 *)
+(* Z, and the zeros of Z in Re s > 0 have the real part 1/2. For u >= 0,     *)
+(* L(u) = log K + (m + 1) log(u + 2): the bounds of Extras/von_koch_zeta.ml  *)
+(* at the height u are multiples of L(u), and of its square at a good        *)
+(* height.                                                                   *)
 (*                                                                           *)
 (* The route.                                                                *)
 (* - The trapezoid weight. Let P(y) be the sum of a(n) (y - n) over the      *)
@@ -246,8 +310,8 @@
 (*   and the term a(j + 1) (x - j), where j is the integer part of x         *)
 (*   (VK_TRAPEZOID_SERIES): this is the sum of a(n) against the weight       *)
 (*   that is 1 up to x and falls linearly to 0 at x + 1, and at most one n   *)
-(*   lies between x and x + 1. If |a(n)| <= Lambda(n) the term is at most    *)
-(*   log(x + 1). The difference is taken under the integral, before          *)
+(*   lies between x and x + 1. If |a(n)| <= A Lambda(n) the term is at most  *)
+(*   A log(x + 1). The difference is taken under the integral, before        *)
 (*   anything is estimated: the difference of two estimates for P would      *)
 (*   give the exponent 3/4 at best.                                          *)
 (* - The kernel. Perron's formula (PERRON_SERIES, Sieve/perron.ml) gives     *)
@@ -274,9 +338,9 @@
 (*   times the difference of the sums of a(n) (y - n) over the n <= y at     *)
 (*   y = x + 1 and at y = x, with an error of at most 64 B (x + 1)^3 / Th if *)
 (*   the sums of |a(n)| / n^2 are at most B (VK_RIGHT_EDGE_SERIES). If       *)
-(*   |a(n)| <= Lambda(n) then B = 12, and if N is the Dirichlet series of a  *)
-(*   in Re s > 1 the integrand is G: its integral is                         *)
-(*   2 pi i (P(x + 1) - P(x)) with an error of at most 768 (x + 1)^3 / Th    *)
+(*   |a(n)| <= A Lambda(n) then B = 12 A, and if N is the Dirichlet series   *)
+(*   of a in Re s > 1 the integrand is G: its integral is                    *)
+(*   2 pi i (P(x + 1) - P(x)) with an error of at most 768 A (x + 1)^3 / Th  *)
 (*   (VK_LD_RIGHT_EDGE).                                                     *)
 (* - The rectangle with the corners 9/20 - i Th, 2 - i Th, 2 + i Th,         *)
 (*   9/20 + i Th, for a height Th > 0 such that f has no zero on the upper   *)
@@ -295,52 +359,76 @@
 (*   VK_KERNEL_BOUND2 (VK_KERNEL_HORIZONTAL). For Z a bound on the upper     *)
 (*   side holds on the lower side too (VK_HEIGHT_SYM: Z and L commute with   *)
 (*   complex conjugation).                                                   *)
-(* - The left side. On the line Re s = 9/20,                                 *)
-(*   |f'/f(s)| <= C (m + 1) log(K (|t| + 2)) (VK_LD_LEFT) and                *)
-(*   |e/(s - 1)| <= 2, so |N(s)| <= C (m + 1) log(K (|t| + 2))               *)
-(*   (VK_LD_BOUND_LEFT), and |D(s)| <= 9 (x + 1)^(9/20) / (|t| + 2) by       *)
-(*   VK_KERNEL_BOUND1 (VK_KERNEL_BOUND_LEFT). A path integral over a segment *)
-(*   is at most the integral of a bound for the integrand, which is          *)
-(*   H(1) - H(0) if the bound has a primitive H (VK_LINE_INTEGRAL_BOUND);    *)
-(*   here the primitive is (9/2) C (m + 1) E log^2(K (Th t + 2)), with       *)
-(*   E = (x + 1)^(9/20), on each half of the side (VK_LD_LEFT_HALF). So the  *)
-(*   integral over the left side is at most C E (m + 1) log^2(K Th)          *)
-(*   (VK_LD_LEFT_EDGE; for Z it is VK_LEFT_EDGE).                            *)
-(* - The zeros. |D(rho)| <= sqrt(x + 1) / |rho| at a point rho with          *)
-(*   Re rho = 1/2 (VK_KERNEL_AT_HALF). The zeros with k <= |Im rho| < k + 1  *)
-(*   lie in two windows of height one, where VK_ZEROS_WINDOW counts them,    *)
-(*   and |rho| >= (k + 1) / 3 there: the sum of m(rho) / |rho| over them is  *)
-(*   at most C (m + 1) log(K (k + 3)) / (k + 1) (VK_LD_ZERO_RING; for Z it   *)
-(*   is VK_ZERO_RING). The zeros with |Im rho| < N are those of the rings    *)
-(*   k < N, so the sum of any weight over them is at most the sum of bounds  *)
-(*   for its sums over these rings (VK_LD_RING_SUM). With HARMONIC_LE_LOG    *)
-(*   (Sieve/nt.ml), the sum of m(rho) / |rho| over the zeros with            *)
-(*   |Im rho| < Th is at most C (m + 1) log^2(K Th) (VK_LD_ZERO_SUM_NUM,     *)
-(*   VK_LD_ZERO_SUM).                                                        *)
+(* - The left side. On the line Re s = 9/20, |f'/f(s)| <= C L(|t|)           *)
+(*   (VK_LD_LEFT) and |e/(s - 1)| <= 2, so |N(s)| <= C L(|t|)                *)
+(*   (VK_LD_BOUND_LEFT). With E = (x + 1)^(9/20),                            *)
+(*   |D(s)| <= 9 E / (|t| + 2) by VK_KERNEL_BOUND1 and                       *)
+(*   |D(s)| <= 98 (x + 1) E / (|t| + 2)^2 by VK_KERNEL_BOUND2                *)
+(*   (VK_KERNEL_BOUND_LEFT). A path integral over a segment is at most the   *)
+(*   integral of a bound for the integrand, which is H(1) - H(0) if the      *)
+(*   bound has a primitive H (VK_LINE_INTEGRAL_BOUND); for a piece of the    *)
+(*   line and any kernel that is VK_LD_LEFT_PIECE. The side is cut in the    *)
+(*   middle (VK_LD_LEFT_CUT, for any kernel) and each half at a height       *)
+(*   Y <= Th. Up to Y the first bound for D is used, where L(u) / (u + 2)    *)
+(*   has the primitive log K log(u + 2) + (m + 1) log^2(u + 2) / 2; from Y   *)
+(*   on the second, where L(u) / (u + 2)^2 has the primitive                 *)
+(*   -(log K + (m + 1) (log(u + 2) + 1)) / (u + 2) (VK_LD_LEFT_HALF). So     *)
+(*   the integral over the left side is at most                              *)
+(*       C E (log(Y + 2) L(Y)                                                *)
+(*            + (x + 1) (log K + (m + 1) (log(Y + 2) + 1))                   *)
+(*              (1/(Y + 2) - 1/(Th + 2)))                                    *)
+(*   (VK_LD_LEFT_EDGE). With Y = x >= 2 that is at most C E log x L(x),      *)
+(*   whatever the height Th; with Y = Th the second term is 0 (for Z it is   *)
+(*   VK_LEFT_EDGE, with the bound C E log^2 Th).                             *)
+(* - The zeros. The zeros with k <= |Im rho| < k + 1 lie in two windows of   *)
+(*   height one, where VK_ZEROS_WINDOW counts them: their orders add up to   *)
+(*   at most C L(k + 1), and as |rho| >= (k + 1) / 3 and |rho| >= k the      *)
+(*   sum of m(rho) / |rho| over them is at most C L(k + 1) / (k + 1) and     *)
+(*   that of m(rho) / |rho|^2 at most C L(k + 1) (1/k - 1/(k + 1))           *)
+(*   (VK_LD_ZERO_RING). The zeros with M <= |Im rho| < N are those of the    *)
+(*   rings M <= k < N, so the sum of any weight over them is at most the     *)
+(*   sum of bounds for its sums over these rings (VK_LD_RING_SUM). So the    *)
+(*   orders of the zeros with |Im rho| < N add up to at most C N L(N)        *)
+(*   (VK_LD_ZERO_COUNT); with HARMONIC_LE_LOG (Sieve/nt.ml), the sum of      *)
+(*   m(rho) / |rho| over them is at most C log(N + 2) L(N)                   *)
+(*   (VK_LD_ZERO_HEAD); and the sum of m(rho) / |rho|^2 over the zeros with  *)
+(*   N <= |Im rho| < Th is at most C L(N) / N, since the bounds for the      *)
+(*   rings are at most the differences g(k) - g(k + 1) of the sequence       *)
+(*   g(k) = (log K + (m + 1) (log(k + 3) + 1)) / k (VK_LOG_TELESCOPE,        *)
+(*   VK_LD_ZERO_TAIL). For Z, where m = 2 and K = 12, the count and the sum  *)
+(*   from a height on are taken from VK_LD_ZERO_COUNT and VK_LD_ZERO_TAIL    *)
+(*   in Extras/prime_gaps_explicit.ml. At a point rho with Re rho = 1/2,     *)
+(*   |D(rho)| <= sqrt(x + 1) / |rho| and                                     *)
+(*   |D(rho)| <= 2 (x + 1) sqrt(x + 1) / |rho|^2 (VK_KERNEL_AT_HALF). With   *)
+(*   the first bound below the height x and the second from there on, the    *)
+(*   sum of m(rho) |D(rho)| over the zeros with |Im rho| < Th is at most     *)
+(*   C sqrt(x) log x L(x) for x <= Th (VK_LD_ZERO_SUM).                      *)
 (* - Together, for k = D (VK_COMBINE, VK_LD_EXPLICIT_ZEROS): for x >= 1,     *)
-(*   Th >= 6 and B as above,                                                 *)
+(*   Th >= 6, B as above and |a(n)| <= A Lambda(n),                          *)
 (*       |P(x + 1) - P(x) - e (x + 1/2)                                      *)
 (*        + (sum of m(rho) D(rho), |Im rho| < Th)|                           *)
-(*         <= 768 (x + 1)^3 / Th + 8 (B + 1) (x + 1)^3 / Th^2                *)
+(*         <= 768 A (x + 1)^3 / Th + 8 (B + 1) (x + 1)^3 / Th^2              *)
 (*            + |integral of G over the left side|,                          *)
 (*   an explicit formula for the trapezoid weight, truncated at Th. With     *)
-(*   the sum of the a(n) over the n <= x, S(x), and the size of D at the     *)
-(*   zeros (VK_LD_EXPLICIT_SUM),                                             *)
-(*       |S(x) - e x| <= 768 (x + 1)^3 / Th + 8 (B + 1) (x + 1)^3 / Th^2     *)
+(*   the sum of the a(n) over the n <= x, S(x) (VK_LD_EXPLICIT_SUM),         *)
+(*       |S(x) - e x| <= 768 A (x + 1)^3 / Th + 8 (B + 1) (x + 1)^3 / Th^2   *)
 (*                       + |integral of G over the left side|                *)
-(*                       + sqrt(x + 1) (sum of m(rho)/|rho|, |Im rho| < Th)  *)
-(*                       + log(x + 1) + 1/2.                                 *)
+(*                       + (sum of m(rho) |D(rho)|, |Im rho| < Th)           *)
+(*                       + A log(x + 1) + 1/2.                               *)
 (*   VK_EXPLICIT_ZEROS and VK_EXPLICIT are the cases of Z and Lambda, where  *)
-(*   e = 1 and S = psi.                                                      *)
-(* - The theorem. For x >= 2 let Th be a height between x^4 and x^4 + 1 with *)
-(*   no zero of f on the upper and the lower side and                        *)
-(*   |f'/f| <= C ((m + 1) log(K (x^4 + 2)))^2 there (VK_LD_GOOD_HEIGHT).     *)
-(*   Then (x + 1)^3 <= 8 Th, log(K Th) <= 5 log(K x) and                     *)
-(*   log(K (x^4 + 2)) <= 5 log(K x) (VK_LOG_SCALE), and each of the six      *)
-(*   terms is at most a constant times sqrt(x) ((m + 1) log(K x))^2          *)
-(*   (VON_KOCH_GENERAL). The height is a power of x only so that its         *)
-(*   logarithm is a multiple of log x; nothing is optimized. For Z,          *)
-(*   log(12 x) <= 5 log x (VON_KOCH_PSI).                                    *)
+(*   e = 1, A = 1 and S = psi.                                               *)
+(* - The theorem. For x >= 2 and A = m + 1 let w = (m + 1) K x^2 and let     *)
+(*   Th be a height between w^2 and w^2 + 1 with no zero of f on the upper   *)
+(*   and the lower side and |f'/f| <= C (log K + (m + 1) log(w^2 + 2))^2     *)
+(*   there (VK_LD_GOOD_HEIGHT). The left side and the zeros are bounded      *)
+(*   whatever the height, so the height can be taken so great that the       *)
+(*   first two terms are bounded too: (x + 1)^3 <= 8 Th, and                 *)
+(*   log K + (m + 1) log(w^2 + 2) <= 3 Th / x^2 as log K <= K and            *)
+(*   log(w^2 + 2) <= 2 w. Each of the six terms is then at most a constant   *)
+(*   times sqrt(x) log x (log K + (m + 1) log x) (VON_KOCH_GENERAL_SHARP).   *)
+(*   A height that is a power of x alone would leave the square of           *)
+(*   log K + (m + 1) log x in the second term. VON_KOCH_GENERAL follows,     *)
+(*   and for Z, log(12 x) <= 5 log x (VON_KOCH_PSI).                         *)
 (* That the zeros of f in Re s > 0 have the real part 1/2 (for Z, the        *)
 (* Riemann hypothesis) is used for the left side (no zero of f on it, and    *)
 (* in VK_LD_LEFT), for the rectangle (the zeros are inside) and for the      *)
@@ -361,8 +449,10 @@
 (*   VK_LOG_LE                       log y <= k log x for y <= x^k, x >= 2   *)
 (*   VK_SUM_UNION_LE                 a sum over a union of two finite sets   *)
 (*   VK_EXP_HALF_LOG                 exp(log(y) / 2) = sqrt y                *)
-(*   VK_LOG_SCALE                    (M log(K y))^2 <= 25 (M log(K x))^2     *)
-(*                                   for 1 <= y <= x^5, x >= 2, K, M >= 1    *)
+(*   VK_LOG_LINEAR                   log K + (m + 1) log a is at least 1/2   *)
+(*                                   and increases with a >= 2               *)
+(*   VK_LOG_TELESCOPE                the bounds for the rings are at most    *)
+(*                                   the differences of a sequence           *)
 (*                                                                           *)
 (* Needs: Sieve/perron.ml (PERRON_SERIES, KERNEL_HOLOMORPHIC,                *)
 (* SIDE_INTEGRAL_BOUND, SEGMENT_COMPONENTS, SEGMENT_VERTICAL_LINE),          *)
@@ -372,9 +462,10 @@
 (* (mangoldt, MANGOLDT_POS_LE, LOG_2_BOUNDS), Library/floor.ml (FLOOR,       *)
 (* FLOOR_POS), ANT/algmisc.ml (REAL_LE_LMUL_ABS), Multivariate/topology.ml   *)
 (* (COMPACT_EQ_BOLZANO_WEIERSTRASS), Multivariate/cauchy.ml (path            *)
-(* integrals, ANALYTIC_CONTINUATION) and Multivariate/realanalysis.ml        *)
-(* (REAL_FUNDAMENTAL_THEOREM_OF_CALCULUS, REAL_DIFF_TAC) with the files      *)
-(* below them; RH/rh_primes_zeta.ml (rh_primes_zeta_xi_ld,                   *)
+(* integrals, PATH_INTEGRAL_SPLIT, ANALYTIC_CONTINUATION) and                *)
+(* Multivariate/realanalysis.ml (REAL_FUNDAMENTAL_THEOREM_OF_CALCULUS,       *)
+(* REAL_DIFF_TAC, REAL_DIFF_CHAIN_WITHIN) with the files below them;         *)
+(* RH/rh_primes_zeta.ml (rh_primes_zeta_xi_ld,                               *)
 (* rh_primes_zeta_order, RH_PRIMES_ZETA_LOGDERIV, RH_PRIMES_ZETA_XI_CNJ,     *)
 (* RH_PRIMES_ZETA_XI_DERIV_CNJ), RH/rh_rectangle.ml (rh_rectangle_path,      *)
 (* RH_RECTANGLE_RESIDUES) and Extras/von_koch_zeta.ml (vk_admissible,        *)
@@ -815,8 +906,9 @@ let VK_VSUM_SCALE = prove
 (* N = 0 is empty.                                                           *)
 (* VK_LD_RIGHT_EDGE: a function f, a number e and a sequence a such that     *)
 (* e/(s - 1) - f'/f(s) is the Dirichlet series of a in Re s > 1, with        *)
-(* |a(n)| <= Lambda(n). Then A = k = 1 and B = 12 as for Lambda              *)
-(* (VK_MANGOLDT_BOUND, VK_LAMBDA_SERIES), and on Re s = 2 the integrand      *)
+(* |a(n)| <= A Lambda(n) for a number A >= 0. Then the hypotheses of         *)
+(* VK_RIGHT_EDGE_SERIES hold with A, k = 1 and B = 12 A (VK_MANGOLDT_BOUND,  *)
+(* VK_LAMBDA_SERIES), and on Re s = 2 the integrand                          *)
 (* (e/(s - 1) - f'/f(s)) D(s) is that series times the kernel.               *)
 (* ------------------------------------------------------------------------- *)
 
@@ -911,8 +1003,8 @@ let VK_RIGHT_EDGE_SERIES = prove
     ASM_SIMP_TAC[REAL_LE_DIV2_EQ] THEN REAL_ARITH_TAC]);;
 
 let VK_LD_RIGHT_EDGE = prove
- (`!f a e.
-        (!n. 1 <= n ==> norm(a n) <= mangoldt n) /\
+ (`!f a e A.
+        &0 <= A /\ (!n. 1 <= n ==> norm(a n) <= A * mangoldt n) /\
         (!s. &1 < Re s
              ==> Cx e / (s - Cx(&1)) - complex_derivative f s / f s =
                  dseries a s)
@@ -928,24 +1020,29 @@ let VK_LD_RIGHT_EDGE = prove
                                   (\n. a n * Cx((x + &1) - &n)) -
                              vsum {n | 1 <= n /\ &n <= x}
                                   (\n. a n * Cx(x - &n))))
-                       <= &768 * (x + &1) pow 3 / Th`,
+                       <= &768 * A * (x + &1) pow 3 / Th`,
   REPEAT STRIP_TAC THEN
-  MP_TAC(ISPECL [`a:num->complex`; `&1`; `1`; `&12`] VK_RIGHT_EDGE_SERIES) THEN
+  MP_TAC(ISPECL [`a:num->complex`; `A:real`; `1`; `&12 * A`]
+    VK_RIGHT_EDGE_SERIES) THEN
   ANTS_TAC THENL
    [CONJ_TAC THENL
      [X_GEN_TAC `n:num` THEN DISCH_TAC THEN
+      TRANS_TAC REAL_LE_TRANS `A * mangoldt n` THEN ASM_SIMP_TAC[] THEN
+      MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[] THEN
       MP_TAC(SPEC `n:num` VK_MANGOLDT_BOUND) THEN
-      FIRST_X_ASSUM(MP_TAC o SPEC `n:num`) THEN
       ASM_REWRITE_TAC[COMPLEX_NORM_CX] THEN REAL_ARITH_TAC;
-      X_GEN_TAC `N:num` THEN MATCH_MP_TAC REAL_LE_TRANS THEN
-      EXISTS_TAC
-       `sum(1..N) (\n. norm(Cx(mangoldt n)) * &n rpow (-- &2))` THEN
-      REWRITE_TAC[VK_LAMBDA_SERIES] THEN MATCH_MP_TAC SUM_LE_NUMSEG THEN
-      X_GEN_TAC `n:num` THEN STRIP_TAC THEN REWRITE_TAC[] THEN
-      MATCH_MP_TAC REAL_LE_RMUL THEN
-      SIMP_TAC[RPOW_POS_LE; REAL_POS; COMPLEX_NORM_CX] THEN
-      FIRST_X_ASSUM(MP_TAC o SPEC `n:num`) THEN ASM_REWRITE_TAC[] THEN
-      REAL_ARITH_TAC];
+      X_GEN_TAC `N:num` THEN
+      TRANS_TAC REAL_LE_TRANS
+       `A * sum(1..N) (\n. norm(Cx(mangoldt n)) * &n rpow (-- &2))` THEN
+      CONJ_TAC THENL
+       [REWRITE_TAC[GSYM SUM_LMUL] THEN MATCH_MP_TAC SUM_LE_NUMSEG THEN
+        X_GEN_TAC `n:num` THEN STRIP_TAC THEN
+        REWRITE_TAC[REAL_MUL_ASSOC] THEN MATCH_MP_TAC REAL_LE_RMUL THEN
+        SIMP_TAC[RPOW_POS_LE; REAL_POS; COMPLEX_NORM_CX; MANGOLDT_POS_LE;
+                 REAL_ARITH `&0 <= x ==> abs x = x`] THEN
+        ASM_SIMP_TAC[];
+        GEN_REWRITE_TAC RAND_CONV [REAL_MUL_SYM] THEN
+        MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[VK_LAMBDA_SERIES]]];
     ALL_TAC] THEN
   DISCH_THEN(MP_TAC o SPECL [`x:real`; `Th:real`]) THEN
   ASM_REWRITE_TAC[] THEN MATCH_MP_TAC EQ_IMP THEN BINOP_TAC THENL
@@ -1324,23 +1421,65 @@ let VK_LINE_INTEGRAL_BOUND = prove
 (* ------------------------------------------------------------------------- *)
 (* The left side of the rectangle, on the line Re s = 9/20, for an           *)
 (* admissible f whose zeros in Re s > 0 have the real part 1/2 and for       *)
-(* |e| <= 1.                                                                 *)
+(* |e| <= 1. Here L(u) = log K + (m + 1) log(u + 2) and E = (x + 1)^(9/20).  *)
+(* VK_LOG_LINEAR: for 2 <= a <= b the number log K + (m + 1) log a is at     *)
+(* least 1/2 and at most log K + (m + 1) log b.                              *)
 (* VK_LD_BOUND_LEFT: the first factor of the integrand. At s = 9/20 + i t,   *)
-(* |e/(s - 1)| <= 2, which is at most 4 (m + 1) log(K (|t| + 2)), and        *)
-(* |f'/f(s)| <= C (m + 1) log(K (|t| + 2)) (VK_LD_LEFT).                     *)
-(* VK_KERNEL_BOUND_LEFT: the kernel. |D(s)| <= (x + 1)^(9/20) / |s|          *)
-(* (VK_KERNEL_BOUND1) with |s| >= (|t| + 2) / 9.                             *)
-(* VK_LD_LEFT_HALF: the integral from 9/20 to 9/20 + i d Th, d = 1 or -1.    *)
-(* No pole lies on the line (VK_LD_CONTINUOUS_LEFT). At the point of         *)
-(* parameter t the integrand times the length Th is at most                  *)
-(* 9 C (m + 1) E Th log(K (Th t + 2)) / (Th t + 2), where                    *)
-(* E = (x + 1)^(9/20), and this has the primitive                            *)
-(* (9/2) C (m + 1) E log^2(K (Th t + 2)) (VK_LINE_INTEGRAL_BOUND).           *)
-(* VK_LD_LEFT_EDGE: the side is cut in the middle, and                       *)
-(* log(K (Th + 2)) <= 2 log(K Th) for Th >= 2 (VK_LOG_LE).                   *)
-(* VK_LEFT_EDGE: the case of Z, where m = 2, K = 12, e = 1 and the           *)
-(* integrand is vk_integrand x (VK_INTEGRAND_LD); log(12 Th) <= 5 log Th.    *)
+(* |e/(s - 1)| <= 2, which is at most 4 L(|t|), and |f'/f(s)| <= C L(|t|)    *)
+(* (VK_LD_LEFT).                                                             *)
+(* VK_KERNEL_BOUND_LEFT: the kernel. |D(s)| <= E / |s| (VK_KERNEL_BOUND1)    *)
+(* and |D(s)| <= 2 (x + 1) E / |s (s + 1)| (VK_KERNEL_BOUND2), with |s| and  *)
+(* |s + 1| at least (|t| + 2) / 7.                                           *)
+(* VK_LD_LEFT_PIECE, for any kernel k that is holomorphic in Re s > 0: the   *)
+(* integral from 9/20 + i d Y to 9/20 + i d Th, d = 1 or -1, 0 <= Y <= Th.   *)
+(* No pole lies on the line (VK_LD_CONTINUOUS_LEFT). If |k| <= b(u) at the   *)
+(* points 9/20 + i d u, Y <= u <= Th, and H is a primitive of L(u) b(u) on   *)
+(* [Y,Th], the integral is at most C (H(Th) - H(Y)): the point of parameter  *)
+(* t is 9/20 + i d u with u = Y + (Th - Y) t, the integrand times the length *)
+(* Th - Y is at most C L(u) b(u) (Th - Y) there, and this is the derivative  *)
+(* of C H(Y + (Th - Y) t) (VK_LINE_INTEGRAL_BOUND).                          *)
+(* VK_LD_LEFT_HALF: the integral from 9/20 to 9/20 + i d Th, cut at a height *)
+(* Y. Up to Y the kernel is at most 98 E / (u + 2), and L(u) / (u + 2) has   *)
+(* the primitive log K log(u + 2) + (m + 1) log^2(u + 2) / 2; from Y on it   *)
+(* is at most 98 (x + 1) E / (u + 2)^2, and L(u) / (u + 2)^2 has the         *)
+(* primitive -(log K + (m + 1) (log(u + 2) + 1)) / (u + 2). So the integral  *)
+(* is at most                                                                *)
+(*     C E (log(Y + 2) L(Y)                                                  *)
+(*          + (x + 1) (log K + (m + 1) (log(Y + 2) + 1))                     *)
+(*            (1/(Y + 2) - 1/(Th + 2))).                                     *)
+(* VK_LD_LEFT_CUT, for any kernel k that is holomorphic in Re s > 0: the     *)
+(* side is cut in the middle. The integral over it, from 9/20 + i Th down    *)
+(* to 9/20 - i Th, is the integral from 9/20 to 9/20 - i Th less the         *)
+(* integral from 9/20 to 9/20 + i Th (PATH_INTEGRAL_SPLIT,                   *)
+(* PATH_INTEGRAL_REVERSE_LINEPATH).                                          *)
+(* VK_LD_LEFT_EDGE: the two halves, so that the bound is the same with 2 C.  *)
+(* For Y = Th its second term is 0; for Y = x it is at most                  *)
+(* C E (log K + (m + 1) (log(x + 2) + 1)), whatever the height Th.           *)
+(* VK_LEFT_EDGE: the case of Z with Y = Th, where m = 2, K = 12, e = 1 and   *)
+(* the integrand is vk_integrand x (VK_INTEGRAND_LD);                        *)
+(* log(Th + 2) <= 2 log Th and log 12 <= 4 log Th for Th >= 2 (VK_LOG_LE).   *)
 (* ------------------------------------------------------------------------- *)
+
+let VK_LOG_LINEAR = prove
+ (`!m K a b.
+        &1 <= K /\ &2 <= a /\ a <= b
+        ==> &1 / &2 <= log K + (&m + &1) * log a /\
+            log K + (&m + &1) * log a <= log K + (&m + &1) * log b`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  SUBGOAL_THEN
+   `&0 <= log K /\ &1 / &2 <= log a /\ log a <= log b`
+  STRIP_ASSUME_TAC THENL
+   [REPEAT CONJ_TAC THENL
+     [MATCH_MP_TAC LOG_POS THEN ASM_REWRITE_TAC[];
+      TRANS_TAC REAL_LE_TRANS `log(&2)` THEN REWRITE_TAC[LOG_2_BOUNDS] THEN
+      MATCH_MP_TAC LOG_MONO_LE_IMP THEN ASM_REAL_ARITH_TAC;
+      MATCH_MP_TAC LOG_MONO_LE_IMP THEN ASM_REAL_ARITH_TAC];
+    ALL_TAC] THEN
+  SUBGOAL_THEN `&0 <= &m * log a /\ &m * log a <= &m * log b` MP_TAC THENL
+   [CONJ_TAC THENL
+     [MATCH_MP_TAC REAL_LE_MUL; MATCH_MP_TAC REAL_LE_LMUL] THEN
+    REWRITE_TAC[REAL_POS] THEN ASM_REAL_ARITH_TAC;
+    ASM_REAL_ARITH_TAC]);;
 
 let VK_LD_BOUND_LEFT = prove
  (`?C. &0 <= C /\
@@ -1351,7 +1490,7 @@ let VK_LD_BOUND_LEFT = prove
           ==> !t. norm(Cx e / ((Cx(&9 / &20) + ii * Cx t) - Cx(&1)) -
                        complex_derivative f (Cx(&9 / &20) + ii * Cx t) /
                        f(Cx(&9 / &20) + ii * Cx t))
-                  <= C * (&m + &1) * log(K * (abs t + &2))`,
+                  <= C * (log K + (&m + &1) * log(abs t + &2))`,
   X_CHOOSE_TAC `C0:real` VK_LD_LEFT THEN EXISTS_TAC `&4 + abs C0` THEN
   CONJ_TAC THENL [REAL_ARITH_TAC; ALL_TAC] THEN
   REPEAT GEN_TAC THEN STRIP_TAC THEN X_GEN_TAC `t:real` THEN
@@ -1365,18 +1504,10 @@ let VK_LD_BOUND_LEFT = prove
     REWRITE_TAC[RE_SUB; RE_ADD; RE_CX; RE_MUL_II; IM_CX] THEN
     REAL_ARITH_TAC;
     ALL_TAC] THEN
-  SUBGOAL_THEN `&1 / &2 <= (&m + &1) * log(K * (abs t + &2))` MP_TAC THENL
-   [MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `&1 * log(&1 * &2)` THEN
-    CONJ_TAC THENL
-     [REWRITE_TAC[REAL_MUL_LID; LOG_2_BOUNDS]; ALL_TAC] THEN
-    MATCH_MP_TAC REAL_LE_MUL2 THEN
-    SIMP_TAC[REAL_POS; LOG_POS; REAL_ARITH `&0 <= m ==> &1 <= m + &1`;
-             REAL_ARITH `&1 <= &1 * &2`] THEN
-    MATCH_MP_TAC LOG_MONO_LE_IMP THEN
-    CONJ_TAC THENL [REAL_ARITH_TAC; ALL_TAC] THEN
-    MATCH_MP_TAC REAL_LE_MUL2 THEN ASM_REAL_ARITH_TAC;
-    ALL_TAC] THEN
-  ABBREV_TAC `l = (&m + &1) * log(K * (abs t + &2))` THEN
+  MP_TAC(SPECL [`m:num`; `K:real`; `abs t + &2`; `abs t + &2`]
+    VK_LOG_LINEAR) THEN
+  ANTS_TAC THENL [ASM_REAL_ARITH_TAC; DISCH_THEN(MP_TAC o CONJUNCT1)] THEN
+  ABBREV_TAC `l = log K + (&m + &1) * log(abs t + &2)` THEN
   REWRITE_TAC[REAL_ADD_RDISTRIB] THEN REPEAT DISCH_TAC THEN
   MATCH_MP_TAC(NORM_ARITH
    `norm a <= p /\ norm b <= q ==> norm(a - b:complex) <= p + q`) THEN
@@ -1393,28 +1524,159 @@ let VK_LD_BOUND_LEFT = prove
 let VK_KERNEL_BOUND_LEFT = prove
  (`!x t. &1 <= x
          ==> norm(vk_kernel x (Cx(&9 / &20) + ii * Cx t))
-             <= exp(&9 / &20 * log(x + &1)) * &9 / (abs t + &2)`,
-  REPEAT STRIP_TAC THEN
+             <= exp(&9 / &20 * log(x + &1)) * &9 / (abs t + &2) /\
+             norm(vk_kernel x (Cx(&9 / &20) + ii * Cx t))
+             <= exp(&9 / &20 * log(x + &1)) * &98 * (x + &1) /
+                (abs t + &2) pow 2`,
+  REPEAT GEN_TAC THEN DISCH_TAC THEN
   ABBREV_TAC `s = Cx(&9 / &20) + ii * Cx t` THEN
   SUBGOAL_THEN `Re s = &9 / &20 /\ Im s = t` STRIP_ASSUME_TAC THENL
    [EXPAND_TAC "s" THEN
     REWRITE_TAC[RE_ADD; IM_ADD; RE_CX; IM_CX; RE_MUL_II; IM_MUL_II] THEN
     REAL_ARITH_TAC;
     ALL_TAC] THEN
-  MP_TAC(SPECL [`x:real`; `s:complex`] VK_KERNEL_BOUND1) THEN
-  ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
-   [CONJ_TAC THENL [REAL_ARITH_TAC; ALL_TAC] THEN
-    DISCH_THEN(MP_TAC o AP_TERM `Re`) THEN ASM_REWRITE_TAC[RE_CX] THEN
-    REAL_ARITH_TAC;
+  SUBGOAL_THEN
+   `(abs t + &2) / &7 <= norm(s:complex) /\
+    (abs t + &2) / &7 <= norm(s + Cx(&1))`
+  STRIP_ASSUME_TAC THENL
+   [MP_TAC(SPEC `s:complex` COMPLEX_NORM_GE_RE_IM) THEN
+    MP_TAC(SPEC `s + Cx(&1)` COMPLEX_NORM_GE_RE_IM) THEN
+    ASM_REWRITE_TAC[RE_ADD; IM_ADD; RE_CX; IM_CX] THEN REAL_ARITH_TAC;
     ALL_TAC] THEN
-  MATCH_MP_TAC(REAL_ARITH `a <= b ==> n <= a ==> n <= b`) THEN
-  REWRITE_TAC[real_div] THEN MATCH_MP_TAC REAL_LE_LMUL THEN
-  REWRITE_TAC[REAL_EXP_POS_LE] THEN MATCH_MP_TAC REAL_LE_TRANS THEN
-  EXISTS_TAC `inv((abs t + &2) / &9)` THEN CONJ_TAC THENL
-   [MATCH_MP_TAC REAL_LE_INV2 THEN
-    MP_TAC(SPEC `s:complex` COMPLEX_NORM_GE_RE_IM) THEN
-    ASM_REWRITE_TAC[] THEN REAL_ARITH_TAC;
-    REWRITE_TAC[REAL_INV_DIV; real_div; REAL_LE_REFL]]);;
+  CONJ_TAC THENL
+   [MP_TAC(SPECL [`x:real`; `s:complex`] VK_KERNEL_BOUND1) THEN
+    ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
+     [CONJ_TAC THENL [REAL_ARITH_TAC; ALL_TAC] THEN
+      DISCH_THEN(MP_TAC o AP_TERM `Re`) THEN ASM_REWRITE_TAC[RE_CX] THEN
+      REAL_ARITH_TAC;
+      ALL_TAC] THEN
+    MATCH_MP_TAC(REAL_ARITH `a <= b ==> n <= a ==> n <= b`) THEN
+    REWRITE_TAC[real_div] THEN MATCH_MP_TAC REAL_LE_LMUL THEN
+    REWRITE_TAC[REAL_EXP_POS_LE] THEN
+    TRANS_TAC REAL_LE_TRANS `inv((abs t + &2) / &7)` THEN CONJ_TAC THENL
+     [MATCH_MP_TAC REAL_LE_INV2 THEN ASM_REAL_ARITH_TAC;
+      REWRITE_TAC[REAL_INV_DIV; real_div] THEN
+      MATCH_MP_TAC REAL_LE_RMUL THEN REWRITE_TAC[REAL_LE_INV_EQ] THEN
+      REAL_ARITH_TAC];
+    MP_TAC(SPECL [`x:real`; `s:complex`] VK_KERNEL_BOUND2) THEN
+    ASM_REWRITE_TAC[] THEN ANTS_TAC THENL [REAL_ARITH_TAC; ALL_TAC] THEN
+    MATCH_MP_TAC(REAL_ARITH `a <= b ==> n <= a ==> n <= b`) THEN
+    ASM_SIMP_TAC[REAL_ARITH `(&9 / &20 + &1) * l = &9 / &20 * l + l`;
+                 REAL_EXP_ADD; EXP_LOG;
+                 REAL_ARITH `&1 <= x ==> &0 < x + &1`] THEN
+    REWRITE_TAC[real_div; COMPLEX_NORM_MUL; REAL_INV_MUL; REAL_ARITH
+     `&2 * (e * y) * p * q <= e * &98 * y * r <=>
+      (e * y) * &2 * p * q <= (e * y) * &98 * r`] THEN
+    MATCH_MP_TAC REAL_LE_LMUL THEN CONJ_TAC THENL
+     [MATCH_MP_TAC REAL_LE_MUL THEN REWRITE_TAC[REAL_EXP_POS_LE] THEN
+      ASM_REAL_ARITH_TAC;
+      ALL_TAC] THEN
+    SUBGOAL_THEN
+     `&98 * inv((abs t + &2) pow 2) =
+      &2 * inv((abs t + &2) / &7) * inv((abs t + &2) / &7)`
+    SUBST1_TAC THENL
+     [REWRITE_TAC[REAL_INV_DIV; real_div; REAL_POW_2; REAL_INV_MUL] THEN
+      REAL_ARITH_TAC;
+      ALL_TAC] THEN
+    MATCH_MP_TAC REAL_LE_LMUL THEN
+    CONJ_TAC THENL [REAL_ARITH_TAC; ALL_TAC] THEN
+    MATCH_MP_TAC REAL_LE_MUL2 THEN
+    REWRITE_TAC[REAL_LE_INV_EQ; NORM_POS_LE] THEN
+    CONJ_TAC THEN MATCH_MP_TAC REAL_LE_INV2 THEN ASM_REAL_ARITH_TAC]);;
+
+let VK_LD_LEFT_PIECE =
+  let lemma = prove
+   (`!Y Th t. Y <= Th /\ &0 <= t /\ t <= &1
+              ==> Y <= Y + (Th - Y) * t /\ Y + (Th - Y) * t <= Th`,
+    REPEAT GEN_TAC THEN STRIP_TAC THEN
+    MP_TAC(ISPECL [`Th - Y:real`; `t:real`] REAL_LE_MUL) THEN
+    MP_TAC(ISPECL [`Th - Y:real`; `&1 - t`] REAL_LE_MUL) THEN
+    ASM_REAL_ARITH_TAC) in
+  prove
+   (`?C. &0 <= C /\
+         !m K f e.
+            vk_admissible m K f /\
+            (!s. f s = Cx(&0) /\ &0 < Re s ==> Re s = &1 / &2) /\
+            abs e <= &1
+            ==> !k b H Y Th d.
+                  k holomorphic_on {s | Re s > &0} /\
+                  &0 <= Y /\ Y <= Th /\ abs d = &1 /\
+                  (!u. Y <= u /\ u <= Th
+                       ==> norm(k(Cx(&9 / &20) + ii * Cx(d * u))) <= b u /\
+                           (H has_real_derivative
+                            (log K + (&m + &1) * log(u + &2)) * b u)
+                           (atreal u within real_interval[Y,Th]))
+                  ==> norm(path_integral
+                            (linepath(Cx(&9 / &20) + ii * Cx(d * Y),
+                                      Cx(&9 / &20) + ii * Cx(d * Th)))
+                            (\s. (Cx e / (s - Cx(&1)) -
+                                  complex_derivative f s / f s) * k s))
+                      <= C * (H Th - H Y)`,
+    X_CHOOSE_THEN `C:real` STRIP_ASSUME_TAC VK_LD_BOUND_LEFT THEN
+    EXISTS_TAC `C:real` THEN ASM_REWRITE_TAC[] THEN
+    REPEAT GEN_TAC THEN STRIP_TAC THEN REPEAT GEN_TAC THEN STRIP_TAC THEN
+    FIRST_X_ASSUM(MP_TAC o SPECL
+     [`m:num`; `K:real`; `f:complex->complex`; `e:real`]) THEN
+    ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
+    MP_TAC(ISPECL
+     [`\s. (Cx e / (s - Cx(&1)) - complex_derivative f s / f s) *
+           (k:complex->complex) s`;
+      `Cx(&9 / &20) + ii * Cx(d * Y)`; `Cx(&9 / &20) + ii * Cx(d * Th)`;
+      `\t. ((C * (log K + (&m + &1) * log((Y + (Th - Y) * t) + &2))) *
+            b(Y + (Th - Y) * t)) * (Th - Y)`;
+      `\t. C * (H:real->real)(Y + (Th - Y) * t)`]
+     VK_LINE_INTEGRAL_BOUND) THEN
+    REWRITE_TAC[REAL_MUL_RID; REAL_MUL_RZERO; REAL_ADD_RID; REAL_SUB_ADD2;
+                GSYM REAL_SUB_LDISTRIB] THEN
+    DISCH_THEN MATCH_MP_TAC THEN CONJ_TAC THENL
+     [MATCH_MP_TAC PATH_INTEGRABLE_CONTINUOUS_LINEPATH THEN
+      MATCH_MP_TAC VK_LD_CONTINUOUS_LEFT THEN
+      MAP_EVERY EXISTS_TAC [`m:num`; `K:real`] THEN
+      ASM_REWRITE_TAC[RE_ADD; RE_CX; RE_MUL_II; IM_CX] THEN REAL_ARITH_TAC;
+      ALL_TAC] THEN
+    X_GEN_TAC `t:real` THEN STRIP_TAC THEN
+    MP_TAC(SPECL [`Y:real`; `Th:real`; `t:real`] lemma) THEN
+    ASM_REWRITE_TAC[] THEN
+    ABBREV_TAC `u:real = Y + (Th - Y) * t` THEN STRIP_TAC THEN
+    FIRST_X_ASSUM(MP_TAC o SPEC `u:real` o
+      check (is_imp o snd o dest_forall o concl)) THEN
+    ASM_REWRITE_TAC[] THEN STRIP_TAC THEN CONJ_TAC THENL
+     [SUBGOAL_THEN
+       `linepath(Cx(&9 / &20) + ii * Cx(d * Y),
+                 Cx(&9 / &20) + ii * Cx(d * Th)) (lift t) =
+        Cx(&9 / &20) + ii * Cx(d * u)`
+      SUBST1_TAC THENL
+       [EXPAND_TAC "u" THEN
+        REWRITE_TAC[linepath; LIFT_DROP; COMPLEX_CMUL; CX_SUB; CX_MUL;
+                    CX_ADD] THEN
+        CONV_TAC COMPLEX_RING;
+        ALL_TAC] THEN
+      REWRITE_TAC[COMPLEX_NORM_MUL] THEN MATCH_MP_TAC REAL_LE_MUL2 THEN
+      SIMP_TAC[REAL_LE_MUL; NORM_POS_LE] THEN CONJ_TAC THENL
+       [MATCH_MP_TAC REAL_LE_MUL2 THEN ASM_REWRITE_TAC[NORM_POS_LE] THEN
+        FIRST_X_ASSUM(MP_TAC o SPEC `(d:real) * u`) THEN
+        ASM_REWRITE_TAC[REAL_ABS_MUL; REAL_MUL_LID] THEN
+        ASM_SIMP_TAC[REAL_ARITH `&0 <= Y /\ Y <= u ==> abs u = u`];
+        REWRITE_TAC[COMPLEX_RING
+                     `(a + ii * p) - (a + ii * q) = ii * (p - q)`;
+                    GSYM CX_SUB; COMPLEX_NORM_MUL; COMPLEX_NORM_II;
+                    COMPLEX_NORM_CX; REAL_MUL_LID; GSYM REAL_SUB_LDISTRIB;
+                    REAL_ABS_MUL] THEN
+        ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC];
+      MP_TAC(ISPECL
+       [`\t:real. Y + (Th - Y) * t`; `H:real->real`; `Th - Y:real`;
+        `(log K + (&m + &1) * log(u + &2)) * (b:real->real) u`;
+        `t:real`; `real_interval[&0,&1]`] REAL_DIFF_CHAIN_WITHIN) THEN
+      ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
+       [CONJ_TAC THENL
+         [REAL_DIFF_TAC THEN REAL_ARITH_TAC;
+          MATCH_MP_TAC HAS_REAL_DERIVATIVE_WITHIN_SUBSET THEN
+          EXISTS_TAC `real_interval[Y,Th]` THEN ASM_REWRITE_TAC[] THEN
+          REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_REAL_INTERVAL] THEN
+          ASM_SIMP_TAC[lemma]];
+        DISCH_THEN(MP_TAC o SPEC `C:real` o
+          MATCH_MP HAS_REAL_DERIVATIVE_LMUL_WITHIN) THEN
+        REWRITE_TAC[o_DEF; GSYM REAL_MUL_ASSOC]]]);;
 
 let VK_LD_LEFT_HALF = prove
  (`?C. &0 <= C /\
@@ -1422,83 +1684,129 @@ let VK_LD_LEFT_HALF = prove
           vk_admissible m K f /\
           (!s. f s = Cx(&0) /\ &0 < Re s ==> Re s = &1 / &2) /\
           abs e <= &1
-          ==> !x Th d.
-                &1 <= x /\ &0 <= Th /\ abs d = &1
+          ==> !x Y Th d.
+                &1 <= x /\ &0 <= Y /\ Y <= Th /\ &0 < Th /\ abs d = &1
                 ==> norm(path_integral
                           (linepath(Cx(&9 / &20),
                                     Cx(&9 / &20) + ii * Cx(d * Th)))
                           (\s. (Cx e / (s - Cx(&1)) -
                                 complex_derivative f s / f s) *
                                vk_kernel x s))
-                    <= C * exp(&9 / &20 * log(x + &1)) * (&m + &1) *
-                       log(K * (Th + &2)) pow 2`,
-  X_CHOOSE_THEN `C:real` STRIP_ASSUME_TAC VK_LD_BOUND_LEFT THEN
-  EXISTS_TAC `&9 / &2 * C` THEN
+                    <= C * exp(&9 / &20 * log(x + &1)) *
+                       (log(Y + &2) * (log K + (&m + &1) * log(Y + &2)) +
+                        (x + &1) *
+                        (log K + (&m + &1) * (log(Y + &2) + &1)) *
+                        (inv(Y + &2) - inv(Th + &2)))`,
+  X_CHOOSE_THEN `C:real` STRIP_ASSUME_TAC VK_LD_LEFT_PIECE THEN
+  EXISTS_TAC `&98 * C` THEN
   CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   REPEAT GEN_TAC THEN STRIP_TAC THEN REPEAT GEN_TAC THEN STRIP_TAC THEN
   FIRST_ASSUM(ASSUME_TAC o CONJUNCT1 o CONJUNCT2 o
     GEN_REWRITE_RULE I [vk_admissible]) THEN
   FIRST_X_ASSUM(MP_TAC o SPECL
    [`m:num`; `K:real`; `f:complex->complex`; `e:real`]) THEN
-  ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
-  ABBREV_TAC `E = exp(&9 / &20 * log(x + &1))` THEN
-  SUBGOAL_THEN `&0 <= E /\ &0 < x /\ &0 <= &m` STRIP_ASSUME_TAC THENL
-   [EXPAND_TAC "E" THEN REWRITE_TAC[REAL_EXP_POS_LE; REAL_POS] THEN
-    ASM_REAL_ARITH_TAC;
+  ASM_REWRITE_TAC[] THEN DISCH_THEN(MP_TAC o SPEC `vk_kernel x`) THEN
+  SUBGOAL_THEN
+   `&0 <= exp(&9 / &20 * log(x + &1)) /\ &0 < x /\ &0 <= &m + &1 /\
+    &0 <= log K /\ &0 <= log(&2) /\ &0 <= log(Y + &2) /\
+    log(Y + &2) <= log(Th + &2) /\ &0 <= inv(Th + &2)`
+  STRIP_ASSUME_TAC THENL
+   [REWRITE_TAC[REAL_EXP_POS_LE; REAL_LE_INV_EQ] THEN
+    REPEAT CONJ_TAC THEN
+    TRY(MATCH_MP_TAC LOG_POS) THEN TRY(MATCH_MP_TAC LOG_MONO_LE_IMP) THEN
+    MP_TAC(SPEC `m:num` REAL_POS) THEN ASM_REAL_ARITH_TAC;
     ALL_TAC] THEN
+  ABBREV_TAC `E = exp(&9 / &20 * log(x + &1))` THEN
+  ABBREV_TAC `c = &m + &1` THEN ABBREV_TAC `lk = log K` THEN
+  DISCH_THEN(fun th ->
+    MP_TAC(SPECL
+     [`\u. E * &98 * (x + &1) / (u + &2) pow 2`;
+      `\u. --(E * &98 * (x + &1)) * (lk + c * (log(u + &2) + &1)) /
+           (u + &2)`;
+      `Y:real`; `Th:real`; `d:real`] th) THEN
+    MP_TAC(SPECL
+     [`\u. E * &98 / (u + &2)`;
+      `\u. (E * &98) * (lk * log(u + &2) + c * log(u + &2) pow 2 / &2)`;
+      `&0`; `Y:real`; `d:real`] th)) THEN
+  ASM_SIMP_TAC[VK_KERNEL_HOLOMORPHIC; REAL_LE_REFL; REAL_MUL_RZERO;
+               COMPLEX_MUL_RZERO; COMPLEX_ADD_RID; REAL_ADD_LID] THEN
+  ANTS_TAC THENL
+   [X_GEN_TAC `u:real` THEN STRIP_TAC THEN CONJ_TAC THENL
+     [MP_TAC(SPECL [`x:real`; `(d:real) * u`] VK_KERNEL_BOUND_LEFT) THEN
+      ASM_REWRITE_TAC[REAL_ABS_MUL; REAL_MUL_LID] THEN
+      ASM_SIMP_TAC[REAL_ARITH `&0 <= u ==> abs u = u`] THEN
+      DISCH_THEN(MP_TAC o CONJUNCT1) THEN
+      MATCH_MP_TAC(REAL_ARITH `a <= b ==> n <= a ==> n <= b`) THEN
+      MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[real_div] THEN
+      MATCH_MP_TAC REAL_LE_RMUL THEN REWRITE_TAC[REAL_LE_INV_EQ] THEN
+      ASM_REAL_ARITH_TAC;
+      REAL_DIFF_TAC THEN CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+      CONV_TAC NUM_REDUCE_CONV THEN REWRITE_TAC[REAL_POW_1] THEN
+      SUBGOAL_THEN `~(u + &2 = &0)` MP_TAC THENL
+       [ASM_REAL_ARITH_TAC; CONV_TAC REAL_FIELD]];
+    DISCH_THEN(LABEL_TAC "head")] THEN
+  ANTS_TAC THENL
+   [X_GEN_TAC `u:real` THEN STRIP_TAC THEN CONJ_TAC THENL
+     [MP_TAC(SPECL [`x:real`; `(d:real) * u`] VK_KERNEL_BOUND_LEFT) THEN
+      ASM_REWRITE_TAC[REAL_ABS_MUL; REAL_MUL_LID] THEN
+      ASM_SIMP_TAC[REAL_ARITH `&0 <= Y /\ Y <= u ==> abs u = u`];
+      REAL_DIFF_TAC THEN CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+      CONV_TAC NUM_REDUCE_CONV THEN REWRITE_TAC[REAL_POW_1] THEN
+      SUBGOAL_THEN `~(u + &2 = &0)` MP_TAC THENL
+       [ASM_REAL_ARITH_TAC; CONV_TAC REAL_FIELD]];
+    DISCH_THEN(LABEL_TAC "tail")] THEN
   MP_TAC(ISPECL
    [`\s. (Cx e / (s - Cx(&1)) - complex_derivative f s / f s) *
          vk_kernel x s`;
     `Cx(&9 / &20)`; `Cx(&9 / &20) + ii * Cx(d * Th)`;
-    `\t. &9 * C * E * (&m + &1) * Th *
-         log(K * (Th * t + &2)) / (Th * t + &2)`;
-    `\t. &9 / &2 * C * E * (&m + &1) * log(K * (Th * t + &2)) pow 2`]
-   VK_LINE_INTEGRAL_BOUND) THEN
-  REWRITE_TAC[] THEN ANTS_TAC THENL
+    `Cx(&9 / &20) + ii * Cx(d * Y)`; `Y / Th:real`] PATH_INTEGRAL_SPLIT) THEN
+  ASM_SIMP_TAC[REAL_LE_DIV; REAL_LT_IMP_LE; REAL_LE_LDIV_EQ;
+               REAL_MUL_LID] THEN
+  ANTS_TAC THENL
    [CONJ_TAC THENL
-     [MATCH_MP_TAC PATH_INTEGRABLE_CONTINUOUS_LINEPATH THEN
+     [REWRITE_TAC[COMPLEX_CMUL; COMPLEX_RING `(a + b) - a = b:complex`;
+                  CX_MUL; CX_DIV] THEN
+      SUBGOAL_THEN `~(Cx Th = Cx(&0))` MP_TAC THENL
+       [REWRITE_TAC[CX_INJ] THEN ASM_REAL_ARITH_TAC;
+        CONV_TAC COMPLEX_FIELD];
       MATCH_MP_TAC VK_LD_CONTINUOUS_LEFT THEN
       MAP_EVERY EXISTS_TAC [`m:num`; `K:real`] THEN
       ASM_SIMP_TAC[VK_KERNEL_HOLOMORPHIC; ETA_AX] THEN
-      REWRITE_TAC[RE_ADD; RE_CX; RE_MUL_II; IM_CX] THEN REAL_ARITH_TAC;
-      ALL_TAC] THEN
-    X_GEN_TAC `t:real` THEN STRIP_TAC THEN
-    SUBGOAL_THEN `&0 <= Th * t` ASSUME_TAC THENL
-     [MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
-    CONJ_TAC THENL
-     [SUBGOAL_THEN
-       `linepath(Cx(&9 / &20),Cx(&9 / &20) + ii * Cx(d * Th)) (lift t) =
-        Cx(&9 / &20) + ii * Cx(d * Th * t)`
-      SUBST1_TAC THENL
-       [REWRITE_TAC[linepath; LIFT_DROP; COMPLEX_CMUL; CX_SUB; CX_MUL] THEN
-        CONV_TAC COMPLEX_RING;
-        ALL_TAC] THEN
-      FIRST_X_ASSUM(MP_TAC o SPEC `(d:real) * Th * t`) THEN
-      MP_TAC(SPECL [`x:real`; `(d:real) * Th * t`] VK_KERNEL_BOUND_LEFT) THEN
-      ASM_REWRITE_TAC[COMPLEX_RING `(a + b) - a = b:complex`;
-                      COMPLEX_NORM_MUL; COMPLEX_NORM_II; COMPLEX_NORM_CX;
-                      REAL_MUL_LID; REAL_ABS_MUL] THEN
-      ASM_SIMP_TAC[REAL_ARITH `&0 <= y ==> abs y = y`;
-                   GSYM REAL_ABS_MUL] THEN
-      REPEAT DISCH_TAC THEN MATCH_MP_TAC REAL_LE_TRANS THEN
-      EXISTS_TAC
-       `((C * (&m + &1) * log(K * (Th * t + &2))) *
-         E * &9 / (Th * t + &2)) * Th` THEN
+      REWRITE_TAC[RE_ADD; RE_CX; RE_MUL_II; IM_CX] THEN REAL_ARITH_TAC];
+    DISCH_THEN SUBST1_TAC] THEN
+  REMOVE_THEN "tail" MP_TAC THEN REMOVE_THEN "head" MP_TAC THEN
+  REWRITE_TAC[real_div] THEN
+  ABBREV_TAC `a = log(Y + &2)` THEN ABBREV_TAC `a' = log(Th + &2)` THEN
+  ABBREV_TAC `p = inv(Y + &2)` THEN ABBREV_TAC `q = inv(Th + &2)` THEN
+  SUBGOAL_THEN
+   `(E * &98) * (lk * a + c * a pow 2 * inv(&2)) -
+    (E * &98) * (lk * log(&2) + c * log(&2) pow 2 * inv(&2))
+    <= (E * &98) * a * (lk + c * a) /\
+    --(E * &98 * (x + &1)) * (lk + c * (a' + &1)) * q -
+    --(E * &98 * (x + &1)) * (lk + c * (a + &1)) * p
+    <= (E * &98) * (x + &1) * (lk + c * (a + &1)) * (p - q)`
+  MP_TAC THENL
+   [CONJ_TAC THENL
+     [MATCH_MP_TAC(REAL_ARITH
+       `&0 <= w * y /\ w * x <= w * z ==> w * x - w * y <= w * z`) THEN
       CONJ_TAC THENL
-       [MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REWRITE_TAC[] THEN
-        MATCH_MP_TAC REAL_LE_MUL2 THEN ASM_REWRITE_TAC[NORM_POS_LE];
-        REWRITE_TAC[real_div] THEN REAL_ARITH_TAC];
-      REAL_DIFF_TAC THEN CONJ_TAC THENL
-       [MATCH_MP_TAC REAL_LT_MUL THEN ASM_REAL_ARITH_TAC;
-        CONV_TAC NUM_REDUCE_CONV THEN REWRITE_TAC[REAL_POW_1] THEN
-        SUBGOAL_THEN `~(K = &0) /\ ~(Th * t + &2 = &0)` MP_TAC THENL
-         [ASM_REAL_ARITH_TAC; CONV_TAC REAL_FIELD]]];
-    REWRITE_TAC[REAL_MUL_RID; REAL_MUL_RZERO; REAL_ADD_LID] THEN
-    MATCH_MP_TAC(REAL_ARITH
-     `&0 <= b /\ a = c ==> n <= a - b ==> n <= c`) THEN
-    CONJ_TAC THENL [ALL_TAC; REAL_ARITH_TAC] THEN
-    REPEAT(MATCH_MP_TAC REAL_LE_MUL THEN CONJ_TAC) THEN
-    ASM_REWRITE_TAC[REAL_LE_POW_2] THEN ASM_REAL_ARITH_TAC]);;
+       [REPEAT(MATCH_MP_TAC REAL_LE_MUL THEN CONJ_TAC) THEN
+        TRY(MATCH_MP_TAC REAL_LE_ADD THEN CONJ_TAC) THEN
+        REPEAT(MATCH_MP_TAC REAL_LE_MUL THEN CONJ_TAC) THEN
+        REWRITE_TAC[REAL_LE_POW_2] THEN ASM_REAL_ARITH_TAC;
+        MATCH_MP_TAC REAL_LE_LMUL THEN
+        CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+        MP_TAC(ISPECL [`c:real`; `(a:real) pow 2`] REAL_LE_MUL) THEN
+        ASM_REWRITE_TAC[REAL_LE_POW_2] THEN REAL_ARITH_TAC];
+      SUBGOAL_THEN `&0 <= (E * &98 * (x + &1)) * q * c * (a' - a)`
+      MP_TAC THENL
+       [REPEAT(MATCH_MP_TAC REAL_LE_MUL THEN CONJ_TAC) THEN
+        ASM_REAL_ARITH_TAC;
+        REAL_ARITH_TAC]];
+    ALL_TAC] THEN
+  DISCH_THEN(CONJUNCTS_THEN(MP_TAC o MATCH_MP REAL_LE_LMUL o
+    CONJ (ASSUME `&0 <= C`))) THEN
+  CONV_TAC NORM_ARITH);;
 
 let VK_LOG_LE = prove
  (`!k x y. &2 <= x /\ &0 < y /\ y <= x pow k ==> log y <= &k * log x`,
@@ -1506,49 +1814,35 @@ let VK_LOG_LE = prove
   ASM_SIMP_TAC[GSYM LOG_POW; REAL_ARITH `&2 <= x ==> &0 < x`] THEN
   MATCH_MP_TAC LOG_MONO_LE_IMP THEN ASM_REWRITE_TAC[]);;
 
-let VK_LD_LEFT_EDGE = prove
- (`?C. !m K f e.
-          vk_admissible m K f /\
-          (!s. f s = Cx(&0) /\ &0 < Re s ==> Re s = &1 / &2) /\
-          abs e <= &1
-          ==> !x Th. &1 <= x /\ &2 <= Th
-                     ==> norm(path_integral
-                               (linepath(Cx(&9 / &20) + ii * Cx Th,
-                                         Cx(&9 / &20) + ii * Cx(--Th)))
-                               (\s. (Cx e / (s - Cx(&1)) -
-                                     complex_derivative f s / f s) *
-                                    vk_kernel x s))
-                         <= C * exp(&9 / &20 * log(x + &1)) * (&m + &1) *
-                            log(K * Th) pow 2`,
-  X_CHOOSE_THEN `C:real` STRIP_ASSUME_TAC VK_LD_LEFT_HALF THEN
-  EXISTS_TAC `&8 * C` THEN REPEAT GEN_TAC THEN STRIP_TAC THEN
-  REPEAT GEN_TAC THEN STRIP_TAC THEN
-  FIRST_ASSUM(ASSUME_TAC o CONJUNCT1 o CONJUNCT2 o
-    GEN_REWRITE_RULE I [vk_admissible]) THEN
-  ABBREV_TAC `E = exp(&9 / &20 * log(x + &1))` THEN
-  SUBGOAL_THEN `&0 < x /\ &0 <= E /\ &0 <= Th /\ &0 <= &m`
-  STRIP_ASSUME_TAC THENL
-   [EXPAND_TAC "E" THEN REWRITE_TAC[REAL_EXP_POS_LE; REAL_POS] THEN
-    ASM_REAL_ARITH_TAC;
-    ALL_TAC] THEN
-  FIRST_X_ASSUM(MP_TAC o SPECL
-   [`m:num`; `K:real`; `f:complex->complex`; `e:real`]) THEN
-  ASM_REWRITE_TAC[] THEN
-  DISCH_THEN(fun th ->
-    MP_TAC(SPECL [`x:real`; `Th:real`; `&1`] th) THEN
-    MP_TAC(SPECL [`x:real`; `Th:real`; `-- &1`] th)) THEN
-  ASM_REWRITE_TAC[REAL_MUL_LID; REAL_MUL_LNEG; REAL_ABS_NEG; REAL_ABS_NUM] THEN
+let VK_LD_LEFT_CUT = prove
+ (`!m K f e k Th.
+        vk_admissible m K f /\
+        (!s. f s = Cx(&0) /\ &0 < Re s ==> Re s = &1 / &2) /\
+        k holomorphic_on {s | Re s > &0}
+        ==> path_integral
+              (linepath(Cx(&9 / &20) + ii * Cx Th,
+                        Cx(&9 / &20) + ii * Cx(--Th)))
+              (\s. (Cx e / (s - Cx(&1)) - complex_derivative f s / f s) *
+                   k s) =
+            path_integral
+              (linepath(Cx(&9 / &20),Cx(&9 / &20) + ii * Cx(--Th)))
+              (\s. (Cx e / (s - Cx(&1)) - complex_derivative f s / f s) *
+                   k s) -
+            path_integral
+              (linepath(Cx(&9 / &20),Cx(&9 / &20) + ii * Cx Th))
+              (\s. (Cx e / (s - Cx(&1)) - complex_derivative f s / f s) *
+                   k s)`,
+  REPEAT STRIP_TAC THEN
   ABBREV_TAC
    `g = \s. (Cx e / (s - Cx(&1)) - complex_derivative f s / f s) *
-            vk_kernel x s` THEN
+            (k:complex->complex) s` THEN
   SUBGOAL_THEN
    `!p q. Re p = &9 / &20 /\ Re q = &9 / &20
           ==> (g:complex->complex) continuous_on segment[p,q]`
   ASSUME_TAC THENL
-   [REPEAT STRIP_TAC THEN EXPAND_TAC "g" THEN
+   [EXPAND_TAC "g" THEN REPEAT STRIP_TAC THEN
     MATCH_MP_TAC VK_LD_CONTINUOUS_LEFT THEN
-    MAP_EVERY EXISTS_TAC [`m:num`; `K:real`] THEN
-    ASM_SIMP_TAC[VK_KERNEL_HOLOMORPHIC; ETA_AX];
+    MAP_EVERY EXISTS_TAC [`m:num`; `K:real`] THEN ASM_REWRITE_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL
    [`g:complex->complex`; `Cx(&9 / &20) + ii * Cx Th`;
@@ -1566,36 +1860,45 @@ let VK_LD_LEFT_EDGE = prove
   ANTS_TAC THENL
    [FIRST_X_ASSUM MATCH_MP_TAC THEN
     REWRITE_TAC[RE_ADD; RE_CX; RE_MUL_II; IM_CX] THEN REAL_ARITH_TAC;
-    DISCH_THEN SUBST1_TAC] THEN
+    DISCH_THEN SUBST1_TAC THEN CONV_TAC COMPLEX_RING]);;
+
+let VK_LD_LEFT_EDGE = prove
+ (`?C. !m K f e.
+          vk_admissible m K f /\
+          (!s. f s = Cx(&0) /\ &0 < Re s ==> Re s = &1 / &2) /\
+          abs e <= &1
+          ==> !x Y Th.
+                &1 <= x /\ &0 <= Y /\ Y <= Th /\ &0 < Th
+                ==> norm(path_integral
+                          (linepath(Cx(&9 / &20) + ii * Cx Th,
+                                    Cx(&9 / &20) + ii * Cx(--Th)))
+                          (\s. (Cx e / (s - Cx(&1)) -
+                                complex_derivative f s / f s) *
+                               vk_kernel x s))
+                    <= C * exp(&9 / &20 * log(x + &1)) *
+                       (log(Y + &2) * (log K + (&m + &1) * log(Y + &2)) +
+                        (x + &1) *
+                        (log K + (&m + &1) * (log(Y + &2) + &1)) *
+                        (inv(Y + &2) - inv(Th + &2)))`,
+  X_CHOOSE_THEN `C:real` STRIP_ASSUME_TAC VK_LD_LEFT_HALF THEN
+  EXISTS_TAC `&2 * C` THEN REPEAT GEN_TAC THEN STRIP_TAC THEN
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  FIRST_X_ASSUM(MP_TAC o SPECL
+   [`m:num`; `K:real`; `f:complex->complex`; `e:real`]) THEN
+  ASM_REWRITE_TAC[] THEN
+  DISCH_THEN(fun th ->
+    MP_TAC(SPECL [`x:real`; `Y:real`; `Th:real`; `&1`] th) THEN
+    MP_TAC(SPECL [`x:real`; `Y:real`; `Th:real`; `-- &1`] th)) THEN
+  ASM_REWRITE_TAC[REAL_MUL_LID; REAL_MUL_LNEG; REAL_ABS_NEG; REAL_ABS_NUM] THEN
+  MP_TAC(ISPECL
+   [`m:num`; `K:real`; `f:complex->complex`; `e:real`; `vk_kernel x`;
+    `Th:real`] VK_LD_LEFT_CUT) THEN
+  ASM_SIMP_TAC[VK_KERNEL_HOLOMORPHIC; REAL_ARITH `&1 <= x ==> &0 < x`] THEN
+  DISCH_THEN SUBST1_TAC THEN
   MATCH_MP_TAC(NORM_ARITH
-   `&2 * e <= d
-    ==> norm b <= e ==> norm a <= e ==> norm(--a + b:complex) <= d`) THEN
-  SUBGOAL_THEN `log(K * (Th + &2)) pow 2 <= (&2 * log(K * Th)) pow 2`
-  MP_TAC THENL
-   [SUBGOAL_THEN `&2 <= K * Th /\ K * (Th + &2) <= &2 * K * Th`
-    STRIP_ASSUME_TAC THENL
-     [CONJ_TAC THENL
-       [GEN_REWRITE_TAC LAND_CONV [GSYM REAL_MUL_LID] THEN
-        MATCH_MP_TAC REAL_LE_MUL2 THEN ASM_REAL_ARITH_TAC;
-        REWRITE_TAC[REAL_ARITH `&2 * K * Th = K * &2 * Th`] THEN
-        MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REAL_ARITH_TAC];
-      ALL_TAC] THEN
-    MATCH_MP_TAC REAL_POW_LE2 THEN CONJ_TAC THENL
-     [MATCH_MP_TAC LOG_POS THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    MATCH_MP_TAC VK_LOG_LE THEN ASM_REWRITE_TAC[] THEN
-    CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    REWRITE_TAC[REAL_POW_2] THEN MATCH_MP_TAC REAL_LE_TRANS THEN
-    EXISTS_TAC `&2 * K * Th` THEN ASM_REWRITE_TAC[] THEN
-    MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REAL_ARITH_TAC;
-    ALL_TAC] THEN
-  REWRITE_TAC[REAL_POW_MUL] THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN
-  DISCH_TAC THEN MATCH_MP_TAC REAL_LE_TRANS THEN
-  EXISTS_TAC `&2 * C * E * (&m + &1) * (&4 * log(K * Th) pow 2)` THEN
-  CONJ_TAC THENL
-   [REPEAT(MATCH_MP_TAC REAL_LE_LMUL THEN
-           CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC]) THEN
-    ASM_REWRITE_TAC[];
-    REAL_ARITH_TAC]);;
+   `d = &2 * e
+    ==> norm b <= e ==> norm a <= e ==> norm(b - a:complex) <= d`) THEN
+  REAL_ARITH_TAC);;
 
 let VK_LEFT_EDGE = prove
  (`?C. !x Th. &1 <= x /\ &2 <= Th
@@ -1605,58 +1908,77 @@ let VK_LEFT_EDGE = prove
                         (vk_integrand x))
                   <= C * exp(&9 / &20 * log(x + &1)) * log Th pow 2`,
   X_CHOOSE_TAC `C:real` VK_LD_LEFT_EDGE THEN
-  EXISTS_TAC `&75 * abs C` THEN REPEAT STRIP_TAC THEN
+  EXISTS_TAC `&20 * abs C` THEN REPEAT STRIP_TAC THEN
   FIRST_X_ASSUM(MP_TAC o SPECL
    [`2`; `&12`; `rh_zeta_continuation`; `&1`]) THEN
   REWRITE_TAC[VK_XI_ADMISSIBLE; VK_XI_ZERO_HALF; REAL_ABS_NUM;
               REAL_LE_REFL] THEN
-  DISCH_THEN(MP_TAC o SPECL [`x:real`; `Th:real`]) THEN
-  ASM_REWRITE_TAC[VK_INTEGRAND_LD] THEN
+  DISCH_THEN(MP_TAC o SPECL [`x:real`; `Th:real`; `Th:real`]) THEN
+  ASM_REWRITE_TAC[VK_INTEGRAND_LD; REAL_LE_REFL; REAL_SUB_REFL;
+                  REAL_MUL_RZERO; REAL_ADD_RID] THEN
+  ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   MATCH_MP_TAC(REAL_ARITH `a <= b ==> n <= a ==> n <= b`) THEN
-  SUBGOAL_THEN `log(&12 * Th) pow 2 <= (&5 * log Th) pow 2` MP_TAC THENL
-   [MATCH_MP_TAC REAL_POW_LE2 THEN CONJ_TAC THENL
-     [MATCH_MP_TAC LOG_POS THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    MATCH_MP_TAC VK_LOG_LE THEN ASM_REWRITE_TAC[] THEN
-    CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `&2 pow 4 * Th` THEN
-    CONJ_TAC THENL
-     [CONV_TAC REAL_RAT_REDUCE_CONV THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    REWRITE_TAC[REAL_ARITH `(x:real) pow 5 = x pow 4 * x`] THEN
-    MATCH_MP_TAC REAL_LE_RMUL THEN CONJ_TAC THENL
-     [MATCH_MP_TAC REAL_POW_LE2 THEN ASM_REAL_ARITH_TAC;
-      ASM_REAL_ARITH_TAC];
+  SUBGOAL_THEN
+   `&0 <= log(Th + &2) /\ log(Th + &2) <= &2 * log Th /\
+    &0 <= log(&12) /\ log(&12) <= &4 * log Th`
+  STRIP_ASSUME_TAC THENL
+   [REPEAT CONJ_TAC THENL
+     [MATCH_MP_TAC LOG_POS THEN ASM_REAL_ARITH_TAC;
+      MATCH_MP_TAC VK_LOG_LE THEN ASM_REWRITE_TAC[REAL_POW_2] THEN
+      CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+      TRANS_TAC REAL_LE_TRANS `&2 * Th` THEN
+      CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+      MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REAL_ARITH_TAC;
+      MATCH_MP_TAC LOG_POS THEN REAL_ARITH_TAC;
+      MATCH_MP_TAC VK_LOG_LE THEN ASM_REWRITE_TAC[] THEN
+      MP_TAC(SPECL [`4`; `&2`; `Th:real`] REAL_POW_LE2) THEN
+      CONV_TAC REAL_RAT_REDUCE_CONV THEN ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
-  REWRITE_TAC[REAL_POW_MUL] THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN
-  DISCH_TAC THEN
   REWRITE_TAC[REAL_ARITH
-   `(&75 * c) * e * l = c * e * &3 * &25 * l`] THEN
-  MATCH_MP_TAC REAL_LE_LMUL_ABS THEN
-  SIMP_TAC[REAL_LE_MUL; REAL_EXP_POS_LE; REAL_LE_POW_2; REAL_POS] THEN
-  MATCH_MP_TAC REAL_LE_LMUL THEN REWRITE_TAC[REAL_EXP_POS_LE] THEN
-  MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[REAL_POS]);;
+   `(&20 * c) * e * l pow 2 = c * e * (&2 * l) * (&10 * l)`] THEN
+  MATCH_MP_TAC REAL_LE_LMUL_ABS THEN CONJ_TAC THENL
+   [REPEAT(MATCH_MP_TAC REAL_LE_MUL THEN CONJ_TAC) THEN
+    REWRITE_TAC[REAL_EXP_POS_LE] THEN ASM_REAL_ARITH_TAC;
+    MATCH_MP_TAC REAL_LE_LMUL THEN REWRITE_TAC[REAL_EXP_POS_LE] THEN
+    MATCH_MP_TAC REAL_LE_MUL2 THEN ASM_REAL_ARITH_TAC]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The sum of m(rho) / |rho| over the zeros rho with |Im rho| < Th of an     *)
-(* admissible f whose zeros in Re s > 0 have the real part 1/2; m(rho) is    *)
-(* vk_order f rho.                                                           *)
+(* The zeros of an admissible f whose zeros in Re s > 0 have the real part   *)
+(* 1/2: their number, and the sums of m(rho) / |rho| and of m(rho) / |rho|^2 *)
+(* over them. Here m(rho) is vk_order f rho and                              *)
+(* L(u) = log K + (m + 1) log(u + 2).                                        *)
 (* VK_LD_ZERO_RING: a zero with k <= |Im rho| < k + 1 lies in the window     *)
 (* |Im s - (k + 1/2)| <= 1/2 or in the window |Im s + (k + 1/2)| <= 1/2,     *)
-(* in each of which the sum of the orders is at most                         *)
-(* C (m + 1) log(K (k + 5/2)) (VK_ZEROS_WINDOW); and |rho| >= (k + 1) / 3,   *)
-(* as |rho| >= k and |rho| >= 1/2. This holds for k = 0 too: a zero may lie  *)
-(* near the real axis, and K is in the bound.                                *)
-(* VK_ZERO_RING: the case of Z, where m = 2, K = 12 and                      *)
-(* log(12 (k + 3)) <= 4 log(k + 3).                                          *)
+(* in each of which the sum of the orders is at most C L(k + 1/2)            *)
+(* (VK_ZEROS_WINDOW); so the orders of the ring add up to at most            *)
+(* 2 C L(k + 1). As |rho| >= (k + 1) / 3 and |rho| >= k, the sum of          *)
+(* m(rho) / |rho| is at most 6 C L(k + 1) / (k + 1), and for k >= 1 the sum  *)
+(* of m(rho) / |rho|^2 is at most 6 C L(k + 1) (1/k - 1/(k + 1)). The first  *)
+(* two hold for k = 0 too: a zero may lie near the real axis, and K is in    *)
+(* the bound.                                                                *)
 (* VK_LD_RING_SUM, for any function f and any weight w: the zeros with       *)
-(* |Im rho| < N + 1 are those with |Im rho| < N and those of the ring        *)
-(* k = N. So, by induction on N, if the sum of w over the ring k is at most  *)
-(* b(k + 1) for every k < N, the sum of w over the zeros with |Im rho| < N   *)
-(* is at most b(1) + ... + b(N).                                             *)
-(* VK_LD_ZERO_SUM_NUM: the weight m(rho) / |rho|, with                       *)
-(* b(n) = C (m + 1) log(K (N + 2)) / n as k + 3 <= N + 2 for k < N: the sum  *)
-(* is at most C (m + 1) log(K (N + 2)) (1 + 1/2 + ... + 1/N).                *)
-(* VK_LD_ZERO_SUM: for Th >= 2 take N = floor Th + 1 and HARMONIC_LE_LOG;    *)
-(* log(K (Th + 3)) <= 3 log(K Th) and 1 + log(Th + 1) <= 4 log(K Th).        *)
+(* M <= |Im rho| < N + 1 are those with M <= |Im rho| < N and those of the   *)
+(* ring k = N if M <= N, and there are none if M > N. So, by induction on    *)
+(* N, if the sum of w over the ring k is at most b(k + 1) for M <= k < N,    *)
+(* the sum of w over the zeros with M <= |Im rho| < N is at most             *)
+(* b(M + 1) + ... + b(N).                                                    *)
+(* VK_LD_ZERO_COUNT: the weight m(rho), with b(n) = C L(N), as               *)
+(* k + 3 <= N + 2 for k < N: the orders of the zeros with |Im rho| < N add   *)
+(* up to at most C N L(N).                                                   *)
+(* VK_LD_ZERO_HEAD: the weight m(rho) / |rho|, with b(n) = C L(N) / n: the   *)
+(* sum over the zeros with |Im rho| < N is at most                           *)
+(* C L(N) (1 + 1/2 + ... + 1/N), and the harmonic sum is at most             *)
+(* 1 + log N <= 3 log(N + 2) (HARMONIC_LE_LOG).                              *)
+(* VK_LOG_TELESCOPE: with g(k) = (l + c (log(k + 3) + 1)) / k, for c >= 0    *)
+(* and k >= 1,                                                               *)
+(*     (l + c log(k + 3)) (1/k - 1/(k + 1)) <= g(k) - g(k + 1),              *)
+(* as log(k + 4) - log(k + 3) <= 1/(k + 3) <= 1/k.                           *)
+(* VK_LD_ZERO_TAIL: the weight m(rho) / |rho|^2 over the zeros with          *)
+(* N <= |Im rho| < Th, N >= 1. With l = log K, c = m + 1 and                 *)
+(* b(n) = C (g(n - 1) - g(n)) the sum over the zeros with                    *)
+(* N <= |Im rho| < M is at most C (g(N) - g(M)) <= C g(N) for every M        *)
+(* (SUM_DIFFS), and g(N) <= 4 L(N) / N: the bound does not depend on the     *)
+(* height Th.                                                                *)
 (* ------------------------------------------------------------------------- *)
 
 let VK_SUM_UNION_LE = prove
@@ -1680,8 +2002,18 @@ let VK_LD_ZERO_RING = prove
                               &k <= abs(Im z) /\ abs(Im z) < &k + &1} /\
                   sum {z | f z = Cx(&0) /\ &0 < Re z /\
                            &k <= abs(Im z) /\ abs(Im z) < &k + &1}
+                      (\z. &(vk_order f z))
+                  <= C * (log K + (&m + &1) * log(&k + &3)) /\
+                  sum {z | f z = Cx(&0) /\ &0 < Re z /\
+                           &k <= abs(Im z) /\ abs(Im z) < &k + &1}
                       (\z. &(vk_order f z) / norm z)
-                  <= C * (&m + &1) * log(K * (&k + &3)) / (&k + &1)`,
+                  <= C * (log K + (&m + &1) * log(&k + &3)) / (&k + &1) /\
+                  (1 <= k
+                   ==> sum {z | f z = Cx(&0) /\ &0 < Re z /\
+                                &k <= abs(Im z) /\ abs(Im z) < &k + &1}
+                           (\z. &(vk_order f z) / norm z pow 2)
+                       <= C * (log K + (&m + &1) * log(&k + &3)) *
+                          (inv(&k) - inv(&k + &1)))`,
   X_CHOOSE_TAC `C0:real` VK_ZEROS_WINDOW THEN
   EXISTS_TAC `&6 * abs C0` THEN CONJ_TAC THENL [REAL_ARITH_TAC; ALL_TAC] THEN
   REPEAT GEN_TAC THEN
@@ -1707,8 +2039,7 @@ let VK_LD_ZERO_RING = prove
    `R = {z | f z = Cx(&0) /\ &0 < Re z /\
              &k <= abs(Im z) /\ abs(Im z) < &k + &1}` THEN
   DISCH_THEN STRIP_ASSUME_TAC THEN DISCH_THEN STRIP_ASSUME_TAC THEN
-  SUBGOAL_THEN `&0 <= &k /\ &0 <= &m` STRIP_ASSUME_TAC THENL
-   [REWRITE_TAC[REAL_POS]; ALL_TAC] THEN
+  ASSUME_TAC(SPEC `k:num` REAL_POS) THEN
   SUBGOAL_THEN `(R:complex->bool) SUBSET Wp UNION Wm` ASSUME_TAC THENL
    [MAP_EVERY EXPAND_TAC ["R"; "Wp"; "Wm"] THEN
     REWRITE_TAC[SUBSET; IN_UNION; IN_ELIM_THM] THEN
@@ -1723,271 +2054,396 @@ let VK_LD_ZERO_RING = prove
     ASM_REWRITE_TAC[FINITE_UNION];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
-  SUBGOAL_THEN
-   `sum R (\z. &(vk_order f z))
-    <= &2 * abs C0 * (&m + &1) * log(K * (&k + &3))`
+  MP_TAC(SPECL [`m:num`; `K:real`; `&k + &5 / &2`; `&k + &3`]
+    VK_LOG_LINEAR) THEN
+  ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+  ABBREV_TAC `L = log K + (&m + &1) * log(&k + &3)` THEN STRIP_TAC THEN
+  SUBGOAL_THEN `sum R (\z. &(vk_order f z)) <= &2 * abs C0 * L`
   ASSUME_TAC THENL
-   [MATCH_MP_TAC REAL_LE_TRANS THEN
-    EXISTS_TAC `sum (Wp UNION Wm) (\z:complex. &(vk_order f z))` THEN
+   [TRANS_TAC REAL_LE_TRANS
+     `sum (Wp UNION Wm) (\z:complex. &(vk_order f z))` THEN
     CONJ_TAC THENL
      [MATCH_MP_TAC SUM_SUBSET_SIMPLE THEN
       ASM_REWRITE_TAC[FINITE_UNION; REAL_POS];
       ALL_TAC] THEN
-    MATCH_MP_TAC REAL_LE_TRANS THEN
-    EXISTS_TAC `sum Wp (\z:complex. &(vk_order f z)) +
-                sum Wm (\z:complex. &(vk_order f z))` THEN
+    TRANS_TAC REAL_LE_TRANS
+     `sum Wp (\z:complex. &(vk_order f z)) +
+      sum Wm (\z:complex. &(vk_order f z))` THEN
     CONJ_TAC THENL
      [MATCH_MP_TAC VK_SUM_UNION_LE THEN ASM_REWRITE_TAC[REAL_POS];
       ALL_TAC] THEN
-    SUBGOAL_THEN
-     `C0 * (&m + &1) * log(K * (&k + &5 / &2))
-      <= abs C0 * (&m + &1) * log(K * (&k + &3))`
-    MP_TAC THENL
-     [MATCH_MP_TAC REAL_LE_LMUL_ABS THEN
-      SUBGOAL_THEN `&1 * &1 <= K * (&k + &5 / &2)` ASSUME_TAC THENL
-       [MATCH_MP_TAC REAL_LE_MUL2 THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-      CONJ_TAC THENL
-       [MATCH_MP_TAC REAL_LE_MUL THEN
-        CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-        MATCH_MP_TAC LOG_POS THEN ASM_REAL_ARITH_TAC;
-        MATCH_MP_TAC REAL_LE_LMUL THEN
-        CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-        MATCH_MP_TAC LOG_MONO_LE_IMP THEN
-        CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-        MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REAL_ARITH_TAC];
-      ASM_REAL_ARITH_TAC];
+    MP_TAC(ISPECL
+     [`C0:real`; `log K + (&m + &1) * log(&k + &5 / &2)`; `L:real`]
+     REAL_LE_LMUL_ABS) THEN
+    ASM_REAL_ARITH_TAC;
     ALL_TAC] THEN
-  MATCH_MP_TAC REAL_LE_TRANS THEN
-  EXISTS_TAC `&3 / (&k + &1) * sum R (\z. &(vk_order f z))` THEN
-  CONJ_TAC THENL
-   [REWRITE_TAC[GSYM SUM_LMUL] THEN MATCH_MP_TAC SUM_LE THEN
-    ASM_REWRITE_TAC[] THEN X_GEN_TAC `z:complex` THEN EXPAND_TAC "R" THEN
-    REWRITE_TAC[IN_ELIM_THM] THEN STRIP_TAC THEN
-    GEN_REWRITE_TAC RAND_CONV [REAL_MUL_SYM] THEN REWRITE_TAC[real_div] THEN
-    MATCH_MP_TAC REAL_LE_LMUL THEN REWRITE_TAC[REAL_POS] THEN
-    MATCH_MP_TAC REAL_LE_TRANS THEN
-    EXISTS_TAC `inv((&k + &1) / &3)` THEN CONJ_TAC THENL
-     [MATCH_MP_TAC REAL_LE_INV2 THEN
-      MP_TAC(SPEC `z:complex` COMPLEX_NORM_GE_RE_IM) THEN
+  SUBGOAL_THEN
+   `!z:complex.
+        z IN R
+        ==> inv(norm z) <= &3 * inv(&k + &1) /\
+            (1 <= k
+             ==> inv(norm z pow 2) <= &3 * (inv(&k) - inv(&k + &1)))`
+  ASSUME_TAC THENL
+   [EXPAND_TAC "R" THEN REWRITE_TAC[IN_ELIM_THM] THEN
+    X_GEN_TAC `z:complex` THEN STRIP_TAC THEN
+    SUBGOAL_THEN `(&k + &1) / &3 <= norm(z:complex) /\ &k <= norm z`
+    STRIP_ASSUME_TAC THENL
+     [MP_TAC(SPEC `z:complex` COMPLEX_NORM_GE_RE_IM) THEN
       SUBGOAL_THEN `Re z = &1 / &2` MP_TAC THENL
        [USE_THEN "half" MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
         ASM_REAL_ARITH_TAC];
-      REWRITE_TAC[REAL_INV_DIV; real_div; REAL_LE_REFL]];
-    SUBGOAL_THEN
-     `(&6 * abs C0) * (&m + &1) * log(K * (&k + &3)) / (&k + &1) =
-      &3 / (&k + &1) * (&2 * abs C0 * (&m + &1) * log(K * (&k + &3)))`
-    SUBST1_TAC THENL [REWRITE_TAC[real_div] THEN REAL_ARITH_TAC; ALL_TAC] THEN
-    MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[] THEN
-    MATCH_MP_TAC REAL_LE_DIV THEN ASM_REAL_ARITH_TAC]);;
-
-let VK_ZERO_RING = prove
- (`?C. &0 <= C /\
-       !k. FINITE {z | rh_zeta_continuation z = Cx(&0) /\ &0 < Re z /\
-                       &k <= abs(Im z) /\ abs(Im z) < &k + &1} /\
-           sum {z | rh_zeta_continuation z = Cx(&0) /\ &0 < Re z /\
-                    &k <= abs(Im z) /\ abs(Im z) < &k + &1}
-               (\z. &(rh_primes_zeta_order z) / norm z)
-           <= C * log(&k + &3) / (&k + &1)`,
-  X_CHOOSE_THEN `C:real` STRIP_ASSUME_TAC VK_LD_ZERO_RING THEN
-  EXISTS_TAC `&12 * C` THEN CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-  X_GEN_TAC `k:num` THEN ASSUME_TAC(SPEC `k:num` REAL_POS) THEN
-  FIRST_X_ASSUM(MP_TAC o SPECL [`2`; `&12`; `rh_zeta_continuation`]) THEN
-  REWRITE_TAC[VK_XI_ADMISSIBLE; VK_XI_ZERO_HALF; VK_XI_ORDER] THEN
-  DISCH_THEN(MP_TAC o SPEC `k:num`) THEN
-  MATCH_MP_TAC MONO_AND THEN REWRITE_TAC[] THEN
-  MATCH_MP_TAC(REAL_ARITH `a <= b ==> s <= a ==> s <= b`) THEN
-  SUBGOAL_THEN `log(&12 * (&k + &3)) <= &4 * log(&k + &3)` MP_TAC THENL
-   [MATCH_MP_TAC VK_LOG_LE THEN REPEAT CONJ_TAC THENL
-     [ASM_REAL_ARITH_TAC;
-      ASM_REAL_ARITH_TAC;
-      MATCH_MP_TAC REAL_LE_TRANS THEN
-      EXISTS_TAC `&3 pow 3 * (&k + &3)` THEN CONJ_TAC THENL
-       [CONV_TAC REAL_RAT_REDUCE_CONV THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-      REWRITE_TAC[REAL_ARITH `(x:real) pow 4 = x pow 3 * x`] THEN
-      MATCH_MP_TAC REAL_LE_RMUL THEN CONJ_TAC THENL
-       [MATCH_MP_TAC REAL_POW_LE2 THEN ASM_REAL_ARITH_TAC;
-        ASM_REAL_ARITH_TAC]];
+      ALL_TAC] THEN
+    SUBGOAL_THEN `inv(norm(z:complex)) <= &3 * inv(&k + &1)`
+    ASSUME_TAC THENL
+     [TRANS_TAC REAL_LE_TRANS `inv((&k + &1) / &3)` THEN CONJ_TAC THENL
+       [MATCH_MP_TAC REAL_LE_INV2 THEN ASM_REAL_ARITH_TAC;
+        REWRITE_TAC[REAL_INV_DIV; real_div] THEN REAL_ARITH_TAC];
+      ALL_TAC] THEN
+    ASM_REWRITE_TAC[GSYM REAL_OF_NUM_LE] THEN DISCH_TAC THEN
+    SUBGOAL_THEN `inv(&k) - inv(&k + &1) = inv(&k) * inv(&k + &1)`
+    SUBST1_TAC THENL
+     [UNDISCH_TAC `&1 <= &k` THEN CONV_TAC REAL_FIELD; ALL_TAC] THEN
+    REWRITE_TAC[REAL_POW_2; REAL_INV_MUL;
+                REAL_ARITH `&3 * a * b = a * &3 * b`] THEN
+    MATCH_MP_TAC REAL_LE_MUL2 THEN
+    ASM_REWRITE_TAC[REAL_LE_INV_EQ; NORM_POS_LE] THEN
+    MATCH_MP_TAC REAL_LE_INV2 THEN ASM_REAL_ARITH_TAC;
     ALL_TAC] THEN
-  DISCH_TAC THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN
-  REWRITE_TAC[real_div; REAL_ARITH
-   `(&12 * c) * l * i = c * &3 * (&4 * l) * i`] THEN
-  MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[] THEN
-  MATCH_MP_TAC REAL_LE_LMUL THEN REWRITE_TAC[REAL_POS] THEN
-  MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REWRITE_TAC[REAL_LE_INV_EQ] THEN
-  ASM_REAL_ARITH_TAC);;
+  SUBGOAL_THEN `&0 <= abs C0 * L` ASSUME_TAC THENL
+   [MATCH_MP_TAC REAL_LE_MUL THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+  REPEAT CONJ_TAC THENL
+   [ASM_REAL_ARITH_TAC;
+    TRANS_TAC REAL_LE_TRANS
+     `(&3 * inv(&k + &1)) * sum R (\z:complex. &(vk_order f z))`;
+    DISCH_TAC THEN
+    TRANS_TAC REAL_LE_TRANS
+     `(&3 * (inv(&k) - inv(&k + &1))) *
+      sum R (\z:complex. &(vk_order f z))`] THEN
+  (CONJ_TAC THENL
+    [REWRITE_TAC[GSYM SUM_LMUL] THEN MATCH_MP_TAC SUM_LE THEN
+     ASM_REWRITE_TAC[] THEN X_GEN_TAC `z:complex` THEN DISCH_TAC THEN
+     FIRST_X_ASSUM(MP_TAC o SPEC `z:complex`) THEN ASM_REWRITE_TAC[] THEN
+     STRIP_TAC THEN REWRITE_TAC[real_div] THEN
+     GEN_REWRITE_TAC RAND_CONV [REAL_MUL_SYM] THEN
+     MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[REAL_POS];
+     REWRITE_TAC[real_div; REAL_ARITH
+      `(&6 * c) * l * i = (&3 * i) * (&2 * c * l)`] THEN
+     MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[] THEN
+     MATCH_MP_TAC REAL_LE_MUL THEN
+     CONJ_TAC THENL [REAL_ARITH_TAC; ALL_TAC] THEN
+     REWRITE_TAC[REAL_LE_INV_EQ; REAL_SUB_LE] THEN
+     TRY(MATCH_MP_TAC REAL_LE_INV2) THEN
+     RULE_ASSUM_TAC(REWRITE_RULE[GSYM REAL_OF_NUM_LE]) THEN
+     ASM_REAL_ARITH_TAC]));;
 
 let VK_LD_RING_SUM = prove
- (`!f (w:complex->real) b N.
-        (!k. k < N
+ (`!f (w:complex->real) b M N.
+        (!k. M <= k /\ k < N
              ==> FINITE {z | f z = Cx(&0) /\ &0 < Re z /\
                              &k <= abs(Im z) /\ abs(Im z) < &k + &1} /\
                  sum {z | f z = Cx(&0) /\ &0 < Re z /\
                           &k <= abs(Im z) /\ abs(Im z) < &k + &1} w
                  <= b(k + 1))
-        ==> FINITE {z | f z = Cx(&0) /\ &0 < Re z /\ abs(Im z) < &N} /\
-            sum {z | f z = Cx(&0) /\ &0 < Re z /\ abs(Im z) < &N} w
-            <= sum(1..N) b`,
-  GEN_TAC THEN GEN_TAC THEN GEN_TAC THEN INDUCT_TAC THENL
+        ==> FINITE {z | f z = Cx(&0) /\ &0 < Re z /\
+                        &M <= abs(Im z) /\ abs(Im z) < &N} /\
+            sum {z | f z = Cx(&0) /\ &0 < Re z /\
+                     &M <= abs(Im z) /\ abs(Im z) < &N} w
+            <= sum(M + 1..N) b`,
+  GEN_TAC THEN GEN_TAC THEN GEN_TAC THEN GEN_TAC THEN INDUCT_TAC THENL
    [REWRITE_TAC[REAL_ARITH `~(abs x < &0)`; EMPTY_GSPEC; FINITE_EMPTY;
-                SUM_CLAUSES; SUM_CLAUSES_NUMSEG; ARITH_EQ; REAL_LE_REFL];
+                SUM_CLAUSES; SUM_CLAUSES_NUMSEG; ADD_EQ_0; ARITH_EQ;
+                REAL_LE_REFL];
     ALL_TAC] THEN
   DISCH_TAC THEN
   FIRST_X_ASSUM(MP_TAC o check (is_imp o concl)) THEN ANTS_TAC THENL
-   [GEN_TAC THEN DISCH_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
+   [GEN_TAC THEN STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
     ASM_ARITH_TAC;
     STRIP_TAC] THEN
-  FIRST_X_ASSUM(MP_TAC o SPEC `N:num`) THEN REWRITE_TAC[LT] THEN
+  ASM_CASES_TAC `M:num <= N` THENL
+   [ALL_TAC;
+    SUBGOAL_THEN
+     `{z | f z = Cx(&0) /\ &0 < Re z /\
+           &M <= abs(Im z) /\ abs(Im z) < &(SUC N)} = {}`
+    SUBST1_TAC THENL
+     [REWRITE_TAC[EXTENSION; IN_ELIM_THM; NOT_IN_EMPTY] THEN
+      X_GEN_TAC `z:complex` THEN
+      MATCH_MP_TAC(TAUT `~(c /\ d) ==> ~(a /\ b /\ c /\ d)`) THEN
+      FIRST_X_ASSUM(MP_TAC o MATCH_MP
+       (ARITH_RULE `~(M <= N) ==> SUC N <= M`)) THEN
+      REWRITE_TAC[GSYM REAL_OF_NUM_LE] THEN REAL_ARITH_TAC;
+      REWRITE_TAC[FINITE_EMPTY; SUM_CLAUSES] THEN
+      MATCH_MP_TAC REAL_EQ_IMP_LE THEN CONV_TAC SYM_CONV THEN
+      MATCH_MP_TAC SUM_TRIV_NUMSEG THEN ASM_ARITH_TAC]] THEN
+  FIRST_X_ASSUM(MP_TAC o SPEC `N:num`) THEN ASM_REWRITE_TAC[LT] THEN
   STRIP_TAC THEN
   SUBGOAL_THEN
-   `{z | f z = Cx(&0) /\ &0 < Re z /\ abs(Im z) < &(SUC N)} =
-    {z | f z = Cx(&0) /\ &0 < Re z /\ abs(Im z) < &N} UNION
+   `{z | f z = Cx(&0) /\ &0 < Re z /\
+         &M <= abs(Im z) /\ abs(Im z) < &(SUC N)} =
+    {z | f z = Cx(&0) /\ &0 < Re z /\
+         &M <= abs(Im z) /\ abs(Im z) < &N} UNION
     {z | f z = Cx(&0) /\ &0 < Re z /\
          &N <= abs(Im z) /\ abs(Im z) < &N + &1}`
   SUBST1_TAC THENL
    [REWRITE_TAC[EXTENSION; IN_UNION; IN_ELIM_THM; GSYM REAL_OF_NUM_SUC] THEN
     X_GEN_TAC `z:complex` THEN
+    FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE I [GSYM REAL_OF_NUM_LE]) THEN
     ASM_CASES_TAC `f(z:complex) = Cx(&0)` THEN
     ASM_REWRITE_TAC[] THEN REAL_ARITH_TAC;
     ALL_TAC] THEN
   SUBGOAL_THEN
    `DISJOINT
-     {z | f z = Cx(&0) /\ &0 < Re z /\ abs(Im z) < &N}
+     {z | f z = Cx(&0) /\ &0 < Re z /\ &M <= abs(Im z) /\ abs(Im z) < &N}
      {z | f z = Cx(&0) /\ &0 < Re z /\
           &N <= abs(Im z) /\ abs(Im z) < &N + &1}`
   ASSUME_TAC THENL
    [REWRITE_TAC[DISJOINT; EXTENSION; IN_INTER; NOT_IN_EMPTY; IN_ELIM_THM] THEN
     X_GEN_TAC `z:complex` THEN
     MATCH_MP_TAC(TAUT
-     `~(c /\ d) ==> ~((a /\ b /\ c) /\ (a /\ b /\ d /\ e))`) THEN
+     `~(c /\ d) ==> ~((a /\ b /\ m /\ c) /\ (a /\ b /\ d /\ e))`) THEN
     REAL_ARITH_TAC;
     ALL_TAC] THEN
   ASM_SIMP_TAC[SUM_UNION; FINITE_UNION] THEN
-  REWRITE_TAC[SUM_CLAUSES_NUMSEG; ARITH_RULE `1 <= SUC N`; ADD1] THEN
+  ASM_SIMP_TAC[SUM_CLAUSES_NUMSEG; ARITH_RULE `M <= N ==> M + 1 <= SUC N`;
+               ADD1] THEN
   ASM_REAL_ARITH_TAC);;
 
-let VK_LD_ZERO_SUM_NUM = prove
- (`?C. &0 <= C /\
-       !m K f.
+let VK_LD_ZERO_COUNT = prove
+ (`?C. !m K f.
           vk_admissible m K f /\
           (!s. f s = Cx(&0) /\ &0 < Re s ==> Re s = &1 / &2)
           ==> !N. sum {z | f z = Cx(&0) /\ &0 < Re z /\ abs(Im z) < &N}
-                      (\z. &(vk_order f z) / norm z)
-                  <= C * (&m + &1) * log(K * (&N + &2)) *
-                     sum(1..N) (\k. inv(&k))`,
+                      (\z. &(vk_order f z))
+                  <= C * &N * (log K + (&m + &1) * log(&N + &2))`,
   X_CHOOSE_THEN `C:real` STRIP_ASSUME_TAC VK_LD_ZERO_RING THEN
-  EXISTS_TAC `C:real` THEN ASM_REWRITE_TAC[] THEN
-  REPEAT GEN_TAC THEN STRIP_TAC THEN X_GEN_TAC `N:num` THEN
+  EXISTS_TAC `C:real` THEN REPEAT GEN_TAC THEN STRIP_TAC THEN
+  X_GEN_TAC `N:num` THEN
   FIRST_ASSUM(ASSUME_TAC o CONJUNCT1 o CONJUNCT2 o
     GEN_REWRITE_RULE I [vk_admissible]) THEN
   FIRST_X_ASSUM(MP_TAC o SPECL [`m:num`; `K:real`; `f:complex->complex`]) THEN
   ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
   MP_TAC(ISPECL
-   [`f:complex->complex`; `\z:complex. &(vk_order f z) / norm z`;
-    `\n. C * (&m + &1) * log(K * (&N + &2)) * inv(&n)`; `N:num`]
+   [`f:complex->complex`; `\z:complex. &(vk_order f z)`;
+    `\n:num. C * (log K + (&m + &1) * log(&N + &2))`; `0`; `N:num`]
    VK_LD_RING_SUM) THEN
-  REWRITE_TAC[SUM_LMUL] THEN ANTS_TAC THENL [ALL_TAC; SIMP_TAC[]] THEN
+  REWRITE_TAC[LE_0; REAL_ABS_POS; ADD_CLAUSES; SUM_CONST_NUMSEG; ADD_SUB] THEN
+  ANTS_TAC THENL [ALL_TAC; REAL_ARITH_TAC] THEN
   X_GEN_TAC `k:num` THEN
   DISCH_THEN(MP_TAC o MATCH_MP (ARITH_RULE `k < N ==> k + 1 <= N`)) THEN
   REWRITE_TAC[GSYM REAL_OF_NUM_LE; GSYM REAL_OF_NUM_ADD] THEN DISCH_TAC THEN
-  ASSUME_TAC(SPEC `k:num` REAL_POS) THEN
-  FIRST_X_ASSUM(MP_TAC o SPEC `k:num`) THEN
-  MATCH_MP_TAC MONO_AND THEN REWRITE_TAC[] THEN
-  MATCH_MP_TAC(REAL_ARITH `a <= b ==> s <= a ==> s <= b`) THEN
-  REWRITE_TAC[real_div] THEN
-  MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[] THEN
-  MATCH_MP_TAC REAL_LE_LMUL THEN
-  CONJ_TAC THENL [MP_TAC(SPEC `m:num` REAL_POS) THEN REAL_ARITH_TAC;
-                  ALL_TAC] THEN
-  MATCH_MP_TAC REAL_LE_RMUL THEN CONJ_TAC THENL
-   [MATCH_MP_TAC LOG_MONO_LE_IMP THEN CONJ_TAC THENL
-     [MATCH_MP_TAC REAL_LT_MUL THEN ASM_REAL_ARITH_TAC;
-      MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REAL_ARITH_TAC];
-    REWRITE_TAC[REAL_LE_INV_EQ] THEN ASM_REAL_ARITH_TAC]);;
+  FIRST_X_ASSUM(MP_TAC o SPEC `k:num`) THEN STRIP_TAC THEN
+  ASM_REWRITE_TAC[] THEN
+  TRANS_TAC REAL_LE_TRANS `C * (log K + (&m + &1) * log(&k + &3))` THEN
+  ASM_REWRITE_TAC[] THEN MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[] THEN
+  MP_TAC(SPECL [`m:num`; `K:real`; `&k + &3`; `&N + &2`] VK_LOG_LINEAR) THEN
+  ANTS_TAC THENL
+   [MP_TAC(SPEC `k:num` REAL_POS) THEN ASM_REAL_ARITH_TAC; SIMP_TAC[]]);;
 
-let VK_LD_ZERO_SUM = prove
+let VK_LD_ZERO_HEAD = prove
  (`?C. !m K f.
           vk_admissible m K f /\
           (!s. f s = Cx(&0) /\ &0 < Re s ==> Re s = &1 / &2)
-          ==> !Th. &2 <= Th
-                   ==> sum {z | f z = Cx(&0) /\ &0 < Re z /\ abs(Im z) < Th}
-                           (\z. &(vk_order f z) / norm z)
-                       <= C * (&m + &1) * log(K * Th) pow 2`,
-  X_CHOOSE_THEN `C:real` STRIP_ASSUME_TAC VK_LD_ZERO_SUM_NUM THEN
-  EXISTS_TAC `&12 * C` THEN REPEAT GEN_TAC THEN STRIP_TAC THEN
-  X_GEN_TAC `Th:real` THEN DISCH_TAC THEN
+          ==> !N. sum {z | f z = Cx(&0) /\ &0 < Re z /\ abs(Im z) < &N}
+                      (\z. &(vk_order f z) / norm z)
+                  <= C * (log K * log(&N + &2) +
+                          (&m + &1) * log(&N + &2) pow 2)`,
+  X_CHOOSE_THEN `C:real` STRIP_ASSUME_TAC VK_LD_ZERO_RING THEN
+  EXISTS_TAC `&3 * C` THEN REPEAT GEN_TAC THEN STRIP_TAC THEN
+  X_GEN_TAC `N:num` THEN
   FIRST_ASSUM(ASSUME_TAC o CONJUNCT1 o CONJUNCT2 o
     GEN_REWRITE_RULE I [vk_admissible]) THEN
-  MP_TAC(SPEC `Th:real` FLOOR_POS) THEN
-  ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-  DISCH_THEN(X_CHOOSE_TAC `n:num`) THEN
-  MP_TAC(SPEC `Th:real` FLOOR) THEN ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
   FIRST_X_ASSUM(MP_TAC o SPECL [`m:num`; `K:real`; `f:complex->complex`]) THEN
-  ASM_REWRITE_TAC[] THEN DISCH_THEN(MP_TAC o SPEC `n + 1`) THEN
-  REWRITE_TAC[GSYM REAL_OF_NUM_ADD] THEN DISCH_TAC THEN
-  SUBGOAL_THEN `&2 <= K * Th /\ &0 <= &m` STRIP_ASSUME_TAC THENL
-   [REWRITE_TAC[REAL_POS] THEN
-    GEN_REWRITE_TAC LAND_CONV [GSYM REAL_MUL_LID] THEN
-    MATCH_MP_TAC REAL_LE_MUL2 THEN ASM_REAL_ARITH_TAC;
-    ALL_TAC] THEN
-  SUBGOAL_THEN `&1 / &2 <= log(K * Th)` ASSUME_TAC THENL
-   [MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `log(&2)` THEN
-    REWRITE_TAC[LOG_2_BOUNDS] THEN MATCH_MP_TAC LOG_MONO_LE_IMP THEN
-    ASM_REAL_ARITH_TAC;
-    ALL_TAC] THEN
-  MATCH_MP_TAC REAL_LE_TRANS THEN
-  EXISTS_TAC
-   `sum {z | f z = Cx(&0) /\ &0 < Re z /\ abs(Im z) < &n + &1}
-        (\z. &(vk_order f z) / norm z)` THEN
-  CONJ_TAC THENL
-   [MATCH_MP_TAC SUM_SUBSET_SIMPLE THEN
-    SIMP_TAC[REAL_LE_DIV; REAL_POS; NORM_POS_LE] THEN CONJ_TAC THENL
-     [MATCH_MP_TAC VK_LD_ZEROS_FINITE THEN
-      MAP_EVERY EXISTS_TAC [`m:num`; `K:real`] THEN ASM_REWRITE_TAC[];
-      REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN GEN_TAC THEN STRIP_TAC THEN
-      ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC];
-    ALL_TAC] THEN
-  FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REAL_ARITH
-   `s <= a ==> a <= b ==> s <= b`)) THEN
-  MATCH_MP_TAC REAL_LE_TRANS THEN
-  EXISTS_TAC `C * (&m + &1) * (&3 * log(K * Th)) * (&4 * log(K * Th))` THEN
-  CONJ_TAC THENL [ALL_TAC; REAL_ARITH_TAC] THEN
+  ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
+  MP_TAC(SPECL [`m:num`; `K:real`; `&N + &2`; `&N + &2`] VK_LOG_LINEAR) THEN
+  ANTS_TAC THENL
+   [MP_TAC(SPEC `N:num` REAL_POS) THEN ASM_REAL_ARITH_TAC;
+    DISCH_THEN(ASSUME_TAC o CONJUNCT1)] THEN
+  MP_TAC(ISPECL
+   [`f:complex->complex`; `\z:complex. &(vk_order f z) / norm z`;
+    `\k. C * (log K + (&m + &1) * log(&N + &2)) * inv(&k)`; `0`; `N:num`]
+   VK_LD_RING_SUM) THEN
+  REWRITE_TAC[LE_0; REAL_ABS_POS; ADD_CLAUSES; SUM_LMUL] THEN
+  ANTS_TAC THENL
+   [X_GEN_TAC `k:num` THEN
+    DISCH_THEN(MP_TAC o MATCH_MP (ARITH_RULE `k < N ==> k + 1 <= N`)) THEN
+    REWRITE_TAC[GSYM REAL_OF_NUM_LE; GSYM REAL_OF_NUM_ADD] THEN DISCH_TAC THEN
+    ASSUME_TAC(SPEC `k:num` REAL_POS) THEN
+    FIRST_X_ASSUM(MP_TAC o SPEC `k:num`) THEN STRIP_TAC THEN
+    ASM_REWRITE_TAC[] THEN
+    TRANS_TAC REAL_LE_TRANS
+     `C * (log K + (&m + &1) * log(&k + &3)) / (&k + &1)` THEN
+    ASM_REWRITE_TAC[real_div] THEN
+    MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[] THEN
+    MATCH_MP_TAC REAL_LE_RMUL THEN REWRITE_TAC[REAL_LE_INV_EQ] THEN
+    CONJ_TAC THENL [ALL_TAC; ASM_REAL_ARITH_TAC] THEN
+    MP_TAC(SPECL [`m:num`; `K:real`; `&k + &3`; `&N + &2`] VK_LOG_LINEAR) THEN
+    ANTS_TAC THENL [ASM_REAL_ARITH_TAC; SIMP_TAC[]];
+    DISCH_THEN(MP_TAC o CONJUNCT2)] THEN
+  MATCH_MP_TAC(REAL_ARITH `a <= b ==> s <= a ==> s <= b`) THEN
+  REWRITE_TAC[REAL_ARITH
+   `(&3 * C) * (lk * a + c * a pow 2) = C * (lk + c * a) * &3 * a`] THEN
   MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[] THEN
   MATCH_MP_TAC REAL_LE_LMUL THEN
   CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-  MATCH_MP_TAC REAL_LE_MUL2 THEN REPEAT CONJ_TAC THENL
-   [MATCH_MP_TAC LOG_POS THEN
-    GEN_REWRITE_TAC LAND_CONV [GSYM REAL_MUL_LID] THEN
-    MATCH_MP_TAC REAL_LE_MUL2 THEN MP_TAC(SPEC `n:num` REAL_POS) THEN
-    ASM_REAL_ARITH_TAC;
-    MATCH_MP_TAC VK_LOG_LE THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-     [MATCH_MP_TAC REAL_LT_MUL THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    MATCH_MP_TAC REAL_LE_TRANS THEN
-    EXISTS_TAC `(K * Th) * &2 pow 2` THEN CONJ_TAC THENL
-     [REWRITE_TAC[GSYM REAL_MUL_ASSOC] THEN MATCH_MP_TAC REAL_LE_LMUL THEN
-      CONV_TAC REAL_RAT_REDUCE_CONV THEN ASM_REAL_ARITH_TAC;
-      REWRITE_TAC[REAL_ARITH `(x:real) pow 3 = x * x pow 2`] THEN
-      MATCH_MP_TAC REAL_LE_LMUL THEN
-      CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-      MATCH_MP_TAC REAL_POW_LE2 THEN ASM_REAL_ARITH_TAC];
-    MATCH_MP_TAC SUM_POS_LE_NUMSEG THEN REWRITE_TAC[REAL_LE_INV_EQ; REAL_POS];
-    MP_TAC(SPEC `n + 1` HARMONIC_LE_LOG) THEN
-    REWRITE_TAC[ARITH_RULE `1 <= n + 1`; GSYM REAL_OF_NUM_ADD] THEN
-    MATCH_MP_TAC(REAL_ARITH
-     `l <= &2 * t /\ &1 / &2 <= t ==> h <= &1 + l ==> h <= &4 * t`) THEN
-    ASM_REWRITE_TAC[] THEN MATCH_MP_TAC VK_LOG_LE THEN
-    ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    REWRITE_TAC[REAL_POW_2] THEN MATCH_MP_TAC REAL_LE_TRANS THEN
-    EXISTS_TAC `&2 * K * Th` THEN CONJ_TAC THENL
-     [SUBGOAL_THEN `Th <= K * Th` MP_TAC THENL
-       [GEN_REWRITE_TAC LAND_CONV [GSYM REAL_MUL_LID] THEN
-        MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REAL_ARITH_TAC;
-        ASM_REAL_ARITH_TAC];
-      MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REAL_ARITH_TAC]]);;
+  ASM_CASES_TAC `N = 0` THENL
+   [ASM_REWRITE_TAC[SUM_CLAUSES_NUMSEG; ARITH_EQ] THEN
+    CONV_TAC REAL_RAT_REDUCE_CONV THEN MP_TAC LOG_2_BOUNDS THEN
+    REAL_ARITH_TAC;
+    ALL_TAC] THEN
+  MP_TAC(SPEC `N:num` HARMONIC_LE_LOG) THEN ASM_SIMP_TAC[LE_1] THEN
+  SUBGOAL_THEN `log(&N) <= log(&N + &2) /\ &1 / &2 <= log(&N + &2)`
+  MP_TAC THENL [ALL_TAC; REAL_ARITH_TAC] THEN
+  SUBGOAL_THEN `&1 <= &N` ASSUME_TAC THENL
+   [REWRITE_TAC[REAL_OF_NUM_LE] THEN ASM_ARITH_TAC; ALL_TAC] THEN
+  CONJ_TAC THENL
+   [MATCH_MP_TAC LOG_MONO_LE_IMP THEN ASM_REAL_ARITH_TAC;
+    TRANS_TAC REAL_LE_TRANS `log(&2)` THEN REWRITE_TAC[LOG_2_BOUNDS] THEN
+    MATCH_MP_TAC LOG_MONO_LE_IMP THEN ASM_REAL_ARITH_TAC]);;
+
+let VK_LOG_TELESCOPE = prove
+ (`!l c k. &0 <= c /\ 1 <= k
+           ==> (l + c * log(&k + &3)) * (inv(&k) - inv(&k + &1))
+               <= (l + c * (log(&k + &3) + &1)) / &k -
+                  (l + c * (log(&(k + 1) + &3) + &1)) / &(k + 1)`,
+  REPEAT GEN_TAC THEN
+  REWRITE_TAC[GSYM REAL_OF_NUM_LE; GSYM REAL_OF_NUM_ADD; real_div] THEN
+  SPEC_TAC(`&k`,`u:real`) THEN GEN_TAC THEN STRIP_TAC THEN
+  SUBGOAL_THEN
+   `&0 <= inv(u + &1) /\ inv u - inv(u + &1) = inv u * inv(u + &1) /\
+    log((u + &1) + &3) - log(u + &3) <= inv u`
+  STRIP_ASSUME_TAC THENL
+   [REWRITE_TAC[REAL_LE_INV_EQ] THEN
+    CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+    CONJ_TAC THENL
+     [UNDISCH_TAC `&1 <= u` THEN CONV_TAC REAL_FIELD; ALL_TAC] THEN
+    SUBGOAL_THEN `(u + &1) + &3 = (u + &3) * (&1 + inv(u + &3))`
+    SUBST1_TAC THENL
+     [UNDISCH_TAC `&1 <= u` THEN CONV_TAC REAL_FIELD; ALL_TAC] THEN
+    SUBGOAL_THEN `&0 < u + &3 /\ &0 <= inv(u + &3) /\ inv(u + &3) <= inv u`
+    STRIP_ASSUME_TAC THENL
+     [REWRITE_TAC[REAL_LE_INV_EQ] THEN
+      REPEAT CONJ_TAC THEN TRY(MATCH_MP_TAC REAL_LE_INV2) THEN
+      ASM_REAL_ARITH_TAC;
+      ALL_TAC] THEN
+    ASM_SIMP_TAC[LOG_MUL; REAL_ARITH `&0 <= i ==> &0 < &1 + i`] THEN
+    MP_TAC(SPEC `inv(u + &3)` LOG_LE) THEN ASM_REAL_ARITH_TAC;
+    ALL_TAC] THEN
+  SUBGOAL_THEN
+   `&0 <= c * (inv u - inv(u + &1) -
+               (log((u + &1) + &3) - log(u + &3)) * inv(u + &1))`
+  MP_TAC THENL [ALL_TAC; REAL_ARITH_TAC] THEN
+  MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[] THEN
+  REWRITE_TAC[REAL_SUB_LE] THEN MATCH_MP_TAC REAL_LE_RMUL THEN
+  ASM_REWRITE_TAC[]);;
+
+let VK_LD_ZERO_TAIL = prove
+ (`?C. !m K f.
+          vk_admissible m K f /\
+          (!s. f s = Cx(&0) /\ &0 < Re s ==> Re s = &1 / &2)
+          ==> !N Th. 1 <= N /\ &N <= Th
+                     ==> sum {z | f z = Cx(&0) /\ &0 < Re z /\
+                                  &N <= abs(Im z) /\ abs(Im z) < Th}
+                             (\z. &(vk_order f z) / norm z pow 2)
+                         <= C * (log K + (&m + &1) * log(&N + &2)) / &N`,
+  X_CHOOSE_THEN `C:real` STRIP_ASSUME_TAC VK_LD_ZERO_RING THEN
+  EXISTS_TAC `&4 * C` THEN REPEAT GEN_TAC THEN STRIP_TAC THEN
+  MAP_EVERY X_GEN_TAC [`N:num`; `Th:real`] THEN STRIP_TAC THEN
+  FIRST_ASSUM(ASSUME_TAC o CONJUNCT1 o CONJUNCT2 o
+    GEN_REWRITE_RULE I [vk_admissible]) THEN
+  FIRST_X_ASSUM(MP_TAC o SPECL [`m:num`; `K:real`; `f:complex->complex`]) THEN
+  ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
+  SUBGOAL_THEN `&1 <= &N /\ &0 <= &m + &1 /\ &0 <= log K`
+  STRIP_ASSUME_TAC THENL
+   [ASM_SIMP_TAC[REAL_OF_NUM_LE; LOG_POS] THEN
+    MP_TAC(SPEC `m:num` REAL_POS) THEN REAL_ARITH_TAC;
+    ALL_TAC] THEN
+  MP_TAC(SPEC `Th:real` FLOOR_POS) THEN
+  ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+  DISCH_THEN(X_CHOOSE_TAC `M:num`) THEN
+  MP_TAC(SPEC `Th:real` FLOOR) THEN ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
+  ABBREV_TAC `c = &m + &1` THEN ABBREV_TAC `lk = log K` THEN
+  ABBREV_TAC `g = \j. (lk + c * (log(&j + &3) + &1)) / &j` THEN
+  SUBGOAL_THEN
+   `&0 <= (g:num->real)(M + 1) /\
+    g N <= &4 * (lk + c * log(&N + &2)) / &N /\
+    &0 <= &4 * (lk + c * log(&N + &2)) / &N`
+  STRIP_ASSUME_TAC THENL
+   [EXPAND_TAC "g" THEN REWRITE_TAC[] THEN
+    SUBGOAL_THEN
+     `&0 <= log(&(M + 1) + &3) /\ &1 / &2 <= log(&N + &2) /\
+      log(&N + &3) <= &2 * log(&N + &2)`
+    STRIP_ASSUME_TAC THENL
+     [REPEAT CONJ_TAC THENL
+       [MATCH_MP_TAC LOG_POS THEN MP_TAC(SPEC `M + 1` REAL_POS) THEN
+        REAL_ARITH_TAC;
+        TRANS_TAC REAL_LE_TRANS `log(&2)` THEN REWRITE_TAC[LOG_2_BOUNDS] THEN
+        MATCH_MP_TAC LOG_MONO_LE_IMP THEN ASM_REAL_ARITH_TAC;
+        MATCH_MP_TAC VK_LOG_LE THEN REWRITE_TAC[REAL_POW_2] THEN
+        REPEAT(CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC]) THEN
+        TRANS_TAC REAL_LE_TRANS `&2 * (&N + &2)` THEN
+        CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+        MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REAL_ARITH_TAC];
+      ALL_TAC] THEN
+    SUBGOAL_THEN
+     `&0 <= c * (log(&(M + 1) + &3) + &1) /\ &0 <= c * log(&N + &2) /\
+      c * (log(&N + &3) + &1) <= c * &4 * log(&N + &2)`
+    STRIP_ASSUME_TAC THENL
+     [REPEAT CONJ_TAC THEN
+      (MATCH_MP_TAC REAL_LE_MUL ORELSE MATCH_MP_TAC REAL_LE_LMUL) THEN
+      ASM_REAL_ARITH_TAC;
+      ALL_TAC] THEN
+    REWRITE_TAC[REAL_ARITH `&4 * x / n = (&4 * x) / n`] THEN
+    REPEAT CONJ_TAC THENL
+     [MATCH_MP_TAC REAL_LE_DIV THEN REWRITE_TAC[REAL_POS] THEN
+      ASM_REAL_ARITH_TAC;
+      ASM_SIMP_TAC[REAL_LE_DIV2_EQ; REAL_ARITH `&1 <= n ==> &0 < n`] THEN
+      ASM_REAL_ARITH_TAC;
+      MATCH_MP_TAC REAL_LE_DIV THEN ASM_REAL_ARITH_TAC];
+    ALL_TAC] THEN
+  MP_TAC(ISPECL
+   [`f:complex->complex`; `\z:complex. &(vk_order f z) / norm z pow 2`;
+    `\n. C * ((g:num->real)(n - 1) - g n)`; `N:num`; `M + 1`]
+   VK_LD_RING_SUM) THEN
+  REWRITE_TAC[ADD_SUB] THEN ANTS_TAC THENL
+   [X_GEN_TAC `k:num` THEN STRIP_TAC THEN
+    FIRST_X_ASSUM(MP_TAC o SPEC `k:num`) THEN
+    SUBGOAL_THEN `1 <= k` ASSUME_TAC THENL [ASM_ARITH_TAC; ALL_TAC] THEN
+    ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
+    TRANS_TAC REAL_LE_TRANS
+     `C * (lk + c * log(&k + &3)) * (inv(&k) - inv(&k + &1))` THEN
+    ASM_REWRITE_TAC[] THEN MATCH_MP_TAC REAL_LE_LMUL THEN
+    ASM_REWRITE_TAC[] THEN EXPAND_TAC "g" THEN REWRITE_TAC[] THEN
+    MATCH_MP_TAC VK_LOG_TELESCOPE THEN ASM_REWRITE_TAC[];
+    ALL_TAC] THEN
+  REWRITE_TAC[SUM_OFFSET; ADD_SUB; SUM_LMUL; SUM_DIFFS] THEN STRIP_TAC THEN
+  TRANS_TAC REAL_LE_TRANS
+   `sum {z | f z = Cx(&0) /\ &0 < Re z /\
+             &N <= abs(Im z) /\ abs(Im z) < &(M + 1)}
+        (\z. &(vk_order f z) / norm z pow 2)` THEN
+  CONJ_TAC THENL
+   [MATCH_MP_TAC SUM_SUBSET_SIMPLE THEN ASM_REWRITE_TAC[] THEN
+    SIMP_TAC[REAL_LE_DIV; REAL_POS; REAL_LE_POW_2] THEN
+    REWRITE_TAC[SUBSET; IN_ELIM_THM; GSYM REAL_OF_NUM_ADD] THEN
+    GEN_TAC THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC;
+    ALL_TAC] THEN
+  FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REAL_ARITH
+   `s <= c * d ==> c * d <= e ==> s <= e`)) THEN
+  REWRITE_TAC[REAL_ARITH `(&4 * C) * x / n = C * &4 * x / n`] THEN
+  MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[] THEN
+  COND_CASES_TAC THEN ASM_REAL_ARITH_TAC);;
 
 (* ------------------------------------------------------------------------- *)
-(* The kernel at a point rho with Re rho = 1/2, where the zeros lie:         *)
-(* (x + 1)^(1/2) = sqrt(x + 1), so VK_KERNEL_BOUND1 reads                    *)
-(* |D(rho)| <= sqrt(x + 1) / |rho|.                                          *)
+(* The kernel at the zeros. At a point rho with Re rho = 1/2, where          *)
+(* (x + 1)^(1/2) = sqrt(x + 1) (VK_EXP_HALF_LOG) and |rho + 1| >= |rho|,     *)
+(* VK_KERNEL_BOUND1 and VK_KERNEL_BOUND2 read                                *)
+(*     |D(rho)| <= sqrt(x + 1) / |rho|,                                      *)
+(*     |D(rho)| <= 2 (x + 1) sqrt(x + 1) / |rho|^2      (VK_KERNEL_AT_HALF). *)
+(* VK_LD_ZERO_SUM: the sum of m(rho) |D(rho)| over the zeros with            *)
+(* |Im rho| < Th, for 2 <= x <= Th. Let N be the integer part of x. The      *)
+(* zeros with |Im rho| < N have the first bound and VK_LD_ZERO_HEAD; those   *)
+(* with N <= |Im rho| < Th have the second bound and VK_LD_ZERO_TAIL, where  *)
+(* (x + 1) / N <= 2. As log(N + 2) <= 2 log x and sqrt(x + 1) <= 2 sqrt x,   *)
+(* the sum is at most C sqrt(x) log x (log K + (m + 1) log x), whatever the  *)
+(* height Th.                                                                *)
 (* ------------------------------------------------------------------------- *)
 
 let VK_EXP_HALF_LOG = prove
@@ -1998,14 +2454,210 @@ let VK_EXP_HALF_LOG = prove
 
 let VK_KERNEL_AT_HALF = prove
  (`!x z. &1 <= x /\ Re z = &1 / &2
-         ==> norm(vk_kernel x z) <= sqrt(x + &1) / norm z`,
-  REPEAT STRIP_TAC THEN
-  MP_TAC(SPECL [`x:real`; `z:complex`] VK_KERNEL_BOUND1) THEN
-  ASM_SIMP_TAC[VK_EXP_HALF_LOG; REAL_ARITH `&1 <= x ==> &0 < x + &1`] THEN
-  DISCH_THEN MATCH_MP_TAC THEN
-  CONJ_TAC THENL [REAL_ARITH_TAC; ALL_TAC] THEN
-  DISCH_THEN(MP_TAC o AP_TERM `Re`) THEN ASM_REWRITE_TAC[RE_CX] THEN
-  REAL_ARITH_TAC);;
+         ==> norm(vk_kernel x z) <= sqrt(x + &1) / norm z /\
+             norm(vk_kernel x z)
+             <= &2 * (x + &1) * sqrt(x + &1) / norm z pow 2`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN CONJ_TAC THENL
+   [MP_TAC(SPECL [`x:real`; `z:complex`] VK_KERNEL_BOUND1) THEN
+    ASM_SIMP_TAC[VK_EXP_HALF_LOG; REAL_ARITH `&1 <= x ==> &0 < x + &1`] THEN
+    DISCH_THEN MATCH_MP_TAC THEN
+    CONJ_TAC THENL [REAL_ARITH_TAC; ALL_TAC] THEN
+    DISCH_THEN(MP_TAC o AP_TERM `Re`) THEN ASM_REWRITE_TAC[RE_CX] THEN
+    REAL_ARITH_TAC;
+    ALL_TAC] THEN
+  MP_TAC(SPECL [`x:real`; `z:complex`] VK_KERNEL_BOUND2) THEN
+  ASM_REWRITE_TAC[] THEN ANTS_TAC THENL [REAL_ARITH_TAC; ALL_TAC] THEN
+  MATCH_MP_TAC(REAL_ARITH `a <= b ==> n <= a ==> n <= b`) THEN
+  ASM_SIMP_TAC[REAL_ARITH `(&1 / &2 + &1) * l = l + &1 / &2 * l`;
+               REAL_EXP_ADD; EXP_LOG; VK_EXP_HALF_LOG;
+               REAL_ARITH `&1 <= x ==> &0 < x + &1`] THEN
+  REWRITE_TAC[real_div; GSYM REAL_MUL_ASSOC] THEN
+  REPEAT(MATCH_MP_TAC REAL_LE_LMUL THEN CONJ_TAC THENL
+   [ASM_SIMP_TAC[SQRT_POS_LE; REAL_ARITH `&1 <= x ==> &0 <= x + &1`] THEN
+    ASM_REAL_ARITH_TAC;
+    ALL_TAC]) THEN
+  SUBGOAL_THEN `&1 / &2 <= norm(z:complex) /\ norm z <= norm(z + Cx(&1))`
+  STRIP_ASSUME_TAC THENL
+   [CONJ_TAC THENL
+     [MP_TAC(SPEC `z:complex` COMPLEX_NORM_GE_RE_IM) THEN
+      ASM_REAL_ARITH_TAC;
+      REWRITE_TAC[complex_norm] THEN MATCH_MP_TAC SQRT_MONO_LE THEN
+      ASM_REWRITE_TAC[RE_ADD; IM_ADD; RE_CX; IM_CX] THEN REAL_ARITH_TAC];
+    ALL_TAC] THEN
+  MATCH_MP_TAC REAL_LE_INV2 THEN
+  REWRITE_TAC[COMPLEX_NORM_MUL; REAL_POW_2] THEN CONJ_TAC THENL
+   [MATCH_MP_TAC REAL_LT_MUL THEN ASM_REAL_ARITH_TAC;
+    MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REAL_ARITH_TAC]);;
+
+let VK_LD_ZERO_SUM = prove
+ (`?C. !m K f.
+          vk_admissible m K f /\
+          (!s. f s = Cx(&0) /\ &0 < Re s ==> Re s = &1 / &2)
+          ==> !x Th. &2 <= x /\ x <= Th
+                     ==> sum {z | f z = Cx(&0) /\ &0 < Re z /\ abs(Im z) < Th}
+                             (\z. &(vk_order f z) * norm(vk_kernel x z))
+                         <= C * sqrt x * log x *
+                            (log K + (&m + &1) * log x)`,
+  X_CHOOSE_THEN `C1:real` (LABEL_TAC "head") VK_LD_ZERO_HEAD THEN
+  X_CHOOSE_THEN `C2:real` (LABEL_TAC "tail") VK_LD_ZERO_TAIL THEN
+  EXISTS_TAC `&8 * abs C1 + &32 * abs C2` THEN
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  MAP_EVERY X_GEN_TAC [`x:real`; `Th:real`] THEN STRIP_TAC THEN
+  FIRST_ASSUM(ASSUME_TAC o CONJUNCT1 o CONJUNCT2 o
+    GEN_REWRITE_RULE I [vk_admissible]) THEN
+  MP_TAC(SPEC `x:real` FLOOR_POS) THEN
+  ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+  DISCH_THEN(X_CHOOSE_TAC `N:num`) THEN
+  MP_TAC(SPEC `x:real` FLOOR) THEN ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
+  SUBGOAL_THEN `1 <= N /\ &2 <= &N` STRIP_ASSUME_TAC THENL
+   [REWRITE_TAC[REAL_OF_NUM_LE] THEN
+    REWRITE_TAC[ARITH_RULE `1 <= N /\ 2 <= N <=> 1 < N`;
+                GSYM REAL_OF_NUM_LT] THEN
+    ASM_REAL_ARITH_TAC;
+    ALL_TAC] THEN
+  REMOVE_THEN "head" (MP_TAC o SPECL
+   [`m:num`; `K:real`; `f:complex->complex`]) THEN
+  ASM_REWRITE_TAC[] THEN DISCH_THEN(MP_TAC o SPEC `N:num`) THEN
+  REMOVE_THEN "tail" (MP_TAC o SPECL
+   [`m:num`; `K:real`; `f:complex->complex`]) THEN
+  ASM_REWRITE_TAC[] THEN DISCH_THEN(MP_TAC o SPECL [`N:num`; `Th:real`]) THEN
+  ASM_REWRITE_TAC[] THEN ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+  SUBGOAL_THEN
+   `&0 <= log K /\ &1 <= &m + &1 /\ &1 / &2 <= log x /\ &1 <= sqrt x /\
+    &0 <= sqrt(x + &1) /\ sqrt(x + &1) <= &2 * sqrt x /\
+    &0 <= log(&N + &2) /\ log(&N + &2) <= &2 * log x /\
+    &0 <= inv(&N) /\ (x + &1) * inv(&N) <= &2`
+  STRIP_ASSUME_TAC THENL
+   [REPEAT CONJ_TAC THENL
+     [MATCH_MP_TAC LOG_POS THEN ASM_REWRITE_TAC[];
+      MP_TAC(SPEC `m:num` REAL_POS) THEN REAL_ARITH_TAC;
+      TRANS_TAC REAL_LE_TRANS `log(&2)` THEN REWRITE_TAC[LOG_2_BOUNDS] THEN
+      MATCH_MP_TAC LOG_MONO_LE_IMP THEN ASM_REAL_ARITH_TAC;
+      MATCH_MP_TAC REAL_LE_RSQRT THEN ASM_REAL_ARITH_TAC;
+      MATCH_MP_TAC SQRT_POS_LE THEN ASM_REAL_ARITH_TAC;
+      MATCH_MP_TAC REAL_LE_LSQRT THEN
+      ASM_SIMP_TAC[REAL_POW_MUL; SQRT_POW_2; SQRT_POS_LE; REAL_LE_MUL;
+                   REAL_POS; REAL_ARITH `&2 <= x ==> &0 <= x`] THEN
+      ASM_REAL_ARITH_TAC;
+      MATCH_MP_TAC LOG_POS THEN ASM_REAL_ARITH_TAC;
+      MATCH_MP_TAC VK_LOG_LE THEN ASM_REWRITE_TAC[REAL_POW_2] THEN
+      CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+      TRANS_TAC REAL_LE_TRANS `&2 * x` THEN
+      CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+      MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REAL_ARITH_TAC;
+      REWRITE_TAC[REAL_LE_INV_EQ; REAL_POS];
+      ASM_SIMP_TAC[GSYM real_div; REAL_LE_LDIV_EQ;
+                   REAL_ARITH `&2 <= n ==> &0 < n`] THEN
+      ASM_REAL_ARITH_TAC];
+    ALL_TAC] THEN
+  ABBREV_TAC `c = &m + &1` THEN ABBREV_TAC `lk = log K` THEN
+  ABBREV_TAC `lx = log x` THEN ABBREV_TAC `s = sqrt x` THEN
+  ABBREV_TAC `s1 = sqrt(x + &1)` THEN ABBREV_TAC `a = log(&N + &2)` THEN
+  SUBGOAL_THEN
+   `&0 <= lk + c * a /\ lk + c * a <= &2 * (lk + c * lx) /\
+    &1 / &2 <= lk + c * lx`
+  MP_TAC THENL
+   [SUBGOAL_THEN `&0 <= c * a /\ c * a <= c * &2 * lx /\ &1 * lx <= c * lx`
+    MP_TAC THENL [ALL_TAC; ASM_REAL_ARITH_TAC] THEN
+    REPEAT CONJ_TAC THENL
+     [MATCH_MP_TAC REAL_LE_MUL; MATCH_MP_TAC REAL_LE_LMUL;
+      MATCH_MP_TAC REAL_LE_RMUL] THEN
+    ASM_REAL_ARITH_TAC;
+    ALL_TAC] THEN
+  ABBREV_TAC `Lx:real = lk + c * lx` THEN STRIP_TAC THEN
+  ABBREV_TAC
+   `Z1 = {z | f z = Cx(&0) /\ &0 < Re z /\ abs(Im z) < &N}` THEN
+  ABBREV_TAC
+   `Z2 = {z | f z = Cx(&0) /\ &0 < Re z /\
+              &N <= abs(Im z) /\ abs(Im z) < Th}` THEN
+  REPEAT DISCH_TAC THEN
+  SUBGOAL_THEN
+   `FINITE(Z1:complex->bool) /\ FINITE(Z2:complex->bool) /\
+    (!z. z IN Z1 \/ z IN Z2 ==> Re z = &1 / &2)`
+  STRIP_ASSUME_TAC THENL
+   [MAP_EVERY EXPAND_TAC ["Z1"; "Z2"] THEN REPEAT CONJ_TAC THENL
+     [MATCH_MP_TAC VK_LD_ZEROS_FINITE THEN
+      MAP_EVERY EXISTS_TAC [`m:num`; `K:real`] THEN ASM_REWRITE_TAC[];
+      MATCH_MP_TAC FINITE_SUBSET THEN
+      EXISTS_TAC `{z | f z = Cx(&0) /\ &0 < Re z /\ abs(Im z) < Th}` THEN
+      CONJ_TAC THENL [ALL_TAC; SET_TAC[]] THEN
+      MATCH_MP_TAC VK_LD_ZEROS_FINITE THEN
+      MAP_EVERY EXISTS_TAC [`m:num`; `K:real`] THEN ASM_REWRITE_TAC[];
+      REWRITE_TAC[IN_ELIM_THM] THEN ASM_MESON_TAC[]];
+    ALL_TAC] THEN
+  SUBGOAL_THEN
+   `{z | f z = Cx(&0) /\ &0 < Re z /\ abs(Im z) < Th} = Z1 UNION Z2 /\
+    DISJOINT (Z1:complex->bool) Z2`
+  STRIP_ASSUME_TAC THENL
+   [MAP_EVERY EXPAND_TAC ["Z1"; "Z2"] THEN
+    REWRITE_TAC[DISJOINT; EXTENSION; IN_INTER; NOT_IN_EMPTY; IN_UNION;
+                IN_ELIM_THM] THEN
+    CONJ_TAC THEN X_GEN_TAC `z:complex` THEN
+    ASM_CASES_TAC `f(z:complex) = Cx(&0)` THEN ASM_REWRITE_TAC[] THEN
+    ASM_REAL_ARITH_TAC;
+    ALL_TAC] THEN
+  ASM_SIMP_TAC[SUM_UNION] THEN
+  SUBGOAL_THEN
+   `sum Z1 (\z. &(vk_order f z) * norm(vk_kernel x z))
+    <= s1 * sum Z1 (\z. &(vk_order f z) / norm z) /\
+    sum Z2 (\z. &(vk_order f z) * norm(vk_kernel x z))
+    <= (&2 * (x + &1) * s1) *
+       sum Z2 (\z. &(vk_order f z) / norm z pow 2)`
+  MP_TAC THENL
+   [REWRITE_TAC[GSYM SUM_LMUL] THEN CONJ_TAC THEN MATCH_MP_TAC SUM_LE THEN
+    ASM_REWRITE_TAC[] THEN X_GEN_TAC `z:complex` THEN DISCH_TAC THEN
+    MP_TAC(SPECL [`x:real`; `z:complex`] VK_KERNEL_AT_HALF) THEN
+    ASM_SIMP_TAC[REAL_ARITH `&2 <= x ==> &1 <= x`] THEN
+    DISCH_THEN(CONJUNCTS_THEN(MP_TAC o MATCH_MP REAL_LE_LMUL o
+      CONJ (SPEC `vk_order f z` REAL_POS))) THEN
+    REWRITE_TAC[real_div] THEN REAL_ARITH_TAC;
+    ALL_TAC] THEN
+  SUBGOAL_THEN
+   `s1 * sum Z1 (\z. &(vk_order f z) / norm z)
+    <= (&8 * abs C1) * s * lx * Lx /\
+    (&2 * (x + &1) * s1) * sum Z2 (\z. &(vk_order f z) / norm z pow 2)
+    <= (&32 * abs C2) * s * lx * Lx`
+  MP_TAC THENL [ALL_TAC; REAL_ARITH_TAC] THEN
+  CONJ_TAC THENL
+   [TRANS_TAC REAL_LE_TRANS
+     `(&2 * s) * (abs C1 * (&2 * lx) * (&2 * Lx))` THEN
+    CONJ_TAC THENL [ALL_TAC; REAL_ARITH_TAC] THEN
+    MATCH_MP_TAC REAL_LE_MUL2 THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
+     [MATCH_MP_TAC SUM_POS_LE THEN
+      ASM_SIMP_TAC[REAL_LE_DIV; REAL_POS; NORM_POS_LE];
+      ALL_TAC] THEN
+    FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REAL_ARITH
+     `h <= C * (lk * a + c * a pow 2)
+      ==> C * a * (lk + c * a) <= b ==> h <= b`)) THEN
+    MATCH_MP_TAC REAL_LE_LMUL_ABS THEN CONJ_TAC THENL
+     [MATCH_MP_TAC REAL_LE_MUL; MATCH_MP_TAC REAL_LE_MUL2] THEN
+    ASM_REAL_ARITH_TAC;
+    ALL_TAC] THEN
+  TRANS_TAC REAL_LE_TRANS
+   `(&2 * (x + &1) * s1) * (abs C2 * (&2 * Lx) * inv(&N))` THEN
+  CONJ_TAC THENL
+   [MATCH_MP_TAC REAL_LE_LMUL THEN CONJ_TAC THENL
+     [REPEAT(MATCH_MP_TAC REAL_LE_MUL THEN CONJ_TAC) THEN
+      ASM_REAL_ARITH_TAC;
+      ALL_TAC] THEN
+    FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REAL_ARITH
+     `h <= C * l / n ==> C * l / n <= b ==> h <= b`)) THEN
+    REWRITE_TAC[real_div] THEN MATCH_MP_TAC REAL_LE_LMUL_ABS THEN
+    CONJ_TAC THENL
+     [MATCH_MP_TAC REAL_LE_MUL; MATCH_MP_TAC REAL_LE_RMUL] THEN
+    ASM_REAL_ARITH_TAC;
+    ALL_TAC] THEN
+  SUBGOAL_THEN
+   `((x + &1) * inv(&N)) * (abs C2 * Lx * s1) <= &2 * (abs C2 * Lx * s1) /\
+    (abs C2 * Lx) * s1 <= (abs C2 * Lx) * (&2 * s) /\
+    (abs C2 * Lx * s) * &1 <= (abs C2 * Lx * s) * (&2 * lx)`
+  MP_TAC THENL [ALL_TAC; REAL_ARITH_TAC] THEN
+  REPEAT CONJ_TAC THENL
+   [MATCH_MP_TAC REAL_LE_RMUL; MATCH_MP_TAC REAL_LE_LMUL;
+    MATCH_MP_TAC REAL_LE_LMUL] THEN
+  ASM_REWRITE_TAC[] THEN
+  REPEAT(CONJ_TAC ORELSE MATCH_MP_TAC REAL_LE_MUL) THEN
+  ASM_REAL_ARITH_TAC);;
 
 (* ------------------------------------------------------------------------- *)
 (* The explicit formula for the trapezoid weight.                            *)
@@ -2014,15 +2666,16 @@ let VK_KERNEL_AT_HALF = prove
 (* VK_LD_EXPLICIT_ZEROS: VK_LD_EXPLICIT for the kernel D, where              *)
 (* X = 2 (x + 1)^3 / Th^2 (VK_KERNEL_HORIZONTAL) and D(1) = x + 1/2, and     *)
 (* VK_LD_RIGHT_EDGE, where W is the difference of the sums of a(n) (y - n)   *)
-(* over the n <= y at y = x + 1 and at y = x. VK_EXPLICIT_ZEROS is the       *)
-(* case of Z and Lambda, where the bound on the upper side holds on the      *)
+(* over the n <= y at y = x + 1 and at y = x, for a sequence a with          *)
+(* |a(n)| <= A Lambda(n), A >= 0. VK_EXPLICIT_ZEROS is the case of Z and     *)
+(* Lambda, with A = 1, where the bound on the upper side holds on the        *)
 (* lower side too (VK_HEIGHT_SYM).                                           *)
 (* VK_LD_EXPLICIT_SUM: W is the sum of the a(n) over the n <= x and the      *)
 (* term a(j + 1) (x - j), j the integer part of x (VK_TRAPEZOID_SERIES),     *)
-(* which is at most Lambda(j + 1) <= log(x + 1); the main terms              *)
-(* e (x + 1/2) and e x differ by at most 1/2; and VK_KERNEL_AT_HALF bounds   *)
-(* the terms of the sum over the zeros. VK_EXPLICIT is the case of Z and     *)
-(* Lambda.                                                                   *)
+(* which is at most A Lambda(j + 1) <= A log(x + 1); the main terms          *)
+(* e (x + 1/2) and e x differ by at most 1/2; and the sum over the zeros is  *)
+(* at most the sum of the m(rho) |D(rho)|. VK_EXPLICIT is the case of Z and  *)
+(* Lambda, where |D(rho)| <= sqrt(x + 1) / |rho| (VK_KERNEL_AT_HALF).        *)
 (* ------------------------------------------------------------------------- *)
 
 let VK_COMBINE = prove
@@ -2042,10 +2695,10 @@ let VK_COMBINE = prove
     REPEAT(POP_ASSUM MP_TAC) THEN CONV_TAC NORM_ARITH]);;
 
 let VK_LD_EXPLICIT_ZEROS = prove
- (`!m K f a e x Th B.
+ (`!m K f a e A x Th B.
         vk_admissible m K f /\
         (!s. f s = Cx(&0) /\ &0 < Re s ==> Re s = &1 / &2) /\ abs e <= &1 /\
-        (!n. 1 <= n ==> norm(a n) <= mangoldt n) /\
+        &0 <= A /\ (!n. 1 <= n ==> norm(a n) <= A * mangoldt n) /\
         (!s. &1 < Re s
              ==> Cx e / (s - Cx(&1)) - complex_derivative f s / f s =
                  dseries a s) /\
@@ -2063,7 +2716,7 @@ let VK_LD_EXPLICIT_ZEROS = prove
                  Cx(e * (x + &1 / &2)) +
                  vsum {z | f z = Cx(&0) /\ &0 < Re z /\ abs(Im z) < Th}
                       (\z. Cx(&(vk_order f z)) * vk_kernel x z))
-            <= &768 * (x + &1) pow 3 / Th +
+            <= &768 * A * (x + &1) pow 3 / Th +
                &8 * (B + &1) * (x + &1) pow 3 / Th pow 2 +
                norm(path_integral
                      (linepath(Cx(&9 / &20) + ii * Cx Th,
@@ -2084,7 +2737,7 @@ let VK_LD_EXPLICIT_ZEROS = prove
                     IM_MUL_II] THEN
     ASM_REAL_ARITH_TAC;
     ALL_TAC] THEN
-  MP_TAC(ISPECL [`f:complex->complex`; `a:num->complex`; `e:real`]
+  MP_TAC(ISPECL [`f:complex->complex`; `a:num->complex`; `e:real`; `A:real`]
     VK_LD_RIGHT_EDGE) THEN
   ASM_REWRITE_TAC[] THEN DISCH_THEN(MP_TAC o SPECL [`x:real`; `Th:real`]) THEN
   ASM_REWRITE_TAC[IMP_IMP] THEN
@@ -2116,18 +2769,18 @@ let VK_EXPLICIT_ZEROS = prove
   REPEAT STRIP_TAC THEN
   MP_TAC(ISPECL
    [`2`; `&12`; `rh_zeta_continuation`; `\n:num. Cx(mangoldt n)`; `&1`;
-    `x:real`; `Th:real`; `B:real`] VK_LD_EXPLICIT_ZEROS) THEN
+    `&1`; `x:real`; `Th:real`; `B:real`] VK_LD_EXPLICIT_ZEROS) THEN
   ASM_SIMP_TAC[VK_XI_ADMISSIBLE; VK_XI_ZERO_HALF; VK_XI_LD_DSERIES;
                GSYM VK_INTEGRAND_LD; GSYM rh_primes_zeta_xi_ld;
                VK_HEIGHT_SYM; VK_XI_ORDER; REAL_MUL_LID; REAL_ABS_NUM;
-               REAL_LE_REFL; COMPLEX_NORM_CX; MANGOLDT_POS_LE;
+               REAL_LE_REFL; REAL_POS; COMPLEX_NORM_CX; MANGOLDT_POS_LE;
                REAL_ARITH `&0 <= x ==> abs x <= x`]);;
 
 let VK_LD_EXPLICIT_SUM = prove
- (`!m K f a e x Th B.
+ (`!m K f a e A x Th B.
         vk_admissible m K f /\
         (!s. f s = Cx(&0) /\ &0 < Re s ==> Re s = &1 / &2) /\ abs e <= &1 /\
-        (!n. 1 <= n ==> norm(a n) <= mangoldt n) /\
+        &0 <= A /\ (!n. 1 <= n ==> norm(a n) <= A * mangoldt n) /\
         (!s. &1 < Re s
              ==> Cx e / (s - Cx(&1)) - complex_derivative f s / f s =
                  dseries a s) /\
@@ -2140,24 +2793,23 @@ let VK_LD_EXPLICIT_SUM = prove
                  norm(complex_derivative f (Cx u - ii * Cx Th) /
                       f(Cx u - ii * Cx Th)) <= B)
         ==> norm(vsum {n | 1 <= n /\ &n <= x} a - Cx(e * x))
-            <= &768 * (x + &1) pow 3 / Th +
+            <= &768 * A * (x + &1) pow 3 / Th +
                &8 * (B + &1) * (x + &1) pow 3 / Th pow 2 +
                norm(path_integral
                      (linepath(Cx(&9 / &20) + ii * Cx Th,
                                Cx(&9 / &20) + ii * Cx(--Th)))
                      (\s. (Cx e / (s - Cx(&1)) -
                            complex_derivative f s / f s) * vk_kernel x s)) +
-               sqrt(x + &1) *
                sum {z | f z = Cx(&0) /\ &0 < Re z /\ abs(Im z) < Th}
-                   (\z. &(vk_order f z) / norm z) +
-               log(x + &1) + &1 / &2`,
+                   (\z. &(vk_order f z) * norm(vk_kernel x z)) +
+               A * log(x + &1) + &1 / &2`,
   REPEAT STRIP_TAC THEN
   MP_TAC(ISPECL [`a:num->complex`; `x:real`] VK_TRAPEZOID_SERIES) THEN
   ASM_REWRITE_TAC[] THEN
   DISCH_THEN(X_CHOOSE_THEN `j:num` STRIP_ASSUME_TAC) THEN
   MP_TAC(SPECL
    [`m:num`; `K:real`; `f:complex->complex`; `a:num->complex`; `e:real`;
-    `x:real`; `Th:real`; `B:real`] VK_LD_EXPLICIT_ZEROS) THEN
+    `A:real`; `x:real`; `Th:real`; `B:real`] VK_LD_EXPLICIT_ZEROS) THEN
   ASM_REWRITE_TAC[] THEN
   MATCH_MP_TAC(NORM_ARITH
    `norm(s:complex) <= t /\ norm(y:complex) <= l /\
@@ -2165,30 +2817,24 @@ let VK_LD_EXPLICIT_SUM = prove
     ==> norm((p + y) - c' + s) <= a + b + i
         ==> norm(p - c) <= a + b + i + t + l + h`) THEN
   REPEAT CONJ_TAC THENL
-   [REWRITE_TAC[GSYM SUM_LMUL] THEN MATCH_MP_TAC VSUM_NORM_LE THEN
-    CONJ_TAC THENL
+   [MATCH_MP_TAC VSUM_NORM_LE THEN CONJ_TAC THENL
      [MATCH_MP_TAC VK_LD_ZEROS_FINITE THEN
       MAP_EVERY EXISTS_TAC [`m:num`; `K:real`] THEN ASM_REWRITE_TAC[];
-      ALL_TAC] THEN
-    X_GEN_TAC `z:complex` THEN REWRITE_TAC[IN_ELIM_THM] THEN STRIP_TAC THEN
-    REWRITE_TAC[COMPLEX_NORM_MUL; COMPLEX_NORM_CX; REAL_ABS_NUM] THEN
-    MP_TAC(SPECL [`x:real`; `z:complex`] VK_KERNEL_AT_HALF) THEN
-    ASM_SIMP_TAC[] THEN
-    DISCH_THEN(MP_TAC o MATCH_MP REAL_LE_LMUL o
-      CONJ (SPEC `vk_order f z` REAL_POS)) THEN
-    MATCH_MP_TAC EQ_IMP THEN AP_TERM_TAC THEN REWRITE_TAC[real_div] THEN
-    REAL_ARITH_TAC;
+      REWRITE_TAC[COMPLEX_NORM_MUL; COMPLEX_NORM_CX; REAL_ABS_NUM;
+                  REAL_LE_REFL]];
     REWRITE_TAC[COMPLEX_NORM_MUL; COMPLEX_NORM_CX] THEN
-    MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `log(&(j + 1)) * &1` THEN
-    CONJ_TAC THENL
+    TRANS_TAC REAL_LE_TRANS `(A * log(&(j + 1))) * &1` THEN CONJ_TAC THENL
      [MATCH_MP_TAC REAL_LE_MUL2 THEN
       REWRITE_TAC[NORM_POS_LE; REAL_ABS_POS] THEN CONJ_TAC THENL
-       [MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `mangoldt(j + 1)` THEN
-        ASM_SIMP_TAC[ARITH_RULE `1 <= j + 1`; MANGOLDT_LE_LOG; ADD_EQ_0;
-                     ARITH_EQ];
+       [TRANS_TAC REAL_LE_TRANS `A * mangoldt(j + 1)` THEN
+        ASM_SIMP_TAC[ARITH_RULE `1 <= j + 1`] THEN
+        MATCH_MP_TAC REAL_LE_LMUL THEN
+        ASM_SIMP_TAC[MANGOLDT_LE_LOG; ADD_EQ_0; ARITH_EQ];
         ASM_REAL_ARITH_TAC];
-      REWRITE_TAC[REAL_MUL_RID] THEN MATCH_MP_TAC LOG_MONO_LE_IMP THEN
-      REWRITE_TAC[GSYM REAL_OF_NUM_ADD] THEN ASM_REAL_ARITH_TAC];
+      REWRITE_TAC[REAL_MUL_RID] THEN MATCH_MP_TAC REAL_LE_LMUL THEN
+      ASM_REWRITE_TAC[] THEN MATCH_MP_TAC LOG_MONO_LE_IMP THEN
+      REWRITE_TAC[GSYM REAL_OF_NUM_ADD] THEN
+      MP_TAC(SPEC `j:num` REAL_POS) THEN ASM_REAL_ARITH_TAC];
     REWRITE_TAC[GSYM CX_SUB; COMPLEX_NORM_CX] THEN ASM_REAL_ARITH_TAC]);;
 
 let VK_EXPLICIT = prove
@@ -2212,63 +2858,339 @@ let VK_EXPLICIT = prove
   REPEAT STRIP_TAC THEN
   MP_TAC(ISPECL
    [`2`; `&12`; `rh_zeta_continuation`; `\n:num. Cx(mangoldt n)`; `&1`;
-    `x:real`; `Th:real`; `B:real`] VK_LD_EXPLICIT_SUM) THEN
+    `&1`; `x:real`; `Th:real`; `B:real`] VK_LD_EXPLICIT_SUM) THEN
   ASM_SIMP_TAC[VK_XI_ADMISSIBLE; VK_XI_ZERO_HALF; VK_XI_LD_DSERIES;
                GSYM VK_INTEGRAND_LD; GSYM rh_primes_zeta_xi_ld;
                VK_HEIGHT_SYM; VK_XI_ORDER; REAL_MUL_LID; REAL_ABS_NUM;
-               REAL_LE_REFL; COMPLEX_NORM_CX; MANGOLDT_POS_LE;
-               REAL_ARITH `&0 <= x ==> abs x <= x`; VSUM_CX; GSYM CX_SUB]);;
+               REAL_LE_REFL; REAL_POS; COMPLEX_NORM_CX; MANGOLDT_POS_LE;
+               REAL_ARITH `&0 <= x ==> abs x <= x`; VSUM_CX; GSYM CX_SUB] THEN
+  MATCH_MP_TAC(REAL_ARITH
+   `s <= t
+    ==> n <= a + b + i + s + l + h ==> n <= a + b + i + t + l + h`) THEN
+  REWRITE_TAC[GSYM SUM_LMUL] THEN MATCH_MP_TAC SUM_LE THEN
+  REWRITE_TAC[VK_ZEROS_FINITE; IN_ELIM_THM] THEN
+  X_GEN_TAC `z:complex` THEN STRIP_TAC THEN
+  MP_TAC(SPECL [`x:real`; `z:complex`] VK_KERNEL_AT_HALF) THEN
+  ASM_SIMP_TAC[VK_XI_ZERO_HALF] THEN
+  DISCH_THEN(MP_TAC o MATCH_MP REAL_LE_LMUL o
+    CONJ (SPEC `vk_order rh_zeta_continuation z` REAL_POS) o CONJUNCT1) THEN
+  REWRITE_TAC[real_div] THEN REAL_ARITH_TAC);;
 
 (* ------------------------------------------------------------------------- *)
-(* The general theorem, and von Koch's theorem for psi. The height Th is a   *)
-(* good height between x^4 and x^4 + 1 (VK_LD_GOOD_HEIGHT), so that          *)
-(* log(K Th) and log(K (x^4 + 2)) are at most 5 log(K x) (VK_LOG_SCALE,      *)
-(* which has the factor M = m + 1 too); then VK_LD_EXPLICIT_SUM,             *)
-(* VK_LD_LEFT_EDGE and VK_LD_ZERO_SUM, and arithmetic. With s = sqrt x >= 1  *)
-(* and L = (m + 1) log(K x) >= 1/2 the six terms of VK_LD_EXPLICIT_SUM are   *)
-(* at most 6144, 8 (25 |C1| L^2 + 1), 50 |C3| s L^2, 50 |C2| s L^2, 2 L and  *)
-(* 1/2, and 1 <= 4 L^2, L <= 2 L^2, L^2 <= s L^2.                            *)
+(* The general theorem in its sharp form, the general theorem, and von       *)
+(* Koch's theorem for psi.                                                   *)
+(* VON_KOCH_GENERAL_SHARP: let c = m + 1, w = c K x^2 and                    *)
+(* L = log K + c log x, and let Th be a good height between w^2 and          *)
+(* w^2 + 1 (VK_LD_GOOD_HEIGHT), so that |f'/f| <= B = C1 l^2 on the upper    *)
+(* and the lower side, with l = log K + c log(w^2 + 2). Then                 *)
+(* x <= x^4 <= w^2 <= Th and (x + 1)^3 <= 8 x^4 <= 8 Th. As log K <= K and   *)
+(* log(w^2 + 2) <= 2 log(w + 1) <= 2 w,                                      *)
+(*     l x^2 <= K x^2 + 2 c x^2 w <= 3 w^2 <= 3 Th,                          *)
+(* so that B (x + 1)^3 <= 72 |C1| Th^2. In VK_LD_EXPLICIT_SUM with A = c     *)
+(* the first two terms are therefore at most 6144 c and 576 |C1| + 64. The   *)
+(* third is the left side, VK_LD_LEFT_EDGE with Y = x, where                 *)
+(* log(x + 2) <= 2 log x and (x + 1) (1/(x + 2) - 1/(Th + 2)) <= 1: at most  *)
+(* 24 |C3| sqrt(x) log x L. The fourth is VK_LD_ZERO_SUM: at most            *)
+(* |C2| sqrt(x) log x L. The fifth is c log(x + 1) <= 2 c log x. With        *)
+(* sqrt x >= 1, log x >= 1/2 and L >= c log x >= 1/2 each of the six terms   *)
+(* is at most a constant times sqrt(x) log x L. The height is so great only  *)
+(* in order that the two terms with the height in them are bounded; the      *)
+(* left side and the zeros do not grow with it.                              *)
+(* VON_KOCH_GENERAL is the case |a(n)| <= Lambda(n) <= (m + 1) Lambda(n),    *)
+(* where log x (log K + (m + 1) log x) <= ((m + 1) log(K x))^2.              *)
 (* VON_KOCH_PSI is the case f = Z, a = Lambda, e = 1, m = 2, K = 12          *)
 (* (VK_XI_ADMISSIBLE, VK_XI_ZERO_HALF, VK_XI_LD_DSERIES), where              *)
 (* log(12 x) <= 5 log x (VK_LOG_12 of Extras/von_koch_zeta.ml).              *)
 (* ------------------------------------------------------------------------- *)
 
-let VK_LOG_SCALE = prove
- (`!M K x y. &1 <= M /\ &1 <= K /\ &2 <= x /\ &1 <= y /\ y <= x pow 5
-            ==> M * log(K * y) pow 2 <= &25 * (M * log(K * x)) pow 2 /\
-                (M * log(K * y)) pow 2 <= &25 * (M * log(K * x)) pow 2`,
+let VON_KOCH_GENERAL_SHARP = prove
+ (`?C. !f a e m K.
+        f holomorphic_on (:complex) /\ &1 <= K /\
+        (!s. &1 / &10 <= Re s ==> norm(f s) <= K * (norm s + &1) pow m) /\
+        (!t. &1 / &4 <= norm(f(Cx(&2) + ii * Cx t))) /\
+        (!s. f s = Cx(&0) /\ &0 < Re s ==> Re s = &1 / &2) /\ abs e <= &1 /\
+        (!n. 1 <= n ==> norm(a n) <= (&m + &1) * mangoldt n) /\
+        (!s. &1 < Re s
+             ==> Cx e / (s - Cx(&1)) - complex_derivative f s / f s =
+                 dseries a s)
+        ==> !x. &2 <= x
+                ==> norm(vsum {n | 1 <= n /\ &n <= x} a - Cx(e * x))
+                    <= C * sqrt x * log x * (log K + (&m + &1) * log x)`,
+  X_CHOOSE_THEN `C1:real` (LABEL_TAC "good") VK_LD_GOOD_HEIGHT THEN
+  X_CHOOSE_THEN `C2:real` (LABEL_TAC "zeros") VK_LD_ZERO_SUM THEN
+  X_CHOOSE_THEN `C3:real` (LABEL_TAC "left") VK_LD_LEFT_EDGE THEN
+  EXISTS_TAC `&24838 + &2304 * abs C1 + abs C2 + &24 * abs C3` THEN
   REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&0 <= log(K * y) /\ log(K * y) <= &5 * log(K * x)`
+  SUBGOAL_THEN `vk_admissible m K f` ASSUME_TAC THENL
+   [ASM_REWRITE_TAC[vk_admissible]; ALL_TAC] THEN
+  X_GEN_TAC `x:real` THEN DISCH_TAC THEN
+  SUBGOAL_THEN
+   `&1 <= &m + &1 /\ &0 <= log K /\ log K <= K /\ &1 / &2 <= log x /\
+    &1 <= sqrt x /\ sqrt(x + &1) <= &2 * sqrt x /\
+    log(x + &1) <= &2 * log x /\ &0 <= log(x + &2) /\
+    log(x + &2) <= &2 * log x /\ (x + &1) pow 3 <= &8 * x pow 4 /\
+    &4 <= x pow 2`
+  STRIP_ASSUME_TAC THENL
+   [REPEAT CONJ_TAC THENL
+     [MP_TAC(SPEC `m:num` REAL_POS) THEN REAL_ARITH_TAC;
+      MATCH_MP_TAC LOG_POS THEN ASM_REWRITE_TAC[];
+      MATCH_MP_TAC REAL_LT_IMP_LE THEN MATCH_MP_TAC LOG_LT_X THEN
+      ASM_REAL_ARITH_TAC;
+      TRANS_TAC REAL_LE_TRANS `log(&2)` THEN REWRITE_TAC[LOG_2_BOUNDS] THEN
+      MATCH_MP_TAC LOG_MONO_LE_IMP THEN ASM_REAL_ARITH_TAC;
+      MATCH_MP_TAC REAL_LE_RSQRT THEN ASM_REAL_ARITH_TAC;
+      MATCH_MP_TAC REAL_LE_LSQRT THEN
+      ASM_SIMP_TAC[REAL_POW_MUL; SQRT_POW_2; SQRT_POS_LE; REAL_LE_MUL;
+                   REAL_POS; REAL_ARITH `&2 <= x ==> &0 <= x`] THEN
+      ASM_REAL_ARITH_TAC;
+      MATCH_MP_TAC VK_LOG_LE THEN ASM_REWRITE_TAC[REAL_POW_2] THEN
+      CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+      TRANS_TAC REAL_LE_TRANS `&2 * x` THEN
+      CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+      MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REAL_ARITH_TAC;
+      MATCH_MP_TAC LOG_POS THEN ASM_REAL_ARITH_TAC;
+      MATCH_MP_TAC VK_LOG_LE THEN ASM_REWRITE_TAC[REAL_POW_2] THEN
+      CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+      TRANS_TAC REAL_LE_TRANS `&2 * x` THEN
+      CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+      MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REAL_ARITH_TAC;
+      TRANS_TAC REAL_LE_TRANS `(&2 * x) pow 3` THEN CONJ_TAC THENL
+       [MATCH_MP_TAC REAL_POW_LE2 THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+      REWRITE_TAC[REAL_POW_MUL] THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN
+      MATCH_MP_TAC REAL_LE_LMUL THEN
+      CONJ_TAC THENL [REAL_ARITH_TAC; ALL_TAC] THEN
+      MATCH_MP_TAC REAL_POW_MONO THEN
+      CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ARITH_TAC];
+      MP_TAC(SPECL [`2`; `&2`; `x:real`] REAL_POW_LE2) THEN
+      CONV_TAC REAL_RAT_REDUCE_CONV THEN ASM_REAL_ARITH_TAC];
+    ALL_TAC] THEN
+  ABBREV_TAC `w = (&m + &1) * K * x pow 2` THEN
+  SUBGOAL_THEN
+   `&4 <= w /\ &0 <= K * x pow 2 /\ K * x pow 2 <= w /\
+    (&m + &1) * x pow 2 <= w /\ x pow 4 <= w pow 2 /\
+    log(w pow 2 + &2) <= &2 * w`
+  STRIP_ASSUME_TAC THENL
+   [SUBGOAL_THEN `&1 * K * x pow 2 <= w /\ (&m + &1) * &1 * x pow 2 <= w`
+    STRIP_ASSUME_TAC THENL
+     [EXPAND_TAC "w" THEN CONJ_TAC THENL
+       [MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REWRITE_TAC[] THEN
+        MATCH_MP_TAC REAL_LE_MUL THEN ASM_REAL_ARITH_TAC;
+        MATCH_MP_TAC REAL_LE_LMUL THEN
+        CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+        MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REAL_ARITH_TAC];
+      ALL_TAC] THEN
+    SUBGOAL_THEN `&1 * x pow 2 <= K * x pow 2` ASSUME_TAC THENL
+     [MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+    SUBGOAL_THEN `&4 <= w` ASSUME_TAC THENL
+     [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+    REPEAT CONJ_TAC THENL
+     [ASM_REAL_ARITH_TAC;
+      ASM_REAL_ARITH_TAC;
+      ASM_REAL_ARITH_TAC;
+      ASM_REAL_ARITH_TAC;
+      MP_TAC(SPECL [`2`; `(x:real) pow 2`; `w:real`] REAL_POW_LE2) THEN
+      REWRITE_TAC[REAL_POW_POW] THEN CONV_TAC NUM_REDUCE_CONV THEN
+      DISCH_THEN MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC;
+      TRANS_TAC REAL_LE_TRANS `log((&1 + w) pow 2)` THEN CONJ_TAC THENL
+       [MATCH_MP_TAC LOG_MONO_LE_IMP THEN
+        MP_TAC(SPEC `w:real` REAL_LE_POW_2) THEN ASM_REAL_ARITH_TAC;
+        ASM_SIMP_TAC[LOG_POW; REAL_ARITH `&4 <= w ==> &0 < &1 + w`] THEN
+        MP_TAC(SPEC `w:real` LOG_LE) THEN ASM_REAL_ARITH_TAC]];
+    ALL_TAC] THEN
+  USE_THEN "good"
+   (MP_TAC o SPECL [`m:num`; `K:real`; `f:complex->complex`]) THEN
+  ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
+  DISCH_THEN(MP_TAC o SPEC `(w:real) pow 2`) THEN
+  REWRITE_TAC[REAL_LE_POW_2] THEN
+  DISCH_THEN(X_CHOOSE_THEN `Th:real` STRIP_ASSUME_TAC) THEN
+  ABBREV_TAC `l = log K + (&m + &1) * log(w pow 2 + &2)` THEN
+  ABBREV_TAC `B:real = C1 * l pow 2` THEN
+  SUBGOAL_THEN
+   `&16 <= Th /\ x <= Th /\ (x + &1) pow 3 <= &8 * Th /\
+    &0 <= l /\ l * x pow 2 <= &3 * Th`
+  STRIP_ASSUME_TAC THENL
+   [SUBGOAL_THEN `&16 <= x pow 4 /\ x <= x pow 4` STRIP_ASSUME_TAC THENL
+     [MP_TAC(SPECL [`4`; `&2`; `x:real`] REAL_POW_LE2) THEN
+      MP_TAC(SPECL [`1`; `4`; `x:real`] REAL_POW_MONO) THEN
+      REWRITE_TAC[REAL_POW_1] THEN CONV_TAC NUM_REDUCE_CONV THEN
+      CONV_TAC REAL_RAT_REDUCE_CONV THEN ASM_REAL_ARITH_TAC;
+      ALL_TAC] THEN
+    REPEAT(CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC]) THEN
+    SUBGOAL_THEN
+     `&0 <= (&m + &1) * log(w pow 2 + &2) /\
+      (&m + &1) * log(w pow 2 + &2) <= (&m + &1) * &2 * w /\
+      (K * x pow 2) * &1 <= w * w /\
+      ((&m + &1) * x pow 2) * w <= w * w /\
+      log K * x pow 2 <= K * x pow 2 /\
+      ((&m + &1) * log(w pow 2 + &2)) * x pow 2
+      <= ((&m + &1) * &2 * w) * x pow 2`
+    MP_TAC THENL
+     [REPEAT CONJ_TAC THENL
+       [MATCH_MP_TAC REAL_LE_MUL THEN
+        CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+        MATCH_MP_TAC LOG_POS THEN MP_TAC(SPEC `w:real` REAL_LE_POW_2) THEN
+        REAL_ARITH_TAC;
+        MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REAL_ARITH_TAC;
+        MATCH_MP_TAC REAL_LE_MUL2 THEN ASM_REAL_ARITH_TAC;
+        MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REAL_ARITH_TAC;
+        MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REAL_ARITH_TAC;
+        MATCH_MP_TAC REAL_LE_RMUL THEN
+        CONJ_TAC THENL [ALL_TAC; ASM_REAL_ARITH_TAC] THEN
+        MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REAL_ARITH_TAC];
+      EXPAND_TAC "l" THEN
+      UNDISCH_TAC `(w:real) pow 2 <= Th` THEN
+      REWRITE_TAC[REAL_POW_2] THEN ASM_REAL_ARITH_TAC];
+    ALL_TAC] THEN
+  SUBGOAL_THEN
+   `&0 <= B /\
+    &8 * (B + &1) * (x + &1) pow 3 / Th pow 2 <= &576 * abs C1 + &64 /\
+    &768 * (&m + &1) * (x + &1) pow 3 / Th <= &6144 * (&m + &1)`
   STRIP_ASSUME_TAC THENL
    [CONJ_TAC THENL
-     [MATCH_MP_TAC LOG_POS THEN
-      GEN_REWRITE_TAC LAND_CONV [GSYM REAL_MUL_LID] THEN
-      MATCH_MP_TAC REAL_LE_MUL2 THEN ASM_REAL_ARITH_TAC;
-      MATCH_MP_TAC VK_LOG_LE THEN REPEAT CONJ_TAC THENL
-       [GEN_REWRITE_TAC LAND_CONV [GSYM REAL_MUL_LID] THEN
-        MATCH_MP_TAC REAL_LE_MUL2 THEN ASM_REAL_ARITH_TAC;
+     [FIRST_ASSUM(MP_TAC o SPEC `&2:real`) THEN
+      CONV_TAC REAL_RAT_REDUCE_CONV THEN
+      MESON_TAC[NORM_POS_LE; REAL_LE_TRANS];
+      ALL_TAC] THEN
+    SUBGOAL_THEN `&0 < Th /\ &0 < Th pow 2 /\ &1 * Th <= Th * Th`
+    STRIP_ASSUME_TAC THENL
+     [REWRITE_TAC[REAL_POW_2] THEN REPEAT CONJ_TAC THENL
+       [ASM_REAL_ARITH_TAC;
         MATCH_MP_TAC REAL_LT_MUL THEN ASM_REAL_ARITH_TAC;
-        REWRITE_TAC[REAL_POW_MUL] THEN MATCH_MP_TAC REAL_LE_MUL2 THEN
-        ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-         [ASM_REAL_ARITH_TAC;
-          MP_TAC(SPECL [`1`; `5`; `K:real`] REAL_POW_MONO) THEN
-          ASM_REWRITE_TAC[REAL_POW_1] THEN CONV_TAC NUM_REDUCE_CONV;
-          ASM_REAL_ARITH_TAC]]];
+        MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REAL_ARITH_TAC];
+      ALL_TAC] THEN
+    REWRITE_TAC[real_div; REAL_MUL_ASSOC] THEN REWRITE_TAC[GSYM real_div] THEN
+    ASM_SIMP_TAC[REAL_LE_LDIV_EQ] THEN CONJ_TAC THENL
+     [ALL_TAC;
+      MP_TAC(ISPECL [`&m + &1`; `(x + &1) pow 3`; `&8 * Th`]
+        REAL_LE_LMUL) THEN
+      ASM_REAL_ARITH_TAC] THEN
+    SUBGOAL_THEN
+     `C1 * l pow 2 * (x + &1) pow 3 <= abs C1 * &72 * Th pow 2`
+    MP_TAC THENL
+     [MATCH_MP_TAC REAL_LE_LMUL_ABS THEN CONJ_TAC THENL
+       [MATCH_MP_TAC REAL_LE_MUL THEN REWRITE_TAC[REAL_LE_POW_2] THEN
+        MATCH_MP_TAC REAL_POW_LE THEN ASM_REAL_ARITH_TAC;
+        ALL_TAC] THEN
+      MP_TAC(ISPECL [`2`; `(l:real) * x pow 2`; `&3 * Th`] REAL_POW_LE2) THEN
+      MP_TAC(ISPECL [`(l:real) pow 2`; `(x + &1) pow 3`; `&8 * x pow 4`]
+        REAL_LE_LMUL) THEN
+      ASM_SIMP_TAC[REAL_LE_POW_2; REAL_LE_MUL; REAL_POW_LE;
+                   REAL_ARITH `&2 <= x ==> &0 <= x`] THEN
+      REAL_ARITH_TAC;
+      EXPAND_TAC "B" THEN UNDISCH_TAC `&1 * Th <= Th * Th` THEN
+      UNDISCH_TAC `(x + &1) pow 3 <= &8 * Th` THEN
+      REWRITE_TAC[REAL_POW_2] THEN REAL_ARITH_TAC];
     ALL_TAC] THEN
-  MATCH_MP_TAC(REAL_ARITH `b <= c /\ a <= b ==> a <= c /\ b <= c`) THEN
-  CONJ_TAC THENL
-   [MATCH_MP_TAC REAL_LE_TRANS THEN
-    EXISTS_TAC `(&5 * M * log(K * x)) pow 2` THEN CONJ_TAC THENL
-     [MATCH_MP_TAC REAL_POW_LE2 THEN CONJ_TAC THENL
-       [MATCH_MP_TAC REAL_LE_MUL THEN ASM_REAL_ARITH_TAC;
-        REWRITE_TAC[REAL_ARITH `&5 * M * l = M * &5 * l`] THEN
-        MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REAL_ARITH_TAC];
-      REWRITE_TAC[REAL_POW_MUL] THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN
-      REWRITE_TAC[REAL_LE_REFL]];
-    REWRITE_TAC[REAL_POW_MUL] THEN MATCH_MP_TAC REAL_LE_RMUL THEN
-    REWRITE_TAC[REAL_LE_POW_2; REAL_POW_2] THEN
-    GEN_REWRITE_TAC LAND_CONV [GSYM REAL_MUL_RID] THEN
-    MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REAL_ARITH_TAC]);;
+  MP_TAC(SPECL
+   [`m:num`; `K:real`; `f:complex->complex`; `a:num->complex`; `e:real`;
+    `&m + &1`; `x:real`; `Th:real`; `B:real`] VK_LD_EXPLICIT_SUM) THEN
+  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+  USE_THEN "zeros"
+   (MP_TAC o SPECL [`m:num`; `K:real`; `f:complex->complex`]) THEN
+  ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
+  DISCH_THEN(MP_TAC o SPECL [`x:real`; `Th:real`]) THEN
+  ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
+  USE_THEN "left"
+   (MP_TAC o SPECL [`m:num`; `K:real`; `f:complex->complex`; `e:real`]) THEN
+  ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
+  DISCH_THEN(MP_TAC o SPECL [`x:real`; `x:real`; `Th:real`]) THEN
+  ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+  REWRITE_TAC[REAL_ARITH
+   `(x + &1) * l * (inv(x + &2) - inv(Th + &2)) =
+    ((x + &1) * (inv(x + &2) - inv(Th + &2))) * l`] THEN
+  ABBREV_TAC `c = &m + &1` THEN ABBREV_TAC `lk = log K` THEN
+  ABBREV_TAC `lx = log x` THEN ABBREV_TAC `s = sqrt x` THEN
+  ABBREV_TAC `a2 = log(x + &2)` THEN
+  ABBREV_TAC `E = exp(&9 / &20 * log(x + &1))` THEN
+  SUBGOAL_THEN
+   `&0 <= E /\ E <= &2 * s /\
+    &0 <= (x + &1) * (inv(x + &2) - inv(Th + &2)) /\
+    (x + &1) * (inv(x + &2) - inv(Th + &2)) <= &1`
+  STRIP_ASSUME_TAC THENL
+   [REPEAT CONJ_TAC THENL
+     [EXPAND_TAC "E" THEN REWRITE_TAC[REAL_EXP_POS_LE];
+      TRANS_TAC REAL_LE_TRANS `sqrt(x + &1)` THEN ASM_REWRITE_TAC[] THEN
+      ASM_SIMP_TAC[GSYM VK_EXP_HALF_LOG;
+                   REAL_ARITH `&2 <= x ==> &0 < x + &1`] THEN
+      EXPAND_TAC "E" THEN
+      REWRITE_TAC[REAL_EXP_MONO_LE] THEN MATCH_MP_TAC REAL_LE_RMUL THEN
+      CONJ_TAC THENL [REAL_ARITH_TAC; ALL_TAC] THEN
+      MATCH_MP_TAC LOG_POS THEN ASM_REAL_ARITH_TAC;
+      MATCH_MP_TAC REAL_LE_MUL THEN
+      CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+      REWRITE_TAC[REAL_SUB_LE] THEN MATCH_MP_TAC REAL_LE_INV2 THEN
+      ASM_REAL_ARITH_TAC;
+      TRANS_TAC REAL_LE_TRANS `(x + &1) * inv(x + &2)` THEN CONJ_TAC THENL
+       [MATCH_MP_TAC REAL_LE_LMUL THEN
+        CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+        REWRITE_TAC[REAL_ARITH `a - b <= a <=> &0 <= b`; REAL_LE_INV_EQ] THEN
+        ASM_REAL_ARITH_TAC;
+        ASM_SIMP_TAC[GSYM real_div; REAL_LE_LDIV_EQ;
+                     REAL_ARITH `&2 <= x ==> &0 < x + &2`] THEN
+        REAL_ARITH_TAC]];
+    ALL_TAC] THEN
+  ABBREV_TAC `r = (x + &1) * (inv(x + &2) - inv(Th + &2))` THEN
+  SUBGOAL_THEN
+   `&1 / &2 <= lk + c * lx /\ c * lx <= lk + c * lx /\ c <= &2 * c * lx /\
+    &0 <= lk + c * a2 /\ lk + c * a2 <= &2 * (lk + c * lx) /\
+    &0 <= lk + c * (a2 + &1) /\
+    lk + c * (a2 + &1) <= &4 * (lk + c * lx)`
+  MP_TAC THENL
+   [SUBGOAL_THEN
+     `&1 * lx <= c * lx /\ c * &1 <= c * &2 * lx /\ &0 <= c * a2 /\
+      c * a2 <= c * &2 * lx`
+    MP_TAC THENL [ALL_TAC; ASM_REAL_ARITH_TAC] THEN
+    REPEAT CONJ_TAC THENL
+     [MATCH_MP_TAC REAL_LE_RMUL; MATCH_MP_TAC REAL_LE_LMUL;
+      MATCH_MP_TAC REAL_LE_MUL; MATCH_MP_TAC REAL_LE_LMUL] THEN
+    ASM_REAL_ARITH_TAC;
+    ALL_TAC] THEN
+  ABBREV_TAC `Lx:real = lk + c * lx` THEN STRIP_TAC THEN
+  SUBGOAL_THEN
+   `&0 <= s * lx * Lx /\ Lx <= &2 * s * lx * Lx /\
+    abs C1 <= &4 * abs C1 * s * lx * Lx /\
+    C2 * s * lx * Lx <= abs C2 * s * lx * Lx /\
+    c * log(x + &1) <= c * &2 * lx /\
+    C3 * E * (a2 * (lk + c * a2) + r * (lk + c * (a2 + &1)))
+    <= abs C3 * (&2 * s) * (&12 * lx * Lx)`
+  MP_TAC THENL
+   [SUBGOAL_THEN `&1 / &2 <= s * lx` ASSUME_TAC THENL
+     [MP_TAC(ISPECL [`&1`; `s:real`; `&1 / &2`; `lx:real`] REAL_LE_MUL2) THEN
+      ASM_REAL_ARITH_TAC;
+      ALL_TAC] THEN
+    SUBGOAL_THEN `Lx * &1 <= Lx * &2 * s * lx` ASSUME_TAC THENL
+     [MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+    SUBGOAL_THEN `&0 <= s * lx * Lx` ASSUME_TAC THENL
+     [REPEAT(MATCH_MP_TAC REAL_LE_MUL THEN CONJ_TAC) THEN
+      ASM_REAL_ARITH_TAC;
+      ALL_TAC] THEN
+    REPEAT CONJ_TAC THENL
+     [ASM_REAL_ARITH_TAC;
+      ASM_REAL_ARITH_TAC;
+      MP_TAC(ISPECL [`abs C1`; `&1`; `&4 * s * lx * Lx`] REAL_LE_LMUL) THEN
+      ASM_REAL_ARITH_TAC;
+      MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REAL_ARITH_TAC;
+      MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REAL_ARITH_TAC;
+      MATCH_MP_TAC REAL_LE_LMUL_ABS THEN CONJ_TAC THENL
+       [MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[] THEN
+        MATCH_MP_TAC REAL_LE_ADD THEN CONJ_TAC THEN
+        MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[];
+        MATCH_MP_TAC REAL_LE_MUL2 THEN ASM_REWRITE_TAC[] THEN
+        CONJ_TAC THENL
+         [MATCH_MP_TAC REAL_LE_ADD THEN CONJ_TAC THEN
+          MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[];
+          ALL_TAC] THEN
+        SUBGOAL_THEN
+         `a2 * (lk + c * a2) <= (&2 * lx) * (&2 * Lx) /\
+          r * (lk + c * (a2 + &1)) <= &1 * (&4 * Lx) /\
+          Lx * &1 <= Lx * (&2 * lx)`
+        MP_TAC THENL [ALL_TAC; REAL_ARITH_TAC] THEN
+        REPEAT CONJ_TAC THENL
+         [MATCH_MP_TAC REAL_LE_MUL2; MATCH_MP_TAC REAL_LE_MUL2;
+          MATCH_MP_TAC REAL_LE_LMUL] THEN
+        ASM_REAL_ARITH_TAC]];
+    ALL_TAC] THEN
+  ASM_REAL_ARITH_TAC);;
 
 let VON_KOCH_GENERAL = prove
  (`?C. !f a e m K.
@@ -2283,201 +3205,35 @@ let VON_KOCH_GENERAL = prove
         ==> !x. &2 <= x
                 ==> norm(vsum {n | 1 <= n /\ &n <= x} a - Cx(e * x))
                     <= C * sqrt x * ((&m + &1) * log(K * x)) pow 2`,
-  X_CHOOSE_THEN `C1:real` (LABEL_TAC "good") VK_LD_GOOD_HEIGHT THEN
-  X_CHOOSE_THEN `C2:real` (LABEL_TAC "zeros") VK_LD_ZERO_SUM THEN
-  X_CHOOSE_THEN `C3:real` (LABEL_TAC "left") VK_LD_LEFT_EDGE THEN
-  EXISTS_TAC `&24616 + &200 * abs C1 + &50 * abs C2 + &50 * abs C3` THEN
-  REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN `vk_admissible m K f` ASSUME_TAC THENL
-   [ASM_REWRITE_TAC[vk_admissible]; ALL_TAC] THEN
-  X_GEN_TAC `x:real` THEN DISCH_TAC THEN
-  SUBGOAL_THEN `&2 <= K * x /\ &1 <= &m + &1 /\ &1 <= sqrt x`
+  X_CHOOSE_TAC `C:real` VON_KOCH_GENERAL_SHARP THEN EXISTS_TAC `abs C` THEN
+  REPEAT GEN_TAC THEN STRIP_TAC THEN X_GEN_TAC `x:real` THEN DISCH_TAC THEN
+  FIRST_X_ASSUM(MP_TAC o SPECL
+   [`f:complex->complex`; `a:num->complex`; `e:real`; `m:num`; `K:real`]) THEN
+  ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
+   [X_GEN_TAC `n:num` THEN DISCH_TAC THEN
+    TRANS_TAC REAL_LE_TRANS `&1 * mangoldt n` THEN CONJ_TAC THENL
+     [ASM_SIMP_TAC[REAL_MUL_LID];
+      MATCH_MP_TAC REAL_LE_RMUL THEN REWRITE_TAC[MANGOLDT_POS_LE] THEN
+      MP_TAC(SPEC `m:num` REAL_POS) THEN REAL_ARITH_TAC];
+    DISCH_THEN(MP_TAC o SPEC `x:real`) THEN ASM_REWRITE_TAC[]] THEN
+  MATCH_MP_TAC(REAL_ARITH `c <= d ==> a <= c ==> a <= d`) THEN
+  SUBGOAL_THEN
+   `&0 <= log K /\ &0 <= log x /\ log(K * x) = log K + log x /\
+    &0 <= sqrt x`
   STRIP_ASSUME_TAC THENL
    [REPEAT CONJ_TAC THENL
-     [MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `&1 * x` THEN
-      CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-      MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REAL_ARITH_TAC;
-      MP_TAC(SPEC `m:num` REAL_POS) THEN REAL_ARITH_TAC;
-      MATCH_MP_TAC REAL_LE_RSQRT THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN
-      ASM_REAL_ARITH_TAC];
-    ALL_TAC] THEN
-  SUBGOAL_THEN `&16 <= x pow 4` ASSUME_TAC THENL
-   [MP_TAC(SPECL [`4`; `&2`; `x:real`] REAL_POW_LE2) THEN
-    ASM_REWRITE_TAC[] THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN
-    REWRITE_TAC[];
-    ALL_TAC] THEN
-  SUBGOAL_THEN `x pow 4 + &2 <= x pow 5` ASSUME_TAC THENL
-   [MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `&2 * x pow 4` THEN
-    CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    REWRITE_TAC[REAL_ARITH `(x:real) pow 5 = x * x pow 4`] THEN
-    MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REAL_ARITH_TAC;
-    ALL_TAC] THEN
-  SUBGOAL_THEN `(x + &1) pow 3 <= &8 * x pow 4` ASSUME_TAC THENL
-   [MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `(&2 * x) pow 3` THEN
-    CONJ_TAC THENL
-     [MATCH_MP_TAC REAL_POW_LE2 THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    REWRITE_TAC[REAL_POW_MUL] THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN
-    MATCH_MP_TAC REAL_LE_LMUL THEN
-    CONJ_TAC THENL [REAL_ARITH_TAC; ALL_TAC] THEN
-    MATCH_MP_TAC REAL_POW_MONO THEN
-    CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ARITH_TAC];
-    ALL_TAC] THEN
-  USE_THEN "good"
-   (MP_TAC o SPECL [`m:num`; `K:real`; `f:complex->complex`]) THEN
-  ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
-  DISCH_THEN(MP_TAC o SPEC `(x:real) pow 4`) THEN
-  ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-  DISCH_THEN(X_CHOOSE_THEN `Th:real` STRIP_ASSUME_TAC) THEN
-  MP_TAC(SPECL [`&m + &1`; `K:real`; `x:real`; `Th:real`] VK_LOG_SCALE) THEN
-  MP_TAC(SPECL [`&m + &1`; `K:real`; `x:real`; `x pow 4 + &2`]
-    VK_LOG_SCALE) THEN
-  ASM_REWRITE_TAC[] THEN
-  ANTS_TAC THENL [ASM_REAL_ARITH_TAC; STRIP_TAC] THEN
-  ANTS_TAC THENL [ASM_REAL_ARITH_TAC; STRIP_TAC] THEN
-  ABBREV_TAC `B = C1 * ((&m + &1) * log(K * (x pow 4 + &2))) pow 2` THEN
-  ABBREV_TAC `L = (&m + &1) * log(K * x)` THEN
-  SUBGOAL_THEN `&1 / &2 <= L /\ log(x + &1) <= &2 * L` STRIP_ASSUME_TAC THENL
-   [SUBGOAL_THEN `&1 / &2 <= log x /\ log x <= log(K * x) /\
-                  log(K * x) <= L /\ log(x + &1) <= &2 * log x`
-    MP_TAC THENL [ALL_TAC; REAL_ARITH_TAC] THEN
-    REPEAT CONJ_TAC THENL
-     [MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `log(&2)` THEN
-      REWRITE_TAC[LOG_2_BOUNDS] THEN MATCH_MP_TAC LOG_MONO_LE_IMP THEN
-      ASM_REAL_ARITH_TAC;
-      MATCH_MP_TAC LOG_MONO_LE_IMP THEN
-      CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-      GEN_REWRITE_TAC LAND_CONV [GSYM REAL_MUL_LID] THEN
-      MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REAL_ARITH_TAC;
-      EXPAND_TAC "L" THEN GEN_REWRITE_TAC LAND_CONV [GSYM REAL_MUL_LID] THEN
-      MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REWRITE_TAC[] THEN
+     [MATCH_MP_TAC LOG_POS THEN ASM_REWRITE_TAC[];
       MATCH_MP_TAC LOG_POS THEN ASM_REAL_ARITH_TAC;
-      MATCH_MP_TAC VK_LOG_LE THEN ASM_REWRITE_TAC[] THEN
-      CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-      REWRITE_TAC[REAL_POW_2] THEN MATCH_MP_TAC REAL_LE_TRANS THEN
-      EXISTS_TAC `&2 * x` THEN CONJ_TAC THENL
-       [ASM_REAL_ARITH_TAC;
-        MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REAL_ARITH_TAC]];
+      MATCH_MP_TAC LOG_MUL THEN ASM_REAL_ARITH_TAC;
+      MATCH_MP_TAC SQRT_POS_LE THEN ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
-  MP_TAC(SPECL
-   [`m:num`; `K:real`; `f:complex->complex`; `a:num->complex`; `e:real`;
-    `x:real`; `Th:real`; `B:real`] VK_LD_EXPLICIT_SUM) THEN
-  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-  USE_THEN "zeros"
-   (MP_TAC o SPECL [`m:num`; `K:real`; `f:complex->complex`]) THEN
-  ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
-  DISCH_THEN(MP_TAC o SPEC `Th:real`) THEN
-  ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-  USE_THEN "left"
-   (MP_TAC o SPECL [`m:num`; `K:real`; `f:complex->complex`; `e:real`]) THEN
-  ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
-  DISCH_THEN(MP_TAC o SPECL [`x:real`; `Th:real`]) THEN
-  ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-  SUBGOAL_THEN `&0 <= B /\ B <= abs C1 * &25 * L pow 2` STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THENL
-     [FIRST_ASSUM(MP_TAC o SPEC `&2:real`) THEN
-      CONV_TAC REAL_RAT_REDUCE_CONV THEN
-      MESON_TAC[NORM_POS_LE; REAL_LE_TRANS];
-      EXPAND_TAC "B" THEN MATCH_MP_TAC REAL_LE_LMUL_ABS THEN
-      ASM_REWRITE_TAC[REAL_LE_POW_2]];
+  SUBGOAL_THEN `&0 <= &m * log K /\ &0 <= &m * log x` STRIP_ASSUME_TAC THENL
+   [CONJ_TAC THEN MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[REAL_POS];
     ALL_TAC] THEN
-  SUBGOAL_THEN `sqrt(x + &1) <= &2 * sqrt x` ASSUME_TAC THENL
-   [MATCH_MP_TAC REAL_LE_LSQRT THEN
-    CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    REWRITE_TAC[REAL_POW_MUL] THEN
-    ASM_SIMP_TAC[SQRT_POW_2; REAL_ARITH `&2 <= x ==> &0 <= x`] THEN
-    ASM_REAL_ARITH_TAC;
-    ALL_TAC] THEN
-  SUBGOAL_THEN
-   `&0 <= sqrt(x + &1) /\ &0 <= exp(&9 / &20 * log(x + &1)) /\
-    exp(&9 / &20 * log(x + &1)) <= &2 * sqrt x`
-  STRIP_ASSUME_TAC THENL
-   [REWRITE_TAC[REAL_EXP_POS_LE] THEN CONJ_TAC THENL
-     [MATCH_MP_TAC SQRT_POS_LE THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `sqrt(x + &1)` THEN
-    ASM_REWRITE_TAC[] THEN
-    ASM_SIMP_TAC[GSYM VK_EXP_HALF_LOG;
-                 REAL_ARITH `&2 <= x ==> &0 < x + &1`] THEN
-    REWRITE_TAC[REAL_EXP_MONO_LE] THEN MATCH_MP_TAC REAL_LE_RMUL THEN
-    CONJ_TAC THENL [REAL_ARITH_TAC; ALL_TAC] THEN
-    MATCH_MP_TAC LOG_POS THEN ASM_REAL_ARITH_TAC;
-    ALL_TAC] THEN
-  SUBGOAL_THEN
-   `&768 * (x + &1) pow 3 / Th <= &6144 /\
-    &8 * (B + &1) * (x + &1) pow 3 / Th pow 2
-    <= &8 * (abs C1 * &25 * L pow 2 + &1)`
-  STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THENL
-     [SUBGOAL_THEN `(x + &1) pow 3 / Th <= &8` MP_TAC THENL
-       [ASM_SIMP_TAC[REAL_LE_LDIV_EQ;
-                     REAL_ARITH `&16 <= y /\ y <= t ==> &0 < t`] THEN
-        ASM_REAL_ARITH_TAC;
-        REAL_ARITH_TAC];
-      MATCH_MP_TAC REAL_LE_LMUL THEN
-      CONJ_TAC THENL [REAL_ARITH_TAC; ALL_TAC] THEN
-      MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `(B + &1) * &1` THEN
-      CONJ_TAC THENL [ALL_TAC; ASM_REAL_ARITH_TAC] THEN
-      MATCH_MP_TAC REAL_LE_LMUL THEN
-      CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-      SUBGOAL_THEN `&0 < Th pow 2` ASSUME_TAC THENL
-       [MATCH_MP_TAC REAL_POW_LT THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-      ASM_SIMP_TAC[REAL_LE_LDIV_EQ] THEN
-      REWRITE_TAC[REAL_POW_2; REAL_MUL_LID] THEN
-      MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `&8 * Th` THEN
-      CONJ_TAC THENL
-       [ASM_REAL_ARITH_TAC;
-        MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REAL_ARITH_TAC]];
-    ALL_TAC] THEN
-  SUBGOAL_THEN
-   `C3 * exp(&9 / &20 * log(x + &1)) * (&m + &1) * log(K * Th) pow 2
-    <= abs C3 * (&2 * sqrt x) * (&25 * L pow 2) /\
-    C2 * (&m + &1) * log(K * Th) pow 2 <= abs C2 * (&25 * L pow 2)`
-  STRIP_ASSUME_TAC THENL
-   [SUBGOAL_THEN `&0 <= (&m + &1) * log(K * Th) pow 2` ASSUME_TAC THENL
-     [MATCH_MP_TAC REAL_LE_MUL THEN REWRITE_TAC[REAL_LE_POW_2] THEN
-      ASM_REAL_ARITH_TAC;
-      ALL_TAC] THEN
-    CONJ_TAC THEN MATCH_MP_TAC REAL_LE_LMUL_ABS THEN ASM_REWRITE_TAC[] THEN
-    CONJ_TAC THENL
-     [MATCH_MP_TAC REAL_LE_MUL THEN ASM_REWRITE_TAC[];
-      MATCH_MP_TAC REAL_LE_MUL2 THEN ASM_REWRITE_TAC[]];
-    ALL_TAC] THEN
-  ABBREV_TAC
-   `SZ = sum {z | f z = Cx(&0) /\ &0 < Re z /\ abs(Im z) < Th}
-             (\z. &(vk_order f z) / norm z)` THEN
-  REPEAT DISCH_TAC THEN
-  SUBGOAL_THEN
-   `sqrt(x + &1) * SZ <= (&2 * sqrt x) * abs C2 * (&25 * L pow 2)`
-  ASSUME_TAC THENL
-   [MATCH_MP_TAC REAL_LE_TRANS THEN
-    EXISTS_TAC `sqrt(x + &1) * abs C2 * (&25 * L pow 2)` THEN
-    CONJ_TAC THENL
-     [MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REAL_ARITH_TAC;
-      MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REWRITE_TAC[] THEN
-      MATCH_MP_TAC REAL_LE_MUL THEN
-      CONJ_TAC THENL [REAL_ARITH_TAC; ALL_TAC] THEN
-      MATCH_MP_TAC REAL_LE_MUL THEN REWRITE_TAC[REAL_LE_POW_2] THEN
-      REAL_ARITH_TAC];
-    ALL_TAC] THEN
-  SUBGOAL_THEN
-   `&1 / &4 <= L pow 2 /\ L <= &2 * L pow 2 /\
-    L pow 2 <= sqrt x * L pow 2 /\
-    abs C1 * L pow 2 <= abs C1 * sqrt x * L pow 2`
-  STRIP_ASSUME_TAC THENL
-   [SUBGOAL_THEN `L pow 2 <= sqrt x * L pow 2` ASSUME_TAC THENL
-     [GEN_REWRITE_TAC LAND_CONV [GSYM REAL_MUL_LID] THEN
-      MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REWRITE_TAC[REAL_LE_POW_2];
-      ALL_TAC] THEN
-    ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-     [MP_TAC(SPECL [`2`; `&1 / &2`; `L:real`] REAL_POW_LE2) THEN
-      ASM_REWRITE_TAC[] THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN
-      REWRITE_TAC[];
-      REWRITE_TAC[REAL_POW_2; REAL_MUL_ASSOC] THEN
-      GEN_REWRITE_TAC LAND_CONV [GSYM REAL_MUL_LID] THEN
-      MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REAL_ARITH_TAC;
-      MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[] THEN REAL_ARITH_TAC];
-    ALL_TAC] THEN
-  REPEAT(POP_ASSUM MP_TAC) THEN REWRITE_TAC[real_div] THEN
-  REAL_ARITH_TAC);;
+  MATCH_MP_TAC REAL_LE_LMUL_ABS THEN CONJ_TAC THENL
+   [REPEAT(MATCH_MP_TAC REAL_LE_MUL THEN CONJ_TAC) THEN ASM_REAL_ARITH_TAC;
+    MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[REAL_POW_2] THEN
+    MATCH_MP_TAC REAL_LE_MUL2 THEN ASM_REAL_ARITH_TAC]);;
 
 let VON_KOCH_PSI = prove
  (`?C. !x. &2 <= x

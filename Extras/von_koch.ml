@@ -73,13 +73,31 @@
 (* the Dirichlet characters are other cases (Extras/grh_character_sums.ml).  *)
 (*                                                                           *)
 (* This file derives the other three statements from the first. Its lemmas   *)
-(* for theta and for pi are stated for the primes in a set S of natural      *)
-(* numbers and for a density c: below, psi_S(x) and theta_S(x) are the sums  *)
-(* of mangoldt over the n <= x in S and of log p over the primes p <= x in   *)
-(* S, and pi_S(x) is the number of these primes. The theorems above are the  *)
-(* case of all numbers, S = (:num) and c = 1; for S a residue class modulo q *)
-(* and c = 1 / phi(q) the same lemmas give the primes in an arithmetic       *)
-(* progression (Extras/primes_in_progressions.ml).                           *)
+(* for theta are stated for the primes in a set S of natural numbers: below, *)
+(* psi_S(x) and theta_S(x) are the sums of mangoldt over the n <= x in S and *)
+(* of log p over the primes p <= x in S, and pi_S(x) is the number of these  *)
+(* primes. Its lemmas for pi are stated for a weight w, a sequence of real   *)
+(* numbers, and for a density c: theta_w(x) is the sum of the w(n) log n and *)
+(* pi_w(x) the sum of the w(n) over the n with 2 <= n <= x; theta_S and pi_S *)
+(* are the case of the weight that is 1 at the primes in S and 0 elsewhere.  *)
+(* The theorems above are the case of all numbers, S = (:num) and c = 1; for *)
+(* S a residue class modulo q and c = 1 / phi(q) the same lemmas give the    *)
+(* primes in an arithmetic progression (Extras/primes_in_progressions.ml),   *)
+(* and for w(n) the number of the prime ideals of norm n in a number field   *)
+(* and c = 1 they give the prime ideals (Extras/prime_ideal_theorem.ml). The *)
+(* bound for a weight is                                                     *)
+(*                                                                           *)
+(*   VK_PI_OF_THETA_WEIGHT                                                   *)
+(*     |- ?A. !w c M x.                                                      *)
+(*          &2 <= x /\ &0 <= M /\ abs c <= &1 /\                             *)
+(*          (!t. &2 <= t /\ t <= x                                           *)
+(*               ==> abs(sum {n | 2 <= n /\ &n <= t} (\n. w n * log(&n)) -   *)
+(*                       c * t)                                              *)
+(*                   <= M * sqrt t)                                          *)
+(*          ==> abs(sum {n | 2 <= n /\ &n <= x} w -                          *)
+(*                  c * real_integral (real_interval[&2,x])                  *)
+(*                                    (\t. inv(log t)))                      *)
+(*              <= A * (M + &1) * sqrt x / log x                             *)
 (*                                                                           *)
 (* - theta. With N the integer part of x, psi_S(x) and theta_S(x) are sums   *)
 (*   over 1..N (VK_NUM_LE_REAL), and psi_S(x) - theta_S(x) is the sum of     *)
@@ -90,36 +108,46 @@
 (*     theta_S(x) <= psi_S(x) <= theta_S(x) + sqrt(x) log(x)^2   for x >= 1  *)
 (*   (VK_PSI_THETA), and the constant C + 1 serves for theta.                *)
 (* - pi, by partial summation against f(t) = 1 / log t, where                *)
-(*   f'(t) = -1 / (t log(t)^2). ABEL_SUMMATION of Sieve/sums.ml is stated    *)
-(*   with the sums over the n with y < n <= t for real y and t. For the      *)
-(*   sequence that is log p at the primes p in S and 0 elsewhere, and y = 2, *)
-(*   these sums are theta_S(t) - b, where b is log 2 if 2 is in S and 0 if   *)
-(*   not (SUM_PRIMES_INTERVAL of Sieve/primes.ml, VK_SUM_PRIMES_ABOVE_2,     *)
-(*   VK_SUM_PRIMES_IN), and the sum of the terms times f is                  *)
-(*   pi_S(x) - b / log 2:                                                    *)
-(*     integral over [2,x] of (theta_S(t) - b) f'(t)                         *)
-(*       = (theta_S(x) - b) f(x) - (pi_S(x) - b / log 2).                    *)
-(*   The fundamental theorem of calculus for (c t - b) f(t) is               *)
-(*     integral over [2,x] of c f(t) + (c t - b) f'(t)                       *)
-(*       = (c x - b) f(x) - (2 c - b) f(2).                                  *)
-(*   Their difference is the identity (VK_PI_LI_INTEGRAL)                    *)
-(*     pi_S(x) - c Li(x) = (theta_S(x) - c x) / log x + 2 c / log 2 +        *)
-(*         integral over [2,x] of (theta_S(t) - c t) / (t log(t)^2),         *)
-(*   in which b does not occur. If                                           *)
-(*     abs(theta_S(t) - c t) <= C sqrt(t) (L + log t)^2   for 2 <= t <= x,   *)
-(*   with C >= 0 and L >= 0, then the first term is at most                  *)
-(*   C sqrt(x) (L + log x)^2 / log x, and the integrand is at most           *)
-(*   C (L + log x)^2 / (sqrt(t) log(t)^2) in absolute value. For t >= 2,     *)
-(*   1 / (sqrt(t) log(t)^2) is at most the derivative of                     *)
+(*   f'(t) = -1 / (t log(t)^2). The general form is Abel summation against   *)
+(*   a main term c t (VK_PARTIAL_SUMMATION): let f have the derivative f'    *)
+(*   and h the derivative f on [u,v], let a be a sequence, and let A be a    *)
+(*   function with A(t) = b + the sum of the a(n) over u < n <= t on [u,v].  *)
+(*   Then                                                                    *)
+(*     integral over [u,v] of (A(t) - c t) f'(t)                             *)
+(*       = (A(v) - c v) f(v) - (b - c u) f(u)                                *)
+(*         - (the sum of the a(n) f(n) over u < n <= v) + c (h(v) - h(u)).   *)
+(*   This is ABEL_SUMMATION of Sieve/sums.ml, which is stated with the sums  *)
+(*   over the n with u < n <= t, added to the fundamental theorem of         *)
+(*   calculus for (b - c t) f(t) + c h(t), whose derivative is               *)
+(*   (b - c t) f'(t). For the sequence w(n) log n on [2,x] the function A    *)
+(*   is theta_w, with b = w(2) log 2 (VK_SUM_ABOVE_2), h is Li, whose        *)
+(*   derivative is f (REAL_INTEGRAL_HAS_REAL_DERIVATIVE), and the sum of the *)
+(*   terms times f is pi_w(x) - w(2): this is the identity                   *)
+(*   (VK_PI_LI_INTEGRAL_WEIGHT)                                              *)
+(*     pi_w(x) - c Li(x) = (theta_w(x) - c x) / log x + 2 c / log 2 +        *)
+(*         integral over [2,x] of (theta_w(t) - c t) / (t log(t)^2),         *)
+(*   in which b does not occur. (For other weights f the same lemma gives    *)
+(*   Mertens's theorems: Extras/mertens_theorems.ml.) If                     *)
+(*     abs(theta_w(t) - c t) <= M sqrt(t)   for 2 <= t <= x,                 *)
+(*   with M >= 0, then the first term is at most M sqrt(x) / log x, and the  *)
+(*   integrand is at most M / (sqrt(t) log(t)^2) in absolute value. For      *)
+(*   t >= 2, 1 / (sqrt(t) log(t)^2) is at most the derivative of             *)
 (*   8 sqrt(t) / log t + 100 log t (VK_PI_KERNEL), and                       *)
 (*   log(x)^2 <= 16 sqrt(x) (LOG_POW_LE_SQRT of Sieve/nt.ml): the integral   *)
-(*   is at most 1608 C sqrt(x) (L + log x)^2 / log x. As abs(c) <= 1,        *)
-(*   log 2 > 2/3 and sqrt(x) log(x) > 14/15,                                 *)
-(*     abs(pi_S(x) - c Li(x)) <= 1609 (C + 1) sqrt(x) (L + log x)^2 / log x  *)
-(*   (VK_PI_OF_THETA). For S = (:num), c = 1 and L = 0 this is VON_KOCH_PI.  *)
-(*   (L is there for the logarithm of a modulus.) No integer part is taken   *)
-(*   here: the real number x enters as the bound of the sums and of the      *)
-(*   interval, and x = 2 is no special case.                                 *)
+(*   is at most 1608 M sqrt(x) / log x. As abs(c) <= 1, log 2 > 2/3 and      *)
+(*   sqrt(x) / log x >= 1/2,                                                 *)
+(*     abs(pi_w(x) - c Li(x)) <= 1609 (M + 1) sqrt(x) / log x                *)
+(*   (VK_PI_OF_THETA_WEIGHT). No integer part is taken here: the real number *)
+(*   x enters as the bound of the sums and of the interval, and x = 2 is no  *)
+(*   special case. For the primes in S the sums of the weight are theta_S    *)
+(*   and pi_S (VK_SUM_PRIMES_WEIGHT): the identity is VK_PI_LI_INTEGRAL, and *)
+(*     abs(theta_S(t) - c t) <= C sqrt(t) (L + log t)^2   for 2 <= t <= x,   *)
+(*   with C >= 0 and L >= 0, is the hypothesis for M = C (L + log x)^2. As   *)
+(*   (L + log x)^2 >= 4/9, the bound is at most                              *)
+(*     3 A (C + 1) sqrt(x) (L + log x)^2 / log x                             *)
+(*   with the constant A of the weight (VK_PI_OF_THETA). For S = (:num),     *)
+(*   c = 1 and L = 0 this is VON_KOCH_PI. (L is there for the logarithm of a *)
+(*   modulus.)                                                               *)
 (* - The exponent 1/2 + e. log x = (2 / e) log(x^(e/2)) < (2 / e) x^(e/2),   *)
 (*   so log(x)^2 <= (2 / e)^2 x^e for x >= 1 (VK_LOG_POW_2_LE_RPOW), and     *)
 (*   sqrt(x) x^e = x^(1/2 + e).                                              *)
@@ -133,23 +161,27 @@
 (*   VK_NUM_LE_REAL          the natural numbers n <= x are those up to the  *)
 (*                           integer part of x                               *)
 (*   VK_PSI_THETA            0 <= psi_S(x) - theta_S(x) <= sqrt(x) log(x)^2  *)
-(*   VK_SUM_PRIMES_ABOVE_2   a sum over the primes in the interval (2,t]     *)
-(*   VK_SUM_PRIMES_IN        a sum over the primes in S as a sum over all    *)
-(*                           primes                                          *)
+(*   VK_SUM_ABOVE_2          a sum over the numbers in the interval (2,t]    *)
+(*   VK_PARTIAL_SUMMATION    Abel summation against a main term c t          *)
+(*   VK_PI_LI_INTEGRAL_WEIGHT                                                *)
+(*                           the identity for pi_w(x) - c Li(x)              *)
+(*   VK_SUM_PRIMES_WEIGHT    a sum over the primes in S as a sum with the    *)
+(*                           weight of these primes                          *)
 (*   VK_PI_LI_INTEGRAL       the identity for pi_S(x) - c Li(x)              *)
 (*   VK_PI_KERNEL            the comparison for the integrand                *)
+(*   VK_PI_OF_THETA_WEIGHT   the bound for pi_w from a bound for theta_w     *)
 (*   VK_PI_OF_THETA          the bound for pi_S from a bound for theta_S     *)
 (*   VK_LOG_POW_2_LE_RPOW    log(x)^2 <= (2 / e)^2 x^e                       *)
 (*                                                                           *)
 (* Needs: Extras/von_koch_contour.ml (VON_KOCH_PSI). Of HOL Light:           *)
 (* Sieve/vaughan.ml (PRIME_POWER_SUM_BOUND), Sieve/sums.ml (ABEL_SUMMATION,  *)
-(* HAS_REAL_INTEGRAL_ABS_BOUND) and Sieve/primes.ml (SUM_PRIMES_INTERVAL,    *)
-(* FINITE_PRIMES_LE_REAL), which the proof of the Riemann hypothesis does    *)
-(* not load; and Sieve/nt.ml (LOG_2_LOWER, LOG_POW_LE_SQRT),                 *)
-(* Examples/mangoldt.ml (MANGOLDT_PRIMEPOW, MANGOLDT_POS_LE),                *)
-(* Library/prime.ml, Library/floor.ml, Multivariate/realanalysis.ml (the     *)
-(* integral and the derivative of real functions,                            *)
-(* REAL_FUNDAMENTAL_THEOREM_OF_CALCULUS, REAL_DIFF_TAC) and                  *)
+(* HAS_REAL_INTEGRAL_ABS_BOUND) and Sieve/primes.ml (FINITE_PRIMES_LE_REAL), *)
+(* which the proof of the Riemann hypothesis does not load; and Sieve/nt.ml  *)
+(* (LOG_2_LOWER, LOG_POW_LE_SQRT), Examples/mangoldt.ml (MANGOLDT_PRIMEPOW,  *)
+(* MANGOLDT_POS_LE), Library/prime.ml, Library/floor.ml,                     *)
+(* Multivariate/realanalysis.ml (the integral and the derivative of real     *)
+(* functions, REAL_FUNDAMENTAL_THEOREM_OF_CALCULUS,                          *)
+(* REAL_INTEGRAL_HAS_REAL_DERIVATIVE, REAL_DIFF_TAC) and                     *)
 (* Multivariate/transcendentals.ml (log, rpow), which it loads.              *)
 (* Priority: real.                                                           *)
 (* ========================================================================= *)
@@ -236,52 +268,170 @@ let VON_KOCH_THETA = prove
   ASM_REWRITE_TAC[IN_UNIV] THEN ASM_REAL_ARITH_TAC);;
 
 (* ------------------------------------------------------------------------- *)
-(* From theta to pi by partial summation.                                    *)
+(* From theta to pi by partial summation, for a weight w.                    *)
 (*                                                                           *)
-(* VK_SUM_PRIMES_ABOVE_2: a sum over the primes in the interval (2,t] is     *)
-(* the sum over the primes up to t without its term at 2.                    *)
-(* VK_SUM_PRIMES_IN: a sum over the primes up to x that lie in a set S is    *)
-(* the sum over all primes up to x of the terms that are 0 outside S.        *)
+(* VK_SUM_ABOVE_2: a sum over the natural numbers in the interval (2,t] is   *)
+(* the sum over those in [2,t] without its term at 2.                        *)
 (* ------------------------------------------------------------------------- *)
 
-let VK_SUM_PRIMES_ABOVE_2 = prove
+let VK_SUM_ABOVE_2 = prove
  (`!g t. &2 <= t
-         ==> sum {n | &2 < &n /\ &n <= t} (\n. if prime n then g n else &0) =
-             sum {p | prime p /\ &p <= t} g - g 2`,
-  REPEAT STRIP_TAC THEN ASM_SIMP_TAC[SUM_PRIMES_INTERVAL] THEN
-  AP_TERM_TAC THEN
-  SUBGOAL_THEN `{p | prime p /\ &p <= &2} = {2}`
-   (fun th -> REWRITE_TAC[th; SUM_SING]) THEN
-  REWRITE_TAC[EXTENSION; IN_ELIM_THM; IN_SING; REAL_OF_NUM_LE] THEN
-  SMT_TAC[PRIME_GE_2; PRIME_2]);;
+         ==> sum {n | &2 < &n /\ &n <= t} g =
+             sum {n | 2 <= n /\ &n <= t} g - g 2`,
+  REPEAT STRIP_TAC THEN MP_TAC(SPEC `t:real` VK_NUM_LE_REAL) THEN
+  ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+  DISCH_THEN(X_CHOOSE_TAC `N:num`) THEN
+  SUBGOAL_THEN `2 <= N` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+  ASM_REWRITE_TAC[REAL_OF_NUM_LT] THEN
+  SUBGOAL_THEN
+   `{n | 2 < n /\ n <= N} = 3..N /\ {n | 2 <= n /\ n <= N} = 2..N`
+   (CONJUNCTS_THEN SUBST1_TAC) THENL
+   [REWRITE_TAC[EXTENSION; IN_ELIM_THM; IN_NUMSEG] THEN ARITH_TAC;
+    ASM_SIMP_TAC[SUM_CLAUSES_LEFT] THEN CONV_TAC NUM_REDUCE_CONV THEN
+    REAL_ARITH_TAC]);;
 
-let VK_SUM_PRIMES_IN = prove
+(* ------------------------------------------------------------------------- *)
+(* VK_PARTIAL_SUMMATION: Abel summation against a main term c t. Let         *)
+(* x <= y, let f have the derivative f' and h the derivative f on [x,y]      *)
+(* (within the interval), let a be a sequence of real numbers and c, b real  *)
+(* numbers, and let A be a function with                                     *)
+(*   A(t) - b = the sum of the a(n) over x < n <= t   for t in [x,y]         *)
+(* (the sums of a from any lower end; b is then the sum up to x). Then       *)
+(*   integral over [x,y] of (A(t) - c t) f'(t)                               *)
+(*     = (A(y) - c y) f(y) - (b - c x) f(x)                                  *)
+(*       - (the sum of the a(n) f(n) over x < n <= y) + c (h(y) - h(x)).     *)
+(* ABEL_SUMMATION for a on the interval (x,y] is                             *)
+(*   integral of (A(t) - b) f'(t)                                            *)
+(*     = (A(y) - b) f(y) - the sum of the a(n) f(n) over x < n <= y,         *)
+(* and the fundamental theorem of calculus for (b - c t) f(t) + c h(t),      *)
+(* whose derivative is (b - c t) f'(t), is                                   *)
+(*   integral of (b - c t) f'(t)                                             *)
+(*     = (b - c y) f(y) + c h(y) - (b - c x) f(x) - c h(x).                  *)
+(* Add. The cases are VK_PI_LI_INTEGRAL_WEIGHT, which follows, and           *)
+(* RMT_PARTIAL_SUMMATION of Extras/mertens_theorems.ml (the primes, with the *)
+(* main term t).                                                             *)
+(*                                                                           *)
+(* VK_PI_LI_INTEGRAL_WEIGHT: the identity                                    *)
+(*                                                                           *)
+(*   pi_w(x) - c Li(x) = (theta_w(x) - c x) / log x + 2 c / log 2 +          *)
+(*       integral over [2,x] of (theta_w(t) - c t) / (t log(t)^2)            *)
+(*                                                                           *)
+(* for x >= 2, a sequence w of real numbers and a real number c, where       *)
+(* theta_w(t) and pi_w(t) are the sums of the w(n) log n and of the w(n)     *)
+(* over the n with 2 <= n <= t and Li(x) is the integral of 1 / log t over   *)
+(* [2,x]. It is VK_PARTIAL_SUMMATION on [2,x] for the sequence w(n) log n,   *)
+(* with A = theta_w and b = w(2) log 2 (VK_SUM_ABOVE_2), for                 *)
+(* f(t) = 1 / log t, where f'(t) = -1 / (t log(t)^2), and for h = Li: f is   *)
+(* continuous on [2,x], so Li has the derivative f there                     *)
+(* (REAL_INTEGRAL_HAS_REAL_DERIVATIVE), and Li(2) = 0. The sum of the        *)
+(* w(n) log(n) f(n) over 2 < n <= x is pi_w(x) - w(2); the terms with b      *)
+(* cancel, as b f(2) = w(2), and the sign is changed.                        *)
+(* VK_SUM_PRIMES_WEIGHT: a sum over the primes up to x that lie in a set S   *)
+(* is the sum over the n with 2 <= n <= x with the weight that is 1 at these *)
+(* primes and 0 elsewhere.                                                   *)
+(* VK_PI_LI_INTEGRAL: the identity for the primes in S, the case of that     *)
+(* weight; pi_S(x) is the sum of 1 over these primes.                        *)
+(* ------------------------------------------------------------------------- *)
+
+let VK_PARTIAL_SUMMATION = prove
+ (`!a A b c f f' h x y.
+        x <= y /\
+        (!t. t IN real_interval[x,y]
+             ==> (f has_real_derivative f' t)
+                 (atreal t within real_interval[x,y])) /\
+        (!t. t IN real_interval[x,y]
+             ==> (h has_real_derivative f t)
+                 (atreal t within real_interval[x,y])) /\
+        (!t. t IN real_interval[x,y]
+             ==> sum {n | x < &n /\ &n <= t} a = A t - b)
+        ==> ((\t. (A t - c * t) * f' t) has_real_integral
+             ((A y - c * y) * f y - (b - c * x) * f x) -
+             (sum {n | x < &n /\ &n <= y} (\n. a n * f(&n)) -
+              c * (h y - h x)))
+            (real_interval[x,y])`,
+  REPEAT STRIP_TAC THEN
+  MP_TAC(ISPECL [`a:num->real`; `f:real->real`; `f':real->real`;
+                 `y:real`; `x:real`] ABEL_SUMMATION) THEN
+  MP_TAC(ISPECL
+   [`\t. (b - c * t) * (f:real->real) t + c * h t`;
+    `\t. ((b - c * t) * (f':real->real) t + --c * f t) + c * f t`;
+    `x:real`; `y:real`] REAL_FUNDAMENTAL_THEOREM_OF_CALCULUS) THEN
+  ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
+   [X_GEN_TAC `t:real` THEN DISCH_TAC THEN
+    MATCH_MP_TAC HAS_REAL_DERIVATIVE_ADD THEN
+    ASM_SIMP_TAC[HAS_REAL_DERIVATIVE_LMUL_WITHIN] THEN
+    MATCH_MP_TAC HAS_REAL_DERIVATIVE_MUL_WITHIN THEN ASM_SIMP_TAC[] THEN
+    MATCH_MP_TAC HAS_REAL_DERIVATIVE_ATREAL_WITHIN THEN REAL_DIFF_TAC THEN
+    REAL_ARITH_TAC;
+    ALL_TAC] THEN
+  DISCH_THEN(fun ftc -> DISCH_THEN(fun abel ->
+    MP_TAC(MATCH_MP HAS_REAL_INTEGRAL_ADD (CONJ abel ftc)))) THEN
+  REWRITE_TAC[] THEN
+  MATCH_MP_TAC(MESON[HAS_REAL_INTEGRAL_EQ]
+   `(!t. t IN s ==> f t = g t) /\ i = j
+    ==> (f has_real_integral i) s ==> (g has_real_integral j) s`) THEN
+  ASM_SIMP_TAC[IN_REAL_INTERVAL; REAL_LE_REFL] THEN
+  REPEAT STRIP_TAC THEN REAL_ARITH_TAC);;
+
+let VK_PI_LI_INTEGRAL_WEIGHT = prove
+ (`!w c x. &2 <= x
+           ==> ((\t. (sum {n | 2 <= n /\ &n <= t} (\n. w n * log(&n)) -
+                      c * t) /
+                     (t * log t pow 2))
+                has_real_integral
+                (sum {n | 2 <= n /\ &n <= x} w -
+                 c * real_integral (real_interval[&2,x]) (\t. inv(log t)) -
+                 (sum {n | 2 <= n /\ &n <= x} (\n. w n * log(&n)) -
+                  c * x) / log x -
+                 &2 * c / log(&2)))
+               (real_interval[&2,x])`,
+  REPEAT STRIP_TAC THEN
+  SUBGOAL_THEN `!t. t IN real_interval[&2,x] ==> &0 < t /\ &0 < log t`
+  ASSUME_TAC THENL
+   [REWRITE_TAC[IN_REAL_INTERVAL] THEN SMT_TAC[LOG_POS_LT]; ALL_TAC] THEN
+  MP_TAC(ISPECL
+   [`\n. w n * log(&n)`;
+    `\t. sum {n | 2 <= n /\ &n <= t} (\n. w n * log(&n))`;
+    `w 2 * log(&2)`; `c:real`; `\t. inv(log t)`;
+    `\t. --(inv t) / log t pow 2`;
+    `\u. real_integral (real_interval[&2,u]) (\t. inv(log t))`;
+    `&2`; `x:real`] VK_PARTIAL_SUMMATION) THEN
+  ASM_REWRITE_TAC[REAL_INTEGRAL_REFL; REAL_SUB_RZERO] THEN ANTS_TAC THENL
+   [REPEAT CONJ_TAC THENL
+     [X_GEN_TAC `t:real` THEN DISCH_TAC THEN
+      MATCH_MP_TAC HAS_REAL_DERIVATIVE_ATREAL_WITHIN THEN REAL_DIFF_TAC THEN
+      ASM_SIMP_TAC[REAL_LT_IMP_NZ] THEN REAL_ARITH_TAC;
+      MATCH_MP_TAC REAL_INTEGRAL_HAS_REAL_DERIVATIVE THEN
+      MATCH_MP_TAC REAL_CONTINUOUS_ON_INV THEN
+      ASM_SIMP_TAC[REAL_CONTINUOUS_ON_LOG; REAL_LT_IMP_NZ];
+      SIMP_TAC[IN_REAL_INTERVAL; VK_SUM_ABOVE_2]];
+    ALL_TAC] THEN
+  SUBGOAL_THEN
+   `sum {n | &2 < &n /\ &n <= x} (\n. (w n * log(&n)) * inv(log(&n))) =
+    sum {n | &2 < &n /\ &n <= x} w`
+  SUBST1_TAC THENL
+   [MATCH_MP_TAC SUM_EQ THEN REWRITE_TAC[IN_ELIM_THM] THEN
+    X_GEN_TAC `n:num` THEN STRIP_TAC THEN
+    MP_TAC(SPEC `&n` LOG_POS_LT) THEN
+    ANTS_TAC THENL [ASM_REAL_ARITH_TAC; CONV_TAC REAL_FIELD];
+    ASM_SIMP_TAC[VK_SUM_ABOVE_2]] THEN
+  DISCH_THEN(MP_TAC o MATCH_MP HAS_REAL_INTEGRAL_NEG) THEN REWRITE_TAC[] THEN
+  MATCH_MP_TAC(MESON[HAS_REAL_INTEGRAL_EQ]
+   `(!t. t IN s ==> f t = g t) /\ i = j
+    ==> (f has_real_integral i) s ==> (g has_real_integral j) s`) THEN
+  CONJ_TAC THENL
+   [REPEAT STRIP_TAC THEN REWRITE_TAC[real_div; REAL_INV_MUL] THEN
+    REAL_ARITH_TAC;
+    MP_TAC(SPEC `&2` LOG_POS_LT) THEN CONV_TAC REAL_FIELD]);;
+
+let VK_SUM_PRIMES_WEIGHT = prove
  (`!S g x. sum {p | prime p /\ &p <= x /\ p IN S} g =
-           sum {p | prime p /\ &p <= x} (\p. if p IN S then g p else &0)`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[GSYM SUM_RESTRICT_SET] THEN
-  AP_THM_TAC THEN AP_TERM_TAC THEN
-  REWRITE_TAC[EXTENSION; IN_ELIM_THM; CONJ_ASSOC]);;
-
-(* ------------------------------------------------------------------------- *)
-(* VK_PI_LI_INTEGRAL: the identity                                           *)
-(*                                                                           *)
-(*   pi_S(x) - c Li(x) = (theta_S(x) - c x) / log x + 2 c / log 2 +          *)
-(*       integral over [2,x] of (theta_S(t) - c t) / (t log(t)^2)            *)
-(*                                                                           *)
-(* for x >= 2, a set S of numbers and a real number c, where theta_S and     *)
-(* pi_S are theta and pi for the primes in S and Li(x) is the integral of    *)
-(* 1 / log t over [2,x]. Put f(t) = 1 / log t, so that                       *)
-(* f'(t) = -1 / (t log(t)^2) on [2,x], and let b be log 2 if 2 is in S and   *)
-(* 0 if not. ABEL_SUMMATION for the sequence log p at the primes p in S and  *)
-(* 0 elsewhere, on the interval (2,x], is                                    *)
-(*   integral of (theta_S(t) - b) f'(t) =                                    *)
-(*   (theta_S(x) - b) f(x) - (pi_S(x) - b / log 2),                          *)
-(* and the fundamental theorem of calculus for (c t - b) f(t) is             *)
-(*   integral of c f(t) + (c t - b) f'(t) =                                  *)
-(*   (c x - b) f(x) - (2 c - b) f(2).                                        *)
-(* The integral of f exists since f is continuous. Subtract: the terms with  *)
-(* b cancel.                                                                 *)
-(* ------------------------------------------------------------------------- *)
+           sum {n | 2 <= n /\ &n <= x}
+               (\n. (if prime n /\ n IN S then &1 else &0) * g n)`,
+  REPEAT GEN_TAC THEN
+  REWRITE_TAC[COND_RAND; COND_RATOR; REAL_MUL_LID; REAL_MUL_LZERO] THEN
+  REWRITE_TAC[GSYM SUM_RESTRICT_SET] THEN AP_THM_TAC THEN AP_TERM_TAC THEN
+  REWRITE_TAC[EXTENSION; IN_ELIM_THM] THEN MESON_TAC[PRIME_GE_2]);;
 
 let VK_PI_LI_INTEGRAL = prove
  (`!S c x. &2 <= x
@@ -296,9 +446,6 @@ let VK_PI_LI_INTEGRAL = prove
                  &2 * c / log(&2)))
                (real_interval[&2,x])`,
   REPEAT STRIP_TAC THEN
-  SUBGOAL_THEN `!t. t IN real_interval[&2,x] ==> &0 < t /\ &0 < log t`
-  ASSUME_TAC THENL
-   [REWRITE_TAC[IN_REAL_INTERVAL] THEN SMT_TAC[LOG_POS_LT]; ALL_TAC] THEN
   SUBGOAL_THEN
    `&(CARD {p | prime p /\ &p <= x /\ p IN S}) =
     sum {p | prime p /\ &p <= x /\ p IN S} (\p. &1)`
@@ -307,56 +454,11 @@ let VK_PI_LI_INTEGRAL = prove
      (CONJ (SPEC `x:real` FINITE_PRIMES_LE_REAL)
            (SET_RULE `{p | prime p /\ &p <= x /\ p IN S} SUBSET
                       {p | prime p /\ &p <= x}`)))];
-    REWRITE_TAC[VK_SUM_PRIMES_IN]] THEN
+    REWRITE_TAC[VK_SUM_PRIMES_WEIGHT; REAL_MUL_RID]] THEN
   MP_TAC(ISPECL
-   [`\p. if prime p then (if p IN S then log(&p) else &0) else &0`;
-    `\t. inv(log t)`; `\t. --(inv t) / log t pow 2`; `x:real`; `&2`]
-   ABEL_SUMMATION) THEN
-  MP_TAC(ISPECL
-   [`\t. (c * t - (if 2 IN S then log(&2) else &0)) * inv(log t)`;
-    `\t. c * inv(log t) +
-         (c * t - (if 2 IN S then log(&2) else &0)) *
-         --(inv t) / log t pow 2`;
-    `&2`; `x:real`] REAL_FUNDAMENTAL_THEOREM_OF_CALCULUS) THEN
-  ASM_REWRITE_TAC[] THEN
-  MATCH_MP_TAC(TAUT
-   `(a /\ b) /\ (p ==> q ==> r) ==> (a ==> p) ==> (b ==> q) ==> r`) THEN
-  CONJ_TAC THENL
-   [CONJ_TAC THEN X_GEN_TAC `t:real` THEN DISCH_TAC THEN
-    MATCH_MP_TAC HAS_REAL_DERIVATIVE_ATREAL_WITHIN THEN REAL_DIFF_TAC THEN
-    ASM_SIMP_TAC[REAL_LT_IMP_NZ] THEN REAL_ARITH_TAC;
-    ALL_TAC] THEN
-  SUBGOAL_THEN
-   `!p. (if prime p then (if p IN S then log(&p) else &0) else &0) *
-        inv(log(&p)) =
-        if prime p then (if p IN S then &1 else &0) else &0`
-   (fun th -> REWRITE_TAC[th]) THENL
-   [SMT_TAC[REAL_MUL_RINV; LOG_POS_LT; PRIME_GE_2; REAL_OF_NUM_LE;
-            REAL_MUL_LZERO];
-    ALL_TAC] THEN
-  ASM_SIMP_TAC[VK_SUM_PRIMES_ABOVE_2] THEN
-  MP_TAC(ISPECL [`\t. inv(log t)`; `&2`; `x:real`]
-    REAL_INTEGRABLE_CONTINUOUS) THEN
-  ANTS_TAC THENL
-   [MATCH_MP_TAC REAL_CONTINUOUS_ON_INV THEN
-    ASM_SIMP_TAC[REAL_CONTINUOUS_ON_LOG; REAL_LT_IMP_NZ];
-    REWRITE_TAC[HAS_REAL_INTEGRAL_INTEGRAL]] THEN
-  DISCH_THEN(MP_TAC o SPEC `c:real` o MATCH_MP HAS_REAL_INTEGRAL_LMUL) THEN
-  DISCH_THEN(fun li -> DISCH_THEN(fun ftc -> DISCH_THEN(fun abel ->
-    MP_TAC(MATCH_MP HAS_REAL_INTEGRAL_SUB (CONJ
-     (MATCH_MP HAS_REAL_INTEGRAL_SUB (CONJ ftc abel)) li))))) THEN
-  REWRITE_TAC[] THEN
-  MATCH_MP_TAC(MESON[HAS_REAL_INTEGRAL_EQ]
-   `(!t. t IN s ==> f t = g t) /\ i = j
-    ==> (f has_real_integral i) s ==> (g has_real_integral j) s`) THEN
-  CONJ_TAC THENL
-   [X_GEN_TAC `t:real` THEN REWRITE_TAC[IN_REAL_INTERVAL] THEN STRIP_TAC THEN
-    ASM_SIMP_TAC[VK_SUM_PRIMES_ABOVE_2] THEN
-    REWRITE_TAC[real_div; REAL_INV_MUL] THEN REAL_ARITH_TAC;
-    ABBREV_TAC
-     `k = sum {p | prime p /\ &p <= x} (\p. if p IN S then &1 else &0)` THEN
-    MP_TAC(SPEC `&2` LOG_POS_LT) THEN COND_CASES_TAC THEN
-    ASM_REWRITE_TAC[] THEN CONV_TAC REAL_FIELD]);;
+   [`\n:num. if prime n /\ n IN S then &1 else &0`; `c:real`; `x:real`]
+   VK_PI_LI_INTEGRAL_WEIGHT) THEN
+  ASM_REWRITE_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
 (* The bound for pi from a bound for theta, with the constants written out.  *)
@@ -367,17 +469,22 @@ let VK_PI_LI_INTEGRAL = prove
 (* sqrt(t) log(t)^2 this is 9 <= 4 log t + 100 log(t)^2 / sqrt(t). For       *)
 (* t <= 16 the second term is at least 9, as log t > 2/3 and sqrt(t) <= 4;   *)
 (* for t >= 16 the first is, as log 16 = 4 log 2 > 9/4.                      *)
-(* VK_PI_OF_THETA: if abs(theta_S(t) - c t) <= C sqrt(t) (L + log t)^2 on    *)
-(* [2,x], with C >= 0, L >= 0 and abs(c) <= 1, then the integrand of         *)
-(* VK_PI_LI_INTEGRAL is at most M / (sqrt(t) log(t)^2) in absolute value,    *)
-(* where M = C (L + log x)^2, and by VK_PI_KERNEL its integral over [2,x]    *)
-(* is at most M (8 sqrt(x) / log x + 100 log x), which is at most            *)
+(* VK_PI_OF_THETA_WEIGHT: if abs(theta_w(t) - c t) <= M sqrt(t) on [2,x],    *)
+(* with M >= 0 and abs(c) <= 1, then the integrand of                        *)
+(* VK_PI_LI_INTEGRAL_WEIGHT is at most M / (sqrt(t) log(t)^2) in absolute    *)
+(* value, and by VK_PI_KERNEL its integral over [2,x] is at most             *)
+(* M (8 sqrt(x) / log x + 100 log x), which is at most                       *)
 (* 1608 M sqrt(x) / log x as log(x)^2 <= 16 sqrt(x) (LOG_POW_LE_SQRT). So,   *)
-(* with W = sqrt(x) (L + log x)^2 / log x,                                   *)
-(*   abs(pi_S(x) - c Li(x)) <= C W + 2 abs(c) / log 2 + 1608 C W,            *)
-(* and 2 abs(c) / log 2 <= 3 <= 1609 W, as W >= sqrt(x) log(x) >= 14/15:     *)
-(* the constant 1609 serves. At x = 2 the interval is a point, and the       *)
-(* statement holds as for every other x.                                     *)
+(* with W = sqrt(x) / log x,                                                 *)
+(*   abs(pi_w(x) - c Li(x)) <= M W + 2 abs(c) / log 2 + 1608 M W,            *)
+(* and 2 abs(c) / log 2 <= 3 <= 1609 W, as log x <= 2 sqrt(x)                *)
+(* (LOG_POW_LE_SQRT) and so W >= 1/2: the constant 1609 serves. At x = 2 the *)
+(* interval is a point, and the statement holds as for every other x.        *)
+(* VK_PI_OF_THETA: the primes in S, with the weight of                       *)
+(* VK_SUM_PRIMES_WEIGHT. If abs(theta_S(t) - c t) <= C sqrt(t) (L + log t)^2 *)
+(* on [2,x], with C >= 0 and L >= 0, then M = C q with q = (L + log x)^2     *)
+(* serves; q >= log(2)^2 >= 4/9, so that M + 1 <= 3 (C + 1) q, and the       *)
+(* constant is 3 times the one of the weight.                                *)
 (* VON_KOCH_PI: S = (:num), c = 1 and L = 0; the constant is A (abs(C) + 1)  *)
 (* for the constant A of VK_PI_OF_THETA and the constant C of                *)
 (* VON_KOCH_THETA.                                                           *)
@@ -437,41 +544,38 @@ let VK_PI_KERNEL = prove
     MATCH_MP_TAC REAL_LE_MUL THEN
     ASM_SIMP_TAC[REAL_LE_POW_2; REAL_LT_IMP_LE]]);;
 
-let VK_PI_OF_THETA = prove
- (`?A. !S c C L x.
-        &2 <= x /\ &0 <= C /\ &0 <= L /\ abs c <= &1 /\
+let VK_PI_OF_THETA_WEIGHT = prove
+ (`?A. !w c M x.
+        &2 <= x /\ &0 <= M /\ abs c <= &1 /\
         (!t. &2 <= t /\ t <= x
-             ==> abs(sum {p | prime p /\ &p <= t /\ p IN S} (\p. log(&p)) -
-                     c * t)
-                 <= C * sqrt t * (L + log t) pow 2)
-        ==> abs(&(CARD {p | prime p /\ &p <= x /\ p IN S}) -
+             ==> abs(sum {n | 2 <= n /\ &n <= t} (\n. w n * log(&n)) - c * t)
+                 <= M * sqrt t)
+        ==> abs(sum {n | 2 <= n /\ &n <= x} w -
                 c * real_integral (real_interval[&2,x]) (\t. inv(log t)))
-            <= A * (C + &1) * sqrt x * (L + log x) pow 2 / log x`,
+            <= A * (M + &1) * sqrt x / log x`,
   EXISTS_TAC `&1609` THEN REPEAT STRIP_TAC THEN
-  SUBGOAL_THEN `&2 / &3 <= log(&2) /\ log(&2) <= log x /\ &7 / &5 <= sqrt x`
+  SUBGOAL_THEN
+   `&2 / &3 <= log(&2) /\ log(&2) <= log x /\ &0 <= sqrt x /\
+    log x <= &2 * sqrt x`
   STRIP_ASSUME_TAC THENL
-   [ASM_SMT_TAC[LOG_2_LOWER; LOG_MONO_LE_IMP; REAL_LE_RSQRT;
-                REAL_ARITH `(&7 / &5) pow 2 <= &2`];
-    ALL_TAC] THEN
-  ABBREV_TAC `M = C * (L + log x) pow 2` THEN
-  SUBGOAL_THEN `&0 <= M` ASSUME_TAC THENL
-   [EXPAND_TAC "M" THEN MATCH_MP_TAC REAL_LE_MUL THEN
-    ASM_REWRITE_TAC[REAL_LE_POW_2];
+   [MP_TAC(SPECL [`1`; `x:real`] LOG_POW_LE_SQRT) THEN
+    REWRITE_TAC[REAL_POW_1; REAL_MUL_RID] THEN
+    ASM_SMT_TAC[LOG_2_LOWER; LOG_MONO_LE_IMP; SQRT_POS_LE];
     ALL_TAC] THEN
   MP_TAC(ISPECL
-   [`\t. (sum {p | prime p /\ &p <= t /\ p IN S} (\p. log(&p)) - c * t) /
+   [`\t. (sum {n | 2 <= n /\ &n <= t} (\n. w n * log(&n)) - c * t) /
          (t * log t pow 2)`;
     `\t. M * (&4 / (sqrt t * log t) - &8 / (sqrt t * log t pow 2) +
               &100 / t)`;
     `real_interval[&2,x]`;
-    `&(CARD {p | prime p /\ &p <= x /\ p IN S}) -
+    `sum {n | 2 <= n /\ &n <= x} w -
      c * real_integral (real_interval[&2,x]) (\t. inv(log t)) -
-     (sum {p | prime p /\ &p <= x /\ p IN S} (\p. log(&p)) - c * x) / log x -
+     (sum {n | 2 <= n /\ &n <= x} (\n. w n * log(&n)) - c * x) / log x -
      &2 * c / log(&2)`;
     `M * ((&8 * sqrt x / log x + &100 * log x) -
           (&8 * sqrt(&2) / log(&2) + &100 * log(&2)))`]
    HAS_REAL_INTEGRAL_ABS_BOUND) THEN
-  ASM_SIMP_TAC[VK_PI_LI_INTEGRAL] THEN ANTS_TAC THENL
+  ASM_SIMP_TAC[VK_PI_LI_INTEGRAL_WEIGHT] THEN ANTS_TAC THENL
    [CONJ_TAC THENL
      [MATCH_MP_TAC HAS_REAL_INTEGRAL_LMUL THEN
       MP_TAC(ISPECL
@@ -495,54 +599,32 @@ let VK_PI_OF_THETA = prove
       CONV_TAC REAL_FIELD;
       ALL_TAC] THEN
     X_GEN_TAC `t:real` THEN REWRITE_TAC[IN_REAL_INTERVAL] THEN STRIP_TAC THEN
-    SUBGOAL_THEN `&0 < t /\ &0 < log t /\ &0 < sqrt t /\ log t <= log x`
+    SUBGOAL_THEN `&0 < t /\ &0 < log t /\ &0 < sqrt t`
     STRIP_ASSUME_TAC THENL
-     [ASM_SMT_TAC[LOG_POS_LT; SQRT_POS_LT; LOG_MONO_LE_IMP]; ALL_TAC] THEN
+     [ASM_SMT_TAC[LOG_POS_LT; SQRT_POS_LT]; ALL_TAC] THEN
     TRANS_TAC REAL_LE_TRANS `M * inv(sqrt t * log t pow 2)` THEN
     ASM_SIMP_TAC[REAL_LE_LMUL; VK_PI_KERNEL] THEN
     ASM_SIMP_TAC[REAL_ABS_DIV; REAL_ABS_MUL; REAL_ABS_POW;
                  REAL_ARITH `&0 < t ==> abs t = t`; REAL_LE_LDIV_EQ;
                  REAL_LT_MUL; REAL_POW_LT] THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `t:real`) THEN ASM_REWRITE_TAC[] THEN
-    MATCH_MP_TAC(REAL_ARITH `b <= c ==> a <= b ==> a <= c`) THEN
-    SUBGOAL_THEN
-     `(M * inv(sqrt t * log t pow 2)) * t * log t pow 2 = M * sqrt t`
-    SUBST1_TAC THENL
-     [MP_TAC(SPEC `t:real` SQRT_POW_2) THEN
-      ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-      UNDISCH_TAC `&0 < log t` THEN UNDISCH_TAC `&0 < sqrt t` THEN
-      CONV_TAC REAL_FIELD;
-      ALL_TAC] THEN
-    EXPAND_TAC "M" THEN
-    REWRITE_TAC[REAL_ARITH `C * s * l <= (C * m) * s <=>
-                            C * s * l <= C * s * m`] THEN
-    REPEAT(MATCH_MP_TAC REAL_LE_LMUL THEN
-           ASM_SIMP_TAC[REAL_LT_IMP_LE]) THEN
-    MATCH_MP_TAC REAL_POW_LE2 THEN ASM_REAL_ARITH_TAC;
+    MATCH_MP_TAC(REAL_ARITH `b = c ==> a <= b ==> a <= c`) THEN
+    MP_TAC(SPEC `t:real` SQRT_POW_2) THEN
+    ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+    UNDISCH_TAC `&0 < log t` THEN UNDISCH_TAC `&0 < sqrt t` THEN
+    CONV_TAC REAL_FIELD;
     ALL_TAC] THEN
-  ABBREV_TAC `W = sqrt x * (L + log x) pow 2 / log x` THEN
+  SUBGOAL_THEN `&0 < log(&2) /\ &0 < log x` STRIP_ASSUME_TAC THENL
+   [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+  ABBREV_TAC `W = sqrt x / log x` THEN
   SUBGOAL_THEN
-   `abs((sum {p | prime p /\ &p <= x /\ p IN S} (\p. log(&p)) - c * x) /
-        log x) <= C * W /\
+   `abs((sum {n | 2 <= n /\ &n <= x} (\n. w n * log(&n)) - c * x) / log x)
+    <= M * W /\
     abs(&2 * c / log(&2)) <= &3 /\
-    M * ((&8 * sqrt x / log x + &100 * log x) -
-         (&8 * sqrt(&2) / log(&2) + &100 * log(&2))) <= &1608 * C * W /\
-    &14 / &15 <= W /\ &0 <= C * W`
+    M * ((&8 * W + &100 * log x) -
+         (&8 * sqrt(&2) / log(&2) + &100 * log(&2))) <= &1608 * M * W /\
+    &1 / &2 <= W`
   MP_TAC THENL [ALL_TAC; REAL_ARITH_TAC] THEN
-  SUBGOAL_THEN `&0 < log(&2) /\ &0 < log x /\ &0 <= sqrt x`
-  STRIP_ASSUME_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-  SUBGOAL_THEN `sqrt x * log x <= W` ASSUME_TAC THENL
-   [EXPAND_TAC "W" THEN MATCH_MP_TAC REAL_LE_LMUL THEN
-    ASM_SIMP_TAC[REAL_LE_RDIV_EQ; GSYM REAL_POW_2] THEN
-    MATCH_MP_TAC REAL_POW_LE2 THEN ASM_REAL_ARITH_TAC;
-    ALL_TAC] THEN
-  SUBGOAL_THEN `&14 / &15 <= W` ASSUME_TAC THENL
-   [FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REAL_ARITH
-     `a <= W ==> b <= a ==> b <= W`)) THEN
-    REWRITE_TAC[REAL_ARITH `&14 / &15 = &7 / &5 * &2 / &3`] THEN
-    MATCH_MP_TAC REAL_LE_MUL2 THEN ASM_REAL_ARITH_TAC;
-    ALL_TAC] THEN
-  ASM_SIMP_TAC[REAL_LE_MUL; REAL_ARITH `&14 / &15 <= W ==> &0 <= W`] THEN
   REPEAT CONJ_TAC THENL
    [ASM_SIMP_TAC[REAL_ABS_DIV; REAL_ARITH `&0 < t ==> abs t = t`;
                  REAL_LE_LDIV_EQ] THEN
@@ -554,24 +636,88 @@ let VK_PI_OF_THETA = prove
                  REAL_ARITH `&0 < t ==> abs t = t`] THEN
     MATCH_MP_TAC(REAL_ARITH `y <= &3 / &2 ==> &2 * y <= &3`) THEN
     ASM_SIMP_TAC[REAL_LE_LDIV_EQ] THEN ASM_REAL_ARITH_TAC;
-    TRANS_TAC REAL_LE_TRANS `M * &1608 * sqrt x / log x` THEN CONJ_TAC THENL
-     [MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[] THEN
-      MATCH_MP_TAC(REAL_ARITH
-       `&0 <= g /\ l <= &16 * y
-        ==> (&8 * y + &100 * l) - g <= &1608 * y`) THEN
-      CONJ_TAC THENL
-       [MATCH_MP_TAC REAL_LE_ADD THEN CONJ_TAC THENL
-         [MATCH_MP_TAC REAL_LE_MUL THEN REWRITE_TAC[REAL_POS] THEN
-          MATCH_MP_TAC REAL_LE_DIV THEN
-          ASM_SIMP_TAC[SQRT_POS_LE; REAL_POS; REAL_LT_IMP_LE];
-          ASM_REAL_ARITH_TAC];
-        ASM_SIMP_TAC[REAL_LE_RDIV_EQ; REAL_ARITH
-         `&16 * s / l = (&16 * s) / l`; GSYM REAL_POW_2] THEN
-        MP_TAC(SPECL [`2`; `x:real`] LOG_POW_LE_SQRT) THEN
-        ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-        CONV_TAC NUM_REDUCE_CONV THEN CONV_TAC REAL_RAT_REDUCE_CONV];
-      MATCH_MP_TAC REAL_EQ_IMP_LE THEN MAP_EVERY EXPAND_TAC ["M"; "W"] THEN
-      REWRITE_TAC[real_div] THEN REAL_ARITH_TAC]]);;
+    REWRITE_TAC[REAL_ARITH `&1608 * M * W = M * &1608 * W`] THEN
+    MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[] THEN
+    MATCH_MP_TAC(REAL_ARITH
+     `&0 <= g /\ l <= &16 * y
+      ==> (&8 * y + &100 * l) - g <= &1608 * y`) THEN
+    CONJ_TAC THENL
+     [MATCH_MP_TAC REAL_LE_ADD THEN CONJ_TAC THENL
+       [MATCH_MP_TAC REAL_LE_MUL THEN REWRITE_TAC[REAL_POS] THEN
+        MATCH_MP_TAC REAL_LE_DIV THEN
+        ASM_SIMP_TAC[SQRT_POS_LE; REAL_POS; REAL_LT_IMP_LE];
+        ASM_REAL_ARITH_TAC];
+      EXPAND_TAC "W" THEN
+      ASM_SIMP_TAC[REAL_LE_RDIV_EQ; REAL_ARITH
+       `&16 * s / l = (&16 * s) / l`; GSYM REAL_POW_2] THEN
+      MP_TAC(SPECL [`2`; `x:real`] LOG_POW_LE_SQRT) THEN
+      ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+      CONV_TAC NUM_REDUCE_CONV THEN CONV_TAC REAL_RAT_REDUCE_CONV];
+    EXPAND_TAC "W" THEN ASM_SIMP_TAC[REAL_LE_RDIV_EQ] THEN
+    ASM_REAL_ARITH_TAC]);;
+
+let VK_PI_OF_THETA = prove
+ (`?A. !S c C L x.
+        &2 <= x /\ &0 <= C /\ &0 <= L /\ abs c <= &1 /\
+        (!t. &2 <= t /\ t <= x
+             ==> abs(sum {p | prime p /\ &p <= t /\ p IN S} (\p. log(&p)) -
+                     c * t)
+                 <= C * sqrt t * (L + log t) pow 2)
+        ==> abs(&(CARD {p | prime p /\ &p <= x /\ p IN S}) -
+                c * real_integral (real_interval[&2,x]) (\t. inv(log t)))
+            <= A * (C + &1) * sqrt x * (L + log x) pow 2 / log x`,
+  X_CHOOSE_TAC `A:real` VK_PI_OF_THETA_WEIGHT THEN
+  EXISTS_TAC `&3 * abs A` THEN REPEAT STRIP_TAC THEN
+  SUBGOAL_THEN `&2 / &3 <= log(&2) /\ log(&2) <= log x /\ &0 <= sqrt x`
+  STRIP_ASSUME_TAC THENL
+   [ASM_SMT_TAC[LOG_2_LOWER; LOG_MONO_LE_IMP; SQRT_POS_LE]; ALL_TAC] THEN
+  ABBREV_TAC `q = (L + log x) pow 2` THEN
+  SUBGOAL_THEN `&4 / &9 <= q` ASSUME_TAC THENL
+   [EXPAND_TAC "q" THEN
+    REWRITE_TAC[REAL_ARITH `&4 / &9 = (&2 / &3) pow 2`] THEN
+    MATCH_MP_TAC REAL_POW_LE2 THEN ASM_REAL_ARITH_TAC;
+    ALL_TAC] THEN
+  SUBGOAL_THEN `&0 <= C * q /\ &0 <= sqrt x / log x` STRIP_ASSUME_TAC THENL
+   [CONJ_TAC THENL
+     [MATCH_MP_TAC REAL_LE_MUL; MATCH_MP_TAC REAL_LE_DIV] THEN
+    ASM_REAL_ARITH_TAC;
+    ALL_TAC] THEN
+  FIRST_X_ASSUM(MP_TAC o SPECL
+   [`\n:num. if prime n /\ n IN S then &1 else &0`; `c:real`;
+    `C * q:real`; `x:real`]) THEN
+  SUBGOAL_THEN
+   `&(CARD {p | prime p /\ &p <= x /\ p IN S}) =
+    sum {p | prime p /\ &p <= x /\ p IN S} (\p. &1)`
+  SUBST1_TAC THENL
+   [REWRITE_TAC[REAL_MUL_RID; MATCH_MP SUM_CONST (MATCH_MP FINITE_SUBSET
+     (CONJ (SPEC `x:real` FINITE_PRIMES_LE_REAL)
+           (SET_RULE `{p | prime p /\ &p <= x /\ p IN S} SUBSET
+                      {p | prime p /\ &p <= x}`)))];
+    ALL_TAC] THEN
+  RULE_ASSUM_TAC(REWRITE_RULE[VK_SUM_PRIMES_WEIGHT]) THEN
+  ASM_REWRITE_TAC[VK_SUM_PRIMES_WEIGHT; REAL_MUL_RID] THEN
+  ANTS_TAC THENL
+   [X_GEN_TAC `t:real` THEN STRIP_TAC THEN
+    FIRST_X_ASSUM(MP_TAC o SPEC `t:real`) THEN ASM_REWRITE_TAC[] THEN
+    MATCH_MP_TAC(REAL_ARITH `b <= c ==> a <= b ==> a <= c`) THEN
+    REWRITE_TAC[REAL_ARITH `(C * q) * s = C * s * q`] THEN
+    MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[] THEN
+    MATCH_MP_TAC REAL_LE_LMUL THEN
+    ASM_SIMP_TAC[SQRT_POS_LE; REAL_ARITH `&2 <= t ==> &0 <= t`] THEN
+    EXPAND_TAC "q" THEN MATCH_MP_TAC REAL_POW_LE2 THEN
+    MP_TAC(SPECL [`&2`; `t:real`] LOG_MONO_LE_IMP) THEN
+    MP_TAC(SPECL [`t:real`; `x:real`] LOG_MONO_LE_IMP) THEN
+    ASM_REAL_ARITH_TAC;
+    ALL_TAC] THEN
+  MATCH_MP_TAC(REAL_ARITH `b <= c ==> a <= b ==> a <= c`) THEN
+  REWRITE_TAC[REAL_ARITH
+   `(&3 * a) * c1 * s * q / l = a * (&3 * c1 * q) * s / l`] THEN
+  TRANS_TAC REAL_LE_TRANS `abs A * (C * q + &1) * sqrt x / log x` THEN
+  CONJ_TAC THENL
+   [MATCH_MP_TAC REAL_LE_RMUL THEN REWRITE_TAC[REAL_ABS_LE] THEN
+    MATCH_MP_TAC REAL_LE_MUL THEN ASM_REAL_ARITH_TAC;
+    MATCH_MP_TAC REAL_LE_LMUL THEN REWRITE_TAC[REAL_ABS_POS] THEN
+    MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REAL_ARITH_TAC]);;
 
 let VON_KOCH_PI = prove
  (`?C. !x. &2 <= x

@@ -4,7 +4,8 @@
 (*                                                                           *)
 (*   The Mertens function: by the Riemann hypothesis the sum of the Moebius  *)
 (*   function up to x is O(x^(1/2 + e)), and its Dirichlet series converges  *)
-(*   to 1 / zeta(s) for Re s > 1/2                                           *)
+(*   to 1 / zeta(s) for Re s > 1/2; the sum of mu(n) / n up to x; the same   *)
+(*   bound for the sum of the Liouville function                             *)
 (*                                                                           *)
 (* Start HOL Light in the root directory of this repository and say          *)
 (*                                                                           *)
@@ -23,6 +24,7 @@
 Gc.set { (Gc.get ()) with Gc.space_overhead = 40 };;
 
 needs "Extras/mobius_series.ml";;
+needs "Extras/liouville_function.ml";;
 
 let print_headline_theorems l =
   List.iter (fun (name,th) ->
@@ -33,7 +35,10 @@ print_headline_theorems
  ["MERTENS_FUNCTION_BOUND",MERTENS_FUNCTION_BOUND;
   "MOBIUS_SERIES_HALFPLANE",MOBIUS_SERIES_HALFPLANE;
   "MOBIUS_SERIES_AT_1",MOBIUS_SERIES_AT_1;
-  "MOBIUS_SERIES_AT_1_REAL",MOBIUS_SERIES_AT_1_REAL];;
+  "MOBIUS_SERIES_AT_1_REAL",MOBIUS_SERIES_AT_1_REAL;
+  "MOBIUS_RECIPROCAL_SUM_BOUND",MOBIUS_RECIPROCAL_SUM_BOUND;
+  "LIOUVILLE_MULTIPLICATIVE_BOUND",LIOUVILLE_MULTIPLICATIVE_BOUND;
+  "LIOUVILLE_FUNCTION_BOUND",LIOUVILLE_FUNCTION_BOUND];;
 
 Printf.printf "\naxioms of the session: %d\n%!" (List.length (axioms()));;
 List.iter (fun th -> Printf.printf "  %s\n%!" (string_of_thm th)) (axioms());;

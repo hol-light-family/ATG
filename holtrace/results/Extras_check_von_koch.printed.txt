@@ -34,6 +34,37 @@ RH_PSI_ERROR_POWER =
                         C * x rpow (&1 / &2 + e))
 hypotheses of the theorem: 0
 
+RH_MERTENS_RECIP =
+  |- exists M C.
+       forall x.
+           &2 <= x
+           ==> abs
+               (sum {p | prime p /\ &p <= x} (\p. inv (&p)) -
+                log (log x) -
+                M) <=
+               C * log x / sqrt x
+hypotheses of the theorem: 0
+
+RH_MERTENS_PRODUCT =
+  |- exists c C.
+       &0 < c /\
+       (forall x.
+            &2 <= x
+            ==> abs
+                (product {p | prime p /\ &p <= x} (\p. &1 - inv (&p)) * log x -
+                 c) <=
+                C * log x / sqrt x)
+hypotheses of the theorem: 0
+
+RH_MERTENS_FIRST =
+  |- exists E C.
+       forall x.
+           &2 <= x
+           ==> abs
+               (sum {p | prime p /\ &p <= x} (\p. log (&p) / &p) - log x - E) <=
+               C * log x pow 2 / sqrt x
+hypotheses of the theorem: 0
+
 axioms of the session: 3
   |- exists f. ONE_ONE f /\ ~ONTO f
   |- forall P x. P x ==> P ((@) P)

@@ -1,0 +1,93 @@
+GRH_LFUNCTION_HALFPLANE_BOUND =
+  |- forall e d.
+       &0 < e /\ &0 < d
+       ==> (exists C.
+                forall q c s.
+                    dirichlet_character q c /\
+                    ~(c = chi_0 q) /\
+                    &1 / &2 + d <= Re s
+                    ==> norm (dirichlet_lfunction q c s) <=
+                        C * (&q * (abs (Im s) + &2)) rpow e /\
+                        norm (inv (dirichlet_lfunction q c s)) <=
+                        C * (&q * (abs (Im s) + &2)) rpow e)
+hypotheses of the theorem: 0
+
+GRH_LINDELOF_HALFPLANE =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall q c s.
+                    dirichlet_character q c /\
+                    ~(c = chi_0 q) /\
+                    &1 / &2 <= Re s
+                    ==> norm (dirichlet_lfunction q c s) <=
+                        C * (&q * (abs (Im s) + &2)) rpow e)
+hypotheses of the theorem: 0
+
+GRH_LINDELOF =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall q c t.
+                    dirichlet_character q c /\ ~(c = chi_0 q)
+                    ==> norm
+                        (dirichlet_lfunction q c (Cx (&1 / &2) + ii * Cx t)) <=
+                        C * (&q * (abs t + &2)) rpow e)
+hypotheses of the theorem: 0
+
+GRH_LFUNCTION_LOGDERIV_BOUND =
+  |- forall d.
+       &0 < d
+       ==> (exists C.
+                forall q c s.
+                    dirichlet_character q c /\
+                    ~(c = chi_0 q) /\
+                    &1 / &2 + d <= Re s
+                    ==> norm
+                        (complex_derivative (dirichlet_lfunction q c) s /
+                         dirichlet_lfunction q c s) <=
+                        C * log (&q * (abs (Im s) + &2)))
+hypotheses of the theorem: 0
+
+GRH_LFUNCTION_AT_1_BOUNDS =
+  |- exists C.
+       &0 < C /\
+       (forall q c.
+            dirichlet_character q c /\ ~(c = chi_0 q)
+            ==> inv (C * log (&q)) <=
+                norm (dirichlet_lfunction q c (Cx (&1))) /\
+                norm (dirichlet_lfunction q c (Cx (&1))) <= C * log (&q))
+hypotheses of the theorem: 0
+
+GRH_LFUNCTION_AT_1_LOWER =
+  |- exists a.
+       &0 < a /\
+       (forall q c.
+            dirichlet_character q c /\ ~(c = chi_0 q)
+            ==> a / log (&q) <= norm (dirichlet_lfunction q c (Cx (&1))))
+hypotheses of the theorem: 0
+
+GRH_MOBIUS_CHARACTER_SUM =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall q c x.
+                    dirichlet_character q c /\ ~(c = chi_0 q) /\ &1 <= x
+                    ==> norm
+                        (vsum {n | 1 <= n /\ &n <= x}
+                        (\n. Cx (mobius n) * c n)) <=
+                        C * &q rpow e * x rpow (&1 / &2 + e))
+hypotheses of the theorem: 0
+
+GRH_MOBIUS_CHARACTER_SERIES =
+  |- forall q c s.
+       dirichlet_character q c /\ ~(c = chi_0 q) /\ &1 / &2 < Re s
+       ==> ((\n. Cx (mobius n) * c n / Cx (&n) cpow s) sums
+            inv (dirichlet_lfunction q c s))
+           (from 1)
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

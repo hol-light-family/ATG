@@ -2493,7 +2493,7 @@ with types:
     t)))) k:(A)ring) om1:((((A->(real,(1)tybit0)cart)->(real,(1)tybit0)cart),((A->bool)->(((num->(A-
     >bool)),(num->(A->bool)))prod->bool)))prod->(real,(1)tybit0)cart)) EMPTY:((A->bool)->bool))
     s:(real,(1)tybit0)cart)) (Cx:(real->(real,(1)tybit0)cart) (real_of_num:(num->real)
-    (NUMERAL:(num->num) _0:num)))))))))))) ((=:((real,(1)tybit0)cart->((real,(1)tybit0)cart->bool))
+    (NUMERAL:(num->num) _0:num)))))))))))) ((=:((real,(1)tybit0)cart->((real,(1)tybit0)cart->bool)) 
     ((((erh_hecke_l:((A)ring->(((((A->(real,(1)tybit0)cart)->(real,(1)tybit0)cart),((A->bool)->(((nu
     m->(A->bool)),(num->(A->bool)))prod->bool)))prod->(real,(1)tybit0)cart)->(((A->bool)->bool)->((r
     eal,(1)tybit0)cart->(real,(1)tybit0)cart)))) k:(A)ring) om2:((((A->(real,(1)tybit0)cart)->(real,

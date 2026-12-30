@@ -23,11 +23,15 @@
 (* (VK_XI_ADMISSIBLE), Z'/Z is rh_primes_zeta_xi_ld and the order of Z at p  *)
 (* is rh_primes_zeta_order p of RH/rh_primes_zeta.ml (VK_XI_ORDER). The      *)
 (* L-function of a non-principal Dirichlet character modulo q is admissible  *)
-(* with m = 2 and K = 11 q (Extras/grh_character_sums.ml). This file uses of *)
-(* f nothing but the definition: no functional equation, no symmetry, no     *)
-(* Dirichlet series. In every theorem the constant C is chosen before m, K   *)
-(* and f, so that the estimates are uniform in the function; for the         *)
-(* L-functions that is the uniformity in the modulus q.                      *)
+(* with m = 2 and K = 11 q (Extras/grh_character_sums.ml), and for a number  *)
+(* field k of degree n and discriminant d so is exp(n) times the entire      *)
+(* function (s - 1) zeta_k(s), with m = n + 1 and K = |d| C^n                *)
+(* (Extras/dedekind_zeta_growth.ml). This file uses of f nothing but the     *)
+(* definition: no functional equation, no symmetry, no Dirichlet series. In  *)
+(* every theorem the constant C is chosen before m, K and f, so that the     *)
+(* estimates are uniform in the function; for the L-functions that is the    *)
+(* uniformity in the modulus q, for the zeta functions of number fields the  *)
+(* uniformity in the field.                                                  *)
 (*                                                                           *)
 (* This file is the second of the four that prove the theorem of H. von Koch *)
 (* (1901), psi(x) = x + O(sqrt(x) log(x)^2), from the Riemann hypothesis     *)
@@ -45,7 +49,7 @@
 (*          (!s. f s = Cx(&0) /\ &0 < Re s ==> Re s = &1 / &2)               *)
 (*          ==> !t. norm(complex_derivative f (Cx(&9 / &20) + ii * Cx t) /   *)
 (*                       f(Cx(&9 / &20) + ii * Cx t))                        *)
-(*                  <= C * (&m + &1) * log(K * (abs t + &2))                 *)
+(*                  <= C * (log K + (&m + &1) * log(abs t + &2))             *)
 (*   VK_LD_GOOD_HEIGHT                                                       *)
 (*     |- ?C. !m K f.                                                        *)
 (*          vk_admissible m K f                                              *)
@@ -57,13 +61,13 @@
 (*                                   norm(complex_derivative f               *)
 (*                                         (Cx u + ii * Cx T) /              *)
 (*                                        f(Cx u + ii * Cx T))               *)
-(*                                   <= C * ((&m + &1) *                     *)
-(*                                           log(K * (T0 + &2))) pow 2 /\    *)
+(*                                   <= C * (log K + (&m + &1) *             *)
+(*                                           log(T0 + &2)) pow 2 /\          *)
 (*                                   norm(complex_derivative f               *)
 (*                                         (Cx u - ii * Cx T) /              *)
 (*                                        f(Cx u - ii * Cx T))               *)
-(*                                   <= C * ((&m + &1) *                     *)
-(*                                           log(K * (T0 + &2))) pow 2       *)
+(*                                   <= C * (log K + (&m + &1) *             *)
+(*                                           log(T0 + &2)) pow 2             *)
 (*   VK_ZEROS_WINDOW                                                         *)
 (*     |- ?C. !m K f.                                                        *)
 (*          vk_admissible m K f                                              *)
@@ -72,17 +76,20 @@
 (*                   sum {z | f z = Cx(&0) /\ &9 / &20 <= Re z /\            *)
 (*                            Re z <= &2 /\ abs(Im z - t0) <= &1 / &2}       *)
 (*                       (\z. &(vk_order f z))                               *)
-(*                   <= C * (&m + &1) * log(K * (abs t0 + &2))               *)
+(*                   <= C * (log K + (&m + &1) * log(abs t0 + &2))           *)
 (*                                                                           *)
 (* If the zeros of f in the half-plane Re s > 0 lie on the line Re s = 1/2,  *)
 (* then on the line Re s = 9/20, to the left of it, f'/f is at most          *)
-(* C (m + 1) log(K (|t| + 2)). Every interval [T0,T0 + 1] with T0 >= 0 has a *)
-(* height T such that f has no zero on the segment from 9/20 + i T to        *)
-(* 2 + i T nor on the segment from 9/20 - i T to 2 - i T, and f'/f is at     *)
-(* most C ((m + 1) log(K (T0 + 2)))^2 on both. The zeros of f with real part *)
-(* between 9/20 and 2 and imaginary part within 1/2 of t0 are finitely many, *)
-(* and their orders add up to at most C (m + 1) log(K (|t0| + 2)). Only the  *)
-(* first statement has the hypothesis on the zeros.                          *)
+(* C (log K + (m + 1) log(|t| + 2)). Every interval [T0,T0 + 1] with         *)
+(* T0 >= 0 has a height T such that f has no zero on the segment from        *)
+(* 9/20 + i T to 2 + i T nor on the segment from 9/20 - i T to 2 - i T, and  *)
+(* f'/f is at most C (log K + (m + 1) log(T0 + 2))^2 on both. The zeros of   *)
+(* f with real part between 9/20 and 2 and imaginary part within 1/2 of t0   *)
+(* are finitely many, and their orders add up to at most                     *)
+(* C (log K + (m + 1) log(|t0| + 2)). Only the first statement has the       *)
+(* hypothesis on the zeros. The bounds are linear in log K and in m (in the  *)
+(* good height, the square of such a bound); as K >= 1, they are at most     *)
+(* the same multiples of (m + 1) log(K (|t| + 2)).                           *)
 (*                                                                           *)
 (* All three follow from the local formula for f about the point 2 + i t0:   *)
 (*                                                                           *)
@@ -94,7 +101,7 @@
 (*                     ==> f(rho i) = Cx(&0) /\                              *)
 (*                         norm(rho i - (Cx(&2) + ii * Cx t0))               *)
 (*                         <= &7 / &4) /\                                    *)
-(*                &n <= C * (&m + &1) * log(K * (abs t0 + &2)) /\            *)
+(*                &n <= C * (log K + (&m + &1) * log(abs t0 + &2)) /\        *)
 (*                (!s. norm(s - (Cx(&2) + ii * Cx t0)) <= &7 / &4 /\         *)
 (*                     f s = Cx(&0)                                          *)
 (*                     ==> ?i. 1 <= i /\ i <= n /\ rho i = s) /\             *)
@@ -102,16 +109,16 @@
 (*                     ~(f s = Cx(&0))                                       *)
 (*                     ==> norm(complex_derivative f s / f s -               *)
 (*                              vsum(1..n) (\i. inv(s - rho i)))             *)
-(*                         <= C * (&m + &1) * log(K * (abs t0 + &2))) /\     *)
+(*                         <= C * (log K + (&m + &1) * log(abs t0 + &2))) /\ *)
 (*                (!p. norm(p - (Cx(&2) + ii * Cx t0)) <= &33 / &20          *)
 (*                     ==> vk_order f p =                                    *)
 (*                         CARD {i | 1 <= i /\ i <= n /\ rho i = p})         *)
 (*                                                                           *)
 (* The zeros of f in the disc of radius 7/4 about 2 + i t0 form a list       *)
-(* rho 1, ..., rho n with n <= C (m + 1) log(K (|t0| + 2)); in the disc of   *)
-(* radius 33/20 the function f'/f differs from the sum of the 1/(s - rho i)  *)
-(* by at most C (m + 1) log(K (|t0| + 2)); and a point p of that disc is in  *)
-(* the list as often as the order of f at p says.                            *)
+(* rho 1, ..., rho n with n <= C (log K + (m + 1) log(|t0| + 2)); in the     *)
+(* disc of radius 33/20 the function f'/f differs from the sum of the        *)
+(* 1/(s - rho i) by at most C (log K + (m + 1) log(|t0| + 2)); and a point p *)
+(* of that disc is in the list as often as the order of f at p says.         *)
 (*                                                                           *)
 (* The case of Z, with m = 2, K = 12 and log(12 a) <= 5 log a for a >= 2     *)
 (* (VK_LOG_12), is stated on its own where other files use it:               *)
@@ -150,7 +157,7 @@
 (* 19/10 about s0 lies in the half-plane Re s >= 1/10, and |s| + 1 is at     *)
 (* most (5/2) A on it; so on its boundary |f(s)| <= K ((5/2) A)^m, which is  *)
 (* at most M |f(s0)| with M = 4 K ((5/2) A)^m, as |f(s0)| >= 1/4. Here       *)
-(* log M <= (7/3) (m + 1) log(K A), since log 4 <= 2 log A and               *)
+(* log M <= (7/3) (log K + (m + 1) log A), since log 4 <= 2 log A and        *)
 (* log(5/2) <= (4/3) log 2. The local formula on this disc                   *)
 (* (LOG_DERIVATIVE_LOCAL_DISC of Extras/von_koch_disc.ml, which is           *)
 (* LOG_DERIVATIVE_LOCAL after the change of variable z |-> s0 + (19/10) z;   *)
@@ -167,7 +174,7 @@
 (* 2 + i t. A zero of the list about 2 + i t has real part at least 1/4,     *)
 (* hence 1/2 by the hypothesis on the zeros; so s is no zero of f, every     *)
 (* rho i is at distance at least 1/20 from s, and with                       *)
-(* L = (m + 1) log(K (|t| + 2))                                              *)
+(* L = log K + (m + 1) log(|t| + 2)                                          *)
 (*   |f'/f(s)| <= 20 n + C L <= 21 C L.                                      *)
 (*                                                                           *)
 (* A good height. Take the lists for t0 = T0 + 1/2 and for                   *)
@@ -179,7 +186,8 @@
 (* (31/20)^2 + (1/2)^2 < (33/20)^2 (VK_XI_WINDOW_DISC), and the points       *)
 (* u - i T are within 33/20 of 2 - i (T0 + 1/2). None of them is a zero of   *)
 (* f, since the zeros there are in the lists, and at each of them, with      *)
-(* L1 = (m + 1) log(K (T0 + 5/2)) <= 2 l and l = (m + 1) log(K (T0 + 2)),    *)
+(* L1 = log K + (m + 1) log(T0 + 5/2) <= 2 l and                             *)
+(* l = log K + (m + 1) log(T0 + 2),                                          *)
 (*   |f'/f(s)| <= 2 n (n + 1) + C L1 <= (32 C^2 + 24 C) l^2.                 *)
 (* One height serves both segments, so that no symmetry of f is needed (for  *)
 (* Z the lower segment is the mirror image of the upper one, for an          *)
@@ -189,7 +197,7 @@
 (* within 33/20 of s0: it is in the list, and its order is the number of the *)
 (* i with rho i = z. For different z these sets of indices are disjoint      *)
 (* parts of 1..n, so the orders add up to at most                            *)
-(* n <= C (m + 1) log(K (|t0| + 2)).                                         *)
+(* n <= C (log K + (m + 1) log(|t0| + 2)).                                   *)
 (*                                                                           *)
 (* The file needs LOG_DERIVATIVE_LOCAL_DISC of Extras/von_koch_disc.ml. Of   *)
 (* the repository it uses LOG_DERIVATIVE_SIMPLE_POLE (Sieve/zeta_window.ml)  *)
@@ -368,7 +376,7 @@ let VK_XI_ORDER = prove
 (* with the zeros of f in the disc of radius 7/4: LOG_DERIVATIVE_LOCAL_DISC  *)
 (* of Extras/von_koch_disc.ml for d = 19/10, r = 33/38, R = 35/38 and        *)
 (* M = 4 K ((5/2) A)^m, A = |t0| + 2, for which log M is at most             *)
-(* (7/3) (m + 1) log(K A), since log 4 <= 2 log A and                        *)
+(* (7/3) (log K + (m + 1) log A), since log 4 <= 2 log A and                 *)
 (* log(5/2) <= (4/3) log 2 <= (4/3) log A. As log(38/35) >= 3/38, the        *)
 (* constant 3744 is at least (38/3) (7/3) and at least                       *)
 (* (10/19) (2888 + (38/3)^2) (7/3). The last clause: that theorem and        *)
@@ -382,7 +390,7 @@ let VK_LOCAL = prove
               (!i. 1 <= i /\ i <= n
                    ==> f(rho i) = Cx(&0) /\
                        norm(rho i - (Cx(&2) + ii * Cx t0)) <= &7 / &4) /\
-              &n <= C * (&m + &1) * log(K * (abs t0 + &2)) /\
+              &n <= C * (log K + (&m + &1) * log(abs t0 + &2)) /\
               (!s. norm(s - (Cx(&2) + ii * Cx t0)) <= &7 / &4 /\
                    f s = Cx(&0)
                    ==> ?i. 1 <= i /\ i <= n /\ rho i = s) /\
@@ -390,7 +398,7 @@ let VK_LOCAL = prove
                    ~(f s = Cx(&0))
                    ==> norm(complex_derivative f s / f s -
                             vsum(1..n) (\i. inv(s - rho i)))
-                       <= C * (&m + &1) * log(K * (abs t0 + &2))) /\
+                       <= C * (log K + (&m + &1) * log(abs t0 + &2))) /\
               (!p. norm(p - (Cx(&2) + ii * Cx t0)) <= &33 / &20
                    ==> vk_order f p =
                        CARD {i | 1 <= i /\ i <= n /\ rho i = p})`,
@@ -411,8 +419,9 @@ let VK_LOCAL = prove
   SUBGOAL_THEN `&0 < K /\ &0 < A /\ &0 < &5 / &2 * A` STRIP_ASSUME_TAC THENL
    [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   SUBGOAL_THEN
-   `log(&4 * K * (&5 / &2 * A) pow m) <= &7 / &3 * (&m + &1) * log(K * A) /\
-    &0 <= (&m + &1) * log(K * A)`
+   `log(&4 * K * (&5 / &2 * A) pow m)
+    <= &7 / &3 * (log K + (&m + &1) * log A) /\
+    &0 <= log K + (&m + &1) * log A`
   MP_TAC THENL
    [ASM_SIMP_TAC[LOG_MUL; LOG_POW; REAL_POW_LT; REAL_LT_MUL;
                  REAL_ARITH `&0 < &4`; REAL_ARITH `&0 < &5 / &2`] THEN
@@ -442,7 +451,7 @@ let VK_LOCAL = prove
         ASM_REAL_ARITH_TAC];
       ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
-  ABBREV_TAC `l = (&m + &1) * log(K * A)` THEN
+  ABBREV_TAC `l = log K + (&m + &1) * log A` THEN
   ABBREV_TAC `M = &4 * K * (&5 / &2 * A) pow m` THEN STRIP_TAC THEN
   SUBGOAL_THEN `&1 / &4 <= norm((f:complex->complex) s0)` ASSUME_TAC THENL
    [EXPAND_TAC "s0" THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
@@ -533,7 +542,7 @@ let VK_LOCAL = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The local formula for Z: the case m = 2, K = 12. For a >= 2 we have       *)
-(* 12 a <= a^5, so that 3 log(12 (|t0| + 2)) <= 15 log(|t0| + 2).            *)
+(* 12 a <= a^5, so that log 12 + 3 log(|t0| + 2) <= 15 log(|t0| + 2).        *)
 (* ------------------------------------------------------------------------- *)
 
 let VK_LOG_12 = prove
@@ -572,12 +581,15 @@ let VK_XI_LOCAL = prove
   FIRST_X_ASSUM(MP_TAC o SPEC `t0:real` o C MATCH_MP VK_XI_ADMISSIBLE o
     SPECL [`2`; `&12`; `rh_zeta_continuation`]) THEN
   SUBGOAL_THEN
-   `C * (&2 + &1) * log(&12 * (abs t0 + &2))
+   `C * (log(&12) + (&2 + &1) * log(abs t0 + &2))
     <= (&15 * abs C) * log(abs t0 + &2)`
   ASSUME_TAC THENL
    [MP_TAC(SPEC `abs t0 + &2` VK_LOG_12) THEN
+    SIMP_TAC[LOG_MUL; REAL_ARITH `&0 < &12 /\ &0 < abs t0 + &2`] THEN
     ANTS_TAC THENL [REAL_ARITH_TAC; STRIP_TAC] THEN
-    TRANS_TAC REAL_LE_TRANS `abs C * (&2 + &1) * log(&12 * (abs t0 + &2))` THEN
+    ASSUME_TAC(MATCH_MP LOG_POS (REAL_ARITH `&1 <= &12`)) THEN
+    TRANS_TAC REAL_LE_TRANS
+     `abs C * (log(&12) + (&2 + &1) * log(abs t0 + &2))` THEN
     CONJ_TAC THENL
      [MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REAL_ARITH_TAC;
       REWRITE_TAC[REAL_ARITH `(&15 * c) * l = c * &15 * l`] THEN
@@ -614,7 +626,7 @@ let VK_LD_LEFT = prove
         (!s. f s = Cx(&0) /\ &0 < Re s ==> Re s = &1 / &2)
         ==> !t. norm(complex_derivative f (Cx(&9 / &20) + ii * Cx t) /
                      f(Cx(&9 / &20) + ii * Cx t))
-                <= C * (&m + &1) * log(K * (abs t + &2))`,
+                <= C * (log K + (&m + &1) * log(abs t + &2))`,
   X_CHOOSE_TAC `C:real` VK_LOCAL THEN EXISTS_TAC `&21 * C` THEN
   MAP_EVERY X_GEN_TAC [`m:num`; `K:real`; `f:complex->complex`] THEN
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "zh")) THEN
@@ -759,9 +771,10 @@ let VK_PIGEONHOLE_GAP = prove
 (* -Im(rho2 i) (VK_PIGEONHOLE_GAP). Each of the two segments lies in the     *)
 (* disc of radius 33/20 of its formula; there is no zero of f on it, each    *)
 (* term of the sum over the zeros is at most 2 (n1 + n2 + 1) there, and      *)
-(* n1, n2 <= C (m + 1) log(K (T0 + 5/2)). The first lemma is the arithmetic  *)
-(* of the last step, with m for n1 + n2, L1 for (m + 1) log(K (T0 + 5/2))    *)
-(* and l for (m + 1) log(K (T0 + 2)); the second is one segment, with e for  *)
+(* n1, n2 <= C (log K + (m + 1) log(T0 + 5/2)). The first lemma is the       *)
+(* arithmetic of the last step, with m for n1 + n2, L1 for                   *)
+(* log K + (m + 1) log(T0 + 5/2) and l for log K + (m + 1) log(T0 + 2); the  *)
+(* second is one segment, with e for                                         *)
 (* 2 (n1 + n2 + 1).                                                          *)
 (* ------------------------------------------------------------------------- *)
 
@@ -844,13 +857,13 @@ let VK_LD_GOOD_HEIGHT =
                                    norm(complex_derivative f
                                          (Cx u + ii * Cx T) /
                                         f(Cx u + ii * Cx T))
-                                   <= C * ((&m + &1) *
-                                           log(K * (T0 + &2))) pow 2 /\
+                                   <= C * (log K + (&m + &1) *
+                                                   log(T0 + &2)) pow 2 /\
                                    norm(complex_derivative f
                                          (Cx u - ii * Cx T) /
                                         f(Cx u - ii * Cx T))
-                                   <= C * ((&m + &1) *
-                                           log(K * (T0 + &2))) pow 2`,
+                                   <= C * (log K + (&m + &1) *
+                                                   log(T0 + &2)) pow 2`,
     X_CHOOSE_TAC `C:real` VK_LOCAL THEN
     EXISTS_TAC `&8 * (&2 * C) pow 2 + &12 * (&2 * C)` THEN
     MAP_EVERY X_GEN_TAC [`m:num`; `K:real`; `f:complex->complex`] THEN
@@ -867,14 +880,12 @@ let VK_LD_GOOD_HEIGHT =
       ==> abs(T0 + &1 / &2) + &2 = T0 + &5 / &2 /\
           abs(--(T0 + &1 / &2)) + &2 = T0 + &5 / &2`] THEN
     SUBGOAL_THEN
-     `&0 < (&m + &1) * log(K * (T0 + &5 / &2)) /\
-      (&m + &1) * log(K * (T0 + &5 / &2))
-      <= &2 * (&m + &1) * log(K * (T0 + &2)) /\
-      &1 / &2 <= (&m + &1) * log(K * (T0 + &2))`
+     `&0 < log K + (&m + &1) * log(T0 + &5 / &2) /\
+      log K + (&m + &1) * log(T0 + &5 / &2)
+      <= &2 * (log K + (&m + &1) * log(T0 + &2)) /\
+      &1 / &2 <= log K + (&m + &1) * log(T0 + &2)`
     STRIP_ASSUME_TAC THENL
-     [ASM_SIMP_TAC[LOG_MUL; REAL_ARITH `&1 <= K ==> &0 < K`; REAL_ARITH
-       `&0 <= T0 ==> &0 < T0 + &2 /\ &0 < T0 + &5 / &2`] THEN
-      SUBGOAL_THEN
+     [SUBGOAL_THEN
        `&0 <= log K /\ &0 < log(T0 + &5 / &2) /\
         log(T0 + &5 / &2) <= &2 * log(T0 + &2) /\ &1 / &2 <= log(T0 + &2)`
       STRIP_ASSUME_TAC THENL
@@ -889,8 +900,7 @@ let VK_LD_GOOD_HEIGHT =
           MP_TAC LOG_2_BOUNDS THEN ASM_REAL_ARITH_TAC];
         ALL_TAC] THEN
       SUBGOAL_THEN
-       `&0 <= &m * log K /\ &0 <= &m * log(T0 + &5 / &2) /\
-        &0 <= &m * log(T0 + &2) /\
+       `&0 <= &m * log(T0 + &5 / &2) /\ &0 <= &m * log(T0 + &2) /\
         &m * log(T0 + &5 / &2) <= &m * &2 * log(T0 + &2)`
       MP_TAC THENL
        [REPEAT CONJ_TAC THEN
@@ -898,8 +908,8 @@ let VK_LD_GOOD_HEIGHT =
         REWRITE_TAC[REAL_POS] THEN ASM_REAL_ARITH_TAC;
         ASM_REAL_ARITH_TAC];
       ALL_TAC] THEN
-    ABBREV_TAC `L1 = (&m + &1) * log(K * (T0 + &5 / &2))` THEN
-    ABBREV_TAC `l = (&m + &1) * log(K * (T0 + &2))` THEN
+    ABBREV_TAC `L1 = log K + (&m + &1) * log(T0 + &5 / &2)` THEN
+    ABBREV_TAC `l = log K + (&m + &1) * log(T0 + &2)` THEN
     INTRO_TAC "@n1 rho1. a1 a2 a3 a4 a5" THEN
     INTRO_TAC "@n2 rho2. b1 b2 b3 b4 b5" THEN
     X_CHOOSE_THEN `T1:real`
@@ -959,7 +969,7 @@ let VK_LD_GOOD_HEIGHT =
 
 (* ------------------------------------------------------------------------- *)
 (* A good height for Z: the upper segment of the case m = 2, K = 12, where   *)
-(* (3 log(12 (T0 + 2)))^2 <= 225 log(T0 + 2)^2.                              *)
+(* (log 12 + 3 log(T0 + 2))^2 <= 225 log(T0 + 2)^2.                          *)
 (* ------------------------------------------------------------------------- *)
 
 let VK_XI_LD_GOOD_HEIGHT = prove
@@ -982,9 +992,12 @@ let VK_XI_LD_GOOD_HEIGHT = prove
   ASM_REWRITE_TAC[] THEN
   MATCH_MP_TAC(REAL_ARITH `a <= b ==> x <= a ==> x <= b`) THEN
   MP_TAC(SPEC `T0 + &2` VK_LOG_12) THEN
+  ASM_SIMP_TAC[LOG_MUL; REAL_ARITH `&0 < &12`;
+               REAL_ARITH `&0 <= T0 ==> &0 < T0 + &2`] THEN
   ANTS_TAC THENL [ASM_REAL_ARITH_TAC; STRIP_TAC] THEN
+  ASSUME_TAC(MATCH_MP LOG_POS (REAL_ARITH `&1 <= &12`)) THEN
   TRANS_TAC REAL_LE_TRANS
-   `abs C * ((&2 + &1) * log(&12 * (T0 + &2))) pow 2` THEN
+   `abs C * (log(&12) + (&2 + &1) * log(T0 + &2)) pow 2` THEN
   CONJ_TAC THENL
    [MATCH_MP_TAC REAL_LE_RMUL THEN REWRITE_TAC[REAL_LE_POW_2] THEN
     REAL_ARITH_TAC;
@@ -1007,7 +1020,7 @@ let VK_ZEROS_WINDOW = prove
                  sum {z | f z = Cx(&0) /\ &9 / &20 <= Re z /\
                           Re z <= &2 /\ abs(Im z - t0) <= &1 / &2}
                      (\z. &(vk_order f z))
-                 <= C * (&m + &1) * log(K * (abs t0 + &2))`,
+                 <= C * (log K + (&m + &1) * log(abs t0 + &2))`,
   X_CHOOSE_TAC `C:real` VK_LOCAL THEN EXISTS_TAC `C:real` THEN
   MAP_EVERY X_GEN_TAC [`m:num`; `K:real`; `f:complex->complex`] THEN
   DISCH_TAC THEN X_GEN_TAC `t0:real` THEN
