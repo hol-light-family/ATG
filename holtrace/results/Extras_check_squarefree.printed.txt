@@ -1,0 +1,57 @@
+SQUAREFREE_COUNT =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall x.
+                    &1 <= x
+                    ==> abs
+                        (&(CARD {n | squarefree n /\ &n <= x}) -
+                         &6 / pi pow 2 * x) <=
+                        C * x rpow (&2 / &5 + e))
+hypotheses of the theorem: 0
+
+KFREE_COUNT =
+  |- forall k e.
+       2 <= k /\ &0 < e
+       ==> (exists C.
+                forall x.
+                    &1 <= x
+                    ==> abs
+                        (&(CARD
+                          {n | 1 <= n /\
+                               &n <= x /\
+                               (forall m. m EXP k divides n ==> m = 1)}) -
+                         x / Re (riemann_zeta (Cx (&k)))) <=
+                        C * x rpow (&2 / (&2 * &k + &1) + e))
+hypotheses of the theorem: 0
+
+SQUAREFREE_COUNT_ELEMENTARY =
+  |- forall x.
+       &1 <= x
+       ==> abs (&(CARD {n | squarefree n /\ &n <= x}) - &6 / pi pow 2 * x) <=
+           &3 * sqrt x
+hypotheses of the theorem: 0
+
+KFREE_COUNT_ELEMENTARY =
+  |- forall k.
+       2 <= k
+       ==> (forall x.
+                &1 <= x
+                ==> abs
+                    (&(CARD
+                      {n | 1 <= n /\
+                           &n <= x /\
+                           (forall m. m EXP k divides n ==> m = 1)}) -
+                     x / Re (riemann_zeta (Cx (&k)))) <=
+                    &3 * x rpow inv (&k))
+hypotheses of the theorem: 0
+
+SQUAREFREE_DENSITY =
+  |- ((\N. &(CARD {n | squarefree n /\ n <= N}) / &N) ---> &6 / pi pow 2)
+   sequentially
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

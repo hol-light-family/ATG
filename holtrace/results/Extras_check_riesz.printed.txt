@@ -1,0 +1,60 @@
+RIESZ_SERIES_BOUND =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall x.
+                    &1 <= x
+                    ==> (exists r.
+                             ((\k.
+                                   -- &1 pow (k + 1) *
+                                   x pow k /
+                                   (&(FACT (k - 1)) *
+                                    Re (riemann_zeta (Cx (&(2 * k)))))) real_sums
+                              r)
+                             (from 1) /\
+                             abs r <= C * x rpow (&1 / &4 + e)))
+hypotheses of the theorem: 0
+
+HARDY_LITTLEWOOD_SERIES_BOUND =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall x.
+                    &1 <= x
+                    ==> (exists r.
+                             ((\k.
+                                   --x pow k /
+                                   (&(FACT k) *
+                                    Re (riemann_zeta (Cx (&(2 * k + 1)))))) real_sums
+                              r)
+                             (from 1) /\
+                             abs r <= C * x rpow (e - &1 / &4)))
+hypotheses of the theorem: 0
+
+RIESZ_SERIES_MOBIUS =
+  |- forall x.
+       real_summable (from 1)
+       (\n. mobius n / &n pow 2 * exp (--(x / &n pow 2))) /\
+       ((\k.
+             -- &1 pow (k + 1) *
+             x pow k / (&(FACT (k - 1)) * Re (riemann_zeta (Cx (&(2 * k)))))) real_sums
+        x *
+        real_infsum (from 1)
+        (\n. mobius n / &n pow 2 * exp (--(x / &n pow 2))))
+       (from 1)
+hypotheses of the theorem: 0
+
+HARDY_LITTLEWOOD_SERIES_MOBIUS =
+  |- forall x.
+       real_summable (from 1)
+       (\n. mobius n / &n * (exp (--(x / &n pow 2)) - &1)) /\
+       ((\k. --x pow k / (&(FACT k) * Re (riemann_zeta (Cx (&(2 * k + 1)))))) real_sums
+        real_infsum (from 1)
+        (\n. mobius n / &n * (exp (--(x / &n pow 2)) - &1)))
+       (from 1)
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

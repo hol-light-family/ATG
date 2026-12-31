@@ -26,6 +26,10 @@
 #                  Extras/check_franel_landau.ml
 #                  Extras/check_lfunction_zeros.ml
 #                  Extras/check_landau_gronwall.ml
+#                  Extras/check_riesz.ml
+#                  Extras/check_squarefree.ml
+#                  Extras/check_littlewood.ml
+#                  Extras/check_abc_powers.ml
 #                  Beal/check.ml, and check.ml, which loads it, are REFUSED: the finite searches
 #                  of Beal's conjecture are not re-checked with HOLTrace (README.md, "What is
 #                  re-checked and what is not")
@@ -80,6 +84,10 @@ LOADS="$LOADS Extras/check_least_primitive_root.ml Extras/check_zero_counting.ml
 LOADS="$LOADS Extras/check_franel_landau.ml"
 LOADS="$LOADS Extras/check_lfunction_zeros.ml"
 LOADS="$LOADS Extras/check_landau_gronwall.ml"
+LOADS="$LOADS Extras/check_riesz.ml"
+LOADS="$LOADS Extras/check_squarefree.ml"
+LOADS="$LOADS Extras/check_littlewood.ml"
+LOADS="$LOADS Extras/check_abc_powers.ml"
 [ $# -eq 3 ] || { [ $# -eq 2 ] && [ -n "$SETUP_ONLY" ]; } ||
   { echo "usage: $0 HOL_LIGHT_DIR WORK_DIR CHECK_FILE" >&2
     echo "  CHECK_FILE: one of $LOADS" >&2; exit 2; }

@@ -11,7 +11,7 @@ checked.
 ## 1. What is proved
 
 Each theorem has no hypothesis; each load ends with the three axioms of HOL
-Light. (`check.ml` prints the theorems of the first thirty-two items with
+Light. (`check.ml` prints the theorems of the first thirty-six items with
 the number of their hypotheses, and the axioms.)
 
 - The Riemann hypothesis. `RH_MAIN_RIEMANN_HYPOTHESIS`
@@ -170,6 +170,23 @@ the number of their hypotheses, and the axioms.)
   theorem of Ogg and Saito, by which it is the exponent of the Artin
   conductor, is not formalized. `Extras/check_szpiro.ml` prints 16
   definitions under the two statements.
+- Powerful values of polynomials, and the prime factors of 2^n - 1.
+  `ABC_APP_POWERFUL_VALUES` (`Extras/abc_app_powerful_values.ml`): a
+  polynomial f with integer coefficients, of degree at least 3 and without
+  multiple root, has only finitely many integers x at which |f(x)| is powerful
+  and not 0. `ABC_APP_SCHINZEL_TIJDEMAN_SIMPLE`: for such f only finitely many
+  integers x have integers y and z other than 0 with y^2 z^3 = f(x). This is
+  the conjecture of Schinzel and Tijdeman (1976) for the polynomials all of
+  whose roots are simple; the conjecture allows multiple roots beside three
+  simple ones, and that form is not proved. `ABC_APP_MERSENNE_PRIME_FACTOR`
+  (`Extras/abc_app_mersenne.ml`): for every e > 0 and all large n the number
+  2^n - 1 has a prime factor of at least n^(2 - e). Murty and Wong (2002)
+  derived such a bound from abc for a^n - b^n; the proof here is not taken
+  from their paper: it sorts the prime factors by the order of 2 and uses the
+  bound for the number of the divisors of HOL Light's library
+  (`DIVISOR_BOUND`, `Sieve/waring_major.ml`). All three from the theorem
+  `ABC_RATIONAL_REDUCTION`; nothing comes with a bound, as the proof of abc is
+  not effective.
 - The Lindelof hypothesis. `LINDELOF_HYPOTHESIS`
   (`Extras/lindelof_hypothesis.ml`): for every e > 0 there is C such that
   zeta(1/2 + it) is at most C |t|^e in absolute value for all real t
@@ -220,6 +237,34 @@ the number of their hypotheses, and the axioms.)
   n a prime lies between n^3 and (n + 1)^3; this is known without a
   hypothesis (Ingham) and follows here from von Koch's theorem. The
   statements give no value for C or N.
+- The series of Riesz and of Hardy and Littlewood. `RIESZ_SERIES_BOUND`
+  (`Extras/riesz_criterion.ml`): for every e > 0 there is C such that for real
+  x >= 1 the series of the (-1)^(k+1) x^k / ((k-1)! zeta(2k)) over k >= 1
+  converges and its sum is at most C x^(1/4 + e) in absolute value.
+  `HARDY_LITTLEWOOD_SERIES_BOUND`: the series of the (-x)^k / (k! zeta(2k+1))
+  converges and its sum is at most C x^(e - 1/4). `RIESZ_SERIES_MOBIUS` and
+  `HARDY_LITTLEWOOD_SERIES_MOBIUS` (`Extras/riesz_series.ml`): for every real
+  x the first series is x times the sum of the (mu(n) / n^2) exp(-x / n^2)
+  over n >= 1, and the second the sum of the (mu(n) / n) (exp(-x / n^2) - 1).
+  The two bounds are consequences of the Riemann hypothesis, by summation by
+  parts against the Mertens function; each is in fact equivalent to it (the
+  criteria of M. Riesz, 1916, and of Hardy and Littlewood), and that direction
+  is not proved. The two identities use no hypothesis and are proved from HOL
+  Light's library and `Extras/kfree_numbers.ml` alone, by a change of the
+  order of two summations. No value is given for C.
+- The squarefree numbers. `SQUAREFREE_COUNT` (`Extras/squarefree_count.ml`):
+  for every e > 0 there is C such that the number of the squarefree n <= x
+  differs from 6 x / pi^2 by at most C x^(2/5 + e), for real x >= 1.
+  `KFREE_COUNT`: for k >= 2 the number of the k-free n <= x differs from
+  x / zeta(k) by at most C x^(2/(2k+1) + e). These are consequences of the
+  Riemann hypothesis, through the bound for the Mertens function (Axer, 1911,
+  for the squarefree numbers); smaller exponents than 2/5 are known under the
+  hypothesis and are not proved here. `SQUAREFREE_COUNT_ELEMENTARY`,
+  `KFREE_COUNT_ELEMENTARY` and `SQUAREFREE_DENSITY`
+  (`Extras/kfree_numbers.ml`): without a hypothesis, and from HOL Light's
+  library alone, the two counts with the errors 3 sqrt(x) and 3 x^(1/k), and
+  the density 6 / pi^2 of the squarefree numbers. In the statements the k-free
+  numbers are written out.
 - The Riemann-von Mangoldt formula. `RIEMANN_VON_MANGOLDT`
   (`Extras/zero_counting.ml`): there is C such that for every real T >= 2 the
   number N(T) of the zeros of zeta with 0 < Re s < 1 and 0 < Im s <= T, each
@@ -240,6 +285,18 @@ the number of their hypotheses, and the axioms.)
   zero is written out with the derivatives of zeta, since it is not known
   whether the zeros are simple. The remainder is O(log T), and nothing more is
   said of S(T). No value is given for C.
+  `ZETA_ZEROS_UNIT_INTERVAL`, `ZETA_ZERO_GAP_BOUNDED`,
+  `ZETA_ZERO_ORDINATE_EXISTS`, `ZETA_ZERO_ORDINATE_ASYMPTOTIC` and
+  `ZETA_ZERO_COUNT_LIMIT` (`Extras/zero_ordinates.ml`) are corollaries of the
+  second statement, for the zeros 1/2 + i t on the critical line: those with
+  T < t <= T + 1 are O(log T) with their orders; there is C such that every
+  interval (T, T + C] with T >= C has the ordinate of a zero; for every n >= 1
+  there is exactly one n-th positive ordinate, counted with multiplicity, and
+  it is (2 pi n / log n) (1 + o(1)); and N(T) / (T log T) tends to 1 / (2 pi).
+  As they are stated, for the zeros on the line, they use the Riemann
+  hypothesis; the classical theorems without hypothesis are about all the
+  zeros of the strip. That the gaps between the ordinates tend to 0
+  (Littlewood, 1924) is not proved.
 - The zeros of Dirichlet L-functions counted. `GRH_LFUNCTION_ZERO_COUNT`
   (`Extras/lfunction_zero_counting.ml`): there is C such that for every
   primitive character chi modulo q > 1 and every real T >= 2 the number
@@ -437,6 +494,31 @@ the number of their hypotheses, and the axioms.)
   for Dirichlet L-functions, by the lemmas of the Lindelof hypothesis and of
   the Mertens function in a general form. No values are given for the
   constants.
+- Littlewood's bounds on the line 1, and the sums of a character.
+  `LITTLEWOOD_ZETA_LINE_1` (`Extras/littlewood_line_one.ml`): there is C > 0
+  such that |zeta(1 + i t)| lies between 1 / (C log log |t|) and C log log |t|
+  for real t with |t| >= 3. `LITTLEWOOD_ZETA_LOGDERIV`: zeta'/zeta(s) is at
+  most C log log |t| in absolute value for Re s >= 1 and |t| >= 3.
+  `GRH_LITTLEWOOD_AT_1` and `GRH_LITTLEWOOD_LINE_1`
+  (`Extras/littlewood_lfunctions.ml`): for a character chi modulo q that is
+  not principal, |L(1, chi)| lies between 1 / (C log log q) and C log log q,
+  and |L(1 + i t, chi)| between 1 / (C log log(q (|t| + 2))) and
+  C log log(q (|t| + 2)) for all real t. `GRH_LITTLEWOOD_LOGDERIV`:
+  L'/L(s, chi) is at most C log log(q (|t| + 2)) for Re s >= 1. From RH for
+  zeta and from GRH for Dirichlet L-functions. These are bounds of Littlewood
+  (1926, 1928), whose theorems have constants in front of log log
+  (2 exp(gamma), and 12 exp(gamma) / pi^2 for the reciprocals): the constants
+  are not proved, and no bound for a class number is derived. The proofs are
+  two general theorems for an admissible function whose zeros in Re s > 0 lie
+  on the line Re s = 1/2 (`LW_LOGDERIV_GENERAL`, `LW_LINE_ONE_GENERAL`; lemmas
+  here), by the sums with the weight 1 - n/x (`Extras/littlewood_cesaro.ml`)
+  and summation by parts twice (`Extras/littlewood_summation.ml`, on HOL
+  Light's library alone). `GRH_CHARACTER_SUM_BOUND`
+  (`Extras/character_sums.ml`): for every e > 0 the sums of chi(n) up to x are
+  at most C q^e x^(1/2 + e), uniformly in the characters that are not
+  principal of all moduli; from GRH, as `GRH_MOBIUS_CHARACTER_SUM`. A bound of
+  the order of sqrt(q) log log q is known under the hypothesis; it is not
+  proved here. No values are given for the constants.
 - The least prime with a given quadratic character.
   `GRH_LEAST_PRIME_CHARACTER_ONE` (`Extras/least_prime_residue.ml`): there is
   C such that for every real character chi modulo q that is not principal
@@ -566,6 +648,40 @@ below:
   of the foundation: no hypothesis is used. `Extras/mertens_theorems.ml` takes
   two lemmas from `Extras/mertens_third.ml` (`RMT_LOG_SERIES`,
   `RMT_LOG_SQRT`).
+- The series of Riesz and of Hardy and Littlewood and the squarefree numbers
+  from RH, through the bound for the Mertens function:
+  `MERTENS_FUNCTION_BOUND_NUM` (`Extras/mertens_function.ml`), which
+  `Extras/riesz_criterion.ml` and `Extras/squarefree_count.ml` cite, the
+  second also `MERTENS_FUNCTION_BOUND`, and the first the sum of the mu(n) / n
+  (`MOBIUS_SERIES_AT_1_REAL`, `Extras/mobius_series.ml`).
+  `Extras/kfree_numbers.ml` loads HOL Light's library alone, and
+  `Extras/riesz_series.ml` loads that file and HOL Light's library alone: the
+  two identities for the series and the three statements on the squarefree
+  numbers without the hypothesis stand on none of the proofs. Nothing of ERH.
+- The zeros of zeta in short intervals and the n-th zero from the Riemann-von
+  Mangoldt formula: `RIEMANN_VON_MANGOLDT_LINE` and the lemmas
+  `RVM_ZEROS_FINITE` and `RVM_MAIN_TERM_STEP` (`Extras/zero_counting.ml`), and
+  for the finiteness of the sets `VK_XI_ZERO_HALF`. Nothing of ERH.
+- Littlewood's bounds from RH and from the GRH forms: for zeta the lemma
+  `VK_XI_ZERO_HALF`, and for the L-functions `GRH_LFUNCTION_ZERO_HALF` in
+  `GCS_LFUNCTION_HYPOTHESES` (`Extras/grh_character_sums.ml`), each as the
+  hypothesis on the zeros of the two general theorems of
+  `Extras/littlewood_line_one.ml`; the theorem for a kernel
+  `VON_KOCH_GENERAL_KERNEL` (`Extras/von_koch_cesaro.ml`), Perron's formula
+  `VK_PERRON` (`Extras/von_koch_contour.ml`) and the logarithm `LH_LOG`
+  (`Extras/lindelof_hypothesis.ml`). `Extras/littlewood_summation.ml` loads
+  HOL Light's library alone. The sums of a character from the GRH forms,
+  through `GRH_LFUNCTION_HALFPLANE_BOUND` (`Extras/lindelof_lfunctions.ml`)
+  and the general theorem `MF_PARTIAL_SUMS_HALFPLANE`
+  (`Extras/mertens_function.ml`).
+- The powerful values of polynomials and the prime factors of 2^n - 1 from
+  abc: the theorem `ABC_RATIONAL_REDUCTION`, the first through
+  `ABC_APP_LANGEVIN` (`Extras/abc_app_restored_belyi.ml`), as Roth's theorem,
+  the second in the form `ABC_APP_COPRIME` (`ABC/abc_app_lib.ml`), with
+  `DIVISOR_BOUND` of HOL Light's `Sieve/waring_major.ml`. Their loads have 521
+  of the 527 files of the load of `ABC/abc_conjecture.ml`: not that top file
+  and five files below it. The 521 are the files of the load of
+  `ABC/abc_rational_deduction.ml`, the file of that theorem.
 - Primes in arithmetic progressions, the least non-residue and Miller's test
   from the GRH forms and from RH: `ERH_GRH_DIRICHLET_L_ZEROS`
   (`RH/grh_lfun.ml`), cited once, for the characters that are not principal;
@@ -677,6 +793,13 @@ library of HOL Light (its core, which is loaded before, is not counted).
     Lzeros  Extras/lfunction_zero_counting.ml      1,380  1,208        172
     Mert3   Extras/mertens_third.ml                   49      1         48
     Gronw   Extras/landau_gronwall.ml                 55      2         53
+    Riesz   Extras/riesz_criterion.ml                967    838        129
+    Sqfree  Extras/squarefree_count.ml               965    836        129
+    Ordin   Extras/zero_ordinates.ml                 965    836        129
+    Littl   Extras/littlewood_lfunctions.ml        1,382  1,210        172
+    ChSums  Extras/character_sums.ml               1,380  1,208        172
+    PowVal  Extras/abc_app_powerful_values.ml        661    529        132
+    Mers    Extras/abc_app_mersenne.ml               673    524        149
 
 The load of ERH contains 939 of the 956 files of the load of RH and adds
 406; the load of H10 contains that of abc. The line FLT is Fermat's Last
@@ -751,12 +874,32 @@ these theorems: Mert3 is its top file and 48 files of HOL Light, and
 Gronw the load of Mert3, its top file and 5 files of HOL Light, all of
 its `Sieve/`; neither has a file of the foundation or of a proof. The
 loads of MertThm and of MertC contain the load of Mert3.
+The lines Riesz and Sqfree are the series of Riesz and of Hardy and
+Littlewood and the squarefree numbers: Riesz has the loads of Mertens and
+of Liouv and 3 files of `Extras/`, Sqfree the load of Mertens and 2 files
+of `Extras/`; among them is `Extras/kfree_numbers.ml`, which reads HOL
+Light's library alone, and in Riesz also `Extras/riesz_series.ml`, which
+reads that file and HOL Light's library alone. The line Ordin is the
+second top file of the check file of the Riemann-von Mangoldt formula,
+the zeros of zeta in short intervals and the n-th zero: the load of Zeros
+and its top file. The lines Littl and ChSums are the two top files of the
+check file of Littlewood's bounds, the bounds for Dirichlet L-functions
+and the sums of a character. Each has the load of RH and the load of
+`RH/grh_lfun.ml`, and beyond them Littl 12 files of `Extras/` and 1 file
+of HOL Light, ChSums 10 and 1. The lines PowVal and Mers are the two top
+files of the check file of the powerful values of polynomials and of the
+prime factors of 2^n - 1. Neither contains the load of abc: each has 521
+of its 527 files of the repository, without its top file, and its 128
+files of HOL Light, and beyond them PowVal 5 files of `ABC/`, 3 files of
+`Extras/` and 4 files of HOL Light, Mers 1 file of `ABC/`, 2 files of
+`Extras/` and 21 files of HOL Light, all of its `Sieve/`.
 Of the 284 files of the foundation the
 RH family loads 265, and so do Progr, Nonres, Miller, Ideals, Lfun, Quad,
-Artin, Short, Frob, Proot and Lzeros; Koch, Forms, LH, Mertens, Gaps,
-MertThm, Liouv, Zeros, Redh, MertC and Farey the 263 of the load of RH,
-abc, H10, Conseq, Mazur, Belyi and Szpiro 270, Beal, FLT, Catalan and
-4-full 244, and Kummer, KumDeg, Mert3 and Gronw none. The optional file
+Artin, Short, Frob, Proot, Lzeros, Littl and ChSums; Koch, Forms, LH,
+Mertens, Gaps, MertThm, Liouv, Zeros, Redh, MertC, Farey, Riesz, Sqfree
+and Ordin the 263 of the load of RH, abc, H10, Conseq, Mazur, Belyi,
+Szpiro, PowVal and Mers 270, Beal, FLT, Catalan and 4-full 244, and
+Kummer, KumDeg, Mert3 and Gronw none. The optional file
 `H10/undecidability.ml` adds 7 files to the load of H10.
 
 ## 4. The documents

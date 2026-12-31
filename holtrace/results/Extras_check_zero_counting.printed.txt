@@ -35,6 +35,111 @@ RIEMANN_VON_MANGOLDT_LINE =
                C * log T
 hypotheses of the theorem: 0
 
+ZETA_ZEROS_UNIT_INTERVAL =
+  |- exists C.
+       forall T.
+           &2 <= T
+           ==> sum
+               {t | T < t /\
+                    t <= T + &1 /\
+                    riemann_zeta (Cx (&1 / &2) + ii * Cx t) = Cx (&0)}
+               (\t.
+                    &(minimal k.
+                          ~(higher_complex_derivative k riemann_zeta
+                            (Cx (&1 / &2) + ii * Cx t) =
+                            Cx (&0)))) <=
+               C * log T
+hypotheses of the theorem: 0
+
+ZETA_ZERO_GAP_BOUNDED =
+  |- exists C.
+       forall T.
+           C <= T
+           ==> (exists t.
+                    T < t /\
+                    t <= T + C /\
+                    riemann_zeta (Cx (&1 / &2) + ii * Cx t) = Cx (&0))
+hypotheses of the theorem: 0
+
+ZETA_ZERO_ORDINATE_EXISTS =
+  |- forall n.
+       1 <= n
+       ==> (existsunique g.
+                &n <=
+                sum
+                {t | &0 < t /\
+                     t <= g /\
+                     riemann_zeta (Cx (&1 / &2) + ii * Cx t) = Cx (&0)}
+                (\t.
+                     &(minimal k.
+                           ~(higher_complex_derivative k riemann_zeta
+                             (Cx (&1 / &2) + ii * Cx t) =
+                             Cx (&0)))) /\
+                (forall u.
+                     u < g
+                     ==> sum
+                         {t | &0 < t /\
+                              t <= u /\
+                              riemann_zeta (Cx (&1 / &2) + ii * Cx t) =
+                              Cx (&0)}
+                         (\t.
+                              &(minimal k.
+                                    ~(higher_complex_derivative k
+                                      riemann_zeta
+                                      (Cx (&1 / &2) + ii * Cx t) =
+                                      Cx (&0)))) <
+                         &n))
+hypotheses of the theorem: 0
+
+ZETA_ZERO_ORDINATE_ASYMPTOTIC =
+  |- forall e.
+       &0 < e
+       ==> (exists N.
+                forall n g.
+                    N <= n /\
+                    &n <=
+                    sum
+                    {t | &0 < t /\
+                         t <= g /\
+                         riemann_zeta (Cx (&1 / &2) + ii * Cx t) = Cx (&0)}
+                    (\t.
+                         &(minimal k.
+                               ~(higher_complex_derivative k riemann_zeta
+                                 (Cx (&1 / &2) + ii * Cx t) =
+                                 Cx (&0)))) /\
+                    (forall u.
+                         u < g
+                         ==> sum
+                             {t | &0 < t /\
+                                  t <= u /\
+                                  riemann_zeta (Cx (&1 / &2) + ii * Cx t) =
+                                  Cx (&0)}
+                             (\t.
+                                  &(minimal k.
+                                        ~(higher_complex_derivative k
+                                          riemann_zeta
+                                          (Cx (&1 / &2) + ii * Cx t) =
+                                          Cx (&0)))) <
+                             &n)
+                    ==> abs (g * log (&n) / (&2 * pi * &n) - &1) <= e)
+hypotheses of the theorem: 0
+
+ZETA_ZERO_COUNT_LIMIT =
+  |- ((\T.
+         sum
+         {t | &0 < t /\
+              t <= T /\
+              riemann_zeta (Cx (&1 / &2) + ii * Cx t) = Cx (&0)}
+         (\t.
+              &(minimal k.
+                    ~(higher_complex_derivative k riemann_zeta
+                      (Cx (&1 / &2) + ii * Cx t) =
+                      Cx (&0)))) /
+         (T * log T)) --->
+    inv (&2 * pi))
+   at_posinfinity
+hypotheses of the theorem: 0
+
 axioms of the session: 3
   |- exists f. ONE_ONE f /\ ~ONTO f
   |- forall P x. P x ==> P ((@) P)

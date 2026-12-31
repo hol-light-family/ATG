@@ -1,0 +1,65 @@
+LITTLEWOOD_ZETA_LINE_1 =
+  |- exists C.
+       &0 < C /\
+       (forall t.
+            &3 <= abs t
+            ==> inv (C * log (log (abs t))) <=
+                norm (riemann_zeta (Cx (&1) + ii * Cx t)) /\
+                norm (riemann_zeta (Cx (&1) + ii * Cx t)) <=
+                C * log (log (abs t)))
+hypotheses of the theorem: 0
+
+LITTLEWOOD_ZETA_LOGDERIV =
+  |- exists C.
+       forall s.
+           &1 <= Re s /\ &3 <= abs (Im s)
+           ==> norm (complex_derivative riemann_zeta s / riemann_zeta s) <=
+               C * log (log (abs (Im s)))
+hypotheses of the theorem: 0
+
+GRH_LITTLEWOOD_AT_1 =
+  |- exists C.
+       &0 < C /\
+       (forall q c.
+            dirichlet_character q c /\ ~(c = chi_0 q)
+            ==> inv (C * log (log (&q))) <=
+                norm (dirichlet_lfunction q c (Cx (&1))) /\
+                norm (dirichlet_lfunction q c (Cx (&1))) <=
+                C * log (log (&q)))
+hypotheses of the theorem: 0
+
+GRH_LITTLEWOOD_LINE_1 =
+  |- exists C.
+       &0 < C /\
+       (forall q c t.
+            dirichlet_character q c /\ ~(c = chi_0 q)
+            ==> inv (C * log (log (&q * (abs t + &2)))) <=
+                norm (dirichlet_lfunction q c (Cx (&1) + ii * Cx t)) /\
+                norm (dirichlet_lfunction q c (Cx (&1) + ii * Cx t)) <=
+                C * log (log (&q * (abs t + &2))))
+hypotheses of the theorem: 0
+
+GRH_LITTLEWOOD_LOGDERIV =
+  |- exists C.
+       forall q c s.
+           dirichlet_character q c /\ ~(c = chi_0 q) /\ &1 <= Re s
+           ==> norm
+               (complex_derivative (dirichlet_lfunction q c) s /
+                dirichlet_lfunction q c s) <=
+               C * log (log (&q * (abs (Im s) + &2)))
+hypotheses of the theorem: 0
+
+GRH_CHARACTER_SUM_BOUND =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall q c x.
+                    dirichlet_character q c /\ ~(c = chi_0 q) /\ &1 <= x
+                    ==> norm (vsum {n | 1 <= n /\ &n <= x} c) <=
+                        C * &q rpow e * x rpow (&1 / &2 + e))
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

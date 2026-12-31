@@ -36,6 +36,11 @@
 (*   the Farey fractions and the theorem of Franel and Landau                *)
 (*   the zeros of Dirichlet L-functions counted                              *)
 (*   the extreme orders of Euler's function and of the sum of the divisors   *)
+(*   the series of Riesz and of Hardy and Littlewood                         *)
+(*   the squarefree numbers                                                  *)
+(*   the zeros of zeta in short intervals, and the n-th zero                 *)
+(*   Littlewood's bounds on the line 1, and the sums of a character          *)
+(*   powerful values of polynomials, and the prime factors of 2^n - 1        *)
 (*                                                                           *)
 (* Start HOL Light in the root directory of this repository and say          *)
 (*                                                                           *)
@@ -129,3 +134,17 @@ needs "Extras/franel_landau.ml";;
 needs "Extras/lfunction_zero_counting.ml";;
 
 needs "Extras/landau_gronwall.ml";;
+
+needs "Extras/riesz_criterion.ml";;
+
+needs "Extras/squarefree_count.ml";;
+
+needs "Extras/zero_ordinates.ml";;
+
+needs "Extras/littlewood_lfunctions.ml";;
+
+needs "Extras/character_sums.ml";;
+
+needs "Extras/abc_app_powerful_values.ml";;
+
+needs "Extras/abc_app_mersenne.ml";;
