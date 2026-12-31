@@ -89,7 +89,7 @@ sum of the (f_k - k/m)^2 is O(n^(e - 1)), for every e > 0. Two identities that n
 hypothesis come with it: Franel's formula for the sum of the squares, and that the sum of
 cos(2 pi x) over the Farey fractions x of order n is the Mertens function M(n).
 
-Six stand on the generalized Riemann hypothesis for Dirichlet L-functions, one of the
+Seven stand on the generalized Riemann hypothesis for Dirichlet L-functions, one of the
 forms named above, and each of them is uniform in the modulus. The first is the distribution
 of the **primes in arithmetic progressions** with the error term of the hypothesis,
 psi(x; q, a) = x/phi(q) + O(sqrt(x) log(q x)^2) with one constant for all moduli q, and the
@@ -107,7 +107,14 @@ p <= C log(q)^2 has chi(p) = 1 and some has chi(p) = -1, so that every quadratic
 Q(sqrt d) has a prime that splits and a prime that is inert up to C log(4 |d|)^2. The sixth is
 **the least primitive root of a prime**: every prime p has a primitive root, and a prime one,
 that is at most C (omega(p - 1) + 1)^6 log(p)^2, where omega(p - 1) is the number of the primes
-that divide p - 1, and so at most C log(p)^8. The statements give no value for C.
+that divide p - 1, and so at most C log(p)^8.
+The seventh counts **the zeros of Dirichlet L-functions**: for a primitive character chi modulo
+q > 1 the number N(T, chi) of the zeros of L(s, chi) in the critical strip with |Im s| <= T,
+counted with their orders, is (T / pi) log(q T / (2 pi e)) + O(log(q T)), with one constant for
+all q, chi and T, and the same holds for the zeros on the critical line. This is the Riemann-von
+Mangoldt formula for Dirichlet L-functions. In the books it has no hypothesis, and the classical
+proofs need none; the proof here uses the generalized Riemann hypothesis, as that for zeta uses
+the Riemann hypothesis. The statements give no value for C.
 
 Three stand on the extended Riemann hypothesis for the Dedekind zeta functions. The first is
 the **prime ideal theorem** with the error term of the hypothesis. For a number field of
@@ -1193,6 +1200,113 @@ of f at z, so the summand at z is the least k such that the k-th derivative of z
 plane. The set of the first statement is finite, and the map from t to 1/2 + i t takes the set
 of the second one-to-one onto it, so the sums are sums over the zeros. No constant is defined
 for the statements.
+
+The file proves the formula first for a general function, and the two statements are a case of
+that theorem (`RVM_COUNT_GENERAL`; it is not printed). It is for a function f that a functional
+equation ties to a second function g. Let f and g be entire, at most K (|s| + 1)^m in absolute
+value in the half-plane Re s >= 1/10, with a constant K >= 1 and an exponent m, and at least 1/4
+on the line Re s = 2, let their zeros in the half-plane Re s > 0 lie on the line Re s = 1/2, and
+let their logarithmic derivatives be given by Dirichlet series for Re s > 1: e/(s - 1) - g'/g(s)
+is the sum of the a(n) n^(-s), with a real number e, |e| <= 1, and numbers a(n) that are at most
+Lambda(n) in absolute value, where Lambda is the von Mangoldt function, and the same for f. Let
+exp(A(s)) f(s) = w exp(A(1 - s)) g(1 - s) for 0 < Re s < 1, where w is a complex number other
+than 0 and A is holomorphic in the half-plane Re s > 0,
+with |Im A(x + i t) - ((t/2) log(Q |t| / 2 pi) - t/2)| <= B for x = 9/20 and for x = 11/20 and
+all real t with |t| >= 2, for a number Q >= 1. Then for every T >= 2 the number of the zeros z
+of f with Re z > 0 and |Im z| <= T, a zero of order k counted k times, is
+(T / pi) log(Q T / 2 pi) - T / pi + O(log K + (m + 1) log T + log Q + B + 1), and the constant
+of the O is absolute. The zeta function is the case f = g = Z, where Z(s) = (s - 1) zeta(s) is
+entire: with m = 2, K = 12, w = 1, Q = 1 and exp(A(s)) = (s/2) pi^(-s/2) Gamma(s/2). The zeros
+of Z come in conjugate pairs, which halves the count and the main term. The general theorem
+claims no such symmetry and counts the zeros on both sides of the real axis. In it the place of
+the zeros is a hypothesis on f and on g; for Z it is the Riemann hypothesis.
+
+### Extras: the zeros of Dirichlet L-functions counted
+
+```
+GRH_LFUNCTION_ZERO_COUNT =
+  |- exists C.
+       forall q c T.
+           primitive_character q c /\ ~(c = chi_0 q) /\ &2 <= T
+           ==> abs
+               (sum
+                {z | dirichlet_lfunction q c z = Cx (&0) /\
+                     &0 < Re z /\
+                     Re z < &1 /\
+                     abs (Im z) <= T}
+                (\z.
+                     &(minimal k.
+                           ~(higher_complex_derivative k
+                             (dirichlet_lfunction q c)
+                             z =
+                             Cx (&0)))) -
+                T / pi * log (&q * T / (&2 * pi * exp (&1)))) <=
+               C * log (&q * T)
+
+GRH_LFUNCTION_ZERO_COUNT_LINE =
+  |- exists C.
+       forall q c T.
+           primitive_character q c /\ ~(c = chi_0 q) /\ &2 <= T
+           ==> abs
+               (sum
+                {t | abs t <= T /\
+                     dirichlet_lfunction q c (Cx (&1 / &2) + ii * Cx t) =
+                     Cx (&0)}
+                (\t.
+                     &(minimal k.
+                           ~(higher_complex_derivative k
+                             (dirichlet_lfunction q c)
+                             (Cx (&1 / &2) + ii * Cx t) =
+                             Cx (&0)))) -
+                T / pi * log (&q * T / (&2 * pi * exp (&1)))) <=
+               C * log (&q * T)
+```
+
+The zeros of Dirichlet L-functions counted (`Extras/lfunction_zero_counting.ml`). Let chi be a
+primitive character modulo q > 1 and T >= 2, and let N(T, chi) be the number of the zeros rho of
+L(s, chi) with 0 < Re rho < 1 and |Im rho| <= T, a zero of order m counted m times. Then
+N(T, chi) = (T / pi) log(q T / (2 pi)) - T / pi + O(log(q T)), and the constant of the remainder
+does not depend on q, on chi or on T. The statements have the main term as one logarithm:
+(T / pi) log(q T / (2 pi)) - T / pi = (T / pi) log(q T / (2 pi e)). The zeros are counted on
+both sides of the real axis, |Im rho| <= T, as the books count them: for a character chi that is
+not real the zeros of L(s, chi) need not lie symmetrically to the real axis, since the conjugate
+of a zero of L(s, chi) is a zero of the L-function of the conjugate character. So the main term
+is twice that of the formula for zeta, which counts the zeros with 0 < Im s <= T, with q T in
+the place of T in the logarithm. The second statement is the same for the zeros on the critical
+line: it counts the t in [-T,T] such that 1/2 + i t is a zero, each with the order of its zero.
+By the generalized Riemann hypothesis these are all the zeros of the first statement, and the
+two sums are equal. This is the Riemann-von Mangoldt formula for Dirichlet L-functions
+(H. Davenport, Multiplicative number theory, chapter 16; H. L. Montgomery and R. C. Vaughan,
+Multiplicative number theory I, chapter 14).
+
+The statements have no hypothesis, and the classical proofs need none. The proof here uses the
+generalized Riemann hypothesis for Dirichlet L-functions, as the proof of the formula for zeta
+uses the Riemann hypothesis. It is a theorem of this repository (`ERH_GRH_DIRICHLET_L_ZEROS`,
+`RH/grh_lfun.ml`), and it is used in the form `GRH_LFUNCTION_ZERO_HALF`
+(`Extras/grh_character_sums.ml`): a zero of the L-function of a character other than the
+principal one in the half-plane Re s > 0 has the real part 1/2. The count is the general theorem
+of `Extras/zero_counting.ml` (`RVM_COUNT_GENERAL`, above) for f = L(s, chi) and
+g = L(s, conjugate chi), with Q = q: that theorem is stated for two functions whose zeros in the
+half-plane Re s > 0 lie on the line Re s = 1/2, and the generalized Riemann hypothesis gives
+this for the two L-functions. The modulus enters the general theorem by the two numbers K = 11 q
+and Q = q alone, and that theorem has one constant for all K and Q: so the constant C of the
+statements does not depend on q or on chi. Characters that are not primitive are not treated in
+the two statements. For every character other than the principal one, primitive or not, the file
+has an upper bound, N(T, chi) <= C T log(q T) (`GRH_LFUNCTION_ZERO_UPPER`); this theorem is not
+printed. The statements give no value for C.
+
+In the statements `primitive_character q c` (`Sieve/characters.ml` of HOL Light) says that c is
+a Dirichlet character modulo q that is induced by no character of a smaller modulus, and
+`chi_0 q` (`100/dirichlet.ml`) is the principal character modulo q. A primitive character is the
+principal one only if q = 1 (`PRIMITIVE_CHARACTER_NONPRINCIPAL`), so that `~(c = chi_0 q)` says
+q > 1: this leaves out the zeta function, which has a pole, and which has its own theorem above.
+`dirichlet_lfunction q c` (`Multivariate/zeta.ml`) is the L-function of c, a function on the
+whole plane; for a character other than the principal one it is entire. The order of a zero is
+written out with `minimal` and the derivatives, as for zeta: the summand at z is the least k
+such that the k-th derivative of L(s, chi) at z is not 0, which at a zero is its order. The sets
+of the two statements are finite, and the map from t to 1/2 + i t takes the set of the second
+one-to-one onto the set of the first, so the sums are sums over the zeros. `&q` is the modulus
+as a real number. No constant is defined in this file.
 
 ### Extras: the Farey fractions and the theorem of Franel and Landau
 
@@ -2433,6 +2547,9 @@ for all moduli, all characters and all d; no value is given for it.
   (`Library/ring_det.ml`), `real_ring` (`Library/ringtheory.ml`), `euler_mascheroni`
   (`Multivariate/gamma.ml`), `exp` and `cos` (`Multivariate/transcendentals.ml`), and `divides`
   and `DIV` of its core.
+  The statements on the zeros of Dirichlet L-functions use constants of HOL Light alone as well:
+  those of the statements of the Riemann-von Mangoldt formula, with `dirichlet_lfunction` in the
+  place of `riemann_zeta`, and `primitive_character`, `chi_0` and `exp`, which are named above.
 
 ### What the check files print
 
@@ -2510,6 +2627,7 @@ HOL_CHECK=Extras/check_prime_ideals_short.ml     HOL_ML_PATH=$PWD/init.ml /path/
 HOL_CHECK=Extras/check_least_primitive_root.ml   HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 HOL_CHECK=Extras/check_zero_counting.ml          HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 HOL_CHECK=Extras/check_franel_landau.ml          HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_lfunction_zeros.ml        HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 ```
 
 The link of Hilbert's tenth problem over Q to logic is not part of these loads: `make.ml`,
@@ -2556,18 +2674,19 @@ blank lines):
 | Artin's conjecture on primitive roots | `Extras/check_artin.ml` | 10 | 1,215 | 601,127 | 189 | 724,798 | 4,206 | 1.5 GB |
 | prime ideals of degree one in short intervals | `Extras/check_prime_ideals_short.ml` | 6 | 1,210 | 597,495 | 173 | 709,526 | 5,067 | 1.5 GB |
 | the least primitive root of a prime | `Extras/check_least_primitive_root.ml` | 3 | 1,206 | 591,935 | 180 | 716,635 | 4,986 | 1.5 GB |
-| the Riemann-von Mangoldt formula | `Extras/check_zero_counting.ml` | 2 | 836 | 363,160 | 129 | 628,025 | 3,026 | 1.1 GB |
+| the Riemann-von Mangoldt formula | `Extras/check_zero_counting.ml` | 2 | 836 | 363,602 | 129 | 628,025 | 2,966 | 1.1 GB |
 | the Farey fractions and the theorem of Franel and Landau | `Extras/check_franel_landau.ml` | 4 | 837 | 362,886 | 130 | 629,025 | 3,046 | 1.2 GB |
-| all the proofs in one session | `check.ml` | 209 | 2,633 | 1,278,998 | 304 | 848,677 | 19,109 | 6.5 GB |
+| the zeros of Dirichlet L-functions counted | `Extras/check_lfunction_zeros.ml` | 2 | 1,209 | 595,069 | 172 | 708,440 | 4,806 | 1.5 GB |
+| all the proofs in one session | `check.ml` | 211 | 2,634 | 1,280,187 | 304 | 848,677 | 18,889 | 6.6 GB |
 | the link to logic (optional; after `H10/hilbert_tenth_over_q.ml`, which the load has first) | `H10/check_undecidability.ml` | 3 | 901 | 459,852 | 267 | 813,388 | 4,786 | 1.5 GB |
-| the files of the repository (`doc/LAYOUT.md`) | | | 2,638 | 1,360,587 | | | | |
+| the files of the repository (`doc/LAYOUT.md`) | | | 2,639 | 1,361,771 | | | | |
 | of them cut down | | | 1,244 | | | | | |
 
 HOL Light is kept working back to OCaml 4.05, and the proofs load there as well (OCaml 4.05.0
-with camlp5 7.10): each of the thirty loads ends with the theorems printed above and the same
+with camlp5 7.10): each of the thirty-one loads ends with the theorems printed above and the same
 three axioms. They need more memory there: between 15 and 30 GB for Beal's conjecture alone and
-for all the proofs in one session, and less than 6 GB for each of the other twenty-eight.
-The thirty loads have also been made on OCaml 5.4.0, the OCaml of the re-check with HOLTrace
+for all the proofs in one session, and less than 6 GB for each of the other twenty-nine.
+The thirty-one loads have also been made on OCaml 5.4.0, the OCaml of the re-check with HOLTrace
 (below): the same theorems and axioms, in about the same time.
 
 The load of `H10/check.ml` contains the proof of the abc conjecture, and `RH/check.ml` loads
@@ -2619,10 +2738,13 @@ of `RH/grh_lfun.ml` and takes 146 seconds more: beyond them it reads seven files
 and nine files of HOL Light's `Sieve/`, among them `Sieve/linear.ml`, `Sieve/jurkat.ml` and
 `Sieve/dde.ml`, the files of the linear sieve.
 The load of `Extras/check_zero_counting.ml` contains that of `Extras/lindelof_hypothesis.ml`, the
-top file of the Lindelof hypothesis, and takes 10 seconds more, for two files of `Extras/`.
+top file of the Lindelof hypothesis, and takes 12 seconds more, for two files of `Extras/`.
 The load of `Extras/check_franel_landau.ml` is that of `RH/riemann_hypothesis.ml` and
 74 seconds more: beyond it the load reads eight files of `Extras/`, five of which the load of
-`Extras/check_mertens.ml` reads as well, and two files of HOL Light's `Sieve/`. A
+`Extras/check_mertens.ml` reads as well, and two files of HOL Light's `Sieve/`.
+The load of `Extras/check_lfunction_zeros.ml` contains those of `Extras/zero_counting.ml`, the top
+file of the Riemann-von Mangoldt formula, and of `RH/grh_lfun.ml` and takes 15 seconds more,
+for three files of `Extras/`. A
 top file can also be loaded by itself (`needs "RH/riemann_hypothesis.ml";;`), and the
 proofs can be loaded from a running session of HOL Light that was started in the root of
 this repository, by `loadt "check.ml";;` or `loadt "RH/check.ml";;` and so on; that way
@@ -2945,29 +3067,68 @@ psi(x + H) - psi(x - H) is then at most 8 log(x)^2 (3 H / sqrt(x) + 1). For larg
 multiple of sqrt(x) log(x) the two bounds contradict each other, so the interval has a prime.
 
 **The Riemann-von Mangoldt formula** (`Extras/gamma_argument.ml`, `Extras/zero_counting.ml`).
-The count is by the argument principle for Z(s) = (s - 1) zeta(s). Let b >= 2 be a height such
-that Z has no zero with the imaginary part b in the half-plane Re s > 0. The integral of Z'/Z
-over the boundary of the rectangle with the corners 9/20 - i b and 2 + i b is 2 pi i times the
-number of the zeros of Z in that half-plane with |Im s| < b, each counted with its order
-(`RVM_COUNT_INTEGRAL`, from the residue theorem of the files of von Koch's theorem), and its
-imaginary part is the change of the argument of Z around the rectangle. On the right side,
-Re s = 2, the change is at most pi + 2 in absolute value, by the Dirichlet series of Z'/Z. On
-the lower and the upper side it is O(log b): near the height b the logarithmic derivative is, up
-to O(log b), a sum of O(log b) partial fractions 1/(s - rho), and each of them changes the
-argument along a segment by less than pi (`RVM_HORIZONTAL_ARG`); this is the estimate that the
-books state as S(T) = O(log T). On the left side, Re s = 9/20, the functional equation gives a
-logarithm of Z from one to the right of the critical line and from a logarithm of the factor
-(s/2) pi^(-s/2) Gamma(s/2) of Riemann's function xi, and Stirling's formula gives the imaginary
-part of the logarithm of the gamma function: Im log Gamma(x + i y) = y log |y| - y + O(1) for
-0 <= x <= 1 and |y| >= 1 (`GARG_IM_LGAMMA`, `Extras/gamma_argument.ml`, a file on HOL Light's
-library alone). So the left side gives 2 b log(b / 2 pi) - 2 b + O(log b) (`RVM_LEFT_SIDE`). The
-zeros come in conjugate pairs, so the number of those with 0 < Im s < b is half of the count, up
-to the order of Z at 1/2; a height b without a zero lies in every interval [T, T + 1], and the
-zeros between the heights T and b are O(log T). The Riemann hypothesis enters in the count by
-the contour, whose left side is to the left of all the zeros, in the logarithm of Z to the right
-of the critical line, which the left side takes, in the passage from the count on the rectangle
-to N(T), and in the second statement. The order of a zero is the least k such that the k-th
-derivative of zeta is not 0 there (`RVM_ORDER_DERIVATIVE`).
+The file counts the zeros of a general function first (`RVM_COUNT_GENERAL`): of an admissible
+function f in the sense of the files of von Koch's theorem, with an exponent m and a constant K,
+whose zeros in the half-plane Re s > 0 lie on the line Re s = 1/2 and which a functional
+equation exp(A(s)) f(s) = w exp(A(1 - s)) g(1 - s) ties to a second such function g; the
+conditions are in the subsection of the formula, above. The count is by the argument principle.
+Let b >= 2 be a height such that f has no zero on the upper and on the lower side of the
+rectangle with the corners 9/20 - i b and 2 + i b. The integral of f'/f over the boundary of the
+rectangle is 2 pi i times the number of the zeros of f in the half-plane Re s > 0
+with |Im s| < b, each counted with its order (`RVM_COUNT_INTEGRAL`, from the residue theorem of
+the files of von Koch's theorem), and its imaginary part is the change of the argument of f
+around the rectangle. Write L = log K + (m + 1) log b. On the right side, Re s = 2, the change
+is at most pi + 2 in absolute value, by the Dirichlet series of f'/f. On the lower and the upper
+side it is O(L): near the height b the logarithmic derivative is, up to O(L), a sum of O(L)
+partial fractions 1/(s - rho), and each of them changes the argument along a segment by less
+than pi (`RVM_HORIZONTAL_ARG`); this is the estimate that the books state as S(T) = O(log T). On
+the left side, Re s = 9/20, the functional equation gives a logarithm of f from a logarithm of g
+to the right of the critical line and from A, and the condition on the imaginary part of A gives
+2 b log(Q b / 2 pi) - 2 b + O(L), up to 4 B (`RVM_LEFT_SIDE`). A height b without a zero on the
+two sides lies in every interval [T, T + 1], the zeros between the heights T and b are
+O(log K + (m + 1) log T) with their orders, and the main term moves by at most log Q + 6 log T
+between T and b. The order of a zero of f is the least k such that the k-th derivative of f is
+not 0 there (`RVM_ORDER_ENTIRE`). For the zeta function, f = g = Z with Z(s) = (s - 1) zeta(s),
+and A is a logarithm of the factor (s/2) pi^(-s/2) Gamma(s/2) of Riemann's function xi;
+Stirling's formula gives the imaginary part of the logarithm of the gamma function:
+Im log Gamma(x + i y) = y log |y| - y + O(1) for 0 <= x <= 1 and |y| >= 1 (`GARG_IM_LGAMMA`,
+`Extras/gamma_argument.ml`, a file on HOL Light's library alone). The zeros of Z come in
+conjugate pairs, so the number of those with 0 < Im s <= T is half of the count, up to the order
+of Z at 1/2. The hypothesis on the zeros of f and of g is used in the count by the contour,
+whose left side is to the left of all the zeros, in the logarithm of g to the right of the
+critical line, which the left side takes, and in the passage from the count on the rectangle to
+the count of the theorem; for Z it is the Riemann hypothesis, which enters also in the passage
+to the zeros of zeta in the strip and in the second statement. The order of a zero of zeta is
+the least k such that the k-th derivative of zeta is not 0 there (`RVM_ORDER_DERIVATIVE`).
+
+**The zeros of Dirichlet L-functions counted** (`Extras/lfunction_zero_counting.ml`). The
+general theorem of the file of the Riemann-von Mangoldt formula (`RVM_COUNT_GENERAL`) is used
+for f = L(s, chi) and g = L(s, conjugate chi), for a primitive character chi modulo q > 1. The
+conjugate of a primitive character modulo q is one (`PRIMITIVE_CHARACTER_CNJ`,
+`Sieve/characters.ml` of HOL Light), and for q > 1 it is not principal. The L-function of a
+character other than the principal one is admissible with m = 2 and K = 11 q, its zeros in the
+half-plane Re s > 0 have the real part 1/2, and for Re s > 1 its logarithmic derivative is minus
+the Dirichlet series of chi(n) Lambda(n) (`GCS_LFUNCTION_HYPOTHESES`,
+`Extras/grh_character_sums.ml`). The functional equation (`LZC_FUNCTIONAL_EQUATION`): let a = 0
+if chi(-1) = 1 and a = 1 if chi(-1) = -1, and G(s) = (q / pi)^((s + a)/2) Gamma((s + a)/2). Then
+G(s) L(s, chi) = w G(1 - s) L(1 - s, conjugate chi) for 0 < Re s < 1, where w = tau / sqrt q if
+a = 0 and w = -i tau / sqrt q if a = 1, and tau is the Gauss sum of chi, which is not 0; these
+are the functional equations of `Sieve/lfun_continuation.ml` for the two parities, in one
+statement. The function A(s) = ((s + a)/2) log(q / pi) + lgamma((s + a)/2), with HOL Light's
+logarithm lgamma of the gamma function, is holomorphic in the half-plane Re s > 0, and
+exp(A) = G there (`LZC_GAMMA_LOG_EXP`, `LZC_GAMMA_LOG_HOLOMORPHIC`). Stirling's formula
+(`GARG_IM_LGAMMA`) gives Im A(x + i t) = (t/2) log(q |t| / (2 pi)) - t/2 + O(1) for 0 < x <= 1
+and |t| >= 2, with one constant for all q, a, x and t (`LZC_GAMMA_FACTOR_IM`). So Q = q, and B
+is an absolute constant. The general theorem gives the formula for the zeros of L(s, chi) with
+Re z > 0 and |Im z| <= T with an error of at most C (log(11 q) + 3 log T + log q + B + 1), which
+is at most (6 + 2 B) |C| log(q T) (`LZC_COUNT_ORDER`). The zeros of the count are the zeros of
+the strip (`LZC_ZERO_STRIP`), their orders are written by derivatives (`RVM_ORDER_ENTIRE`), and
+the main term with the number e (`LZC_MAIN_TERM`). The generalized Riemann hypothesis enters in
+the count, as the hypothesis of the general theorem on the zeros of the two functions, in the
+passage to the zeros of the strip, in the second statement, and in the finiteness of the sets
+and the upper bound for every character that is not principal (`LZC_ZEROS_FINITE`,
+`GRH_LFUNCTION_ZERO_UPPER`), which come from the count of the zeros of an admissible function up
+to a height in the files of von Koch's theorem (`VK_LD_ZEROS_FINITE`, `VK_LD_ZERO_COUNT`).
 
 **The Farey fractions and the theorem of Franel and Landau** (`Extras/farey_sums.ml`,
 `Extras/sawtooth_integral.ml`, `Extras/franel_landau.ml`). No coprime pairs, no lowest terms and
@@ -3341,6 +3502,16 @@ a file that loads HOL Light's library alone. The two statements of Mertens's the
 constants named stand on the two statements with the error term of the hypothesis whose
 constants they name; Mertens's third theorem stands on HOL Light's library and on two lemmas of
 the file of Mertens's theorems that do not use the hypothesis.
+The count of the zeros of Dirichlet L-functions stands on the forms of the generalized Riemann
+hypothesis through `GRH_LFUNCTION_ZERO_HALF` (`Extras/grh_character_sums.ml`), as the primes in
+arithmetic progressions do, and on the general theorem of the file of the Riemann-von Mangoldt
+formula (`RVM_COUNT_GENERAL`), in which the place of the zeros is a hypothesis on the two
+functions: the file of the L-functions names neither `VK_XI_ZERO_HALF` nor the theorem of the
+Riemann hypothesis, and of `Extras/zero_counting.ml` it cites `RVM_COUNT_GENERAL` and
+`RVM_ORDER_ENTIRE` alone. Its load contains that of the Riemann-von Mangoldt formula, and with
+it the proof of the Riemann hypothesis. The functional equation of the L-function of a primitive
+character is that of `Sieve/lfun_continuation.ml`, and Stirling's formula is taken from
+`Extras/gamma_argument.ml`.
 
 **Sources.** The foundation and the proofs of the Riemann hypothesis, of the theorem for
 number fields, of abc and of Beal's conjecture were formalized in December 2026 from the
@@ -3450,6 +3621,13 @@ the theory of numbers, chapter XXII; Franel and Landau, 1924; Edwards, Riemann's
 Mertens's third theorem by Abel's limit theorem against the harmonic series, where the classical
 proof has an integral, and Franel's formula as an integral that is computed in two ways, by
 elementary means.
+The count of the zeros of Dirichlet L-functions is proved along the classical argument that the
+head of its file names (Davenport, Multiplicative number theory, chapter 16; Montgomery and
+Vaughan, Multiplicative number theory I, chapter 14), as the formula for zeta is: the argument
+principle, the functional equation of a primitive character and Stirling's formula; and the
+count of the zeros uses the generalized Riemann hypothesis, where the books need none. Both
+formulas are cases of one theorem for a function with a functional equation, which the head of
+`Extras/zero_counting.ml` states.
 
 The classical number theory
 under the proofs is in HOL Light's library, in `Elliptic/` and `Modular/`, and in the files
@@ -3473,7 +3651,7 @@ their statements, and its notice says what was added.
 
 ## Independent re-checking
 
-`holtrace/` re-checks twenty-eight of the loads with [HOLTrace](https://holtrace.cr.yp.to/) (D. J.
+`holtrace/` re-checks twenty-nine of the loads with [HOLTrace](https://holtrace.cr.yp.to/) (D. J.
 Bernstein): `RH/check.ml`, `ABC/check.ml`, `H10/check.ml`, `H10/check_undecidability.ml`,
 `Extras/check_fermat.ml`, `Extras/check_catalan.ml`, `Extras/check_abc_consequences.ml`,
 `Extras/check_mazur.ml`, `Extras/check_von_koch.ml`, `Extras/check_rh_forms.ml`,
@@ -3483,11 +3661,12 @@ Bernstein): `RH/check.ml`, `ABC/check.ml`, `H10/check.ml`, `H10/check_undecidabi
 `Extras/check_lindelof_lfunctions.ml`, `Extras/check_quadratic_field_primes.ml`,
 `Extras/check_consecutive_fourfull.ml`, `Extras/check_kummer_fields.ml`, `Extras/check_artin.ml`,
 `Extras/check_prime_ideals_short.ml`, `Extras/check_least_primitive_root.ml`,
-`Extras/check_zero_counting.ml` and `Extras/check_franel_landau.ml`,
-that is 206 of the 209 theorems that `check.ml` prints and the three of
+`Extras/check_zero_counting.ml`, `Extras/check_franel_landau.ml` and
+`Extras/check_lfunction_zeros.ml`,
+that is 208 of the 211 theorems that `check.ml` prints and the three of
 the link to logic. For each load one session of HOL Light loads the proof while a tracer
-records the inferences of the kernel, cut into segments: in all 1,712 segments, 94.2 GB,
-3,115,571,350 inferences, 58 h 41 min of tracing (OCaml 5.4.0). HOLTrace's C checker, which is
+records the inferences of the kernel, cut into segments: in all 1,780 segments, 97.9 GB,
+3,238,563,192 inferences, 61 h 00 min of tracing (OCaml 5.4.0). HOLTrace's C checker, which is
 independent of HOL Light, verified every segment; one fresh session of HOL Light with its
 kernel unchanged replayed the segments of each run through that kernel and restored the
 theorems without hypotheses, with the three axioms only and with the statements of the traced
@@ -3536,19 +3715,21 @@ load and no check by HOLTrace: the trace of the finite searches of that proof wo
   generalized Riemann hypothesis for Dirichlet L-functions, and the Riemann-von Mangoldt formula
   for the number of the zeros of the zeta function, and three more on the Riemann hypothesis: the
   determinant of Redheffer's matrix, which is the Mertens function, Mertens's third theorem with
-  Euler's constant, and the theorem of Franel and Landau on the Farey fractions. The top files are
-  `Extras/beal_fermat_direct.ml`, `Extras/catalan_conjecture.ml`, `Extras/abc_consequences.ml`,
-  `Extras/mazur_conjecture.ml`, `Extras/von_koch.ml`, `Extras/riemann_hypothesis_forms.ml`,
-  `Extras/abc_consequences_belyi.ml`, `Extras/abc_app_szpiro.ml`, `Extras/lindelof_hypothesis.ml`,
-  `Extras/mobius_series.ml`, `Extras/prime_gaps.ml`, `Extras/least_prime_in_progression.ml`,
-  `Extras/least_nonresidue.ml`, `Extras/miller_test.ml`, `Extras/consecutive_fourfull.ml`,
-  `Extras/least_prime_ideal.ml`, `Extras/mobius_character_sums.ml`,
-  `Extras/quadratic_field_primes.ml`, `Extras/mertens_theorems.ml`,
-  `Extras/liouville_function.ml`, `Extras/kummer_discriminant.ml`,
+  Euler's constant, and the theorem of Franel and Landau on the Farey fractions, and one more on
+  the generalized Riemann hypothesis for Dirichlet L-functions: the count of the zeros of the
+  L-function of a primitive character, the Riemann-von Mangoldt formula for Dirichlet L-functions.
+  The top files are `Extras/beal_fermat_direct.ml`, `Extras/catalan_conjecture.ml`,
+  `Extras/abc_consequences.ml`, `Extras/mazur_conjecture.ml`, `Extras/von_koch.ml`,
+  `Extras/riemann_hypothesis_forms.ml`, `Extras/abc_consequences_belyi.ml`,
+  `Extras/abc_app_szpiro.ml`, `Extras/lindelof_hypothesis.ml`, `Extras/mobius_series.ml`,
+  `Extras/prime_gaps.ml`, `Extras/least_prime_in_progression.ml`, `Extras/least_nonresidue.ml`,
+  `Extras/miller_test.ml`, `Extras/consecutive_fourfull.ml`, `Extras/least_prime_ideal.ml`,
+  `Extras/mobius_character_sums.ml`, `Extras/quadratic_field_primes.ml`,
+  `Extras/mertens_theorems.ml`, `Extras/liouville_function.ml`, `Extras/kummer_discriminant.ml`,
   `Extras/artin_primitive_roots.ml`, `Extras/prime_ideals_short.ml`, `Extras/frobenius_erh.ml`,
   `Extras/least_primitive_root.ml`, `Extras/zero_counting.ml`, `Extras/kummer_degree.ml`,
-  `Extras/artin_conjecture.ml`, `Extras/redheffer_matrix.ml`, `Extras/mertens_constant.ml` and
-  `Extras/franel_landau.ml`.
+  `Extras/artin_conjecture.ml`, `Extras/redheffer_matrix.ml`, `Extras/mertens_constant.ml`,
+  `Extras/franel_landau.ml` and `Extras/lfunction_zero_counting.ml`.
 - `H10/`: the integers are a Diophantine subset of the rationals. The top file is
   `H10/hilbert_tenth_over_q.ml`; `H10/undecidability.ml` is the top file of the optional link
   to logic.
@@ -3584,11 +3765,12 @@ load and no check by HOLTrace: the trace of the finite searches of that proof wo
   `Extras/check_lindelof_lfunctions.ml`, `Extras/check_quadratic_field_primes.ml`,
   `Extras/check_consecutive_fourfull.ml`, `Extras/check_kummer_fields.ml`, `Extras/check_artin.ml`,
   `Extras/check_prime_ideals_short.ml`, `Extras/check_least_primitive_root.ml`,
-  `Extras/check_zero_counting.ml` and `Extras/check_franel_landau.ml` load one proof each, and
+  `Extras/check_zero_counting.ml`, `Extras/check_franel_landau.ml` and
+  `Extras/check_lfunction_zeros.ml` load one proof each, and
   `H10/check_undecidability.ml` the optional link to logic.
 - `doc/`: `ROUTES.md` and the six route documents; `LAYOUT.md`, the directories and the
   groups of files; `timing.tsv` and `timing_sessions.tsv`, the times of the loads.
-- `holtrace/`: the scripts that re-check twenty-eight of the loads with HOLTrace, and the results of
+- `holtrace/`: the scripts that re-check twenty-nine of the loads with HOLTrace, and the results of
   our runs; see `holtrace/README.md`.
 
 ## Licence

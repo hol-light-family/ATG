@@ -11,7 +11,7 @@ checked.
 ## 1. What is proved
 
 Each theorem has no hypothesis; each load ends with the three axioms of HOL
-Light. (`check.ml` prints the theorems of the first thirty items with
+Light. (`check.ml` prints the theorems of the first thirty-one items with
 the number of their hypotheses, and the axioms.)
 
 - The Riemann hypothesis. `RH_MAIN_RIEMANN_HYPOTHESIS`
@@ -215,10 +215,36 @@ the number of their hypotheses, and the axioms.)
   zeros by the argument principle on a rectangle whose left side is on the
   line Re s = 9/20, to the left of all the zeros, and takes the functional
   equation and Stirling's formula for the argument of the gamma function
-  (`GARG_IM_LGAMMA`, `Extras/gamma_argument.ml`) on that side. The order of a
+  (`GARG_IM_LGAMMA`, `Extras/gamma_argument.ml`) on that side. The file proves
+  the count for a general function first (`RVM_COUNT_GENERAL`, a lemma: for
+  two entire functions with a growth bound that a functional equation ties to
+  one another, with the hypothesis that their zeros in Re s > 0 lie on the
+  line); the two statements are its case of (s - 1) zeta(s). The order of a
   zero is written out with the derivatives of zeta, since it is not known
   whether the zeros are simple. The remainder is O(log T), and nothing more is
   said of S(T). No value is given for C.
+- The zeros of Dirichlet L-functions counted. `GRH_LFUNCTION_ZERO_COUNT`
+  (`Extras/lfunction_zero_counting.ml`): there is C such that for every
+  primitive character chi modulo q > 1 and every real T >= 2 the number
+  N(T, chi) of the zeros of L(s, chi) with 0 < Re s < 1 and |Im s| <= T, each
+  counted with its order, differs from (T / pi) log(q T / (2 pi e)) by at most
+  C log(q T); one constant serves all q, chi and T.
+  `GRH_LFUNCTION_ZERO_COUNT_LINE` is the same for the zeros 1/2 + i t on the
+  critical line with |t| <= T, which by the generalized Riemann hypothesis are
+  all the zeros of the first. The zeros on both sides of the real axis are
+  counted, since those of a character that is not real need not lie
+  symmetrically: the main term is twice that of the formula for zeta, with q T
+  in the logarithm. This is the Riemann-von Mangoldt formula for Dirichlet
+  L-functions (Davenport, chapter 16); it has no hypothesis in the books, and
+  the classical proofs need none. The proof here uses GRH for Dirichlet
+  L-functions (`GRH_LFUNCTION_ZERO_HALF`, `Extras/grh_character_sums.ml`): it
+  is the general theorem `RVM_COUNT_GENERAL` for L(s, chi) and the L-function
+  of the conjugate character, with the functional equation of a primitive
+  character (`Sieve/lfun_continuation.ml`). Characters that are not primitive
+  are not treated; for every character that is not principal the file has the
+  upper bound C T log(q T) (`GRH_LFUNCTION_ZERO_UPPER`), which is not printed.
+  The orders are written out with the derivatives, as for zeta. No value is
+  given for C.
 - The Farey fractions and the theorem of Franel and Landau. With the Farey
   fractions of order n as the set of the real numbers a/q with
   1 <= a <= q <= n: `FAREY_COS_SUM` (`Extras/farey_sums.ml`): the sum of
@@ -493,6 +519,17 @@ below:
   logarithm `LH_LOG` (`Extras/lindelof_hypothesis.ml`); the second statement
   cites `RH_MAIN_RIEMANN_HYPOTHESIS` itself. `Extras/gamma_argument.ml` stands
   on HOL Light's library alone. Nothing of ERH.
+- The zeros of Dirichlet L-functions from the GRH forms:
+  `GRH_LFUNCTION_ZERO_HALF` (`Extras/grh_character_sums.ml`), which cites
+  `ERH_GRH_DIRICHLET_L_ZEROS` (`RH/grh_lfun.ml`), and
+  `GCS_LFUNCTION_HYPOTHESES` of the same file, which gives the hypotheses of
+  the general theorem `RVM_COUNT_GENERAL` (`Extras/zero_counting.ml`) for an
+  L-function; from the files of von Koch's theorem the count of the zeros of
+  an admissible function up to a height (`VK_LD_ZEROS_FINITE`,
+  `VK_LD_ZERO_COUNT`, `Extras/von_koch_contour.ml`), for the finiteness of the
+  sets and for the upper bound. The file names neither `VK_XI_ZERO_HALF` nor
+  `RH_MAIN_RIEMANN_HYPOTHESIS`; its load contains that of the Riemann-von
+  Mangoldt formula, and so the proof of RH.
 - The determinant of Redheffer's matrix and the theorem of Franel and Landau
   from RH, through the bound for the Mertens function in the form
   `MERTENS_FUNCTION_BOUND_NUM` (`Extras/mertens_function.ml`), which
@@ -612,6 +649,7 @@ library of HOL Light (its core, which is loaded before, is not counted).
     Redh    Extras/redheffer_matrix.ml               963    834        129
     MertC   Extras/mertens_constant.ml               966    834        132
     Farey   Extras/franel_landau.ml                  966    836        130
+    Lzeros  Extras/lfunction_zero_counting.ml      1,380  1,208        172
 
 The load of ERH contains 939 of the 956 files of the load of RH and adds
 406; the load of H10 contains that of abc. The line FLT is Fermat's Last
@@ -676,12 +714,15 @@ the load of Mertens, and 1 file of HOL Light; and the load of MertThm
 and its top file. The line Farey is the theorem of Franel and Landau
 on the Farey fractions: the load of RH, 8 files of `Extras/`, 5 of them
 of the load of Mertens, and 2 files of HOL Light, both of its `Sieve/`.
+The line Lzeros is the count of the zeros of Dirichlet L-functions: the
+load of Zeros and the load of `RH/grh_lfun.ml`, and beyond them 3 files
+of `Extras/`.
 Of the 284 files of the foundation the
 RH family loads 265, and so do Progr, Nonres, Miller, Ideals, Lfun, Quad,
-Artin, Short, Frob and Proot; Koch, Forms, LH, Mertens, Gaps, MertThm,
-Liouv, Zeros, Redh, MertC and Farey the 263 of the load of RH, abc, H10,
-Conseq, Mazur, Belyi and Szpiro 270, Beal, FLT, Catalan and 4-full 244,
-and Kummer and KumDeg none. The optional file
+Artin, Short, Frob, Proot and Lzeros; Koch, Forms, LH, Mertens, Gaps,
+MertThm, Liouv, Zeros, Redh, MertC and Farey the 263 of the load of RH,
+abc, H10, Conseq, Mazur, Belyi and Szpiro 270, Beal, FLT, Catalan and
+4-full 244, and Kummer and KumDeg none. The optional file
 `H10/undecidability.ml` adds 7 files to the load of H10.
 
 ## 4. The documents

@@ -1,0 +1,43 @@
+GRH_LFUNCTION_ZERO_COUNT =
+  |- exists C.
+       forall q c T.
+           primitive_character q c /\ ~(c = chi_0 q) /\ &2 <= T
+           ==> abs
+               (sum
+                {z | dirichlet_lfunction q c z = Cx (&0) /\
+                     &0 < Re z /\
+                     Re z < &1 /\
+                     abs (Im z) <= T}
+                (\z.
+                     &(minimal k.
+                           ~(higher_complex_derivative k
+                             (dirichlet_lfunction q c)
+                             z =
+                             Cx (&0)))) -
+                T / pi * log (&q * T / (&2 * pi * exp (&1)))) <=
+               C * log (&q * T)
+hypotheses of the theorem: 0
+
+GRH_LFUNCTION_ZERO_COUNT_LINE =
+  |- exists C.
+       forall q c T.
+           primitive_character q c /\ ~(c = chi_0 q) /\ &2 <= T
+           ==> abs
+               (sum
+                {t | abs t <= T /\
+                     dirichlet_lfunction q c (Cx (&1 / &2) + ii * Cx t) =
+                     Cx (&0)}
+                (\t.
+                     &(minimal k.
+                           ~(higher_complex_derivative k
+                             (dirichlet_lfunction q c)
+                             (Cx (&1 / &2) + ii * Cx t) =
+                             Cx (&0)))) -
+                T / pi * log (&q * T / (&2 * pi * exp (&1)))) <=
+               C * log (&q * T)
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t
