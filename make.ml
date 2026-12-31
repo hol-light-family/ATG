@@ -30,6 +30,7 @@
 (*   prime ideals in short intervals, and the theorem of Frobenius           *)
 (*   the least primitive root of a prime                                     *)
 (*   the Riemann-von Mangoldt formula for the zeros of the zeta function     *)
+(*   Artin's conjecture on primitive roots for every base                    *)
 (*                                                                           *)
 (* Start HOL Light in the root directory of this repository and say          *)
 (*                                                                           *)
@@ -111,3 +112,5 @@ needs "Extras/frobenius_erh.ml";;
 needs "Extras/least_primitive_root.ml";;
 
 needs "Extras/zero_counting.ml";;
+
+needs "Extras/artin_conjecture.ml";;

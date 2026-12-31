@@ -35,7 +35,7 @@ at commit `c5a0d88b2`.
 | `RH/` | 685 | 216,737 | 209 | RH Koch Forms Lindelof Mertens Gaps Progressions Nonresidue Miller Ideals Lfunctions Quadratic Artin Short Proot Zeros | the Riemann hypothesis, the extended Riemann hypothesis for number fields and the forms of the generalized Riemann hypothesis. The top files are `RH/riemann_hypothesis.ml`, `RH/extended_riemann_hypothesis.ml` and six files `RH/grh_*.ml` |
 | `ABC/` | 248 | 80,207 | 80 | ABC H10 Consequences Mazur Belyi Szpiro | the abc conjecture, and the consequences of it that the proof in `H10/` uses. The top file is `ABC/abc_conjecture.ml` |
 | `Beal/` | 774 | 444,077 | 335 | Beal Fermat Catalan Fourfull | Beal's conjecture, with Fermat's Last Theorem as a corollary. The top file is `Beal/beal_conjecture.ml` |
-| `Extras/` | 64 | 55,319 | 0 | Fermat Catalan Consequences Mazur Koch Forms Belyi Szpiro Lindelof Mertens Gaps Progressions Nonresidue Miller Ideals Lfunctions Quadratic Fourfull Kummer Artin Short Proot Zeros | further results proved on the same machinery: Fermat's Last Theorem without the searches, Catalan's conjecture, that no two consecutive numbers are both 4-full, nine consequences of the abc conjecture (without bounds), that Mazur's conjecture on the topology of rational points is false, von Koch's theorem (the prime number theorem with the error term of the Riemann hypothesis) with Mertens's theorems, two classical forms of the Riemann hypothesis, Roth's theorem and Mordell's conjecture for hyperelliptic curves from the abc conjecture (without bounds), Szpiro's conjecture for elliptic curves over Q from the abc conjecture (without a bound), with Tate's algorithm and the conductor, and three more consequences of the Riemann hypothesis: the Lindelof hypothesis, the bounds for the Mertens function and for the Liouville function with the series of the Moebius function, and Cramer's theorem on the gaps between primes, and three consequences of the generalized Riemann hypothesis for Dirichlet L-functions, uniform in the modulus: primes in arithmetic progressions with the error term of the hypothesis, the least quadratic non-residue (Ankeny's theorem), and Miller's primality test, and three more consequences of the extended and the generalized Riemann hypothesis: the prime ideal theorem with the error term of the hypothesis, uniform in the field, Dirichlet L-functions to the right of the critical line, and the least prime with a given quadratic character, with the least prime that splits and the least that is inert in a quadratic field, and three more on the extended Riemann hypothesis: the theorem of Frobenius with the same error term, prime ideals of degree one in short intervals, and Artin's conjecture on primitive roots for the number 2 (after Hooley), with the Kummer fields Q(zeta_k, a^(1/k)), which stand on HOL Light's library alone, and two more: the least primitive root of a prime, a consequence of the generalized Riemann hypothesis for Dirichlet L-functions, and the Riemann-von Mangoldt formula for the number of the zeros of the zeta function. The top files are `Extras/beal_fermat_direct.ml`, `Extras/catalan_conjecture.ml`, `Extras/abc_consequences.ml`, `Extras/mazur_conjecture.ml`, `Extras/von_koch.ml`, `Extras/riemann_hypothesis_forms.ml`, `Extras/abc_consequences_belyi.ml`, `Extras/abc_app_szpiro.ml`, `Extras/lindelof_hypothesis.ml`, `Extras/mobius_series.ml`, `Extras/prime_gaps.ml`, `Extras/least_prime_in_progression.ml`, `Extras/least_nonresidue.ml`, `Extras/miller_test.ml`, `Extras/consecutive_fourfull.ml`, `Extras/least_prime_ideal.ml`, `Extras/mobius_character_sums.ml`, `Extras/quadratic_field_primes.ml`, `Extras/mertens_theorems.ml`, `Extras/liouville_function.ml`, `Extras/kummer_discriminant.ml`, `Extras/artin_primitive_roots.ml`, `Extras/prime_ideals_short.ml`, `Extras/frobenius_erh.ml`, `Extras/least_primitive_root.ml` and `Extras/zero_counting.ml` |
+| `Extras/` | 67 | 58,978 | 0 | Fermat Catalan Consequences Mazur Koch Forms Belyi Szpiro Lindelof Mertens Gaps Progressions Nonresidue Miller Ideals Lfunctions Quadratic Fourfull Kummer Artin Short Proot Zeros | further results proved on the same machinery: Fermat's Last Theorem without the searches, Catalan's conjecture, that no two consecutive numbers are both 4-full, nine consequences of the abc conjecture (without bounds), that Mazur's conjecture on the topology of rational points is false, von Koch's theorem (the prime number theorem with the error term of the Riemann hypothesis) with Mertens's theorems, two classical forms of the Riemann hypothesis, Roth's theorem and Mordell's conjecture for hyperelliptic curves from the abc conjecture (without bounds), Szpiro's conjecture for elliptic curves over Q from the abc conjecture (without a bound), with Tate's algorithm and the conductor, and three more consequences of the Riemann hypothesis: the Lindelof hypothesis, the bounds for the Mertens function and for the Liouville function with the series of the Moebius function, and Cramer's theorem on the gaps between primes, and three consequences of the generalized Riemann hypothesis for Dirichlet L-functions, uniform in the modulus: primes in arithmetic progressions with the error term of the hypothesis, the least quadratic non-residue (Ankeny's theorem), and Miller's primality test, and three more consequences of the extended and the generalized Riemann hypothesis: the prime ideal theorem with the error term of the hypothesis, uniform in the field, Dirichlet L-functions to the right of the critical line, and the least prime with a given quadratic character, with the least prime that splits and the least that is inert in a quadratic field, and three more on the extended Riemann hypothesis: the theorem of Frobenius with the same error term, prime ideals of degree one in short intervals, and Artin's conjecture on primitive roots for every base (after Hooley), with the Kummer fields Q(zeta_k, a^(1/k)) and their degrees, which stand on HOL Light's library alone, and two more: the least primitive root of a prime, a consequence of the generalized Riemann hypothesis for Dirichlet L-functions, and the Riemann-von Mangoldt formula for the number of the zeros of the zeta function. The top files are `Extras/beal_fermat_direct.ml`, `Extras/catalan_conjecture.ml`, `Extras/abc_consequences.ml`, `Extras/mazur_conjecture.ml`, `Extras/von_koch.ml`, `Extras/riemann_hypothesis_forms.ml`, `Extras/abc_consequences_belyi.ml`, `Extras/abc_app_szpiro.ml`, `Extras/lindelof_hypothesis.ml`, `Extras/mobius_series.ml`, `Extras/prime_gaps.ml`, `Extras/least_prime_in_progression.ml`, `Extras/least_nonresidue.ml`, `Extras/miller_test.ml`, `Extras/consecutive_fourfull.ml`, `Extras/least_prime_ideal.ml`, `Extras/mobius_character_sums.ml`, `Extras/quadratic_field_primes.ml`, `Extras/mertens_theorems.ml`, `Extras/liouville_function.ml`, `Extras/kummer_discriminant.ml`, `Extras/artin_primitive_roots.ml`, `Extras/prime_ideals_short.ml`, `Extras/frobenius_erh.ml`, `Extras/least_primitive_root.ml`, `Extras/zero_counting.ml`, `Extras/kummer_degree.ml` and `Extras/artin_conjecture.ml` |
 | `H10/` | 27 | 11,686 | 12 | H10 Mazur | the integers are a Diophantine subset of the rationals. The top file is `H10/hilbert_tenth_over_q.ml`; `H10/undecidability.ml` is the top file of the optional link to logic |
 | `Congruent/` | 56 | 35,882 | 25 | H10 Mazur | the criterion for congruent numbers that the proof in `H10/` uses |
 | `FLT/` | 249 | 177,929 | 230 | RH ABC H10 Beal Fermat Catalan Consequences Mazur Koch Forms Belyi Szpiro Lindelof Mertens Gaps Progressions Nonresidue Miller Ideals Lfunctions Quadratic Fourfull Artin Short Proot Zeros | number theory from the proof of Fermat's Last Theorem in HOL Light (adeles and ideles, Hecke characters, class field theory, Witt vectors and more), cut down to what the proofs here use |
@@ -47,7 +47,7 @@ at commit `c5a0d88b2`.
 | `Modular/` | 84 | 50,406 | 56 | RH H10 Mazur Progressions Nonresidue Miller Ideals Lfunctions Quadratic Artin Short Proot | modular forms and theta functions, cut down in the same way |
 | `Multivariate/` | 7 | 1,730 | 6 | RH H10 Beal Fermat Catalan Mazur Progressions Nonresidue Miller Ideals Lfunctions Quadratic Fourfull Artin Short Proot | sums of Gaussians, the characters of finite cyclic groups, Euler factors and matrices indexed by sets: files beside HOL Light's `Multivariate/`, cut down in the same way |
 | `Sieve/` | 3 | 909 | 2 | RH ABC H10 Beal Fermat Catalan Consequences Mazur Koch Forms Belyi Szpiro Lindelof Mertens Gaps Progressions Nonresidue Miller Ideals Lfunctions Quadratic Fourfull Artin Short Proot Zeros | Dirichlet L-functions on the whole plane, the theorem of Green and Tao in a residue class and a lemma on logarithmic derivatives: files beside HOL Light's `Sieve/` |
-| all | 2,630 | 1,353,163 | 1,244 | | |
+| all | 2,633 | 1,356,822 | 1,244 | | |
 
 "Lines" are the lines of the files as they stand here, comments and blank lines included.
 "Cut down" are the files from which definitions and theorems were taken out because no
@@ -83,8 +83,8 @@ The repository holds only the files that HOL Light itself lacks: the twenty-seve
 | `Extras/check_lindelof_lfunctions.ml` | `Extras/mobius_character_sums.ml` | 8 (six of them of `Extras/lindelof_lfunctions.ml`, which it loads) |
 | `Extras/check_quadratic_field_primes.ml` | `Extras/quadratic_field_primes.ml` | 8 (four of them of `Extras/least_prime_residue.ml`, which it loads) |
 | `Extras/check_consecutive_fourfull.ml` | `Extras/consecutive_fourfull.ml` | 2 |
-| `Extras/check_kummer_fields.ml` | `Extras/kummer_discriminant.ml` | 5 (four of them of `Extras/kummer_fields.ml`, which it loads) |
-| `Extras/check_artin.ml` | `Extras/artin_primitive_roots.ml` | 4 (one of them of `Extras/kummer_split_primes.ml`, which it loads) |
+| `Extras/check_kummer_fields.ml` | `Extras/kummer_discriminant.ml`<br>`Extras/kummer_degree.ml` | 5 (four of them of `Extras/kummer_fields.ml`, which it loads)<br>2 |
+| `Extras/check_artin.ml` | `Extras/artin_conjecture.ml` | 10 (three of them of `Extras/artin_primitive_roots.ml` and two of `Extras/kummer_split_primes.ml`, which it loads) |
 | `Extras/check_prime_ideals_short.ml` | `Extras/prime_ideals_short.ml` | 6 |
 | `Extras/check_least_primitive_root.ml` | `Extras/least_primitive_root.ml` | 3 |
 | `Extras/check_zero_counting.ml` | `Extras/zero_counting.ml` | 2 |
@@ -95,12 +95,12 @@ The repository holds only the files that HOL Light itself lacks: the twenty-seve
 `Extras/least_prime_ideal.ml`, `Extras/mobius_character_sums.ml`,
 `Extras/quadratic_field_primes.ml`, `Extras/mertens_theorems.ml`, `Extras/liouville_function.ml`,
 `Extras/artin_primitive_roots.ml`, `Extras/prime_ideals_short.ml`, `Extras/frobenius_erh.ml`,
-`Extras/least_primitive_root.ml` and `Extras/zero_counting.ml`; it has no line for
-`Extras/least_nonresidue.ml`, which `Extras/miller_test.ml` loads, and none for
-`Extras/kummer_discriminant.ml`, which the load of `Extras/artin_primitive_roots.ml` reads. A file
-that an earlier top file has loaded is not loaded again. A check file prints every theorem that
-its top files themselves prove, and after them the theorems named in the last column, which stand
-in files below the top files.
+`Extras/least_primitive_root.ml`, `Extras/zero_counting.ml` and `Extras/artin_conjecture.ml`; it
+has no line for `Extras/least_nonresidue.ml`, which `Extras/miller_test.ml` loads, and none for
+`Extras/kummer_discriminant.ml` and `Extras/kummer_degree.ml`, which the load of
+`Extras/artin_primitive_roots.ml` reads. A file that an earlier top file has loaded is not loaded
+again. A check file prints every theorem that its top files themselves prove, and with them the
+theorems named in the last column, which stand in files below the top files.
 Of `Extras/beal_fermat_direct.ml`, `Extras/catalan_conjecture.ml`, `Extras/mazur_conjecture.ml`
 and `H10/undecidability.ml` it prints the theorems that the file names as its results
 (`BEAL_FERMAT_DIRECT`; `CATALAN_CONJECTURE`, `CATALAN_CONJECTURE_INT`; `MAZUR_CONJECTURE_FALSE`,
@@ -144,17 +144,22 @@ which its head begins and the four of the head of `Extras/least_prime_residue.ml
 `Extras/consecutive_fourfull.ml` the two statements with which its head begins, not the lemmas
 beside them. Of `Extras/frobenius_erh.ml` they print the two statements with which its head
 begins. Of `Extras/kummer_discriminant.ml` they print the first statement of its head and, among
-those of the top files as well, the four of the head of `Extras/kummer_fields.ml`; of
-`Extras/artin_primitive_roots.ml` the three statements with which its head begins and, in the same
-way, the statement of the head of `Extras/kummer_split_primes.ml`; and of
-`Extras/prime_ideals_short.ml` the six statements with which its head begins, not the lemmas
-beside them. No theorem of `Extras/hooley_sieve.ml`, of `Extras/ramified_primes.ml` or of
-`Extras/von_koch_smooth.ml` is printed: the last has general theorems with a hypothesis on the
-zeros of a function, which are lemmas here. Of `Extras/least_primitive_root.ml` they print the
-three statements with which its head begins, and of `Extras/zero_counting.ml` the two with which
-its head begins, not the lemmas beside them. No theorem of `Extras/power_residue_sums.ml` or of
-`Extras/gamma_argument.ml` is printed, and `GCS_CESARO_CHARACTERS` of
-`Extras/grh_character_sums.ml` is not: they are lemmas.
+those of the top files as well, four of the five of the head of `Extras/kummer_fields.ml` (not
+`KUMMER_COMPLEX_FIELD`, whose case a = 2 is `KUMMER_2_COMPLEX`); of `Extras/kummer_degree.ml` the
+first two statements of its head; of `Extras/artin_conjecture.ml` the five statements with which
+its head begins and, in the same way, the first three of the head of
+`Extras/artin_primitive_roots.ml`, the theorems for the number 2, and the first two of the head of
+`Extras/kummer_split_primes.ml`; and of `Extras/prime_ideals_short.ml` the six statements with
+which its head begins, not the lemmas beside them. No theorem of `Extras/hooley_sieve.ml`, of
+`Extras/ramified_primes.ml` or of `Extras/von_koch_smooth.ml` is printed: the last has general
+theorems with a hypothesis on the zeros of a function, which are lemmas here. Of
+`Extras/least_primitive_root.ml` they print the three statements with which its head begins, and
+of `Extras/zero_counting.ml` the two with which its head begins, not the lemmas beside them. No
+theorem of `Extras/power_residue_sums.ml` or of `Extras/gamma_argument.ml` is printed, and
+`GCS_CESARO_CHARACTERS` of `Extras/grh_character_sums.ml` is not: they are lemmas. No theorem of
+`Extras/artin_density.ml` is printed, and the sieve for a base a of
+`Extras/artin_primitive_roots.ml` (`ARTIN_HOOLEY_SIEVE`, with hypotheses on a main-term function)
+is not: they are lemmas.
 
 ## 4. The groups of files
 

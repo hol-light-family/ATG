@@ -29,12 +29,12 @@ load	Extras/check_prime_ideal.ml	3918	1.6	67224	57480	1209	177
 load	Extras/check_lindelof_lfunctions.ml	4605	1.6	67061	57408	1210	172
 load	Extras/check_quadratic_field_primes.ml	4678	1.6	67339	57675	1209	182
 load	Extras/check_consecutive_fourfull.ml	4133	1.6	64235	57035	905	232
-load	Extras/check_kummer_fields.ml	1054	1.2	25435	27596	3	92
-load	Extras/check_artin.ml	3862	1.8	67571	57722	1212	186
+load	Extras/check_kummer_fields.ml	1030	1.5	25632	27732	4	96
+load	Extras/check_artin.ml	3898	1.8	67806	57867	1215	189
 load	Extras/check_prime_ideals_short.ml	4657	1.6	67169	57468	1210	173
 load	Extras/check_least_primitive_root.ml	4656	1.8	67228	57628	1206	180
 load	Extras/check_zero_counting.ml	2815	1.3	53383	49190	836	129
-load	check.ml	19279	6.3	112568	87979	2625	304
+load	check.ml	18974	6.3	112690	88037	2628	304
 optional load	H10/check_undecidability.ml	4616	1.6	63925	58094	901	267
 stage	H10	4557	-	-	-	-	-
 stage	Logic	58	-	-	-	-	-

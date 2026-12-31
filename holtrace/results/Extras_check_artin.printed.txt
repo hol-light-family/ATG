@@ -44,6 +44,158 @@ KUMMER_2_SPLIT_COUNT =
                C * sqrt x * log (&k * x)
 hypotheses of the theorem: 0
 
+KUMMER_SPLIT_COUNT =
+  |- exists C.
+       forall a h s k x.
+           (forall q. prime q ==> ((exists n. a = n pow q) <=> q divides h)) /\
+           ODD h /\
+           squarefree (num_of_int (abs s)) /\
+           (exists c. a = s * c pow 2) /\
+           squarefree k /\
+           &2 <= x
+           ==> abs
+               (&(CARD
+                 {p | prime p /\
+                      &p <= x /\
+                      (p == 1) (mod k) /\
+                      (a pow ((p - 1) DIV k) == &1) (mod &p)}) -
+                &(gcd (h,k) *
+                  (if EVEN k /\ (s == &1) (mod &4) /\ s divides &k
+                   then 2
+                   else 1)) /
+                &(k * phi k) *
+                real_integral (real_interval [&2,x]) (\t. inv (log t))) <=
+               C * sqrt x * log (abs (real_of_int a) * &k * x)
+hypotheses of the theorem: 0
+
+ARTIN_PRIMITIVE_ROOT_DENSITY =
+  |- forall a h s.
+       (forall q. prime q ==> ((exists n. a = n pow q) <=> q divides h)) /\
+       ODD h /\
+       squarefree (num_of_int (abs s)) /\
+       (exists c. a = s * c pow 2)
+       ==> (exists A C.
+                &0 < A /\
+                ((\N.
+                      (if (s == &1) (mod &4)
+                       then &1 -
+                            mobius (num_of_int (abs s)) *
+                            product {q | prime q /\ &q divides s}
+                            (\q.
+                                 &(gcd (h,q)) /
+                                 (&q * (&q - &1) - &(gcd (h,q))))
+                       else &1) *
+                      product {q | prime q /\ q <= N}
+                      (\q. &1 - &(gcd (h,q)) / (&q * (&q - &1)))) --->
+                 A)
+                sequentially /\
+                ((\n.
+                      &(CARD
+                       {p | prime p /\
+                            p <= n /\
+                            (forall m.
+                                 (a pow m == &1) (mod &p) <=> p - 1 divides m)}) *
+                      log (&n) / &n) --->
+                 A)
+                sequentially /\
+                (forall x.
+                     &3 <= x
+                     ==> abs
+                         (&(CARD
+                           {p | prime p /\
+                                &p <= x /\
+                                (forall n.
+                                     (a pow n == &1) (mod &p) <=>
+                                     p - 1 divides n)}) -
+                          A *
+                          real_integral (real_interval [&2,x])
+                          (\t. inv (log t))) <=
+                         C * x * log (log x) / log x pow 2))
+hypotheses of the theorem: 0
+
+ARTIN_PRIMITIVE_ROOT_CONSTANT =
+  |- exists A0.
+       &0 < A0 /\
+       ((\N. product {q | prime q /\ q <= N} (\q. &1 - inv (&q * (&q - &1)))) --->
+        A0)
+       sequentially /\
+       (forall a h s.
+            (forall q. prime q ==> ((exists n. a = n pow q) <=> q divides h)) /\
+            ODD h /\
+            squarefree (num_of_int (abs s)) /\
+            (exists c. a = s * c pow 2)
+            ==> &0 <
+                product {q | prime q /\ q divides h}
+                (\q. &q * (&q - &2) / (&q pow 2 - &q - &1)) *
+                (if (s == &1) (mod &4)
+                 then &1 -
+                      mobius (num_of_int (abs s)) *
+                      product {q | prime q /\ &q divides s}
+                      (\q. &(gcd (h,q)) / (&q * (&q - &1) - &(gcd (h,q))))
+                 else &1) /\
+                ((\n.
+                      &(CARD
+                       {p | prime p /\
+                            p <= n /\
+                            (forall m.
+                                 (a pow m == &1) (mod &p) <=> p - 1 divides m)}) *
+                      log (&n) / &n) --->
+                 A0 *
+                 product {q | prime q /\ q divides h}
+                 (\q. &q * (&q - &2) / (&q pow 2 - &q - &1)) *
+                 (if (s == &1) (mod &4)
+                  then &1 -
+                       mobius (num_of_int (abs s)) *
+                       product {q | prime q /\ &q divides s}
+                       (\q. &(gcd (h,q)) / (&q * (&q - &1) - &(gcd (h,q))))
+                  else &1))
+                sequentially)
+hypotheses of the theorem: 0
+
+ARTIN_PRIMITIVE_ROOT_HOOLEY =
+  |- forall a.
+       ~(a = -- &1) /\ ~(exists b. a = b pow 2)
+       ==> (exists A C.
+                &0 < A /\
+                (forall x.
+                     &3 <= x
+                     ==> abs
+                         (&(CARD
+                           {p | prime p /\
+                                &p <= x /\
+                                (forall n.
+                                     (a pow n == &1) (mod &p) <=>
+                                     p - 1 divides n)}) -
+                          A *
+                          real_integral (real_interval [&2,x])
+                          (\t. inv (log t))) <=
+                         C * x * log (log x) / log x pow 2))
+hypotheses of the theorem: 0
+
+ARTIN_PRIMITIVE_ROOT =
+  |- forall a.
+       ~(a = -- &1) /\ ~(exists b. a = b pow 2)
+       ==> (exists A.
+                &0 < A /\
+                ((\n.
+                      &(CARD
+                       {p | prime p /\
+                            p <= n /\
+                            (forall m.
+                                 (a pow m == &1) (mod &p) <=> p - 1 divides m)}) *
+                      log (&n) / &n) --->
+                 A)
+                sequentially)
+hypotheses of the theorem: 0
+
+ARTIN_PRIMITIVE_ROOT_INFINITE =
+  |- forall a.
+       INFINITE
+       {p | prime p /\
+            (forall n. (a pow n == &1) (mod &p) <=> p - 1 divides n)} <=>
+       ~(a = -- &1) /\ ~(exists b. a = b pow 2)
+hypotheses of the theorem: 0
+
 axioms of the session: 3
   |- exists f. ONE_ONE f /\ ~ONTO f
   |- forall P x. P x ==> P ((@) P)

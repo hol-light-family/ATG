@@ -345,7 +345,85 @@ with types:
     (NUMERAL:(num->num) (BIT0:(num->num) (BIT1:(num->num) _0:num)))))))
     EMPTY:((real,(1)tybit0)cart->bool)))))))))))))
 
-the 289 definitions under these 5 statements, as the last segment gives them:
+TOP KUMMER_DEGREE hypotheses=0
+  sha256=964f0f3a47aa43099684c2c1a907ef9f27cd70aa51cc955b2944b6c61e3ecfb0
+  with its definitions: sha256=82206a8e545372d0f5ebf5d52bd50966e459704633621f1402b20c7b36715523 (122
+    constants, 8 types)
+|- (! (\K. (! (\z. (! (\t. (! (\k. (! (\a. (! (\h. (! (\s. ((==> ((/\ (number_field K)) ((/\ ((IN z)
+    (ring_carrier K))) ((/\ ((= ((ring_order K) z)) k)) ((/\ ((IN t) (ring_carrier K))) ((/\ ((=
+    (((ring_pow K) t) k)) ((ring_of_int K) a))) ((/\ ((= ((subfield_generated K) ((INSERT z)
+    ((INSERT t) EMPTY)))) K)) ((/\ (squarefree k)) ((/\ (! (\q. ((==> (prime q)) ((= (? (\n. ((= a)
+    ((int_pow n) q))))) ((num_divides q) h)))))) ((/\ (ODD h)) ((/\ (squarefree (num_of_int (int_abs
+    s)))) (? (\c. ((= a) ((int_mul s) ((int_pow c) (NUMERAL (BIT0 (BIT1 _0))))))))))))))))))) ((=
+    ((* ((extension_degree ((, ((subfield_generated K) EMPTY)) K)) I)) ((* (num_gcd ((, h) k)))
+    (((COND ((/\ (EVEN k)) ((/\ (((== s) (int_of_num (NUMERAL (BIT1 _0)))) (int_mod (int_of_num
+    (NUMERAL (BIT0 (BIT0 (BIT1 _0)))))))) ((int_divides s) (int_of_num k))))) (NUMERAL (BIT0 (BIT1
+    _0)))) (NUMERAL (BIT1 _0)))))) ((* k) (phi k))))))))))))))))))
+with types:
+|- (!:(((A)ring->bool)->bool) (\K:(A)ring. (!:((A->bool)->bool) (\z:A. (!:((A->bool)->bool) (\t:A.
+    (!:((num->bool)->bool) (\k:num. (!:((int->bool)->bool) (\a:int. (!:((num->bool)->bool) (\h:num.
+    (!:((int->bool)->bool) (\s:int. ((==>:(bool->(bool->bool)) ((/\:(bool->(bool->bool))
+    (number_field:((A)ring->bool) K:(A)ring)) ((/\:(bool->(bool->bool)) ((IN:(A->((A->bool)->bool))
+    z:A) (ring_carrier:((A)ring->(A->bool)) K:(A)ring))) ((/\:(bool->(bool->bool))
+    ((=:(num->(num->bool)) ((ring_order:((A)ring->(A->num)) K:(A)ring) z:A)) k:num))
+    ((/\:(bool->(bool->bool)) ((IN:(A->((A->bool)->bool)) t:A) (ring_carrier:((A)ring->(A->bool))
+    K:(A)ring))) ((/\:(bool->(bool->bool)) ((=:(A->(A->bool)) (((ring_pow:((A)ring->(A->(num->A)))
+    K:(A)ring) t:A) k:num)) ((ring_of_int:((A)ring->(int->A)) K:(A)ring) a:int)))
+    ((/\:(bool->(bool->bool)) ((=:((A)ring->((A)ring->bool))
+    ((subfield_generated:((A)ring->((A->bool)->(A)ring)) K:(A)ring)
+    ((INSERT:(A->((A->bool)->(A->bool))) z:A) ((INSERT:(A->((A->bool)->(A->bool))) t:A)
+    EMPTY:(A->bool))))) K:(A)ring)) ((/\:(bool->(bool->bool)) (squarefree:(num->bool) k:num))
+    ((/\:(bool->(bool->bool)) (!:((num->bool)->bool) (\q:num. ((==>:(bool->(bool->bool))
+    (prime:(num->bool) q:num)) ((=:(bool->(bool->bool)) (?:((int->bool)->bool) (\n:int.
+    ((=:(int->(int->bool)) a:int) ((int_pow:(int->(num->int)) n:int) q:num)))))
+    ((num_divides:(num->(num->bool)) q:num) h:num)))))) ((/\:(bool->(bool->bool)) (ODD:(num->bool)
+    h:num)) ((/\:(bool->(bool->bool)) (squarefree:(num->bool) (num_of_int:(int->num)
+    (int_abs:(int->int) s:int)))) (?:((int->bool)->bool) (\c:int. ((=:(int->(int->bool)) a:int)
+    ((int_mul:(int->(int->int)) s:int) ((int_pow:(int->(num->int)) c:int) (NUMERAL:(num->num)
+    (BIT0:(num->num) (BIT1:(num->num) _0:num))))))))))))))))))) ((=:(num->(num->bool))
+    ((*:(num->(num->num)) ((extension_degree:(((A)ring,(A)ring)prod->((A->A)->num))
+    ((,:((A)ring->((A)ring->((A)ring,(A)ring)prod))
+    ((subfield_generated:((A)ring->((A->bool)->(A)ring)) K:(A)ring) EMPTY:(A->bool))) K:(A)ring))
+    I:(A->A))) ((*:(num->(num->num)) (num_gcd:((num,num)prod->num) ((,:(num->(num->(num,num)prod))
+    h:num) k:num))) (((COND:(bool->(num->(num->num))) ((/\:(bool->(bool->bool)) (EVEN:(num->bool)
+    k:num)) ((/\:(bool->(bool->bool)) (((==:(int->(int->((int->(int->bool))->bool))) s:int)
+    (int_of_num:(num->int) (NUMERAL:(num->num) (BIT1:(num->num) _0:num))))
+    (int_mod:(int->(int->(int->bool))) (int_of_num:(num->int) (NUMERAL:(num->num) (BIT0:(num->num)
+    (BIT0:(num->num) (BIT1:(num->num) _0:num)))))))) ((int_divides:(int->(int->bool)) s:int)
+    (int_of_num:(num->int) k:num))))) (NUMERAL:(num->num) (BIT0:(num->num) (BIT1:(num->num)
+    _0:num)))) (NUMERAL:(num->num) (BIT1:(num->num) _0:num)))))) ((*:(num->(num->num)) k:num)
+    (phi:(num->num) k:num))))))))))))))))))
+
+TOP KUMMER_POWER_DEGREE hypotheses=0
+  sha256=d62a3976a91529a318619390b1e5f6ffe58393c4c95e3da4f191e70952f0c9b2
+  with its definitions: sha256=bfe071799cb1ca66aae09d196625473f52d5ab90879281e2c70465e52edac191 (88
+    constants, 8 types)
+|- (! (\L. (! (\s. (! (\t. (! (\n. ((==> ((/\ (field L)) ((/\ ((subfield_of s) L)) ((/\ ((HAS_SIZE
+    (GSPEC (\GEN%PVAR%0. (? (\x. (((SETSPEC GEN%PVAR%0) ((/\ ((IN x) s)) ((= (((ring_pow L) x) n))
+    (ring_1 L)))) x)))))) n)) ((/\ ((IN t) (ring_carrier L))) ((IN (((ring_pow L) t) n)) s)))))) (!
+    (\m. ((= ((IN (((ring_pow L) t) m)) s)) ((num_divides ((extension_degree ((,
+    ((subfield_generated L) s)) ((subfield_generated L) ((INSERT t) s)))) I)) m)))))))))))))
+with types:
+|- (!:(((A)ring->bool)->bool) (\L:(A)ring. (!:(((A->bool)->bool)->bool) (\s:(A->bool).
+    (!:((A->bool)->bool) (\t:A. (!:((num->bool)->bool) (\n:num. ((==>:(bool->(bool->bool))
+    ((/\:(bool->(bool->bool)) (field:((A)ring->bool) L:(A)ring)) ((/\:(bool->(bool->bool))
+    ((subfield_of:((A->bool)->((A)ring->bool)) s:(A->bool)) L:(A)ring)) ((/\:(bool->(bool->bool))
+    ((HAS_SIZE:((A->bool)->(num->bool)) (GSPEC:((A->bool)->(A->bool)) (\GEN%PVAR%0:A.
+    (?:((A->bool)->bool) (\x:A. (((SETSPEC:(A->(bool->(A->bool))) GEN%PVAR%0:A)
+    ((/\:(bool->(bool->bool)) ((IN:(A->((A->bool)->bool)) x:A) s:(A->bool))) ((=:(A->(A->bool))
+    (((ring_pow:((A)ring->(A->(num->A))) L:(A)ring) x:A) n:num)) (ring_1:((A)ring->A) L:(A)ring))))
+    x:A)))))) n:num)) ((/\:(bool->(bool->bool)) ((IN:(A->((A->bool)->bool)) t:A)
+    (ring_carrier:((A)ring->(A->bool)) L:(A)ring))) ((IN:(A->((A->bool)->bool))
+    (((ring_pow:((A)ring->(A->(num->A))) L:(A)ring) t:A) n:num)) s:(A->bool)))))))
+    (!:((num->bool)->bool) (\m:num. ((=:(bool->(bool->bool)) ((IN:(A->((A->bool)->bool))
+    (((ring_pow:((A)ring->(A->(num->A))) L:(A)ring) t:A) m:num)) s:(A->bool)))
+    ((num_divides:(num->(num->bool)) ((extension_degree:(((A)ring,(A)ring)prod->((A->A)->num))
+    ((,:((A)ring->((A)ring->((A)ring,(A)ring)prod))
+    ((subfield_generated:((A)ring->((A->bool)->(A)ring)) L:(A)ring) s:(A->bool)))
+    ((subfield_generated:((A)ring->((A->bool)->(A)ring)) L:(A)ring)
+    ((INSERT:(A->((A->bool)->(A->bool))) t:A) s:(A->bool))))) I:(A->A))) m:num)))))))))))))
+
+the 294 definitions under these 7 statements, as the last segment gives them:
 DEFINITION !: ((= !) (\P. ((= P) (\x. T))))
 DEFINITION $: ((= $) (\x. (\i. ((dest_cart x) (finite_index i)))))
 DEFINITION *: ((= *) ((@ (\*. (! (\tag. ((/\ (! (\n. ((= (((* tag) (NUMERAL _0)) n)) (NUMERAL
@@ -489,6 +567,10 @@ DEFINITION NUMSUM: ((= NUMSUM) (\b. (\x. (((COND b) (SUC ((* (NUMERAL (BIT0 (BIT
     (NUMERAL (BIT0 (BIT1 _0)))) x)))))
 DEFINITION NUM_REP: ((= NUM_REP) (\a. (! (\NUM_REP'. ((==> (! (\a. ((==> ((\/ ((= a) IND_0)) (? (\i.
     ((/\ ((= a) (IND_SUC i))) (NUM_REP' i)))))) (NUM_REP' a))))) (NUM_REP' a))))))
+DEFINITION ODD: ((= ODD) ((@ (\ODD. (! (\tag. ((/\ ((= ((ODD tag) (NUMERAL _0))) F)) (! (\n. ((=
+    ((ODD tag) (SUC n))) (~ ((ODD tag) n)))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT1 (BIT0 (BIT0
+    (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 _0))))))))) (NUMERAL
+    (BIT0 (BIT0 (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 _0))))))))))))
 DEFINITION PRE: ((= PRE) ((@ (\PRE. (! (\tag. ((/\ ((= ((PRE tag) (NUMERAL _0))) (NUMERAL _0))) (!
     (\n. ((= ((PRE tag) (SUC n))) n)))))))) ((, (NUMERAL (BIT0 (BIT0 (BIT0 (BIT0 (BIT1 (BIT0 (BIT1
     _0))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 (BIT0 (BIT1 _0))))))))) (NUMERAL (BIT1
@@ -617,11 +699,21 @@ DEFINITION ideal_valuation: ((= ideal_valuation) (\r. (\p. (\j. (@ (\n. ((/\ ((S
     (((ideal_pow r) p) n))) (~ ((SUBSET j) (((ideal_pow r) p) (SUC n)))))))))))
 DEFINITION ii: ((= ii) (complex ((, (real_of_num (NUMERAL _0))) (real_of_num (NUMERAL (BIT1 _0))))))
 DEFINITION infsum: ((= infsum) (\s. (\f. (@ (\l. (((sums f) l) s))))))
+DEFINITION int_abs: ((= int_abs) (\x. (int_of_real (real_abs (real_of_int x)))))
 DEFINITION int_add: ((= int_add) (\x. (\y. (int_of_real ((real_add (real_of_int x)) (real_of_int
     y))))))
 DEFINITION int_coprime: ((= int_coprime) (\p. (? (\x. (? (\y. ((= ((int_add ((int_mul (FST p)) x))
     ((int_mul (SND p)) y))) (int_of_num (NUMERAL (BIT1 _0))))))))))
 DEFINITION int_divides: ((= int_divides) (\a. (\b. (? (\x. ((= b) ((int_mul a) x)))))))
+DEFINITION int_gcd: ((= int_gcd) ((@ (\d. (! (\tag. (! (\a. (! (\b. ((/\ ((int_le (int_of_num
+    (NUMERAL _0))) ((d tag) ((, a) b)))) ((/\ ((int_divides ((d tag) ((, a) b))) a)) ((/\
+    ((int_divides ((d tag) ((, a) b))) b)) (? (\x. (? (\y. ((= ((d tag) ((, a) b))) ((int_add
+    ((int_mul a) x)) ((int_mul b) y)))))))))))))))))) ((, (NUMERAL (BIT1 (BIT0 (BIT0 (BIT1 (BIT0
+    (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT0 (BIT1 (BIT1 (BIT1 (BIT0 (BIT1 (BIT1 _0))))))))) ((,
+    (NUMERAL (BIT0 (BIT0 (BIT1 (BIT0 (BIT1 (BIT1 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1
+    (BIT1 (BIT1 (BIT0 (BIT1 _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1
+    _0))))))))) ((, (NUMERAL (BIT1 (BIT1 (BIT0 (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))) (NUMERAL (BIT0
+    (BIT0 (BIT1 (BIT0 (BIT0 (BIT1 (BIT1 _0))))))))))))))))
 DEFINITION int_le: ((= int_le) (\x. (\y. ((real_le (real_of_int x)) (real_of_int y)))))
 DEFINITION int_mod: ((= int_mod) (\n. (\x. (\y. ((int_divides n) ((int_sub x) y))))))
 DEFINITION int_mul: ((= int_mul) (\x. (\y. (int_of_real ((real_mul (real_of_int x)) (real_of_int
@@ -727,6 +819,8 @@ DEFINITION nsum: ((= nsum) (iterate +))
 DEFINITION num_coprime: ((= num_coprime) (\p. (int_coprime ((, (int_of_num (FST p))) (int_of_num
     (SND p))))))
 DEFINITION num_divides: ((= num_divides) (\a. (\b. ((int_divides (int_of_num a)) (int_of_num b)))))
+DEFINITION num_gcd: ((= num_gcd) (\p. (num_of_int (int_gcd ((, (int_of_num (FST p))) (int_of_num
+    (SND p)))))))
 DEFINITION num_mod: ((= num_mod) (\n. (\x. (\y. (((int_mod (int_of_num n)) (int_of_num x))
     (int_of_num y))))))
 DEFINITION num_of_int: ((= num_of_int) (\x. (@ (\n. ((= (int_of_num n)) x)))))
@@ -959,6 +1053,8 @@ DEFINITION sequentially: ((= sequentially) (mk_net ((, (GSPEC (\GEN%PVAR%0. (? (
 DEFINITION sin: ((= sin) (\x. (Re (csin (Cx x)))))
 DEFINITION sqrt: ((= sqrt) (\x. (@ (\y. ((/\ ((= (real_sgn y)) (real_sgn x))) ((= ((real_pow y)
     (NUMERAL (BIT0 (BIT1 _0))))) (real_abs x)))))))
+DEFINITION squarefree: ((= squarefree) (\n. (! (\m. ((==> ((num_divides ((EXP m) (NUMERAL (BIT0
+    (BIT1 _0))))) n)) ((= m) (NUMERAL (BIT1 _0))))))))
 DEFINITION subfield_generated: ((= subfield_generated) (\r. (\s. (ring ((, (((COND (? (\h. ((/\
     ((subfield_of h) r)) ((SUBSET ((INTER (ring_carrier r)) s)) h))))) (INTERS (GSPEC (\GEN%PVAR%0.
     (? (\h. (((SETSPEC GEN%PVAR%0) ((/\ ((subfield_of h) r)) ((SUBSET ((INTER (ring_carrier r)) s))

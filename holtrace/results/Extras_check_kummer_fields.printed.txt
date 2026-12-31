@@ -95,6 +95,40 @@ KUMMER_2_COMPLEX =
            {cexp (Cx (&2) * Cx pi * ii / Cx (&k)), Cx (root k (&2))}
 hypotheses of the theorem: 0
 
+KUMMER_DEGREE =
+  |- forall K z t k a h s.
+       number_field K /\
+       z IN ring_carrier K /\
+       ring_order K z = k /\
+       t IN ring_carrier K /\
+       ring_pow K t k = ring_of_int K a /\
+       subfield_generated K {z, t} = K /\
+       squarefree k /\
+       (forall q. prime q ==> ((exists n. a = n pow q) <=> q divides h)) /\
+       ODD h /\
+       squarefree (num_of_int (abs s)) /\
+       (exists c. a = s * c pow 2)
+       ==> extension_degree (subfield_generated K {},K) I *
+           gcd (h,k) *
+           (if EVEN k /\ (s == &1) (mod &4) /\ s divides &k then 2 else 1) =
+           k * phi k
+hypotheses of the theorem: 0
+
+KUMMER_POWER_DEGREE =
+  |- forall L s t n.
+       field L /\
+       s subfield_of L /\
+       {x | x IN s /\ ring_pow L x n = ring_1 L} HAS_SIZE n /\
+       t IN ring_carrier L /\
+       ring_pow L t n IN s
+       ==> (forall m.
+                ring_pow L t m IN s <=>
+                extension_degree
+                (subfield_generated L s,subfield_generated L (t INSERT s))
+                I divides
+                m)
+hypotheses of the theorem: 0
+
 axioms of the session: 3
   |- exists f. ONE_ONE f /\ ~ONTO f
   |- forall P x. P x ==> P ((@) P)

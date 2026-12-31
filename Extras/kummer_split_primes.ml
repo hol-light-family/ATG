@@ -1,8 +1,25 @@
 (* ========================================================================= *)
 (* The primes that split completely in the Kummer fields                     *)
-(* Q(zeta_k, 2^(1/k)), counted with the error term of the extended Riemann   *)
-(* hypothesis and one constant for all squarefree k.                         *)
+(* Q(zeta_k, a^(1/k)), counted with the error term of the extended Riemann   *)
+(* hypothesis and one constant for all squarefree k and all integers a.      *)
 (*                                                                           *)
+(*   KUMMER_SPLIT_COUNT                                                      *)
+(*     |- ?C. !a h s k x.                                                    *)
+(*              (!q. prime q ==> ((?n. a = n pow q) <=> q divides h)) /\     *)
+(*              ODD h /\                                                     *)
+(*              squarefree(num_of_int(abs s)) /\ (?c. a = s * c pow 2) /\    *)
+(*              squarefree k /\ &2 <= x                                      *)
+(*              ==> abs(&(CARD {p | prime p /\ &p <= x /\                    *)
+(*                                  (p == 1) (mod k) /\                      *)
+(*                                  (a pow ((p - 1) DIV k) == &1)            *)
+(*                                  (mod &p)}) -                             *)
+(*                      &(gcd(h,k) *                                         *)
+(*                        (if EVEN k /\ (s == &1) (mod &4) /\ s divides &k   *)
+(*                         then 2 else 1)) /                                 *)
+(*                      &(k * phi k) *                                       *)
+(*                      real_integral (real_interval[&2,x])                  *)
+(*                                    (\t. inv(log t)))                      *)
+(*                  <= C * sqrt x * log(abs(real_of_int a) * &k * x)         *)
 (*   KUMMER_2_SPLIT_COUNT                                                    *)
 (*     |- ?C. !k x.                                                          *)
 (*              squarefree k /\ &2 <= x                                      *)
@@ -12,62 +29,116 @@
 (*                      real_integral (real_interval[&2,x])                  *)
 (*                                    (\t. inv(log t)) / &(k * phi k))       *)
 (*                  <= C * sqrt x * log(&k * x)                              *)
+(*   KUMMER_FIELD_EXISTS                                                     *)
+(*     |- !a h s k.                                                          *)
+(*          (!q. prime q ==> ((?n. a = n pow q) <=> q divides h)) /\         *)
+(*          ODD h /\                                                         *)
+(*          squarefree(num_of_int(abs s)) /\ (?c. a = s * c pow 2) /\        *)
+(*          squarefree k                                                     *)
+(*          ==> ?K:complex ring.                                             *)
+(*                 number_field K /\                                         *)
+(*                 galois_extension (subfield_generated K {},K) I /\         *)
+(*                 extension_degree (subfield_generated K {},K) I *          *)
+(*                 gcd(h,k) *                                                *)
+(*                 (if EVEN k /\ (s == &1) (mod &4) /\ s divides &k          *)
+(*                  then 2 else 1) =                                         *)
+(*                 k * phi k /\                                              *)
+(*                 log(abs(real_of_int(number_field_discriminant K)))        *)
+(*                 <= &(extension_degree (subfield_generated K {},K) I) *    *)
+(*                    (&2 * log(&k) + log(abs(real_of_int a))) /\            *)
+(*                 (!p. prime p /\ ~(&p divides &k * a)                      *)
+(*                      ==> (totally_split                                   *)
+(*                             (integer_ring,ring_of_integers K)             *)
+(*                             (ring_of_int K)                               *)
+(*                             (ideal_generated integer_ring {&p}) <=>       *)
+(*                           (p == 1) (mod k) /\                             *)
+(*                           (a pow ((p - 1) DIV k) == &1) (mod &p)))        *)
 (*                                                                           *)
-(* In the usual notation. There is a constant C such that for every          *)
-(* squarefree k >= 1 and every real x >= 2 the number of the primes p <= x   *)
-(* with p == 1 (mod k) and 2^((p - 1)/k) == 1 (mod p) differs from           *)
-(* Li(x) / (k phi(k)) by at most C sqrt(x) log(k x), where Li(x) is the      *)
-(* integral of 1 / log t from 2 to x and phi is Euler's function. For        *)
-(* p == 1 (mod k) the second condition says that 2 is a k-th power modulo    *)
-(* p; for an odd prime p the two conditions together say that k divides the  *)
-(* index (p - 1) / ord_p(2) of 2 modulo p. Apart from the primes that        *)
-(* divide 2 k these are the primes that split completely in the field        *)
-(* K = Q(zeta_k, 2^(1/k)) of degree k phi(k), and this is the estimate that  *)
-(* C. Hooley's proof of Artin's conjecture on primitive roots takes from     *)
-(* the Riemann hypothesis for the Dedekind zeta functions of the fields K    *)
-(* ("On Artin's conjecture", Journal fuer die reine und angewandte           *)
+(* In the usual notation. Let a be an integer, h an odd natural number whose *)
+(* prime divisors are exactly the primes q for which a is the q-th power of  *)
+(* an integer, and s an integer with |s| squarefree and a = s c^2 for an     *)
+(* integer c: the squarefree part of a, with its sign. (Such a is not 0, as  *)
+(* 0 is a square and h is odd.) For k >= 1 let e(k) = 2 if k is even,        *)
+(* s == 1 (mod 4) and s divides k, and e(k) = 1 if not, and let              *)
+(* n(k) = k phi(k) / (gcd(h,k) e(k)), where phi is Euler's function. There   *)
+(* is a constant C such that for all such a, h and s, every squarefree       *)
+(* k >= 1 and every real x >= 2 the number of the primes p <= x with         *)
+(* p == 1 (mod k) and a^((p - 1)/k) == 1 (mod p) differs from Li(x) / n(k)   *)
+(* by at most C sqrt(x) log(|a| k x), where Li(x) is the integral of         *)
+(* 1 / log t from 2 to x. For p == 1 (mod k) the second condition says that  *)
+(* a is a k-th power modulo p; for a prime p that does not divide a the two  *)
+(* conditions together say that k divides the index (p - 1) / ord_p(a) of a  *)
+(* modulo p. Apart from the primes that divide k a these are the primes      *)
+(* that split completely in the field K = Q(zeta_k, a^(1/k)), whose degree   *)
+(* is n(k) (KUMMER_DEGREE of Extras/kummer_degree.ml), and this is the       *)
+(* estimate that C. Hooley's proof of Artin's conjecture on primitive roots  *)
+(* takes from the Riemann hypothesis for the Dedekind zeta functions of the  *)
+(* fields K ("On Artin's conjecture", Journal fuer die reine und angewandte  *)
 (* Mathematik 225 (1967), 209-220). The extended Riemann hypothesis for      *)
 (* Dedekind zeta functions is a theorem of this repository; it enters        *)
 (* through SPLIT_PRIMES_COUNT of Extras/least_prime_ideal.ml, so the         *)
-(* statement has no hypothesis, and it names no field. In the statement:     *)
+(* statements have no hypothesis, and the first two name no field. The       *)
+(* second is the case a = 2, h = 1, s = 2 of the first, where                *)
+(* n(k) = k phi(k). The third gives the field. In the statements:            *)
 (*                                                                           *)
-(* - squarefree k (Library/pocklington.ml) excludes k = 0. & embeds the      *)
-(*   natural numbers in the real numbers, CARD is the number of elements of  *)
-(*   a finite set, (p == 1) (mod k) is a congruence of natural numbers, DIV  *)
-(*   their division and EXP their power; real_integral over                  *)
+(* - a and s are integers: a pow is the power of an integer,                 *)
+(*   (x == &1) (mod &p) with an integer x is a congruence of integers, and   *)
+(*   &p, &k, &1 and &4 are integers where they stand beside a or s;          *)
+(*   num_of_int(abs s) is the natural number |s|, and real_of_int a is the   *)
+(*   integer a as a real number. In the second theorem EXP is the power of   *)
+(*   natural numbers and both congruences are of natural numbers.            *)
+(* - squarefree k (Library/pocklington.ml) excludes k = 0. In the first two  *)
+(*   theorems & embeds the natural numbers in the real numbers where it      *)
+(*   does not stand beside a or s, CARD is the number of elements of a       *)
+(*   finite set, DIV the division of natural numbers; real_integral over     *)
 (*   real_interval[&2,x] is the integral from 2 to x and log the natural     *)
 (*   logarithm.                                                              *)
-(* - For k = 1 the set is the set of the odd primes up to x, and the         *)
-(*   statement is the prime number theorem with the error term               *)
-(*   sqrt(x) log(x). No prime that divides 2 k is in the set.                *)
+(* - The coefficient of Li(x) in the first theorem is 1 / n(k).              *)
+(* - C is one constant for all a, h, s, k and x: the base enters the error   *)
+(*   term through the factor log(|a| k x) only.                              *)
+(* - For k = 1 the set is the set of the primes up to x that do not divide   *)
+(*   a, and the statement is the prime number theorem with the error term    *)
+(*   sqrt(x) log(|a| x). No prime that divides k a is in the set.            *)
 (*                                                                           *)
 (* The route.                                                                *)
-(* - The field (KUMMER_2_FIELD_EXISTS of Extras/kummer_discriminant.ml).     *)
-(*   For k not divisible by 4 there is a number field K, the subfield of the *)
-(*   complex numbers generated by exp(2 pi i / k) and the real k-th root of  *)
-(*   2, that is Galois over Q of degree n = k phi(k), whose discriminant d   *)
-(*   has log |d| <= n (2 log k + log 2), and in which a prime p that does    *)
-(*   not divide 2 k splits completely if and only if it satisfies the two    *)
-(*   congruences.                                                            *)
-(* - SPLIT_PRIMES_COUNT for K: the number s of the primes p <= x that split  *)
-(*   completely in K has |n s - Li(x)| <= C1 sqrt(x) log(|d| x^n), and       *)
+(* - The field (KUMMER_FIELD_EXISTS). As a is not 0 (KUMMER_BASE_NONZERO of  *)
+(*   Extras/kummer_degree.ml), t = exp(log(a) / k) is a complex number with  *)
+(*   t^k = a, and the subfield K of the complex numbers generated by         *)
+(*   exp(2 pi i / k) and t is a number field with the hypotheses of the      *)
+(*   theorems on Kummer fields (KUMMER_COMPLEX_FIELD of                      *)
+(*   Extras/kummer_fields.ml). It is Galois over Q (KUMMER_GALOIS), its      *)
+(*   degree n has n gcd(h,k) e(k) = k phi(k) for squarefree k                *)
+(*   (KUMMER_DEGREE of Extras/kummer_degree.ml), its                         *)
+(*   discriminant d has log |d| <= n (2 log k + log |a|)                     *)
+(*   (KUMMER_DISCRIMINANT of Extras/kummer_discriminant.ml), and a prime p   *)
+(*   that does not divide k a splits completely in K if and only if it       *)
+(*   satisfies the two congruences (KUMMER_SPLIT of                          *)
+(*   Extras/kummer_fields.ml).                                               *)
+(* - SPLIT_PRIMES_COUNT for K: the number v of the primes p <= x that split  *)
+(*   completely in K has |n v - Li(x)| <= C1 sqrt(x) log(|d| x^n), and       *)
 (*   log(|d| x^n) = log |d| + n log x (PIT_LOG_DISCRIMINANT of               *)
-(*   Extras/prime_ideal_theorem.ml) <= 2 n log(k x), as log 2 <= log x.      *)
-(*   Divided by n: |s - Li(x) / n| <= 2 |C1| sqrt(x) log(k x).               *)
-(* - The primes of the count do not divide 2 k (KUMMER_2_SPLIT_COPRIME of    *)
+(*   Extras/prime_ideal_theorem.ml) <= 2 n log(|a| k x). Divided by n:       *)
+(*   |v - Li(x) / n| <= 2 |C1| sqrt(x) log(|a| k x), and 1 / n = 1 / n(k).   *)
+(* - The primes of the count do not divide k a (KUMMER_SPLIT_COPRIME of      *)
 (*   Extras/kummer_fields.ml), so they split completely in K, and a prime    *)
-(*   that splits completely in K is in the count or divides 2 k. So the      *)
-(*   count differs from s by at most the number of the primes that divide    *)
-(*   2 k, which is at most log(2 k) / log 2 (OMEGA_LE_LOG of Sieve/nt.ml)    *)
-(*   <= 2 sqrt(x) log(k x). So C = 2 |C1| + 2 serves.                        *)
+(*   that splits completely in K is in the count or divides k a. So the      *)
+(*   count differs from v by at most the number of the primes that divide    *)
+(*   k |a|, which is at most log(k |a|) / log 2 (OMEGA_LE_LOG of             *)
+(*   Sieve/nt.ml) <= 2 sqrt(x) log(|a| k x). So C = 2 |C1| + 2 serves.       *)
+(* - The case a = 2 (KUMMER_2_SPLIT_COUNT). 2 is not the q-th power of an    *)
+(*   integer for a prime q (PRIME_EXP of Library/prime.ml), so h = 1 and     *)
+(*   s = 2 are as required; gcd(1,k) = 1, and e(k) = 1 as 2 is not 1 modulo  *)
+(*   4; and log(2 k x) <= 2 log(k x).                                        *)
 (*                                                                           *)
-(* Needs Extras/kummer_discriminant.ml and Extras/kummer_fields.ml, for      *)
-(* the two theorems named above, and Extras/least_prime_ideal.ml with        *)
-(* Extras/prime_ideal_theorem.ml. From HOL Light the proof cites             *)
-(* Sieve/nt.ml (OMEGA_LE_LOG, FINITE_PRIME_DIVISORS, LOG_2_LOWER),           *)
-(* Sieve/primes.ml (FINITE_PRIMES_LE_REAL), Library/pocklington.ml           *)
-(* (SQUAREFREE_0, SQUAREFREE_PRIME), Library/prime.ml (PRIME_2) and          *)
-(* Multivariate/transcendentals.ml (LOG_MUL, LOG_POS, LOG_MONO_LE_IMP).      *)
+(* Needs Extras/kummer_fields.ml, Extras/kummer_discriminant.ml and          *)
+(* Extras/kummer_degree.ml, for the theorems named above, and                *)
+(* Extras/least_prime_ideal.ml with Extras/prime_ideal_theorem.ml. From HOL  *)
+(* Light the proofs cite Sieve/nt.ml (OMEGA_LE_LOG, FINITE_PRIME_DIVISORS,   *)
+(* LOG_2_LOWER), Sieve/primes.ml (FINITE_PRIMES_LE_REAL),                    *)
+(* Library/pocklington.ml (SQUAREFREE_0, PRIME_IMP_SQUAREFREE, PHI_EQ_0),    *)
+(* Library/prime.ml (PRIME_2, PRIME_1, PRIME_EXP, GCD_1) and                 *)
+(* Multivariate/transcendentals.ml (CEXP_N, CEXP_CLOG, LOG_MUL, LOG_POS,     *)
+(* LOG_MONO_LE_IMP).                                                         *)
 (* Priority: real.                                                           *)
 (* ========================================================================= *)
 
@@ -84,6 +155,8 @@ needs "Extras/kummer_fields.ml";;
 type_invention_error := false;;
 needs "Extras/kummer_discriminant.ml";;
 type_invention_error := false;;
+needs "Extras/kummer_degree.ml";;
+type_invention_error := false;;
 needs "Library/prime.ml";;
 needs "Library/pocklington.ml";;
 needs "Multivariate/transcendentals.ml";;
@@ -94,41 +167,120 @@ prioritize_real();;
 type_invention_error := true;;
 
 (* ------------------------------------------------------------------------- *)
-(* KUMMER_2_SPLIT_COUNT: with C1 a constant of SPLIT_PRIMES_COUNT,           *)
-(* C = 2 |C1| + 2 serves. Let k be squarefree, so not divisible by 4, K the  *)
-(* field of KUMMER_2_FIELD_EXISTS, n = k phi(k), d its discriminant, s the   *)
-(* set of the primes p <= x that split completely in K, u the set of the     *)
-(* statement and w the set of the primes that divide 2 k.                    *)
-(* - u is a subset of s, and s of the union of u and w                       *)
-(*   (KUMMER_2_SPLIT_COPRIME and the last clause of KUMMER_2_FIELD_EXISTS).  *)
-(*   So |u| <= |s| <= |u| + |w|, and |w| <= log(2 k) / log 2                 *)
+(* KUMMER_FIELD_EXISTS: the facts on the Kummer fields together, with no z   *)
+(* and t in the statement. For a, h and s as in the head of this file and    *)
+(* squarefree k, hence k not 0, there is a number field K that is Galois     *)
+(* over Q, whose degree n has n gcd(h,k) e(k) = k phi(k), whose              *)
+(* discriminant d has log |d| <= n (2 log k + log |a|), and in which a       *)
+(* prime p that does not divide k a splits completely if and only if         *)
+(* p == 1 (mod k) and a^((p - 1)/k) == 1 (mod p): the subfield of the        *)
+(* complex numbers generated by z = exp(2 pi i / k) and                      *)
+(* t = exp(log(a) / k), where t^k = exp(log a) = a as a is not 0 (CEXP_N,    *)
+(* CEXP_CLOG, KUMMER_BASE_NONZERO), by KUMMER_COMPLEX_FIELD, KUMMER_GALOIS,  *)
+(* KUMMER_DEGREE, KUMMER_DISCRIMINANT and KUMMER_SPLIT.                      *)
+(* ------------------------------------------------------------------------- *)
+
+let KUMMER_FIELD_EXISTS = prove
+ (`!a h s k.
+         (!q. prime q ==> ((?n. a = n pow q) <=> q divides h)) /\ ODD h /\
+         squarefree(num_of_int(abs s)) /\ (?c. a = s * c pow 2) /\
+         squarefree k
+         ==> ?K:complex ring.
+                number_field K /\
+                galois_extension (subfield_generated K {},K) I /\
+                extension_degree (subfield_generated K {},K) I * gcd(h,k) *
+                (if EVEN k /\ (s == &1) (mod &4) /\ s divides &k
+                 then 2 else 1) =
+                k * phi k /\
+                log(abs(real_of_int(number_field_discriminant K)))
+                <= &(extension_degree (subfield_generated K {},K) I) *
+                   (&2 * log(&k) + log(abs(real_of_int a))) /\
+                (!p. prime p /\ ~(&p divides &k * a)
+                     ==> (totally_split (integer_ring,ring_of_integers K)
+                                        (ring_of_int K)
+                                        (ideal_generated integer_ring {&p}) <=>
+                          (p == 1) (mod k) /\
+                          (a pow ((p - 1) DIV k) == &1) (mod &p)))`,
+  REPEAT GEN_TAC THEN DISCH_THEN(REPEAT_TCL CONJUNCTS_THEN ASSUME_TAC) THEN
+  SUBGOAL_THEN `~(k = 0) /\ ~(a:int = &0)` STRIP_ASSUME_TAC THENL
+   [ASM_MESON_TAC[SQUAREFREE_0; KUMMER_BASE_NONZERO]; ALL_TAC] THEN
+  ABBREV_TAC `t = cexp(clog(Cx(real_of_int a)) / Cx(&k))` THEN
+  SUBGOAL_THEN `t pow k = Cx(real_of_int a)` ASSUME_TAC THENL
+   [EXPAND_TAC "t" THEN REWRITE_TAC[GSYM CEXP_N] THEN
+    ASM_SIMP_TAC[CX_INJ; REAL_OF_NUM_EQ; COMPLEX_FIELD
+     `~(k = Cx(&0)) ==> k * l / k = l`] THEN
+    MATCH_MP_TAC CEXP_CLOG THEN
+    ASM_REWRITE_TAC[CX_INJ; GSYM int_of_num_th; GSYM int_eq];
+    ALL_TAC] THEN
+  MP_TAC(SPECL [`k:num`; `a:int`; `t:complex`] KUMMER_COMPLEX_FIELD) THEN
+  ASM_REWRITE_TAC[] THEN
+  ABBREV_TAC `z = cexp(Cx(&2) * Cx pi * ii / Cx(&k))` THEN
+  ABBREV_TAC `K = subfield_generated complex_ring {z,t}` THEN
+  STRIP_TAC THEN EXISTS_TAC `K:complex ring` THEN
+  MP_TAC(ISPECL [`K:complex ring`; `z:complex`; `t:complex`; `k:num`;
+                 `a:int`] KUMMER_DISCRIMINANT) THEN
+  MP_TAC(ISPECL [`K:complex ring`; `z:complex`; `t:complex`; `k:num`;
+                 `a:int`; `h:num`; `s:int`] KUMMER_DEGREE) THEN
+  MP_TAC(ISPECL [`K:complex ring`; `z:complex`; `t:complex`; `k:num`;
+                 `a:int`] KUMMER_GALOIS) THEN
+  ASM_REWRITE_TAC[] THEN REPEAT DISCH_TAC THEN ASM_REWRITE_TAC[] THEN
+  X_GEN_TAC `p:num` THEN STRIP_TAC THEN
+  MATCH_MP_TAC KUMMER_SPLIT THEN
+  MAP_EVERY EXISTS_TAC [`z:complex`; `t:complex`] THEN ASM_REWRITE_TAC[]);;
+
+(* ------------------------------------------------------------------------- *)
+(* KUMMER_SPLIT_COUNT: with C1 a constant of SPLIT_PRIMES_COUNT,             *)
+(* C = 2 |C1| + 2 serves. Let m = |a|, a natural number that is not 0, K     *)
+(* the field of KUMMER_FIELD_EXISTS, n its degree, d its discriminant, v     *)
+(* the set of the primes p <= x that split completely in K, u the set of     *)
+(* the statement and w the set of the primes that divide k m.                *)
+(* - u is a subset of v, and v of the union of u and w                       *)
+(*   (KUMMER_SPLIT_COPRIME and the last clause of KUMMER_FIELD_EXISTS).      *)
+(*   So |u| <= |v| <= |u| + |w|, and |w| <= log(k m) / log 2                 *)
 (*   (OMEGA_LE_LOG).                                                         *)
-(* - | n |s| - Li(x) | <= C1 sqrt(x) log(|d| x^n) (SPLIT_PRIMES_COUNT), and  *)
+(* - The main term of the statement is Li(x) / n, as                         *)
+(*   n gcd(h,k) e(k) = k phi(k), which is not 0 (PHI_EQ_0).                  *)
+(* - | n |v| - Li(x) | <= C1 sqrt(x) log(|d| x^n) (SPLIT_PRIMES_COUNT), and  *)
 (*   0 <= log(|d| x^n) = log |d| + n log x (PIT_LOG_DISCRIMINANT)            *)
-(*   <= n (2 log k + log 2 + log x) <= 2 n log(k x), as log 2 <= log x. So   *)
-(*   | |s| - Li(x) / n | <= 2 |C1| sqrt(x) log(k x).                         *)
-(* - log(2 k) / log 2 <= 2 (log 2 + log k) <= 2 sqrt(x) log(k x), as         *)
+(*   <= n (2 log k + log m + log x) <= 2 n log(m k x). So                    *)
+(*   | |v| - Li(x) / n | <= 2 |C1| sqrt(x) log(m k x).                       *)
+(* - log(k m) / log 2 <= 2 (log k + log m) <= 2 sqrt(x) log(m k x), as       *)
 (*   log 2 >= 1/2 (LOG_2_LOWER) and sqrt(x) >= 1.                            *)
 (* ------------------------------------------------------------------------- *)
 
-let KUMMER_2_SPLIT_COUNT = prove
- (`?C. !k x. squarefree k /\ &2 <= x
-             ==> abs(&(CARD {p | prime p /\ &p <= x /\ (p == 1) (mod k) /\
-                                 (2 EXP ((p - 1) DIV k) == 1) (mod p)}) -
-                     real_integral (real_interval[&2,x]) (\t. inv(log t)) /
-                     &(k * phi k))
-                 <= C * sqrt x * log(&k * x)`,
+let KUMMER_SPLIT_COUNT = prove
+ (`?C. !a h s k x.
+         (!q. prime q ==> ((?n. a = n pow q) <=> q divides h)) /\ ODD h /\
+         squarefree(num_of_int(abs s)) /\ (?c. a = s * c pow 2) /\
+         squarefree k /\ &2 <= x
+         ==> abs(&(CARD {p | prime p /\ &p <= x /\ (p == 1) (mod k) /\
+                             (a pow ((p - 1) DIV k) == &1) (mod &p)}) -
+                 &(gcd(h,k) *
+                   (if EVEN k /\ (s == &1) (mod &4) /\ s divides &k
+                    then 2 else 1)) /
+                 &(k * phi k) *
+                 real_integral (real_interval[&2,x]) (\t. inv(log t)))
+             <= C * sqrt x * log(abs(real_of_int a) * &k * x)`,
   X_CHOOSE_TAC `C1:real` (INST_TYPE [`:complex`,`:A`] SPLIT_PRIMES_COUNT) THEN
   EXISTS_TAC `&2 * abs C1 + &2` THEN
-  MAP_EVERY X_GEN_TAC [`k:num`; `x:real`] THEN STRIP_TAC THEN
-  SUBGOAL_THEN `~(k = 0) /\ ~(4 divides k)` STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THENL
-     [ASM_MESON_TAC[SQUAREFREE_0];
-      FIRST_X_ASSUM(MP_TAC o SPEC `2` o
-        GEN_REWRITE_RULE I [SQUAREFREE_PRIME]) THEN
-      REWRITE_TAC[PRIME_2] THEN CONV_TAC NUM_REDUCE_CONV];
+  MAP_EVERY X_GEN_TAC [`a:int`; `h:num`; `s:int`; `k:num`; `x:real`] THEN
+  DISCH_THEN(REPEAT_TCL CONJUNCTS_THEN ASSUME_TAC) THEN
+  SUBGOAL_THEN `~(k = 0) /\ ~(a:int = &0)` STRIP_ASSUME_TAC THENL
+   [ASM_MESON_TAC[SQUAREFREE_0; KUMMER_BASE_NONZERO]; ALL_TAC] THEN
+  SUBGOAL_THEN
+   `?m. ~(m = 0) /\ abs(real_of_int a) = &m /\
+        !p. (&p:int) divides &k * a <=> p divides k * m`
+  (X_CHOOSE_THEN `m:num` STRIP_ASSUME_TAC) THENL
+   [EXISTS_TAC `num_of_int(abs a)` THEN
+    REWRITE_TAC[GSYM INT_OF_NUM_EQ; num_divides; GSYM INT_OF_NUM_MUL;
+                GSYM int_abs_th; GSYM int_of_num_th] THEN
+    SIMP_TAC[INT_OF_NUM_OF_INT; INT_ABS_POS] THEN
+    ASM_REWRITE_TAC[INT_ABS_ZERO] THEN GEN_TAC THEN
+    DISJ_CASES_TAC(INT_ARITH `abs(a:int) = a \/ abs a = --a`) THEN
+    ASM_REWRITE_TAC[] THEN CONV_TAC INTEGER_RULE;
     ALL_TAC] THEN
-  MP_TAC(SPEC `k:num` KUMMER_2_FIELD_EXISTS) THEN ASM_REWRITE_TAC[] THEN
+  MP_TAC(SPECL [`a:int`; `h:num`; `s:int`; `k:num`] KUMMER_FIELD_EXISTS) THEN
+  ASM_REWRITE_TAC[] THEN
   DISCH_THEN(X_CHOOSE_THEN `K:complex ring` STRIP_ASSUME_TAC) THEN
   FIRST_X_ASSUM(MP_TAC o SPECL [`K:complex ring`; `x:real`]) THEN
   MP_TAC(ISPECL [`K:complex ring`; `x:real`] PIT_LOG_DISCRIMINANT) THEN
@@ -137,22 +289,22 @@ let KUMMER_2_SPLIT_COUNT = prove
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC
    (CONJUNCTS_THEN2 ASSUME_TAC SUBST1_TAC)) THEN
   ABBREV_TAC
-   `s = {p | prime p /\ &p <= x /\
+   `v = {p | prime p /\ &p <= x /\
              totally_split (integer_ring,ring_of_integers (K:complex ring))
                            (ring_of_int K)
                            (ideal_generated integer_ring {&p})}` THEN
   ABBREV_TAC
    `u = {p | prime p /\ &p <= x /\ (p == 1) (mod k) /\
-             (2 EXP ((p - 1) DIV k) == 1) (mod p)}` THEN
-  ABBREV_TAC `w = {p | prime p /\ p divides 2 * k}` THEN
+             ((a:int) pow ((p - 1) DIV k) == &1) (mod &p)}` THEN
+  ABBREV_TAC `w = {p | prime p /\ p divides k * m}` THEN
   SUBGOAL_THEN
-   `&(CARD(u:num->bool)) <= &(CARD(s:num->bool)) /\
-    &(CARD(s:num->bool)) <= &(CARD(u:num->bool)) + log(&(2 * k)) / log(&2)`
+   `&(CARD(u:num->bool)) <= &(CARD(v:num->bool)) /\
+    &(CARD(v:num->bool)) <= &(CARD(u:num->bool)) + log(&(k * m)) / log(&2)`
   STRIP_ASSUME_TAC THENL
    [SUBGOAL_THEN
-     `FINITE(s:num->bool) /\ FINITE(u:num->bool) /\ FINITE(w:num->bool)`
+     `FINITE(v:num->bool) /\ FINITE(u:num->bool) /\ FINITE(w:num->bool)`
     STRIP_ASSUME_TAC THENL
-     [MAP_EVERY EXPAND_TAC ["s"; "u"; "w"] THEN REPEAT CONJ_TAC THENL
+     [MAP_EVERY EXPAND_TAC ["v"; "u"; "w"] THEN REPEAT CONJ_TAC THENL
        [MATCH_MP_TAC FINITE_SUBSET THEN
         EXISTS_TAC `{p | prime p /\ &p <= x}` THEN
         REWRITE_TAC[FINITE_PRIMES_LE_REAL] THEN SET_TAC[];
@@ -160,20 +312,20 @@ let KUMMER_2_SPLIT_COUNT = prove
         EXISTS_TAC `{p | prime p /\ &p <= x}` THEN
         REWRITE_TAC[FINITE_PRIMES_LE_REAL] THEN SET_TAC[];
         MATCH_MP_TAC FINITE_PRIME_DIVISORS THEN
-        ASM_REWRITE_TAC[MULT_EQ_0; ARITH_EQ]];
+        ASM_REWRITE_TAC[MULT_EQ_0]];
       ALL_TAC] THEN
     SUBGOAL_THEN
-     `(u:num->bool) SUBSET s /\ s SUBSET u UNION w`
+     `(u:num->bool) SUBSET v /\ v SUBSET u UNION w`
     STRIP_ASSUME_TAC THENL
-     [MAP_EVERY EXPAND_TAC ["s"; "u"; "w"] THEN
+     [MAP_EVERY EXPAND_TAC ["v"; "u"; "w"] THEN
       REWRITE_TAC[SUBSET; IN_UNION; IN_ELIM_THM] THEN
-      ASM_MESON_TAC[KUMMER_2_SPLIT_COPRIME];
+      ASM_MESON_TAC[KUMMER_SPLIT_COPRIME];
       ALL_TAC] THEN
-    MP_TAC(SPEC `2 * k` OMEGA_LE_LOG) THEN
-    ASM_REWRITE_TAC[ARITH_RULE `1 <= 2 * k <=> ~(k = 0)`] THEN
+    MP_TAC(SPEC `k * m:num` OMEGA_LE_LOG) THEN
+    ASM_REWRITE_TAC[ARITH_RULE `1 <= n <=> ~(n = 0)`; MULT_EQ_0] THEN
     MP_TAC(ISPECL [`u:num->bool`; `w:num->bool`] CARD_UNION_LE) THEN
-    MP_TAC(ISPECL [`s:num->bool`; `(u:num->bool) UNION w`] CARD_SUBSET) THEN
-    MP_TAC(ISPECL [`u:num->bool`; `s:num->bool`] CARD_SUBSET) THEN
+    MP_TAC(ISPECL [`v:num->bool`; `(u:num->bool) UNION w`] CARD_SUBSET) THEN
+    MP_TAC(ISPECL [`u:num->bool`; `v:num->bool`] CARD_SUBSET) THEN
     ASM_REWRITE_TAC[FINITE_UNION; GSYM REAL_OF_NUM_LE;
                     GSYM REAL_OF_NUM_ADD] THEN
     REAL_ARITH_TAC;
@@ -183,29 +335,42 @@ let KUMMER_2_SPLIT_COUNT = prove
    `ld = log(abs(real_of_int(number_field_discriminant
                                (K:complex ring))))` THEN
   SUBGOAL_THEN
-   `&0 < &k /\ &0 <= log(&k) /\ log(&2) <= log x /\ &1 <= sqrt x`
+   `&(gcd(h,k) *
+      (if EVEN k /\ (s == &1) (mod &4) /\ s divides &k then 2 else 1)) /
+    &(k * phi k) * L =
+    L / &(extension_degree (subfield_generated (K:complex ring) {},K) I)`
+  SUBST1_TAC THENL
+   [MATCH_MP_TAC(REAL_FIELD
+     `~(d = &0) /\ n * e = d ==> e / d * l = l / n`) THEN
+    ASM_REWRITE_TAC[REAL_OF_NUM_MUL; REAL_OF_NUM_EQ; MULT_EQ_0; PHI_EQ_0];
+    ALL_TAC] THEN
+  SUBGOAL_THEN
+   `&0 < &k /\ &0 <= log(&k) /\ &0 < &m /\ &0 <= log(&m) /\
+    log(&2) <= log x /\ &1 <= sqrt x`
   STRIP_ASSUME_TAC THENL
    [ASM_SIMP_TAC[REAL_OF_NUM_LT; LT_NZ; LOG_POS; REAL_OF_NUM_LE; LE_1;
                  LOG_MONO_LE_IMP; REAL_ARITH `&0 < &2`] THEN
     MATCH_MP_TAC REAL_LE_RSQRT THEN ASM_REAL_ARITH_TAC;
     ALL_TAC] THEN
-  SUBGOAL_THEN `log(&k * x) = log(&k) + log x /\
-                log(&(2 * k)) = log(&2) + log(&k)`
+  SUBGOAL_THEN `log(&m * &k * x) = log(&m) + log(&k) + log x /\
+                log(&(k * m)) = log(&k) + log(&m)`
   (CONJUNCTS_THEN SUBST_ALL_TAC) THENL
-   [REWRITE_TAC[GSYM REAL_OF_NUM_MUL] THEN CONJ_TAC THEN
-    MATCH_MP_TAC LOG_MUL THEN ASM_REAL_ARITH_TAC;
+   [REWRITE_TAC[GSYM REAL_OF_NUM_MUL] THEN
+    ASM_SIMP_TAC[LOG_MUL; REAL_LT_MUL; REAL_ARITH `&2 <= x ==> &0 < x`];
     ALL_TAC] THEN
   MP_TAC LOG_2_LOWER THEN
-  ABBREV_TAC `lk = log(&k)` THEN ABBREV_TAC `lx = log x` THEN
+  ABBREV_TAC `lk = log(&k)` THEN ABBREV_TAC `lm = log(&m)` THEN
+  ABBREV_TAC `lx = log x` THEN
   ABBREV_TAC `l2 = log(&2)` THEN ABBREV_TAC `sx = sqrt x` THEN
-  ABBREV_TAC `N = &(k * phi k)` THEN
-  ABBREV_TAC `cs = &(CARD(s:num->bool))` THEN
+  ABBREV_TAC
+   `N = &(extension_degree (subfield_generated (K:complex ring) {},K) I)` THEN
+  ABBREV_TAC `cs = &(CARD(v:num->bool))` THEN
   ABBREV_TAC `cu = &(CARD(u:num->bool))` THEN
   REPEAT DISCH_TAC THEN
   SUBGOAL_THEN `C1 <= abs C1 /\ &0 <= abs C1` MP_TAC THENL
    [REAL_ARITH_TAC; ALL_TAC] THEN
   ABBREV_TAC `c = abs C1` THEN STRIP_TAC THEN
-  SUBGOAL_THEN `abs(cs - L / N) <= (&2 * c) * sx * (lk + lx)`
+  SUBGOAL_THEN `abs(cs - L / N) <= (&2 * c) * sx * (lm + lk + lx)`
   ASSUME_TAC THENL
    [SUBGOAL_THEN `cs - L / N = (N * cs - L) / N` SUBST1_TAC THENL
      [UNDISCH_TAC `&1 <= N` THEN CONV_TAC REAL_FIELD; ALL_TAC] THEN
@@ -215,7 +380,7 @@ let KUMMER_2_SPLIT_COUNT = prove
      `abs y <= b ==> b <= d ==> abs y <= d`)) THEN
     ASM_SIMP_TAC[REAL_ARITH `&1 <= N ==> abs N = N`] THEN
     MATCH_MP_TAC REAL_LE_TRANS THEN
-    EXISTS_TAC `c * sx * (N * &2 * (lk + lx))` THEN
+    EXISTS_TAC `c * sx * (N * &2 * (lm + lk + lx))` THEN
     CONJ_TAC THENL [ALL_TAC; REAL_ARITH_TAC] THEN
     MATCH_MP_TAC REAL_LE_TRANS THEN
     EXISTS_TAC `c * sx * (ld + N * lx)` THEN CONJ_TAC THENL
@@ -228,29 +393,92 @@ let KUMMER_2_SPLIT_COUNT = prove
       MATCH_MP_TAC REAL_LE_LMUL THEN
       CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
       MATCH_MP_TAC REAL_LE_TRANS THEN
-      EXISTS_TAC `N * (&2 * lk + l2) + N * lx` THEN
+      EXISTS_TAC `N * (&2 * lk + lm) + N * lx` THEN
       CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
       REWRITE_TAC[GSYM REAL_ADD_LDISTRIB] THEN
       MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
-  SUBGOAL_THEN `(l2 + lk) / l2 <= &2 * sx * (lk + lx)` ASSUME_TAC THENL
+  SUBGOAL_THEN `(lk + lm) / l2 <= &2 * sx * (lm + lk + lx)` ASSUME_TAC THENL
    [ASM_SIMP_TAC[REAL_LE_LDIV_EQ; REAL_ARITH
      `&6931 / &10000 <= l2 ==> &0 < l2`] THEN
     MATCH_MP_TAC REAL_LE_TRANS THEN
-    EXISTS_TAC `(&2 * &1 * (lk + lx)) * &1 / &2` THEN
+    EXISTS_TAC `(&2 * &1 * (lk + lm)) * &1 / &2` THEN
     CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
     MATCH_MP_TAC REAL_LE_MUL2 THEN REPEAT CONJ_TAC THENL
      [ASM_REAL_ARITH_TAC;
       MATCH_MP_TAC REAL_LE_LMUL THEN
       CONJ_TAC THENL [REAL_ARITH_TAC; ALL_TAC] THEN
-      MATCH_MP_TAC REAL_LE_RMUL THEN ASM_REAL_ARITH_TAC;
+      MATCH_MP_TAC REAL_LE_MUL2 THEN ASM_REAL_ARITH_TAC;
       REAL_ARITH_TAC;
       ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
   REWRITE_TAC[REAL_ARITH
-   `(&2 * c + &2) * sx * (lk + lx) =
-    (&2 * c) * sx * (lk + lx) + &2 * sx * (lk + lx)`] THEN
+   `(&2 * c + &2) * sx * (lm + lk + lx) =
+    (&2 * c) * sx * (lm + lk + lx) + &2 * sx * (lm + lk + lx)`] THEN
   ASM_REAL_ARITH_TAC);;
+
+(* ------------------------------------------------------------------------- *)
+(* KUMMER_2_SPLIT_COUNT: the case a = 2, h = 1, s = 2 of KUMMER_SPLIT_COUNT; *)
+(* with C a constant of that theorem, 2 |C| serves.                          *)
+(* - 2 is not the q-th power of an integer n for a prime q: then             *)
+(*   2 = |n|^q, and a power j^q of a natural number is a prime number only   *)
+(*   if q = 1 (PRIME_EXP). 2 is squarefree, and 2 = 2 * 1^2.                 *)
+(* - gcd(1,k) = 1, and 2 is not 1 modulo 4, so the main term is              *)
+(*   Li(x) / (k phi(k)). The power and the congruence of integers in the set *)
+(*   are those of natural numbers (INT_OF_NUM_POW, num_congruent).           *)
+(* - 0 <= log(2 k x) = log 2 + log(k x) <= 2 log(k x), as k >= 1 and         *)
+(*   x >= 2.                                                                 *)
+(* ------------------------------------------------------------------------- *)
+
+let KUMMER_2_SPLIT_COUNT = prove
+ (`?C. !k x. squarefree k /\ &2 <= x
+              ==> abs(&(CARD {p | prime p /\ &p <= x /\ (p == 1) (mod k) /\
+                                  (2 EXP ((p - 1) DIV k) == 1) (mod p)}) -
+                      real_integral (real_interval[&2,x]) (\t. inv(log t)) /
+                      &(k * phi k))
+                  <= C * sqrt x * log(&k * x)`,
+  X_CHOOSE_TAC `C:real` KUMMER_SPLIT_COUNT THEN
+  EXISTS_TAC `&2 * abs C` THEN
+  MAP_EVERY X_GEN_TAC [`k:num`; `x:real`] THEN STRIP_TAC THEN
+  FIRST_X_ASSUM(MP_TAC o
+    SPECL [`&2:int`; `1`; `&2:int`; `k:num`; `x:real`]) THEN
+  SUBGOAL_THEN `~((&2:int == &1) (mod &4))` ASSUME_TAC THENL
+   [REWRITE_TAC[GSYM num_congruent; CONG] THEN CONV_TAC NUM_REDUCE_CONV;
+    ALL_TAC] THEN
+  ASM_REWRITE_TAC[GCD_1; MULT_CLAUSES; DIVIDES_ONE; INT_ABS_NUM;
+                  NUM_OF_INT_OF_NUM; int_of_num_th; REAL_ABS_NUM] THEN
+  REWRITE_TAC[INT_OF_NUM_POW; GSYM num_congruent] THEN
+  ANTS_TAC THENL
+   [SIMP_TAC[PRIME_IMP_SQUAREFREE; PRIME_2; ARITH] THEN CONJ_TAC THENL
+     [X_GEN_TAC `q:num` THEN DISCH_TAC THEN
+      MATCH_MP_TAC(TAUT `~p /\ ~q ==> (p <=> q)`) THEN
+      CONJ_TAC THENL [ALL_TAC; ASM_MESON_TAC[PRIME_1]] THEN
+      DISCH_THEN(X_CHOOSE_THEN `n:int` (MP_TAC o AP_TERM `abs:int->int`)) THEN
+      REWRITE_TAC[INT_ABS_POW; INT_ABS_NUM] THEN
+      SUBGOAL_THEN `?m. abs(n:int) = &m` (CHOOSE_THEN SUBST1_TAC) THENL
+       [REWRITE_TAC[INT_OF_NUM_EXISTS; INT_ABS_POS]; ALL_TAC] THEN
+      REWRITE_TAC[INT_OF_NUM_POW; INT_OF_NUM_EQ] THEN
+      ASM_MESON_TAC[PRIME_EXP; PRIME_2; PRIME_1];
+      EXISTS_TAC `&1:int` THEN CONV_TAC INT_REDUCE_CONV];
+    REWRITE_TAC[REAL_ARITH `&1 / d * l = l / d`]] THEN
+  MATCH_MP_TAC(REAL_ARITH `b <= c ==> a <= b ==> a <= c`) THEN
+  SUBGOAL_THEN `&1 <= &k` ASSUME_TAC THENL
+   [REWRITE_TAC[REAL_OF_NUM_LE; ARITH_RULE `1 <= k <=> ~(k = 0)`] THEN
+    ASM_MESON_TAC[SQUAREFREE_0];
+    ALL_TAC] THEN
+  SUBGOAL_THEN
+   `&0 <= log(&2 * &k * x) /\ log(&2 * &k * x) <= &2 * log(&k * x)`
+  STRIP_ASSUME_TAC THENL
+   [ASM_SMT_TAC[LOG_MUL; LOG_POS; LOG_MONO_LE_IMP; REAL_LT_MUL]; ALL_TAC] THEN
+  SUBGOAL_THEN `&0 <= sqrt x` ASSUME_TAC THENL
+   [MATCH_MP_TAC SQRT_POS_LE THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+  TRANS_TAC REAL_LE_TRANS `abs C * sqrt x * log(&2 * &k * x)` THEN
+  CONJ_TAC THENL
+   [MATCH_MP_TAC REAL_LE_RMUL THEN ASM_SIMP_TAC[REAL_LE_MUL] THEN
+    REAL_ARITH_TAC;
+    REWRITE_TAC[REAL_ARITH `(&2 * c) * s * l = c * s * &2 * l`] THEN
+    MATCH_MP_TAC REAL_LE_LMUL THEN REWRITE_TAC[REAL_ABS_POS] THEN
+    MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[]]);;
 
 prioritize_real();;
 prioritize_num();;

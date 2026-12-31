@@ -112,15 +112,18 @@ discriminant of the upper field, for its degree times the number of the prime id
 degree one of the lower field that split completely. Corollary A.1 of the preprint on the
 extended Riemann hypothesis is a statement of this kind for a conjugacy class of the Galois
 group; the subsection below says in which forms its case of the class of the identity is
-proved here, and that no other class is. The third is **Artin's conjecture on primitive
-roots for the number 2**, after Hooley: the number of the primes p <= x for which 2 is a
-primitive root is A Li(x) + O(x log(log x) / log(x)^2), where A is Artin's constant, the
-product of 1 - 1/(q (q - 1)) over the primes q; so these primes have the density A among the
-primes, and there are infinitely many of them. C. Hooley proved this in 1967 under the
-Riemann hypothesis for the Dedekind zeta functions of the fields Q(zeta_k, 2^(1/k)), and
-that hypothesis is a theorem here. The conjecture for a number other than 2 is not proved
-here. The facts on these fields that the proof needs are proved from HOL Light's library
-alone and have a check file of their own.
+proved here, and that no other class is.
+The third is **Artin's conjecture on primitive roots**, after Hooley, for every base: for an
+integer a other than -1 and the squares the number of the primes p <= x for which a is a
+primitive root is A Li(x) + O(x log(log x) / log(x)^2) with a number A > 0, so that these
+primes have the density A among the primes; and a is a primitive root modulo infinitely many
+primes exactly if it is not -1 and not a square. The theorems give the density: it is
+Artin's constant, the product of 1 - 1/(q (q - 1)) over the primes q, times a positive
+rational number that depends on a and is 1 for a = 2. C. Hooley proved this in 1967 under
+the Riemann hypothesis for the Dedekind zeta functions of the fields Q(zeta_k, a^(1/k)), and
+that hypothesis is a theorem here. The facts on these fields that the proof needs, their
+degrees among them, are proved from HOL Light's library alone and have a check file of their
+own.
 
 Every theorem named below has no hypothesis, and each proof assumes nothing beyond the three
 axioms of HOL Light (`ETA_AX`, `SELECT_AX`, `INFINITY_AX`): no axiom is added and no theorem
@@ -1612,7 +1615,132 @@ of the field k, and `totally_split (ring_of_integers k,ring_of_integers l) h p` 
 completely in l; in the third statement h is that homomorphism, and the length of the interval
 is y.
 
-### Extras: Artin's conjecture on primitive roots for the number 2
+### Extras: Artin's conjecture on primitive roots
+
+```
+ARTIN_PRIMITIVE_ROOT_HOOLEY =
+  |- forall a.
+       ~(a = -- &1) /\ ~(exists b. a = b pow 2)
+       ==> (exists A C.
+                &0 < A /\
+                (forall x.
+                     &3 <= x
+                     ==> abs
+                         (&(CARD
+                           {p | prime p /\
+                                &p <= x /\
+                                (forall n.
+                                     (a pow n == &1) (mod &p) <=>
+                                     p - 1 divides n)}) -
+                          A *
+                          real_integral (real_interval [&2,x])
+                          (\t. inv (log t))) <=
+                         C * x * log (log x) / log x pow 2))
+
+ARTIN_PRIMITIVE_ROOT_INFINITE =
+  |- forall a.
+       INFINITE
+       {p | prime p /\
+            (forall n. (a pow n == &1) (mod &p) <=> p - 1 divides n)} <=>
+       ~(a = -- &1) /\ ~(exists b. a = b pow 2)
+
+ARTIN_PRIMITIVE_ROOT_DENSITY =
+  |- forall a h s.
+       (forall q. prime q ==> ((exists n. a = n pow q) <=> q divides h)) /\
+       ODD h /\
+       squarefree (num_of_int (abs s)) /\
+       (exists c. a = s * c pow 2)
+       ==> (exists A C.
+                &0 < A /\
+                ((\N.
+                      (if (s == &1) (mod &4)
+                       then &1 -
+                            mobius (num_of_int (abs s)) *
+                            product {q | prime q /\ &q divides s}
+                            (\q.
+                                 &(gcd (h,q)) /
+                                 (&q * (&q - &1) - &(gcd (h,q))))
+                       else &1) *
+                      product {q | prime q /\ q <= N}
+                      (\q. &1 - &(gcd (h,q)) / (&q * (&q - &1)))) --->
+                 A)
+                sequentially /\
+                ((\n.
+                      &(CARD
+                       {p | prime p /\
+                            p <= n /\
+                            (forall m.
+                                 (a pow m == &1) (mod &p) <=> p - 1 divides m)}) *
+                      log (&n) / &n) --->
+                 A)
+                sequentially /\
+                (forall x.
+                     &3 <= x
+                     ==> abs
+                         (&(CARD
+                           {p | prime p /\
+                                &p <= x /\
+                                (forall n.
+                                     (a pow n == &1) (mod &p) <=>
+                                     p - 1 divides n)}) -
+                          A *
+                          real_integral (real_interval [&2,x])
+                          (\t. inv (log t))) <=
+                         C * x * log (log x) / log x pow 2))
+```
+
+Artin's conjecture on primitive roots (`Extras/artin_conjecture.ml`). An integer a is a
+primitive root modulo a prime p if its powers give every residue modulo p that is prime to p,
+that is, if a^n == 1 (mod p) holds exactly for the n that p - 1 divides. Let N_a(x) be the
+number of the primes p <= x for which a is a primitive root. If a is not -1 and not a square,
+there are numbers A > 0 and C such that |N_a(x) - A Li(x)| <= C x log(log x) / log(x)^2 for all
+x >= 3, where Li(x) is the integral of 1 / log t from 2 to x. Then N_a(n) log(n) / n tends to A
+(`ARTIN_PRIMITIVE_ROOT`): by the prime number theorem, a is a primitive root for the proportion
+A of the primes. The second statement is an equivalence: a is a primitive root modulo infinitely
+many primes if and only if it is not -1 and not a square. For -1 and for a square the set is
+finite: -1 is a primitive root modulo 2 and 3 only, and a square modulo 2 at most.
+
+E. Artin conjectured in 1927 that an integer a other than -1 and the squares is a primitive root
+modulo infinitely many primes, and that these primes have a density. C. Hooley proved this, with
+the error term above, from the Riemann hypothesis for the Dedekind zeta functions of the fields
+Q(zeta_k, a^(1/k)) ("On Artin's conjecture", Journal fuer die reine und angewandte Mathematik
+225, 1967). The extended Riemann hypothesis for Dedekind zeta functions is a theorem of this
+repository, so the statements have no hypothesis of a conjecture: they are Hooley's theorem with
+its hypothesis discharged, for every integer a other than -1 and the squares. The error term is
+Hooley's. The statements give no value for C.
+
+The density A = A(a) is given by the third statement, in terms of two numbers that belong to a.
+The first is a natural number h whose prime divisors are exactly the primes q for which a is the
+q-th power of an integer: in the usual words a is an h-th power and a power of no higher
+exponent, and the statement asks only for which primes q the number a is a q-th power. As a is
+not a square, h is odd. The second is the squarefree part s of a with its sign: a = s c^2
+with |s| squarefree; s == 1 (mod 4) holds exactly if the discriminant of Q(sqrt a) is odd. With
+g(q) = gcd(h,q), which is q if q divides h and 1 if not, A(a) is E times the product over all
+primes q of 1 - g(q) / (q (q - 1)), where E = 1 if s is not 1 modulo 4, and E = 1 - mu(|s|)
+times the product over the primes q that divide s of g(q) / (q (q - 1) - g(q)) if it is, with
+the Moebius function mu. This is the classical formula. `ARTIN_PRIMITIVE_ROOT_CONSTANT` says the
+same in terms of Artin's constant A0, the product of the 1 - 1/(q (q - 1)) over all primes q,
+which is the density in the theorems for the number 2: A(a) = A0 R E, where R is the product
+over the primes q that divide h of q (q - 2) / (q^2 - q - 1), and R E is a positive rational
+number. So the formula gives Artin's constant itself for a = 2, 3, 6, 7 and 10, 20/19 of it for
+a = 5, 6/5 of it for a = -3, and 3/5 of it for a = 8. These values are computed from the
+theorem; they are not printed theorems.
+
+In the statements a is an integer, and "a is a primitive root modulo p" is written by
+congruences of integers: a^n == 1 (mod p) exactly if p - 1 divides n.
+`ARTIN_PRIMITIVE_ROOT_ORDER` (`Extras/hooley_sieve.ml`) says that this is
+`order p (num_of_int (a rem &p)) = p - 1`, with the remainder of a modulo p: the form of the
+theorems for the number 2 below. The hypotheses on h and s in the third statement say what h and
+s are: a is a q-th power exactly for the primes q that divide h, h is odd, |s| is squarefree,
+and a is s times a square. They are not hypotheses of a conjecture: every a other than -1 and
+the squares has such h and s (`ARTIN_EXPONENT_EXISTS`), and with them the first statement is a
+part of the third. A is given by its properties and not as a number: it is positive, and it is
+the limit, as N grows, of E times the product of the 1 - g(q) / (q (q - 1)) over the primes
+q <= N. `mobius` is the Moebius function (`Library/multiplicative.ml`), `num_of_int (abs s)` the
+natural number |s|, and the integral is Li(x). The statements begin at 3: for x <= e the
+logarithm of log x is not positive.
+
+The theorems for the number 2, as they were printed before; they are the case a = 2 (h = 1, s = 2):
 
 ```
 ARTIN_PRIMITIVE_ROOT_2_HOOLEY =
@@ -1644,22 +1772,17 @@ ARTIN_PRIMITIVE_ROOT_2_INFINITE =
   |- INFINITE {p | prime p /\ order p 2 = p - 1}
 ```
 
-Artin's conjecture on primitive roots for the number 2 (`Extras/artin_primitive_roots.ml`). Let
-N(x) be the number of the primes p <= x such that 2 is a primitive root modulo p, that is, such
-that the powers of 2 give every residue modulo p that is prime to p. Then, for all
+The theorems for the number 2 (`Extras/artin_primitive_roots.ml`). Let N(x) be the number of the
+primes p <= x such that 2 is a primitive root modulo p, that is, such that the powers of 2 give
+every residue modulo p that is prime to p. Then, for all
 x >= 3, |N(x) - A Li(x)| <= C x log(log x) / log(x)^2, where Li(x) is the integral of 1 / log t
 from 2 to x and A is Artin's constant, the product of the numbers 1 - 1/(q (q - 1)) over all
 primes q. So N(n) log(n) / n tends to A: by the prime number theorem, 2 is a primitive root for
 the proportion A of the primes. In particular there are infinitely many such primes.
 
-E. Artin conjectured in 1927 that an integer a other than -1 and the squares is a primitive root
-modulo infinitely many primes, and that these primes have a density, which for a = 2 is the
-number A. C. Hooley proved this, with the formula above, from the Riemann hypothesis for the
-Dedekind zeta functions of the fields Q(zeta_k, a^(1/k)) ("On Artin's conjecture", Journal fuer
-die reine und angewandte Mathematik 225, 1967). The extended Riemann hypothesis for Dedekind
-zeta functions is a theorem of this repository, so the statements have no hypothesis: they are
-Hooley's theorem for a = 2, with its hypothesis discharged. Only the number 2 is treated: for no
-other a is Artin's conjecture proved here. The error term is Hooley's. The statements give no
+These three statements say for a = 2 what the theorems for every base say, in the words of
+`order p 2`, and they are proved as the instance a = 2 of Hooley's sieve, which
+`Extras/artin_primitive_roots.ml` states once for a base a (`ARTIN_HOOLEY_SIEVE`). They give no
 value for C, and they give A by its property and not as a number: it is positive, and it is the
 limit, as N grows, of the product of the 1 - 1/(q (q - 1)) over the primes q <= N.
 
@@ -1670,7 +1793,50 @@ the product of real numbers over a finite set, `(s ---> A) sequentially` the con
 real sequence (`Multivariate/realanalysis.ml`), and the integral is Li(x). The first statement
 begins at 3: for x <= e the logarithm of log x is not positive.
 
-The primes that split completely in the fields Q(zeta_k, 2^(1/k)):
+The primes that split completely in the fields Q(zeta_k, a^(1/k)):
+
+```
+KUMMER_SPLIT_COUNT =
+  |- exists C.
+       forall a h s k x.
+           (forall q. prime q ==> ((exists n. a = n pow q) <=> q divides h)) /\
+           ODD h /\
+           squarefree (num_of_int (abs s)) /\
+           (exists c. a = s * c pow 2) /\
+           squarefree k /\
+           &2 <= x
+           ==> abs
+               (&(CARD
+                 {p | prime p /\
+                      &p <= x /\
+                      (p == 1) (mod k) /\
+                      (a pow ((p - 1) DIV k) == &1) (mod &p)}) -
+                &(gcd (h,k) *
+                  (if EVEN k /\ (s == &1) (mod &4) /\ s divides &k
+                   then 2
+                   else 1)) /
+                &(k * phi k) *
+                real_integral (real_interval [&2,x]) (\t. inv (log t))) <=
+               C * sqrt x * log (abs (real_of_int a) * &k * x)
+```
+
+The hypothesis enters through one statement, `KUMMER_SPLIT_COUNT`
+(`Extras/kummer_split_primes.ml`): there is a constant C such that for all a, h and s as above,
+every squarefree k >= 1 and every real x >= 2 the number of the primes p <= x with p == 1
+(mod k) and a^((p - 1)/k) == 1 (mod p) differs from gcd(h,k) e(k) Li(x) / (k phi(k)) by at most
+C sqrt(x) log(|a| k x), where phi is Euler's function, and e(k) = 2 if k is even, s == 1 (mod 4)
+and s divides k, and e(k) = 1 if not. One constant serves all a, h, s and k. For a prime p that
+does not divide a the two conditions together say that k divides the index (p - 1) / ord_p(a) of
+a modulo p. Apart from the primes that divide k a these are the primes that split completely in
+the field K = Q(zeta_k, a^(1/k)), whose degree is k phi(k) / (gcd(h,k) e(k)) (`KUMMER_DEGREE`,
+below), and this is the estimate that Hooley's proof takes from the Riemann hypothesis for the
+Dedekind zeta functions of the fields K. Here it comes from the count of the primes that split
+completely in a field that is Galois over Q (`SPLIT_PRIMES_COUNT`, above), whose constant is the
+same for all fields. The statement names no field. `KUMMER_2_SPLIT_COUNT` is its case a = 2,
+h = 1, s = 2, with the main term Li(x) / (k phi(k)) and the error term C sqrt(x) log(k x); for
+k = 1 that is the prime number theorem with the error term sqrt(x) log(x).
+
+Its case a = 2, as it was printed before:
 
 ```
 KUMMER_2_SPLIT_COUNT =
@@ -1687,19 +1853,6 @@ KUMMER_2_SPLIT_COUNT =
                 &(k * phi k)) <=
                C * sqrt x * log (&k * x)
 ```
-
-The hypothesis enters through one statement, `KUMMER_2_SPLIT_COUNT`
-(`Extras/kummer_split_primes.ml`): there is a constant C such that for every squarefree k >= 1
-and every real x >= 2 the number of the primes p <= x with p == 1 (mod k) and 2^((p - 1)/k) == 1
-(mod p) differs from Li(x) / (k phi(k)) by at most C sqrt(x) log(k x), where phi is Euler's
-function. For an odd prime p the two conditions together say that k divides the index
-(p - 1) / ord_p(2) of 2 modulo p. Apart from the primes that divide 2 k these are the primes
-that split completely in the field K = Q(zeta_k, 2^(1/k)), of degree k phi(k), and this is the
-estimate that Hooley's proof takes from the Riemann hypothesis for the Dedekind zeta functions
-of the fields K. Here it comes from the count of the primes that split completely in a field
-that is Galois over Q (`SPLIT_PRIMES_COUNT`, above), whose constant is the same for all fields.
-The statement names no field. For k = 1 it is the prime number theorem with the error term
-sqrt(x) log(x).
 
 The Kummer fields Q(zeta_k, a^(1/k)):
 
@@ -1752,14 +1905,63 @@ These are the facts on the fields that Hooley's proof takes from Kummer theory, 
 squarefree k, and the bound that it needs for the discriminant.
 
 These five theorems are proved from HOL Light's library alone. `Extras/check_kummer_fields.ml`
-loads the two files and no other file of this repository: its load has none of the proofs of the
-repository and no zeta function. In the statements K is any number field with such z and t, as
-in the cyclotomic theorems of HOL Light: `ring_order K z = k` says that z has the multiplicative
-order k, `ring_pow K t k = ring_of_int K a` that t^k is the image of the integer a in K, and
+loads the two files and `Extras/kummer_degree.ml`, the file of the degrees below, and no other
+file of this repository: its load has none of the proofs of the repository and no zeta function.
+In the statements K is any number field with such z and t, as in the cyclotomic theorems of HOL
+Light: `ring_order K z = k` says that z has the multiplicative order k,
+`ring_pow K t k = ring_of_int K a` that t^k is the image of the integer a in K, and
 `subfield_generated K {z, t} = K` that z and t generate K as a field. `totally_split`, as in the
 count of the primes that split completely above, says that every prime ideal of K that contains
 p has the ramification index 1 and the residue degree 1. `(p == 1) (mod k)` is a congruence of
 natural numbers, and the second congruence is one of integers.
+
+The degrees of the Kummer fields:
+
+```
+KUMMER_DEGREE =
+  |- forall K z t k a h s.
+       number_field K /\
+       z IN ring_carrier K /\
+       ring_order K z = k /\
+       t IN ring_carrier K /\
+       ring_pow K t k = ring_of_int K a /\
+       subfield_generated K {z, t} = K /\
+       squarefree k /\
+       (forall q. prime q ==> ((exists n. a = n pow q) <=> q divides h)) /\
+       ODD h /\
+       squarefree (num_of_int (abs s)) /\
+       (exists c. a = s * c pow 2)
+       ==> extension_degree (subfield_generated K {},K) I *
+           gcd (h,k) *
+           (if EVEN k /\ (s == &1) (mod &4) /\ s divides &k then 2 else 1) =
+           k * phi k
+```
+
+The degrees (`Extras/kummer_degree.ml`). Let k be squarefree, let a, h and s be as in the
+theorems on Artin's conjecture above (h is odd and its prime divisors are the primes q for which
+a is a q-th power; s is the squarefree part of a with its sign), and let K = Q(z, t) be
+generated by a primitive k-th root of unity z and a k-th root t of a. Then
+[K:Q] gcd(h,k) e = k phi(k), where e = 2 if k is even, s == 1 (mod 4) and s divides k, and e = 1
+if not: the degree is k phi(k) divided by gcd(h,k) e. For a = 2 it is k phi(k), as
+`KUMMER_2_DEGREE` says for every k not divisible by 4. These are the degrees of the fields in
+Hooley's proof for a general base. `KUMMER_POWER_DEGREE`, which the check file prints as well,
+is a general theorem of Kummer theory: let L be a field, M a subfield of L that contains n n-th
+roots of unity, and t an element of L with t^n in M; then t^m lies in M if and only if the
+degree of M(t) over M divides m. Four more general theorems of the file are not printed. Let
+M = Q(z) with z of the order k. If q is odd and divides k, an integer that is a q-th power in M
+is the q-th power of an integer (`CYCLOTOMIC_FIELD_ODD_ROOT_RATIONAL`). Every integer s == 1
+(mod 4) that divides k is a square in M, as in every field with an element of the order k
+(`CYCLOTOMIC_FIELD_SQRT`, by the quadratic Gauss sums); and if 4 does not divide k, these are
+the only integers with |s| squarefree that are squares in M (`CYCLOTOMIC_FIELD_SQRT_CONVERSE`).
+The fourth is on ramification: if a number field contains a root of X^2 - (b X + c), where a
+prime number p divides b and c and p^2 does not divide c, then every prime ideal of its integers
+that contains p has an even ramification index over p (`NUMBER_FIELD_QUADRATIC_EISENSTEIN`).
+
+The file stands on HOL Light's library and `Extras/kummer_fields.ml` alone, so the load of
+`Extras/check_kummer_fields.ml` still reads no other proof of the repository. In the statement
+`extension_degree (subfield_generated K {},K) I` is the degree [K:Q], as in the theorems above,
+and the hypotheses on h and s say what h and s are, as in the theorems on Artin's conjecture. No
+constant is defined for the statements.
 
 ### Extras: Dirichlet L-functions to the right of the critical line
 
@@ -1983,6 +2185,9 @@ for all moduli, all characters and all d; no value is given for it.
   The statements on the least primitive root of a prime and of the Riemann-von Mangoldt formula
   use constants of HOL Light alone as well: the first those named above, the second besides them
   `minimal` of its core and `higher_complex_derivative` (`Multivariate/canal.ml`).
+  The statements on Artin's conjecture for every base and on the degrees of the Kummer fields use
+  constants of HOL Light alone as well: besides those named above, `gcd`, `ODD`, `EVEN` and
+  `num_of_int` of its core.
 
 ### What the check files print
 
@@ -2101,14 +2306,14 @@ blank lines):
 | Dirichlet L-functions to the right of the critical line | `Extras/check_lindelof_lfunctions.ml` | 8 | 1,210 | 594,425 | 172 | 708,440 | 4,906 | 1.6 GB |
 | the least prime with a given quadratic character | `Extras/check_quadratic_field_primes.ml` | 8 | 1,209 | 592,678 | 182 | 719,588 | 5,046 | 1.5 GB |
 | no two consecutive 4-full numbers | `Extras/check_consecutive_fourfull.ml` | 2 | 905 | 496,293 | 232 | 741,123 | 4,808 | 1.5 GB |
-| the Kummer fields | `Extras/check_kummer_fields.ml` | 5 | 3 | 1,908 | 92 | 510,741 | 1,146 | 1.1 GB |
-| Artin's conjecture on primitive roots for the number 2 | `Extras/check_artin.ml` | 4 | 1,212 | 597,455 | 186 | 721,821 | 4,287 | 1.5 GB |
+| the Kummer fields | `Extras/check_kummer_fields.ml` | 7 | 4 | 3,270 | 96 | 515,254 | 1,145 | 1.0 GB |
+| Artin's conjecture on primitive roots | `Extras/check_artin.ml` | 10 | 1,215 | 601,127 | 189 | 724,798 | 4,206 | 1.5 GB |
 | prime ideals of degree one in short intervals | `Extras/check_prime_ideals_short.ml` | 6 | 1,210 | 597,495 | 173 | 709,526 | 5,067 | 1.5 GB |
 | the least primitive root of a prime | `Extras/check_least_primitive_root.ml` | 3 | 1,206 | 591,935 | 180 | 716,635 | 4,986 | 1.5 GB |
 | the Riemann-von Mangoldt formula | `Extras/check_zero_counting.ml` | 2 | 836 | 363,160 | 129 | 628,025 | 3,026 | 1.1 GB |
-| all the proofs in one session | `check.ml` | 192 | 2,625 | 1,271,545 | 304 | 848,677 | 19,370 | 7.0 GB |
+| all the proofs in one session | `check.ml` | 200 | 2,628 | 1,275,215 | 304 | 848,677 | 19,149 | 6.5 GB |
 | the link to logic (optional; after `H10/hilbert_tenth_over_q.ml`, which the load has first) | `H10/check_undecidability.ml` | 3 | 901 | 459,852 | 267 | 813,388 | 4,786 | 1.5 GB |
-| the files of the repository (`doc/LAYOUT.md`) | | | 2,630 | 1,353,163 | | | | |
+| the files of the repository (`doc/LAYOUT.md`) | | | 2,633 | 1,356,822 | | | | |
 | of them cut down | | | 1,244 | | | | | |
 
 HOL Light is kept working back to OCaml 4.05, and the proofs load there as well (OCaml 4.05.0
@@ -2157,11 +2362,11 @@ Moebius function, the second those of von Koch's theorem and of the least quadra
 The load of `Extras/check_consecutive_fourfull.ml` is that of the proof of Catalan's conjecture
 and 70 seconds more, for one file.
 The loads of `Extras/check_artin.ml` and `Extras/check_prime_ideals_short.ml` contain that of
-`Extras/least_prime_ideal.ml`, the first top file of the prime ideal theorem, and take 96 and 22
-seconds more: beyond it the first reads five files of `Extras/`, the two files of the Kummer fields
-among them, and 13 files of HOL Light, the second three files of `Extras/`.
+`Extras/least_prime_ideal.ml`, the first top file of the prime ideal theorem, and take 130 and 22
+seconds more: beyond it the first reads eight files of `Extras/`, the three files of the Kummer
+fields among them, and 16 files of HOL Light, the second three files of `Extras/`.
 The load of `Extras/check_kummer_fields.ml` contains no other load and none of the proofs: it reads
-two files of `Extras/` and 92 files of HOL Light.
+three files of `Extras/` and 96 files of HOL Light, `ANT/gauss_sum.ml` among them.
 The load of `Extras/check_least_primitive_root.ml` contains those of `RH/riemann_hypothesis.ml` and
 of `RH/grh_lfun.ml` and takes 146 seconds more: beyond them it reads seven files of `Extras/`
 and nine files of HOL Light's `Sieve/`, among them `Sieve/linear.ml`, `Sieve/jurkat.ml` and
@@ -2656,40 +2861,65 @@ by at most the exponent of q in its discriminant (`RMP_GALOIS_NORM_PRIME_CARD`,
 `Extras/ramified_primes.ml`), and the sum of these exponents over the primes q >= x, times
 log x, is at most log d.
 
-**Artin's conjecture for the number 2** (`Extras/kummer_fields.ml`,
-`Extras/kummer_discriminant.ml`, `Extras/kummer_split_primes.ml`, `Extras/hooley_sieve.ml`,
-`Extras/artin_primitive_roots.ml`). For an odd prime p let i(p) = (p - 1) / ord_p(2) be the
-index of 2 modulo p. Then 2 is a primitive root modulo p exactly if i(p) = 1, and a number
-k >= 1 divides i(p) exactly if p == 1 (mod k) and 2^((p - 1)/k) == 1 (mod p) (`ARTIN_INDEX`);
-apart from the primes that divide 2 k these are the primes that split completely in
-K = Q(zeta_k, 2^(1/k)). The facts on K come from HOL Light's algebraic number theory. K is
-generated by the k roots of X^k - 2, so it is Galois over Q. Its degree over the cyclotomic
-field is k, by ramification at 2 and without a criterion of irreducibility: X^k - 2 is an
-Eisenstein polynomial at 2, so the ramification index over 2 of every prime ideal above 2 is a
-multiple of k, and the cyclotomic field is not ramified at 2 when 4 does not divide k. At a
-prime ideal above a prime p that does not divide 2 k the inertia group is trivial, and the
+**Artin's conjecture: the Kummer fields** (`Extras/kummer_fields.ml`,
+`Extras/kummer_discriminant.ml`, `Extras/kummer_degree.ml`, `Extras/kummer_split_primes.ml`).
+Let a be an integer. For a prime p that does not divide a let i(p) = (p - 1) / ord_p(a) be the
+index of a modulo p. Then a is a primitive root modulo p exactly if p does not divide a and
+i(p) = 1 (`ARTIN_PRIMITIVE_INDEX`), and a number k >= 1 divides i(p) exactly if p == 1 (mod k)
+and a^((p - 1)/k) == 1 (mod p) (`ARTIN_INDEX`); apart from the primes that divide k a these are
+the primes that split completely in K = Q(zeta_k, a^(1/k)). The facts on K come from HOL Light's
+algebraic number theory. K is generated by the k roots of X^k - a, so it is Galois over Q. At a
+prime ideal above a prime p that does not divide k a the inertia group is trivial, and the
 Frobenius element is the identity exactly if it fixes zeta_k and the root, which are the two
 congruences (`KUMMER_SPLIT`). The different of K over the cyclotomic field contains the
 derivative of X^k - a at the root t and so k a, and with the discriminant of the cyclotomic
-field this gives |d| <= (k^2 |a|)^n (`KUMMER_DISCRIMINANT_LE`). With that bound the count of the
-primes that split completely in a field that is Galois over Q (`SPLIT_PRIMES_COUNT`) gives the
-number of the primes p <= x with k | i(p) as Li(x) / (k phi(k)) + O(sqrt(x) log(k x)), uniformly
-in the squarefree k (`KUMMER_2_SPLIT_COUNT`): this is the one place where the extended Riemann
-hypothesis enters. The rest is Hooley's sieve, which sorts the primes q that may divide i(p),
-for p <= x, into four ranges. For q <= log(x) / 6 it is inclusion and exclusion over the
-squarefree numbers k composed of these q (`ARTIN_SIEVE_IDENTITY`): they are at most x^(1/4) in
-number, and the main terms add up to Li(x) times the product of the 1 - 1/(q (q - 1)) over these
-q. For q up to sqrt(x) / log(x)^3 the counts for k = q are added up. For q up to sqrt(x) log(x)
-only p == 1 (mod q) is used, with the theorem of Brun and Titchmarsh for each q and Mertens's
-theorem for the sum of the 1/q, both of HOL Light's library (`ARTIN_RANGE_3`); the factor
-log(log x) of the error term comes from this range. For larger q the order of 2 modulo p is at
-most sqrt(x) / log(x), and p divides one of the numbers 2^j - 1 with j up to that bound
-(`ARTIN_RANGE_4`). Hooley divides the second range from the third at sqrt(x) / log(x)^2; with
-the cube the number of the primes q of the second range needs no estimate. The products over the
-primes up to m decrease to a limit A > 0 and exceed it by at most 1/m (`ARTIN_CONSTANT`), which
-gives the formula; the density follows with the prime number theorem and von Koch's estimate for
-pi(x). `Extras/hooley_sieve.ml` has the parts of the sieve that need no number field and no zeta
-function: like the two files on the fields, it stands on HOL Light's library alone.
+field this gives |d| <= (k^2 |a|)^n (`KUMMER_DISCRIMINANT_LE`). The degree, for squarefree k:
+the degree D of K over the cyclotomic field M divides m exactly if t^m lies in M
+(`KUMMER_POWER_DEGREE`, from the theorems on Kummer extensions of the library), so a prime q
+that divides k divides D exactly if t^(k/q) is not in M. For an odd q, t^(k/q) lies in M exactly
+if a is the q-th power of an integer: an odd root of an integer in a cyclotomic field is
+rational, as the Galois group is abelian and has the automorphism that inverts the roots of
+unity (`CYCLOTOMIC_FIELD_ODD_ROOT_RATIONAL`). For q = 2, t^(k/2) lies in M exactly if s == 1
+(mod 4) and s divides k: such s are squares in M by the quadratic Gauss sums of the library
+(`CYCLOTOMIC_FIELD_SQRT`), and for another s a square root y in M would make y or y - 1 a root
+of an Eisenstein polynomial at a prime where M is not ramified
+(`NUMBER_FIELD_QUADRATIC_EISENSTEIN`, `CYCLOTOMIC_FIELD_SQRT_CONVERSE`). This gives the degree
+k phi(k) / (gcd(h,k) e(k)) (`KUMMER_DEGREE`). For a = 2 and every k that 4 does not divide the
+degree k phi(k) is found by ramification at 2, without a criterion of irreducibility
+(`KUMMER_2_DEGREE`). With the degree and the bound for the discriminant, the count of the primes
+that split completely in a field that is Galois over Q (`SPLIT_PRIMES_COUNT`) gives the number
+of the primes p <= x with k | i(p) as d(k) Li(x) + O(sqrt(x) log(|a| k x)),
+d(k) = gcd(h,k) e(k) / (k phi(k)), with one constant for all a and all squarefree k
+(`KUMMER_SPLIT_COUNT`): this is the one place where the extended Riemann hypothesis enters.
+
+**Artin's conjecture: the sieve and the density** (`Extras/hooley_sieve.ml`,
+`Extras/artin_primitive_roots.ml`, `Extras/artin_density.ml`, `Extras/artin_conjecture.ml`).
+Hooley's sieve is stated once, for a base a with |a| >= 2 and a function d that gives the main
+terms of the counts (`ARTIN_HOOLEY_SIEVE`); it sorts the primes q that may divide i(p), for
+p <= x, into four ranges. For q <= log(x) / 6 it is inclusion and exclusion over the squarefree
+numbers k composed of these q (`ARTIN_SIEVE_IDENTITY`): they are at most x^(1/4) in number, and
+the main terms add up to Li(x) times the sum of the mu(k) d(k). For q up to sqrt(x) / log(x)^3
+the counts for k = q are added up. For q up to sqrt(x) log(x) only p == 1 (mod q) is used, with
+the theorem of Brun and Titchmarsh for each q and Mertens's theorem for the sum of the 1/q, both
+of HOL Light's library (`ARTIN_RANGE_3`); the factor log(log x) of the error term comes from
+this range. For larger q the order of a modulo p is at most sqrt(x) / log(x), and p divides one
+of the numbers a^j - 1 with j up to that bound, which are not 0 as |a| >= 2 (`ARTIN_RANGE_4`).
+Hooley divides the second range from the third at sqrt(x) / log(x)^2; with the cube the number
+of the primes q of the second range needs no estimate. The main term: for m >= 2 |s| the sum of
+the mu(k) d(k) over the divisors k of the product of the primes up to m is E times the product
+of the 1 - gcd(h,q) / (q (q - 1)) over the primes q <= m (`ARTIN_MAIN_TERM`); from m = h on that
+product is the rational number R times the product of the 1 - 1/(q (q - 1)), which decreases to
+Artin's constant A0 > 0 and exceeds it by at most 1/m (`ARTIN_CONSTANT`); and E is at least 2/3
+(`ARTIN_CORRECTION_POS`). So the sums are within a constant over m of A = E R A0 > 0
+(`ARTIN_DENSITY_CONSTANT`), which gives the formula; the density follows with the prime number
+theorem and von Koch's estimate for pi(x). That a is not a square is used twice: h is odd, so
+that the factor at 2 is 1/2 and not 0, and s is not 1, so that E is not 0. The converse is
+elementary: -1 has the square 1, and if a square b^2 were a primitive root modulo an odd prime
+p = 2 m + 1, its m-th power b^(p - 1) would be 1 modulo p (`ARTIN_MINUS_ONE_FINITE`,
+`ARTIN_SQUARE_FINITE`). The theorems for the number 2 are the instance a = 2,
+d(k) = 1 / (k phi(k)) of the sieve. `Extras/hooley_sieve.ml` and `Extras/artin_density.ml` have
+the parts that need no number field and no zeta function: like the three files on the fields,
+they stand on HOL Light's library alone.
 
 **Dirichlet L-functions to the right of the critical line** (`Extras/lindelof_lfunctions.ml`,
 `Extras/mobius_character_sums.ml`). The general theorems are those of the files for the zeta
@@ -2778,11 +3008,12 @@ The theorem of Frobenius and the prime ideals in short intervals stand on the th
 number fields as the prime ideal theorem does: the first through the prime ideal theorem
 itself, for the fixed fields of the cyclic subgroups, the second through the same function
 for the Dedekind zeta function and a theorem of von Koch's kind for a weight on a window, a
-lemma with the hypothesis on the zeros. Artin's conjecture for the number 2 stands on the
+lemma with the hypothesis on the zeros. Artin's conjecture, for every base, stands on the
 prime ideal theorem through one statement, the count of the primes that split completely in a
 field that is Galois over Q, and takes von Koch's estimate for pi(x) for the density. The
-facts on the Kummer fields and the parts of Hooley's sieve that need no number field stand on
-none of the proofs of this repository: their files load HOL Light's library alone.
+facts on the Kummer fields, their degrees among them, the parts of Hooley's sieve that need
+no number field and the arithmetic of the density stand on none of the proofs of this
+repository: their five files load, besides one another, HOL Light's library alone.
 The least primitive root stands on the same two proofs as the primes in arithmetic
 progressions, through the sums of von Mangoldt's function with the weight 1 - n/x against a
 finite set of characters (`GCS_CESARO_CHARACTERS`, `Extras/grh_character_sums.ml`): on the
@@ -2875,15 +3106,16 @@ Mertens function. The proof that no two consecutive numbers are both 4-full is n
 literature: it is made as the proof of Catalan's conjecture here, from one bound of the proof
 of Beal's conjecture and a certified search.
 The theorem of Frobenius with the error term, the prime ideals in short intervals and Artin's
-conjecture for the number 2 are proved along the arguments that the heads of their files name
-(Frobenius, 1896, and the proof of his density theorem in HOL Light's library; Iwaniec and
-Kowalski, Analytic number theory, chapter 5, for the explicit formula with a smooth weight;
-Dedekind, 1882, and Hilbert, 1894, for the ramified primes; Hooley, 1967, for Artin's
-conjecture; Lang and Neukirch for the Kummer fields), and the heads say where the proofs here
-take another way: the contour stays in the half-plane Re s > 0, the degree of the Kummer
-fields is found by ramification at 2, and the second range of Hooley's sieve ends at
-sqrt(x) / log(x)^3. The head of `Extras/prime_ideals_short.ml` compares its theorems with
-Corollary A.1 of the preprint on the extended Riemann hypothesis.
+conjecture are proved along the arguments that the heads of their files name (Frobenius,
+1896, and the proof of his density theorem in HOL Light's library; Iwaniec and Kowalski,
+Analytic number theory, chapter 5, for the explicit formula with a smooth weight; Dedekind,
+1882, and Hilbert, 1894, for the ramified primes; Hooley, 1967, for Artin's conjecture; Lang
+and Neukirch for the Kummer fields; Ireland and Rosen, chapter 6, for the quadratic Gauss
+sums), and the heads say where the proofs here take another way: the contour stays in the
+half-plane Re s > 0, the degree of the Kummer fields for the number 2 is found by
+ramification at 2, and the second range of Hooley's sieve ends at sqrt(x) / log(x)^3. The
+head of `Extras/prime_ideals_short.ml` compares its theorems with Corollary A.1 of the
+preprint on the extended Riemann hypothesis.
 The least primitive root is proved by the route that the head of its file describes: weighted
 sums over the power residues, and the linear sieve of Jurkat and Richert, as HOL Light's
 library has it, for the small primes that divide p - 1. The head names Wang (1959) and Shoup
@@ -2926,10 +3158,10 @@ Bernstein): `RH/check.ml`, `ABC/check.ml`, `H10/check.ml`, `H10/check_undecidabi
 `Extras/check_consecutive_fourfull.ml`, `Extras/check_kummer_fields.ml`, `Extras/check_artin.ml`,
 `Extras/check_prime_ideals_short.ml`, `Extras/check_least_primitive_root.ml` and
 `Extras/check_zero_counting.ml`,
-that is 189 of the 192 theorems that `check.ml` prints and the three of
+that is 197 of the 200 theorems that `check.ml` prints and the three of
 the link to logic. For each load one session of HOL Light loads the proof while a tracer
 records the inferences of the kernel, cut into segments: in all 1,657 segments, 91.1 GB,
-3,014,595,947 inferences, 57 h 16 min of tracing (OCaml 5.4.0). HOLTrace's C checker, which is
+3,015,229,063 inferences, 57 h 10 min of tracing (OCaml 5.4.0). HOLTrace's C checker, which is
 independent of HOL Light, verified every segment; one fresh session of HOL Light with its
 kernel unchanged replayed the segments of each run through that kernel and restored the
 theorems without hypotheses, with the three axioms only and with the statements of the traced
@@ -2972,20 +3204,22 @@ load and no check by HOLTrace: the trace of the finite searches of that proof wo
   to the right of the critical line, and the least prime with a given quadratic character, with
   the least prime that splits and the least that is inert in a quadratic field, and three more on
   the extended Riemann hypothesis: the theorem of Frobenius with the same error term, prime ideals
-  of degree one in short intervals, and Artin's conjecture on primitive roots for the number 2
-  (after Hooley), with the Kummer fields Q(zeta_k, a^(1/k)), which stand on HOL Light's library
-  alone, and two more: the least primitive root of a prime, a consequence of the generalized
-  Riemann hypothesis for Dirichlet L-functions, and the Riemann-von Mangoldt formula for the
-  number of the zeros of the zeta function. The top files are `Extras/beal_fermat_direct.ml`,
-  `Extras/catalan_conjecture.ml`, `Extras/abc_consequences.ml`, `Extras/mazur_conjecture.ml`,
-  `Extras/von_koch.ml`, `Extras/riemann_hypothesis_forms.ml`, `Extras/abc_consequences_belyi.ml`,
-  `Extras/abc_app_szpiro.ml`, `Extras/lindelof_hypothesis.ml`, `Extras/mobius_series.ml`,
-  `Extras/prime_gaps.ml`, `Extras/least_prime_in_progression.ml`, `Extras/least_nonresidue.ml`,
-  `Extras/miller_test.ml`, `Extras/consecutive_fourfull.ml`, `Extras/least_prime_ideal.ml`,
-  `Extras/mobius_character_sums.ml`, `Extras/quadratic_field_primes.ml`,
-  `Extras/mertens_theorems.ml`, `Extras/liouville_function.ml`, `Extras/kummer_discriminant.ml`,
+  of degree one in short intervals, and Artin's conjecture on primitive roots for every base
+  (after Hooley), with the Kummer fields Q(zeta_k, a^(1/k)) and their degrees, which stand on HOL
+  Light's library alone, and two more: the least primitive root of a prime, a consequence of the
+  generalized Riemann hypothesis for Dirichlet L-functions, and the Riemann-von Mangoldt formula
+  for the number of the zeros of the zeta function. The top files are
+  `Extras/beal_fermat_direct.ml`, `Extras/catalan_conjecture.ml`, `Extras/abc_consequences.ml`,
+  `Extras/mazur_conjecture.ml`, `Extras/von_koch.ml`, `Extras/riemann_hypothesis_forms.ml`,
+  `Extras/abc_consequences_belyi.ml`, `Extras/abc_app_szpiro.ml`, `Extras/lindelof_hypothesis.ml`,
+  `Extras/mobius_series.ml`, `Extras/prime_gaps.ml`, `Extras/least_prime_in_progression.ml`,
+  `Extras/least_nonresidue.ml`, `Extras/miller_test.ml`, `Extras/consecutive_fourfull.ml`,
+  `Extras/least_prime_ideal.ml`, `Extras/mobius_character_sums.ml`,
+  `Extras/quadratic_field_primes.ml`, `Extras/mertens_theorems.ml`,
+  `Extras/liouville_function.ml`, `Extras/kummer_discriminant.ml`,
   `Extras/artin_primitive_roots.ml`, `Extras/prime_ideals_short.ml`, `Extras/frobenius_erh.ml`,
-  `Extras/least_primitive_root.ml` and `Extras/zero_counting.ml`.
+  `Extras/least_primitive_root.ml`, `Extras/zero_counting.ml`, `Extras/kummer_degree.ml` and
+  `Extras/artin_conjecture.ml`.
 - `H10/`: the integers are a Diophantine subset of the rationals. The top file is
   `H10/hilbert_tenth_over_q.ml`; `H10/undecidability.ml` is the top file of the optional link
   to logic.
