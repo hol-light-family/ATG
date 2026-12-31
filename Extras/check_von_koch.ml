@@ -3,7 +3,9 @@
 (* the number of hypotheses of each, and the axioms that the session holds:  *)
 (*                                                                           *)
 (*   Von Koch's theorem: the prime number theorem with the error term of     *)
-(*   the Riemann hypothesis; and Mertens's theorems with that error term     *)
+(*   the Riemann hypothesis; Mertens's theorems with that error term; and    *)
+(*   their constants named: Mertens's third theorem with exp(-gamma) for     *)
+(*   Euler's constant gamma, and Mertens's constant                          *)
 (*                                                                           *)
 (* Start HOL Light in the root directory of this repository and say          *)
 (*                                                                           *)
@@ -23,6 +25,7 @@ Gc.set { (Gc.get ()) with Gc.space_overhead = 40 };;
 
 needs "Extras/von_koch.ml";;
 needs "Extras/mertens_theorems.ml";;
+needs "Extras/mertens_constant.ml";;
 
 let print_headline_theorems l =
   List.iter (fun (name,th) ->
@@ -36,7 +39,10 @@ print_headline_theorems
   "RH_PSI_ERROR_POWER",RH_PSI_ERROR_POWER;
   "RH_MERTENS_RECIP",RH_MERTENS_RECIP;
   "RH_MERTENS_PRODUCT",RH_MERTENS_PRODUCT;
-  "RH_MERTENS_FIRST",RH_MERTENS_FIRST];;
+  "RH_MERTENS_FIRST",RH_MERTENS_FIRST;
+  "RH_MERTENS_THIRD",RH_MERTENS_THIRD;
+  "RH_MERTENS_SECOND",RH_MERTENS_SECOND;
+  "MERTENS_THIRD",MERTENS_THIRD];;
 
 Printf.printf "\naxioms of the session: %d\n%!" (List.length (axioms()));;
 List.iter (fun th -> Printf.printf "  %s\n%!" (string_of_thm th)) (axioms());;

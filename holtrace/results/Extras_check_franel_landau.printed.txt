@@ -1,0 +1,68 @@
+FAREY_COS_SUM =
+  |- forall n.
+       sum {&a / &q | 1 <= a /\ a <= q /\ q <= n} (\x. cos (&2 * pi * x)) =
+       sum (1..n) mobius
+hypotheses of the theorem: 0
+
+FRANEL_FORMULA =
+  |- forall n.
+       1 <= n
+       ==> &(CARD {&a / &q | 1 <= a /\ a <= q /\ q <= n}) *
+           sum {&a / &q | 1 <= a /\ a <= q /\ q <= n}
+           (\f.
+                (f -
+                 &(CARD
+                  {g | g IN {&a / &q | 1 <= a /\ a <= q /\ q <= n} /\ g <= f}) /
+                 &(CARD {&a / &q | 1 <= a /\ a <= q /\ q <= n})) pow
+                2) =
+           (sum (1..n)
+            (\a.
+                 sum (1..n)
+                 (\b.
+                      sum (1..n DIV a) mobius *
+                      sum (1..n DIV b) mobius *
+                      &(gcd (a,b)) pow 2 / (&a * &b))) -
+            &1) /
+           &12
+hypotheses of the theorem: 0
+
+FRANEL_SQUARES =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall n.
+                    1 <= n
+                    ==> sum {&a / &q | 1 <= a /\ a <= q /\ q <= n}
+                        (\f.
+                             (f -
+                              &(CARD
+                               {g | g IN
+                                    {&a / &q | 1 <= a /\ a <= q /\ q <= n} /\
+                                    g <= f}) /
+                              &(CARD {&a / &q | 1 <= a /\ a <= q /\ q <= n})) pow
+                             2) <=
+                        C * &n rpow (e - &1))
+hypotheses of the theorem: 0
+
+FRANEL_LANDAU =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall n.
+                    1 <= n
+                    ==> sum {&a / &q | 1 <= a /\ a <= q /\ q <= n}
+                        (\f.
+                             abs
+                             (f -
+                              &(CARD
+                               {g | g IN
+                                    {&a / &q | 1 <= a /\ a <= q /\ q <= n} /\
+                                    g <= f}) /
+                              &(CARD {&a / &q | 1 <= a /\ a <= q /\ q <= n}))) <=
+                        C * &n rpow (&1 / &2 + e))
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

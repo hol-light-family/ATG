@@ -7,7 +7,7 @@ at commit `c5a0d88b2`.
 ## 1. The top level
 
 - `README.md`, `LICENSE`, `doc/`.
-- `make.ml` loads the twenty-seven proofs in one session; `check.ml` loads `make.ml` and prints the
+- `make.ml` loads the twenty-eight proofs in one session; `check.ml` loads `make.ml` and prints the
   theorems of the top files, the number of hypotheses of each and the axioms of the
   session; `init.ml` does the same while HOL Light starts (the heads of the three files say
   how they are used). HOL Light is started in the root of the repository: it finds a file
@@ -21,40 +21,40 @@ at commit `c5a0d88b2`.
   `Extras/check_lindelof_lfunctions.ml`, `Extras/check_quadratic_field_primes.ml`,
   `Extras/check_consecutive_fourfull.ml`, `Extras/check_kummer_fields.ml`, `Extras/check_artin.ml`,
   `Extras/check_prime_ideals_short.ml`, `Extras/check_least_primitive_root.ml`,
-  `Extras/check_zero_counting.ml`: each loads one of the proofs alone and prints its
-  theorems in the same way.
+  `Extras/check_zero_counting.ml`, `Extras/check_franel_landau.ml`: each loads one of the proofs
+  alone and prints its theorems in the same way.
 - `H10/check_undecidability.ml` loads an optional part, which `make.ml` and `check.ml` leave out: Hilbert's tenth problem over the rationals: the link to logic.
-- `holtrace/`: the re-check of twenty-seven of the loads with HOLTrace: scripts, their README and
+- `holtrace/`: the re-check of twenty-eight of the loads with HOLTrace: scripts, their README and
   the results of our runs. No load reads it, and the tables below do not count its files.
 
 ## 2. The directories
 
 | directory | files | lines | cut down | loaded by | what it holds |
 |---|---:|---:|---:|---|---|
-| `Tensor/` | 284 | 173,541 | 163 | RH ABC H10 Beal Fermat Catalan Consequences Mazur Koch Forms Belyi Szpiro Lindelof Mertens Gaps Progressions Nonresidue Miller Ideals Lfunctions Quadratic Fourfull Artin Short Proot Zeros | the common foundation of the proofs of the Riemann hypothesis, of abc and of Beal's conjecture: arithmetic tensor geometry (layouts of tensors, prices, the places of number fields, the product formula for tensors) |
-| `RH/` | 685 | 216,737 | 209 | RH Koch Forms Lindelof Mertens Gaps Progressions Nonresidue Miller Ideals Lfunctions Quadratic Artin Short Proot Zeros | the Riemann hypothesis, the extended Riemann hypothesis for number fields and the forms of the generalized Riemann hypothesis. The top files are `RH/riemann_hypothesis.ml`, `RH/extended_riemann_hypothesis.ml` and six files `RH/grh_*.ml` |
+| `Tensor/` | 284 | 173,541 | 163 | RH ABC H10 Beal Fermat Catalan Consequences Mazur Koch Forms Belyi Szpiro Lindelof Mertens Gaps Progressions Nonresidue Miller Ideals Lfunctions Quadratic Fourfull Artin Short Proot Zeros Farey | the common foundation of the proofs of the Riemann hypothesis, of abc and of Beal's conjecture: arithmetic tensor geometry (layouts of tensors, prices, the places of number fields, the product formula for tensors) |
+| `RH/` | 685 | 216,737 | 209 | RH Koch Forms Lindelof Mertens Gaps Progressions Nonresidue Miller Ideals Lfunctions Quadratic Artin Short Proot Zeros Farey | the Riemann hypothesis, the extended Riemann hypothesis for number fields and the forms of the generalized Riemann hypothesis. The top files are `RH/riemann_hypothesis.ml`, `RH/extended_riemann_hypothesis.ml` and six files `RH/grh_*.ml` |
 | `ABC/` | 248 | 80,207 | 80 | ABC H10 Consequences Mazur Belyi Szpiro | the abc conjecture, and the consequences of it that the proof in `H10/` uses. The top file is `ABC/abc_conjecture.ml` |
 | `Beal/` | 774 | 444,077 | 335 | Beal Fermat Catalan Fourfull | Beal's conjecture, with Fermat's Last Theorem as a corollary. The top file is `Beal/beal_conjecture.ml` |
-| `Extras/` | 67 | 58,978 | 0 | Fermat Catalan Consequences Mazur Koch Forms Belyi Szpiro Lindelof Mertens Gaps Progressions Nonresidue Miller Ideals Lfunctions Quadratic Fourfull Kummer Artin Short Proot Zeros | further results proved on the same machinery: Fermat's Last Theorem without the searches, Catalan's conjecture, that no two consecutive numbers are both 4-full, nine consequences of the abc conjecture (without bounds), that Mazur's conjecture on the topology of rational points is false, von Koch's theorem (the prime number theorem with the error term of the Riemann hypothesis) with Mertens's theorems, two classical forms of the Riemann hypothesis, Roth's theorem and Mordell's conjecture for hyperelliptic curves from the abc conjecture (without bounds), Szpiro's conjecture for elliptic curves over Q from the abc conjecture (without a bound), with Tate's algorithm and the conductor, and three more consequences of the Riemann hypothesis: the Lindelof hypothesis, the bounds for the Mertens function and for the Liouville function with the series of the Moebius function, and Cramer's theorem on the gaps between primes, and three consequences of the generalized Riemann hypothesis for Dirichlet L-functions, uniform in the modulus: primes in arithmetic progressions with the error term of the hypothesis, the least quadratic non-residue (Ankeny's theorem), and Miller's primality test, and three more consequences of the extended and the generalized Riemann hypothesis: the prime ideal theorem with the error term of the hypothesis, uniform in the field, Dirichlet L-functions to the right of the critical line, and the least prime with a given quadratic character, with the least prime that splits and the least that is inert in a quadratic field, and three more on the extended Riemann hypothesis: the theorem of Frobenius with the same error term, prime ideals of degree one in short intervals, and Artin's conjecture on primitive roots for every base (after Hooley), with the Kummer fields Q(zeta_k, a^(1/k)) and their degrees, which stand on HOL Light's library alone, and two more: the least primitive root of a prime, a consequence of the generalized Riemann hypothesis for Dirichlet L-functions, and the Riemann-von Mangoldt formula for the number of the zeros of the zeta function. The top files are `Extras/beal_fermat_direct.ml`, `Extras/catalan_conjecture.ml`, `Extras/abc_consequences.ml`, `Extras/mazur_conjecture.ml`, `Extras/von_koch.ml`, `Extras/riemann_hypothesis_forms.ml`, `Extras/abc_consequences_belyi.ml`, `Extras/abc_app_szpiro.ml`, `Extras/lindelof_hypothesis.ml`, `Extras/mobius_series.ml`, `Extras/prime_gaps.ml`, `Extras/least_prime_in_progression.ml`, `Extras/least_nonresidue.ml`, `Extras/miller_test.ml`, `Extras/consecutive_fourfull.ml`, `Extras/least_prime_ideal.ml`, `Extras/mobius_character_sums.ml`, `Extras/quadratic_field_primes.ml`, `Extras/mertens_theorems.ml`, `Extras/liouville_function.ml`, `Extras/kummer_discriminant.ml`, `Extras/artin_primitive_roots.ml`, `Extras/prime_ideals_short.ml`, `Extras/frobenius_erh.ml`, `Extras/least_primitive_root.ml`, `Extras/zero_counting.ml`, `Extras/kummer_degree.ml` and `Extras/artin_conjecture.ml` |
+| `Extras/` | 72 | 62,743 | 0 | Fermat Catalan Consequences Mazur Koch Forms Belyi Szpiro Lindelof Mertens Gaps Progressions Nonresidue Miller Ideals Lfunctions Quadratic Fourfull Kummer Artin Short Proot Zeros Farey | further results proved on the same machinery: Fermat's Last Theorem without the searches, Catalan's conjecture, that no two consecutive numbers are both 4-full, nine consequences of the abc conjecture (without bounds), that Mazur's conjecture on the topology of rational points is false, von Koch's theorem (the prime number theorem with the error term of the Riemann hypothesis) with Mertens's theorems, two classical forms of the Riemann hypothesis, Roth's theorem and Mordell's conjecture for hyperelliptic curves from the abc conjecture (without bounds), Szpiro's conjecture for elliptic curves over Q from the abc conjecture (without a bound), with Tate's algorithm and the conductor, and three more consequences of the Riemann hypothesis: the Lindelof hypothesis, the bounds for the Mertens function and for the Liouville function with the series of the Moebius function, and Cramer's theorem on the gaps between primes, and three consequences of the generalized Riemann hypothesis for Dirichlet L-functions, uniform in the modulus: primes in arithmetic progressions with the error term of the hypothesis, the least quadratic non-residue (Ankeny's theorem), and Miller's primality test, and three more consequences of the extended and the generalized Riemann hypothesis: the prime ideal theorem with the error term of the hypothesis, uniform in the field, Dirichlet L-functions to the right of the critical line, and the least prime with a given quadratic character, with the least prime that splits and the least that is inert in a quadratic field, and three more on the extended Riemann hypothesis: the theorem of Frobenius with the same error term, prime ideals of degree one in short intervals, and Artin's conjecture on primitive roots for every base (after Hooley), with the Kummer fields Q(zeta_k, a^(1/k)) and their degrees, which stand on HOL Light's library alone, and two more: the least primitive root of a prime, a consequence of the generalized Riemann hypothesis for Dirichlet L-functions, and the Riemann-von Mangoldt formula for the number of the zeros of the zeta function, and three more on the Riemann hypothesis: the determinant of Redheffer's matrix, which is the Mertens function, Mertens's third theorem with Euler's constant, and the theorem of Franel and Landau on the Farey fractions. The top files are `Extras/beal_fermat_direct.ml`, `Extras/catalan_conjecture.ml`, `Extras/abc_consequences.ml`, `Extras/mazur_conjecture.ml`, `Extras/von_koch.ml`, `Extras/riemann_hypothesis_forms.ml`, `Extras/abc_consequences_belyi.ml`, `Extras/abc_app_szpiro.ml`, `Extras/lindelof_hypothesis.ml`, `Extras/mobius_series.ml`, `Extras/prime_gaps.ml`, `Extras/least_prime_in_progression.ml`, `Extras/least_nonresidue.ml`, `Extras/miller_test.ml`, `Extras/consecutive_fourfull.ml`, `Extras/least_prime_ideal.ml`, `Extras/mobius_character_sums.ml`, `Extras/quadratic_field_primes.ml`, `Extras/mertens_theorems.ml`, `Extras/liouville_function.ml`, `Extras/kummer_discriminant.ml`, `Extras/artin_primitive_roots.ml`, `Extras/prime_ideals_short.ml`, `Extras/frobenius_erh.ml`, `Extras/least_primitive_root.ml`, `Extras/zero_counting.ml`, `Extras/kummer_degree.ml`, `Extras/artin_conjecture.ml`, `Extras/redheffer_matrix.ml`, `Extras/mertens_constant.ml` and `Extras/franel_landau.ml` |
 | `H10/` | 27 | 11,686 | 12 | H10 Mazur | the integers are a Diophantine subset of the rationals. The top file is `H10/hilbert_tenth_over_q.ml`; `H10/undecidability.ml` is the top file of the optional link to logic |
 | `Congruent/` | 56 | 35,882 | 25 | H10 Mazur | the criterion for congruent numbers that the proof in `H10/` uses |
-| `FLT/` | 249 | 177,929 | 230 | RH ABC H10 Beal Fermat Catalan Consequences Mazur Koch Forms Belyi Szpiro Lindelof Mertens Gaps Progressions Nonresidue Miller Ideals Lfunctions Quadratic Fourfull Artin Short Proot Zeros | number theory from the proof of Fermat's Last Theorem in HOL Light (adeles and ideles, Hecke characters, class field theory, Witt vectors and more), cut down to what the proofs here use |
-| `ANT/` | 20 | 14,300 | 13 | RH ABC H10 Beal Fermat Catalan Consequences Mazur Koch Forms Belyi Szpiro Lindelof Mertens Gaps Progressions Nonresidue Miller Ideals Lfunctions Quadratic Fourfull Artin Short Proot Zeros | algebraic number theory that HOL Light's `ANT/` does not have (the field of algebraic numbers, local fields and local reciprocity, quadratic fields and the genera of quadratic forms, Picard groups, discrete subgroups), at the paths that the files would have in HOL Light, cut down in the same way |
+| `FLT/` | 249 | 177,929 | 230 | RH ABC H10 Beal Fermat Catalan Consequences Mazur Koch Forms Belyi Szpiro Lindelof Mertens Gaps Progressions Nonresidue Miller Ideals Lfunctions Quadratic Fourfull Artin Short Proot Zeros Farey | number theory from the proof of Fermat's Last Theorem in HOL Light (adeles and ideles, Hecke characters, class field theory, Witt vectors and more), cut down to what the proofs here use |
+| `ANT/` | 20 | 14,300 | 13 | RH ABC H10 Beal Fermat Catalan Consequences Mazur Koch Forms Belyi Szpiro Lindelof Mertens Gaps Progressions Nonresidue Miller Ideals Lfunctions Quadratic Fourfull Artin Short Proot Zeros Farey | algebraic number theory that HOL Light's `ANT/` does not have (the field of algebraic numbers, local fields and local reciprocity, quadratic fields and the genera of quadratic forms, Picard groups, discrete subgroups), at the paths that the files would have in HOL Light, cut down in the same way |
 | `Algebra/` | 2 | 4,305 | 2 | RH Progressions Nonresidue Miller Ideals Lfunctions Quadratic Artin Short Proot | the cohomology of Galois groups and the theorem of Tate and Nakayama: two files beside HOL Light's `Algebra/`, cut down in the same way |
 | `Baker/` | 6 | 3,658 | 4 | H10 Mazur | the theorem of Schneider and Lang and its use for elliptic functions of the third kind: files beside HOL Light's `Baker/` |
 | `Elliptic/` | 114 | 79,217 | 101 | H10 Mazur Szpiro | elliptic curves, Diophantine sets, Hilbert's tenth problem over the integers and the theory under the criterion for congruent numbers, cut down in the same way |
-| `Library/` | 7 | 3,260 | 6 | RH ABC H10 Beal Fermat Catalan Consequences Mazur Koch Forms Belyi Szpiro Lindelof Mertens Gaps Progressions Nonresidue Miller Ideals Lfunctions Quadratic Fourfull Artin Short Proot Zeros | matrices over a commutative ring, the modular group and a count of the zeros of polynomials: files beside HOL Light's `Library/`, cut down in the same way |
+| `Library/` | 7 | 3,260 | 6 | RH ABC H10 Beal Fermat Catalan Consequences Mazur Koch Forms Belyi Szpiro Lindelof Mertens Gaps Progressions Nonresidue Miller Ideals Lfunctions Quadratic Fourfull Artin Short Proot Zeros Farey | matrices over a commutative ring, the modular group and a count of the zeros of polynomials: files beside HOL Light's `Library/`, cut down in the same way |
 | `Modular/` | 84 | 50,406 | 56 | RH H10 Mazur Progressions Nonresidue Miller Ideals Lfunctions Quadratic Artin Short Proot | modular forms and theta functions, cut down in the same way |
 | `Multivariate/` | 7 | 1,730 | 6 | RH H10 Beal Fermat Catalan Mazur Progressions Nonresidue Miller Ideals Lfunctions Quadratic Fourfull Artin Short Proot | sums of Gaussians, the characters of finite cyclic groups, Euler factors and matrices indexed by sets: files beside HOL Light's `Multivariate/`, cut down in the same way |
-| `Sieve/` | 3 | 909 | 2 | RH ABC H10 Beal Fermat Catalan Consequences Mazur Koch Forms Belyi Szpiro Lindelof Mertens Gaps Progressions Nonresidue Miller Ideals Lfunctions Quadratic Fourfull Artin Short Proot Zeros | Dirichlet L-functions on the whole plane, the theorem of Green and Tao in a residue class and a lemma on logarithmic derivatives: files beside HOL Light's `Sieve/` |
-| all | 2,633 | 1,356,822 | 1,244 | | |
+| `Sieve/` | 3 | 909 | 2 | RH ABC H10 Beal Fermat Catalan Consequences Mazur Koch Forms Belyi Szpiro Lindelof Mertens Gaps Progressions Nonresidue Miller Ideals Lfunctions Quadratic Fourfull Artin Short Proot Zeros Farey | Dirichlet L-functions on the whole plane, the theorem of Green and Tao in a residue class and a lemma on logarithmic derivatives: files beside HOL Light's `Sieve/` |
+| all | 2,638 | 1,360,587 | 1,244 | | |
 
 "Lines" are the lines of the files as they stand here, comments and blank lines included.
 "Cut down" are the files from which definitions and theorems were taken out because no
 theorem that the check files then printed depended on them (section 5). "Loaded by" names the
 loads of section 3. The data file of `Beal/` is counted as a file.
 
-The repository holds only the files that HOL Light itself lacks: the twenty-seven loads read
+The repository holds only the files that HOL Light itself lacks: the twenty-eight loads read
 304 more files from HOL Light's own library.
 
 ## 3. The loads
@@ -69,12 +69,12 @@ The repository holds only the files that HOL Light itself lacks: the twenty-seve
 | `Extras/check_catalan.ml` | `Extras/catalan_conjecture.ml` | 2 |
 | `Extras/check_abc_consequences.ml` | `Extras/abc_consequences.ml` | 9 (of the seven files of `Extras/` that it loads) |
 | `Extras/check_mazur.ml` | `Extras/mazur_conjecture.ml` | 2 |
-| `Extras/check_von_koch.ml` | `Extras/von_koch.ml`<br>`Extras/mertens_theorems.ml` | 4 (one of them of `Extras/von_koch_contour.ml`, which it loads)<br>3 |
+| `Extras/check_von_koch.ml` | `Extras/von_koch.ml`<br>`Extras/mertens_theorems.ml`<br>`Extras/mertens_constant.ml` | 4 (one of them of `Extras/von_koch_contour.ml`, which it loads)<br>3<br>3 |
 | `Extras/check_rh_forms.ml` | `Extras/riemann_hypothesis_forms.ml` | 5 |
 | `Extras/check_abc_consequences_belyi.ml` | `Extras/abc_consequences_belyi.ml` | 4 (of the three files of `Extras/` that it loads) |
 | `Extras/check_szpiro.ml` | `Extras/abc_app_szpiro.ml` | 2 (and, by this check file alone, 16 definitions under their statements) |
 | `Extras/check_lindelof.ml` | `Extras/lindelof_hypothesis.ml` | 5 (two of them of `Extras/zeta_halfplane.ml`, which it loads) |
-| `Extras/check_mertens.ml` | `Extras/mobius_series.ml`<br>`Extras/liouville_function.ml` | 5 (one of them of `Extras/mertens_function.ml`, which it loads)<br>2 |
+| `Extras/check_mertens.ml` | `Extras/mobius_series.ml`<br>`Extras/liouville_function.ml`<br>`Extras/redheffer_matrix.ml` | 5 (one of them of `Extras/mertens_function.ml`, which it loads)<br>2<br>2 |
 | `Extras/check_prime_gaps.ml` | `Extras/prime_gaps.ml` | 3 |
 | `Extras/check_primes_in_progressions.ml` | `Extras/least_prime_in_progression.ml` | 5 (one of them of `Extras/grh_character_sums.ml` and three of `Extras/primes_in_progressions.ml`, which it loads) |
 | `Extras/check_least_nonresidue.ml` | `Extras/least_nonresidue.ml` | 2 |
@@ -88,6 +88,7 @@ The repository holds only the files that HOL Light itself lacks: the twenty-seve
 | `Extras/check_prime_ideals_short.ml` | `Extras/prime_ideals_short.ml` | 6 |
 | `Extras/check_least_primitive_root.ml` | `Extras/least_primitive_root.ml` | 3 |
 | `Extras/check_zero_counting.ml` | `Extras/zero_counting.ml` | 2 |
+| `Extras/check_franel_landau.ml` | `Extras/franel_landau.ml` | 4 (one of them of `Extras/farey_sums.ml`, which it loads) |
 | `H10/check_undecidability.ml` (optional) | `H10/hilbert_tenth_over_q.ml`<br>`H10/undecidability.ml` | 3 (of `H10/undecidability.ml`) |
 
 `make.ml` loads the first top file of each of the first eighteen rows in this order, with
@@ -95,8 +96,9 @@ The repository holds only the files that HOL Light itself lacks: the twenty-seve
 `Extras/least_prime_ideal.ml`, `Extras/mobius_character_sums.ml`,
 `Extras/quadratic_field_primes.ml`, `Extras/mertens_theorems.ml`, `Extras/liouville_function.ml`,
 `Extras/artin_primitive_roots.ml`, `Extras/prime_ideals_short.ml`, `Extras/frobenius_erh.ml`,
-`Extras/least_primitive_root.ml`, `Extras/zero_counting.ml` and `Extras/artin_conjecture.ml`; it
-has no line for `Extras/least_nonresidue.ml`, which `Extras/miller_test.ml` loads, and none for
+`Extras/least_primitive_root.ml`, `Extras/zero_counting.ml`, `Extras/artin_conjecture.ml`,
+`Extras/redheffer_matrix.ml`, `Extras/mertens_constant.ml` and `Extras/franel_landau.ml`; it has
+no line for `Extras/least_nonresidue.ml`, which `Extras/miller_test.ml` loads, and none for
 `Extras/kummer_discriminant.ml` and `Extras/kummer_degree.ml`, which the load of
 `Extras/artin_primitive_roots.ml` reads. A file that an earlier top file has loaded is not loaded
 again. A check file prints every theorem that its top files themselves prove, and with them the
@@ -159,7 +161,14 @@ theorem of `Extras/power_residue_sums.ml` or of `Extras/gamma_argument.ml` is pr
 `GCS_CESARO_CHARACTERS` of `Extras/grh_character_sums.ml` is not: they are lemmas. No theorem of
 `Extras/artin_density.ml` is printed, and the sieve for a base a of
 `Extras/artin_primitive_roots.ml` (`ARTIN_HOOLEY_SIEVE`, with hypotheses on a main-term function)
-is not: they are lemmas.
+is not: they are lemmas. Of `Extras/redheffer_matrix.ml` they print the two statements with which
+its head begins, not the two other forms of the identity (`REDHEFFER_DETERMINANT_INT`,
+`REDHEFFER_DETERMINANT_MATRIX`); of `Extras/mertens_constant.ml` the three statements with which
+its head begins, not `MERTENS_PRODUCT_LOG_EULER`; and of `Extras/franel_landau.ml` the three
+statements with which its head begins and, among those of the top files as well, the first
+statement of the head of `Extras/farey_sums.ml` (`FAREY_COS_SUM`). No theorem of
+`Extras/sawtooth_integral.ml` is printed, and the other theorems of `Extras/farey_sums.ml` are
+not: they are lemmas here.
 
 ## 4. The groups of files
 

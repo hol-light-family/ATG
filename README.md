@@ -54,12 +54,17 @@ no lists of solutions, since the proof of abc is not effective. One stands on th
 Hilbert's tenth problem over Q, as its corollary: **Mazur's conjecture** on the topology of
 rational points is false.
 
-Six stand on the proof of the Riemann hypothesis. The first is **von Koch's theorem**, the
+Seven stand on the proof of the Riemann hypothesis. The first is **von Koch's theorem**, the
 prime number theorem with the error term of the Riemann hypothesis:
 psi(x) = x + O(sqrt(x) log(x)^2), with the estimates for theta(x) and pi(x) that go with it,
 and with them **Mertens's theorems** on the sums of 1/p and of log(p)/p and on the product
 of 1 - 1/p over the primes p <= x, with the error terms O(log(x) / sqrt(x)) and
-O(log(x)^2 / sqrt(x)) of the hypothesis. The second gives the hypothesis in **two classical
+O(log(x)^2 / sqrt(x)) of the hypothesis, and with the constants named for the product and for
+the sum of 1/p: the product is exp(-gamma) / log x + O(1 / sqrt(x)) with Euler's constant gamma,
+and the sum of 1/p is log log x + gamma + B + O(log(x) / sqrt(x)), where B is the sum of
+log(1 - 1/p) + 1/p over all primes p. That the product times log x tends to exp(-gamma) is
+**Mertens's third theorem**; it is proved here without the hypothesis as well.
+The second gives the hypothesis in **two classical
 forms**, for a reader who wants to check the statement against a textbook: Riemann's own, on
 the zeros of his function xi, and one on the zeros of a convergent series, with no analytic
 continuation. The other three are classical consequences of the hypothesis, as von Koch's
@@ -67,12 +72,22 @@ theorem is: the **Lindelof hypothesis**, zeta(1/2 + it) = O(|t|^e) for every e >
 bound O(log |t|) for zeta'/zeta to the right of the critical line; the bound O(x^(1/2 + e))
 for the **Mertens function**, the sum of the Moebius function mu(n) over the n <= x, and for
 the sums of the **Liouville function**, with the convergence of the series of mu(n) / n^s to
-1 / zeta(s) for Re s > 1/2; and **Cramer's theorem** on the gaps between consecutive primes
+1 / zeta(s) for Re s > 1/2, and with the theorem of Redheffer: the Mertens function M(n) is the
+determinant of **Redheffer's matrix**, the n by n matrix of zeros and ones that has a one in row
+i and column j exactly if j = 1 or i divides j, so that the bound is a bound for these
+determinants;
+and **Cramer's theorem** on the gaps between consecutive primes
 p < q: q - p = O(sqrt(p) log(p)). The sixth is the **Riemann-von Mangoldt formula** for the
 number N(T) of the zeros of zeta in the critical strip with 0 < Im s <= T, counted with their
 orders: N(T) = (T / 2 pi) log(T / 2 pi) - T / 2 pi + O(log T), and the same for the zeros on the
 critical line. In the books this formula has no hypothesis, and the classical proofs need none;
 the proof here uses the Riemann hypothesis.
+The seventh is the **theorem of Franel and Landau** on the Farey fractions of order n, the
+fractions in the interval 0 < x <= 1 with denominators up to n: if f_1 < f_2 < ... < f_m are
+these fractions in their order, then the sum of the |f_k - k/m| over k is O(n^(1/2 + e)) and the
+sum of the (f_k - k/m)^2 is O(n^(e - 1)), for every e > 0. Two identities that need no
+hypothesis come with it: Franel's formula for the sum of the squares, and that the sum of
+cos(2 pi x) over the Farey fractions x of order n is the Mertens function M(n).
 
 Six stand on the generalized Riemann hypothesis for Dirichlet L-functions, one of the
 forms named above, and each of them is uniform in the modulus. The first is the distribution
@@ -661,11 +676,75 @@ explicit constants ("Sharper bounds for the Chebyshev functions theta(x) and psi
 Mathematics of Computation 30, 1976). The hypothesis is a theorem here, so the statements have
 no hypothesis.
 
-The statements say that there are such numbers M, c and E, and do not name them. M is Mertens's
-constant. That c = exp(-gamma) for Euler's constant gamma is the third theorem of Mertens; it is
-not proved here. HOL Light's library has forms that do not use the hypothesis: the first
-statement with 50 / log x on the right (`MERTENS_RECIP`, `Sieve/primes.ml`), and that the limit
-E exists (`MERTENS_LIMIT`, `100/pnt.ml`). `product` is the product over a finite set.
+These three statements say that there are such numbers M, c and E, and do not name them. M is
+Mertens's constant, and c = exp(-gamma) for Euler's constant gamma, which is the third theorem
+of Mertens: the statements of `Extras/mertens_constant.ml`, below, name M and c. HOL Light's
+library has forms that do not use the hypothesis: the first statement with 50 / log x on the
+right (`MERTENS_RECIP`, `Sieve/primes.ml`), and that the limit E exists (`MERTENS_LIMIT`,
+`100/pnt.ml`). `product` is the product over a finite set.
+
+Mertens's third theorem with Euler's constant, and Mertens's constant:
+
+```
+RH_MERTENS_THIRD =
+  |- exists C.
+       forall x.
+           &2 <= x
+           ==> abs
+               (product {p | prime p /\ &p <= x} (\p. &1 - inv (&p)) * log x -
+                exp (--euler_mascheroni)) <=
+               C * log x / sqrt x
+
+RH_MERTENS_SECOND =
+  |- exists B C.
+       ((\n.
+             sum {p | prime p /\ p <= n} (\p. log (&1 - inv (&p)) + inv (&p))) --->
+        B)
+       sequentially /\
+       (forall x.
+            &2 <= x
+            ==> abs
+                (sum {p | prime p /\ &p <= x} (\p. inv (&p)) -
+                 log (log x) -
+                 (euler_mascheroni + B)) <=
+                C * log x / sqrt x)
+
+MERTENS_THIRD =
+  |- ((\n. product {p | prime p /\ p <= n} (\p. &1 - inv (&p)) * log (&n)) --->
+    exp (--euler_mascheroni))
+   sequentially
+```
+
+The constants of Mertens's theorems (`Extras/mertens_constant.ml`). In the usual notation, with
+gamma for Euler's constant and with p running over the primes: for real x >= 2 the product of
+1 - 1/p over the p <= x is exp(-gamma) / log x + O(1 / sqrt(x)), and the sum of 1/p over the
+p <= x is log log x + gamma + B + O(log(x) / sqrt(x)), where B is the sum of log(1 - 1/p) + 1/p
+over all primes p; and the product of 1 - 1/p over the p <= n, times log n, tends to exp(-gamma)
+as n grows. The third statement is the third theorem of Mertens, of the paper of 1874 named
+above: the product is asymptotic to exp(-gamma) / log x. The number gamma + B is Mertens's
+constant, the M of his second theorem (G. H. Hardy and E. M. Wright, An introduction to the
+theory of numbers, chapter XXII).
+
+The third statement uses no hypothesis: what its proof takes from the file of Mertens's theorems
+are two lemmas that are proved there from HOL Light's library alone (`RMT_LOG_SERIES`,
+`RMT_LOG_SQRT`). It is proved in a stronger form, with the error term of Mertens for the
+logarithm of the product: the sum of -log(1 - 1/p) over the primes p <= x differs from
+log log x + gamma by at most C / log x (`MERTENS_PRODUCT_LOG_EULER`). The first two statements
+have the error terms of the Riemann hypothesis. They are `RH_MERTENS_PRODUCT` and
+`RH_MERTENS_RECIP`, above, with their constants named: c = exp(-gamma) and M = gamma + B. The
+hypothesis is a theorem here, so the statements have none; it enters through those two theorems,
+into the first two statements and nowhere else in the file. Each of the two error terms is in
+fact equivalent to the Riemann hypothesis: by partial summation it gives back von Koch's bound
+for the sum of log p over the primes p <= x, which implies the hypothesis. That direction is not
+proved here.
+
+In the statements `euler_mascheroni` is Euler's constant gamma, a constant of HOL Light
+(`Multivariate/gamma.ml`): the limit of 1 + 1/2 + ... + 1/n - log n (`EULER_MASCHERONI`).
+`(f ---> l) sequentially` says that the sequence f of real numbers tends to l. The sums and the
+products are over the primes p <= x for a real number x, or over the primes p <= n for a natural
+number n. In the second statement B is given as the limit of the sums of log(1 - 1/p) + 1/p over
+the primes p <= n; there is one such limit only. The constants C are bound by quantifiers, and
+no value is given for them.
 
 Two classical forms of the Riemann hypothesis:
 
@@ -962,6 +1041,55 @@ hypothesis: the Dirichlet series of lambda is zeta(2s) / zeta(s) (Titchmarsh, ch
 G. Polya asked in 1919 whether lambda(1) + ... + lambda(n) <= 0 for all n >= 2, which would
 imply the hypothesis; C. B. Haselgrove showed in 1958 that the answer is no.
 
+The determinant of Redheffer's matrix:
+
+```
+REDHEFFER_DETERMINANT =
+  |- forall n.
+       1 <= n
+       ==> ring_det real_ring (1..n)
+           (\i j. if j = 1 \/ i divides j then &1 else &0) =
+           sum (1..n) mobius
+
+REDHEFFER_DETERMINANT_BOUND =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall n.
+                    1 <= n
+                    ==> abs
+                        (ring_det real_ring (1..n)
+                        (\i j. if j = 1 \/ i divides j then &1 else &0)) <=
+                        C * &n rpow (&1 / &2 + e))
+```
+
+Redheffer's matrix (`Extras/redheffer_matrix.ml`). R(n) is the n by n matrix of zeros and ones
+that has a one in row i and column j exactly if j = 1 or i divides j. The first statement says
+that its determinant is the Mertens function: det R(n) = M(n), the sum of mu(k) over the k from
+1 to n; for n = 4 both are -1. This is the theorem of R. M. Redheffer ("Eine explizit loesbare
+Optimierungsaufgabe", in Numerische Methoden bei Optimierungsaufgaben, Band 3, Birkhaeuser,
+1977). It is an identity and uses no hypothesis. The second statement is the bound for M(n) read
+through the identity: for every e > 0 there is a constant C, which depends on e only, such
+that |det R(n)| <= C n^(1/2 + e) for all n >= 1. The bound for M(n) follows from the Riemann
+hypothesis and is equivalent to it, so that the Riemann hypothesis is equivalent to a statement
+on the determinants of matrices of zeros and ones. Here the hypothesis is a theorem, and the
+statement has no hypothesis; it enters through the bound for the Mertens function, in the form
+`MERTENS_FUNCTION_BOUND_NUM` (`Extras/mertens_function.ml`), and into the second statement only.
+The other direction, that the bound for every e > 0 implies the Riemann hypothesis, is not
+proved here.
+
+In the statements the matrix is a function of two indices, and `ring_det r s f`
+(`Library/ring_det.ml` of HOL Light) is the determinant over the commutative ring r of the
+square array f on the finite index set s: the sum over the permutations p of s of the sign of p
+times the product of the f i (p i) over the i in s. Here r is `real_ring`, the ring of the real
+numbers (`Library/ringtheory.ml`), and s is `1..n`, the set of the natural numbers from 1 to n.
+So the size n is a variable of the statements, and the second can say that one constant C serves
+for all n; a matrix of the type real^N^N of `Multivariate/determinants.ml` has its size in its
+type. The identity is proved in that form as well (`REDHEFFER_DETERMINANT_MATRIX`, with `det`,
+for n the dimension of the type N), and for the determinant over the ring of the integers
+(`REDHEFFER_DETERMINANT_INT`); these two are not printed. The condition 1 <= n is needed in both
+statements: the determinant of the empty array is 1, while M(0) = 0.
+
 Cramer's theorem on the gaps between primes:
 
 ```
@@ -1065,6 +1193,118 @@ of f at z, so the summand at z is the least k such that the k-th derivative of z
 plane. The set of the first statement is finite, and the map from t to 1/2 + i t takes the set
 of the second one-to-one onto it, so the sums are sums over the zeros. No constant is defined
 for the statements.
+
+### Extras: the Farey fractions and the theorem of Franel and Landau
+
+```
+FAREY_COS_SUM =
+  |- forall n.
+       sum {&a / &q | 1 <= a /\ a <= q /\ q <= n} (\x. cos (&2 * pi * x)) =
+       sum (1..n) mobius
+
+FRANEL_FORMULA =
+  |- forall n.
+       1 <= n
+       ==> &(CARD {&a / &q | 1 <= a /\ a <= q /\ q <= n}) *
+           sum {&a / &q | 1 <= a /\ a <= q /\ q <= n}
+           (\f.
+                (f -
+                 &(CARD
+                  {g | g IN {&a / &q | 1 <= a /\ a <= q /\ q <= n} /\ g <= f}) /
+                 &(CARD {&a / &q | 1 <= a /\ a <= q /\ q <= n})) pow
+                2) =
+           (sum (1..n)
+            (\a.
+                 sum (1..n)
+                 (\b.
+                      sum (1..n DIV a) mobius *
+                      sum (1..n DIV b) mobius *
+                      &(gcd (a,b)) pow 2 / (&a * &b))) -
+            &1) /
+           &12
+
+FRANEL_SQUARES =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall n.
+                    1 <= n
+                    ==> sum {&a / &q | 1 <= a /\ a <= q /\ q <= n}
+                        (\f.
+                             (f -
+                              &(CARD
+                               {g | g IN
+                                    {&a / &q | 1 <= a /\ a <= q /\ q <= n} /\
+                                    g <= f}) /
+                              &(CARD {&a / &q | 1 <= a /\ a <= q /\ q <= n})) pow
+                             2) <=
+                        C * &n rpow (e - &1))
+
+FRANEL_LANDAU =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall n.
+                    1 <= n
+                    ==> sum {&a / &q | 1 <= a /\ a <= q /\ q <= n}
+                        (\f.
+                             abs
+                             (f -
+                              &(CARD
+                               {g | g IN
+                                    {&a / &q | 1 <= a /\ a <= q /\ q <= n} /\
+                                    g <= f}) /
+                              &(CARD {&a / &q | 1 <= a /\ a <= q /\ q <= n}))) <=
+                        C * &n rpow (&1 / &2 + e))
+```
+
+The Farey fractions of order n are the rational numbers x with 0 < x <= 1 whose denominator is
+at most n: the Farey sequence of order n without its first term 0. Those of order 5 are 1/5,
+1/4, 1/3, 2/5, 1/2, 3/5, 2/3, 3/4, 4/5 and 1. The first statement (`Extras/farey_sums.ml`): the
+sum of cos(2 pi x) over the Farey fractions x of order n is M(n), where
+M(y) = mu(1) + ... + mu(y) is the Mertens function, the sum of the Moebius function. It is the
+real part of the classical identity that the sum of exp(2 pi i x) over the Farey fractions of
+order n is M(n). For the other three statements (`Extras/franel_landau.ml`) let
+f_1 < f_2 < ... < f_m be the Farey fractions of order n in their order, so that f_m = 1, and let
+d_k = f_k - k/m be the difference between the k-th of them and the k-th of m equally spaced
+points of the same interval. The second statement is Franel's formula: for n >= 1,
+m (d_1^2 + ... + d_m^2) = (S - 1) / 12, where S is the sum over the a, b <= n of
+M([n/a]) M([n/b]) gcd(a,b)^2 / (a b), with the integer part [n/a] of n/a. The third, the form of
+Franel: for every e > 0 there is a constant C such that d_1^2 + ... + d_m^2 <= C n^(e - 1) for
+all n >= 1. The fourth, the form of Landau: for every e > 0 there is a constant C such
+that |d_1| + ... + |d_m| <= C n^(1/2 + e) for all n >= 1.
+
+The two bounds are the theorem of J. Franel and E. Landau (Franel, "Les suites de Farey et le
+probleme des nombres premiers", and Landau, "Bemerkungen zu der vorstehenden Abhandlung von
+Herrn Franel", Nachrichten von der Gesellschaft der Wissenschaften zu Goettingen, 1924;
+H. M. Edwards, Riemann's zeta function, 1974, section 12.2). They are consequences of the
+Riemann hypothesis, which is a theorem of this repository (`RH_MAIN_RIEMANN_HYPOTHESIS`), so the
+statements have no hypothesis. The hypothesis enters through the bound for the Mertens function
+(`MERTENS_FUNCTION_BOUND_NUM`, `Extras/mertens_function.ml`) and nowhere else. Each of the two
+bounds is in fact equivalent to the Riemann hypothesis; that direction is not proved here.
+Franel's formula and the sum of the cosines are identities and use no hypothesis at all. The
+constants C depend on e only, and the statements give no value for them.
+
+In the statements the Farey fractions of order n are a set of real numbers,
+`{&a / &q | 1 <= a /\ a <= q /\ q <= n}`: the numbers a/q with natural numbers 1 <= a <= q <= n.
+Nothing is said of lowest terms: a set has each of its numbers once, so that it is the same set
+with or without the condition that a and q are coprime. No enumeration of the fractions is used.
+For a Farey fraction f the statements take the number of the Farey fractions g with `g <= f`, a
+`CARD`: it is the number of the fractions that are not larger than f, that is, the place k of
+f = f_k among them. The `CARD` of the whole set is m, and f minus the quotient of the two is
+d_k. `mobius` is the Moebius function, so that `sum (1..y) mobius` is M(y), `n DIV a` is [n/a],
+and `gcd` is the greatest common divisor. The condition 1 <= n: for n = 0 there is no Farey
+fraction, and the two sides of Franel's formula would be 0 and -1/12.
+
+`Extras/farey_sums.ml` has the identity behind the first statement (`FAREY_SUM`): for every real
+function h the sum of h over the Farey fractions of order n is the sum over the k <= n of
+M([n/k]) (h(1/k) + h(2/k) + ... + h(k/k)). With it the file gives the bound O(n^(1/2 + e)) for
+the sum of the cosines, which is the bound for M(n) again (`FAREY_COS_BOUND`), the number of the
+Farey fractions up to a point t and their number m through the Mertens function (`FAREY_COUNT`,
+`FAREY_CARD`), and m >= n^2 / 8 (`FAREY_CARD_LOWER`). `Extras/sawtooth_integral.ml`, a file on
+HOL Light's library alone, has the integral on which Franel's formula rests: for natural numbers
+a, b >= 1 the integral over [0,1] of {a t} {b t} is 1/4 + gcd(a,b)^2 / (12 a b), where {x} is
+the fractional part of x (`FRAC_PRODUCT_INTEGRAL`). These theorems are not printed.
 
 ### Extras: primes in arithmetic progressions, the least quadratic non-residue, and Miller's test
 
@@ -2188,6 +2428,11 @@ for all moduli, all characters and all d; no value is given for it.
   The statements on Artin's conjecture for every base and on the degrees of the Kummer fields use
   constants of HOL Light alone as well: besides those named above, `gcd`, `ODD`, `EVEN` and
   `num_of_int` of its core.
+  The statements on the determinant of Redheffer's matrix, on Mertens's third theorem and on the
+  Farey fractions use constants of HOL Light alone as well: besides those named above, `ring_det`
+  (`Library/ring_det.ml`), `real_ring` (`Library/ringtheory.ml`), `euler_mascheroni`
+  (`Multivariate/gamma.ml`), `exp` and `cos` (`Multivariate/transcendentals.ml`), and `divides`
+  and `DIV` of its core.
 
 ### What the check files print
 
@@ -2264,6 +2509,7 @@ HOL_CHECK=Extras/check_artin.ml                  HOL_ML_PATH=$PWD/init.ml /path/
 HOL_CHECK=Extras/check_prime_ideals_short.ml     HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 HOL_CHECK=Extras/check_least_primitive_root.ml   HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 HOL_CHECK=Extras/check_zero_counting.ml          HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_franel_landau.ml          HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 ```
 
 The link of Hilbert's tenth problem over Q to logic is not part of these loads: `make.ml`,
@@ -2292,12 +2538,12 @@ blank lines):
 | Catalan's conjecture | `Extras/check_catalan.ml` | 2 | 904 | 495,367 | 232 | 741,123 | 3,886 | 1.4 GB |
 | consequences of the abc conjecture | `Extras/check_abc_consequences.ml` | 9 | 538 | 254,990 | 128 | 626,598 | 2,305 | 1.0 GB |
 | Mazur's conjecture is false | `Extras/check_mazur.ml` | 2 | 896 | 452,910 | 266 | 812,682 | 4,806 | 1.4 GB |
-| von Koch's theorem and Mertens's theorems | `Extras/check_von_koch.ml` | 7 | 834 | 360,651 | 132 | 630,031 | 3,026 | 1.2 GB |
+| von Koch's theorem and Mertens's theorems | `Extras/check_von_koch.ml` | 10 | 835 | 362,098 | 132 | 630,031 | 3,026 | 1.2 GB |
 | two classical forms of the Riemann hypothesis | `Extras/check_rh_forms.ml` | 5 | 830 | 353,942 | 128 | 626,598 | 2,845 | 1.1 GB |
 | Roth's theorem, and Mordell's conjecture for hyperelliptic curves | `Extras/check_abc_consequences_belyi.ml` | 4 | 538 | 256,770 | 132 | 651,914 | 2,646 | 1.1 GB |
 | Szpiro's conjecture | `Extras/check_szpiro.ml` | 2 | 589 | 302,720 | 191 | 713,666 | 3,106 | 1.2 GB |
 | the Lindelof hypothesis | `Extras/check_lindelof.ml` | 5 | 834 | 361,230 | 129 | 628,025 | 3,026 | 1.2 GB |
-| the Mertens function, the series of the Moebius function and the Liouville function | `Extras/check_mertens.ml` | 7 | 836 | 361,881 | 129 | 628,025 | 3,026 | 1.2 GB |
+| the Mertens function, the series of the Moebius function, the Liouville function and Redheffer's matrix | `Extras/check_mertens.ml` | 9 | 837 | 362,281 | 129 | 628,025 | 2,966 | 1.1 GB |
 | Cramer's theorem on the gaps between primes | `Extras/check_prime_gaps.ml` | 3 | 835 | 361,862 | 132 | 630,031 | 3,046 | 1.2 GB |
 | primes in arithmetic progressions | `Extras/check_primes_in_progressions.ml` | 5 | 1,207 | 591,526 | 179 | 716,800 | 4,946 | 1.5 GB |
 | the least quadratic non-residue | `Extras/check_least_nonresidue.ml` | 2 | 1,205 | 590,158 | 174 | 709,712 | 4,886 | 1.5 GB |
@@ -2311,16 +2557,17 @@ blank lines):
 | prime ideals of degree one in short intervals | `Extras/check_prime_ideals_short.ml` | 6 | 1,210 | 597,495 | 173 | 709,526 | 5,067 | 1.5 GB |
 | the least primitive root of a prime | `Extras/check_least_primitive_root.ml` | 3 | 1,206 | 591,935 | 180 | 716,635 | 4,986 | 1.5 GB |
 | the Riemann-von Mangoldt formula | `Extras/check_zero_counting.ml` | 2 | 836 | 363,160 | 129 | 628,025 | 3,026 | 1.1 GB |
-| all the proofs in one session | `check.ml` | 200 | 2,628 | 1,275,215 | 304 | 848,677 | 19,149 | 6.5 GB |
+| the Farey fractions and the theorem of Franel and Landau | `Extras/check_franel_landau.ml` | 4 | 837 | 362,886 | 130 | 629,025 | 3,046 | 1.2 GB |
+| all the proofs in one session | `check.ml` | 209 | 2,633 | 1,278,998 | 304 | 848,677 | 19,109 | 6.5 GB |
 | the link to logic (optional; after `H10/hilbert_tenth_over_q.ml`, which the load has first) | `H10/check_undecidability.ml` | 3 | 901 | 459,852 | 267 | 813,388 | 4,786 | 1.5 GB |
-| the files of the repository (`doc/LAYOUT.md`) | | | 2,633 | 1,356,822 | | | | |
+| the files of the repository (`doc/LAYOUT.md`) | | | 2,638 | 1,360,587 | | | | |
 | of them cut down | | | 1,244 | | | | | |
 
 HOL Light is kept working back to OCaml 4.05, and the proofs load there as well (OCaml 4.05.0
-with camlp5 7.10): each of the twenty-nine loads ends with the theorems printed above and the same
+with camlp5 7.10): each of the thirty loads ends with the theorems printed above and the same
 three axioms. They need more memory there: between 15 and 30 GB for Beal's conjecture alone and
-for all the proofs in one session, and less than 6 GB for each of the other twenty-seven.
-The twenty-nine loads have also been made on OCaml 5.4.0, the OCaml of the re-check with HOLTrace
+for all the proofs in one session, and less than 6 GB for each of the other twenty-eight.
+The thirty loads have also been made on OCaml 5.4.0, the OCaml of the re-check with HOLTrace
 (below): the same theorems and axioms, in about the same time.
 
 The load of `H10/check.ml` contains the proof of the abc conjecture, and `RH/check.ml` loads
@@ -2329,8 +2576,8 @@ The load of `Extras/check_abc_consequences.ml` is that of the proof of the abc c
 12 seconds more, and the load of `Extras/check_mazur.ml` that of the proof for
 Hilbert's tenth problem and less than a second more.
 The load of `Extras/check_von_koch.ml` is that of `RH/riemann_hypothesis.ml` and
-72 seconds more, for four files of HOL Light's `Sieve/`, the four files of the
-proof and the file of Mertens's theorems, and the load of `Extras/check_rh_forms.ml` that of
+76 seconds more, for four files of HOL Light's `Sieve/`, the four files of the
+proof and the two files of Mertens's theorems, and the load of `Extras/check_rh_forms.ml` that of
 `RH/riemann_hypothesis.ml` and about a second more.
 The load of `Extras/check_abc_consequences_belyi.ml` is that of the proof of the abc conjecture
 and 332 seconds more, most of them for HOL Light's `100/transcendence.ml`: beyond that
@@ -2343,7 +2590,7 @@ nine files of `Extras/`.
 The loads of `Extras/check_lindelof.ml`, `Extras/check_mertens.ml` and `Extras/check_prime_gaps.ml`
 are that of `RH/riemann_hypothesis.ml` and 62, 63 and 81 seconds more: the first
 reads three of the four files of the proof of von Koch's theorem, HOL Light's `Sieve/perron.ml`
-and two files of its own, the second the same and four files of its own, and the third the
+and two files of its own, the second the same and five files of its own, and the third the
 whole load of von Koch's theorem and two files of its own.
 The loads of `Extras/check_primes_in_progressions.ml`, `Extras/check_least_nonresidue.ml` and
 `Extras/check_miller.ml` contain those of `RH/riemann_hypothesis.ml` and of `RH/grh_lfun.ml`,
@@ -2372,7 +2619,10 @@ of `RH/grh_lfun.ml` and takes 146 seconds more: beyond them it reads seven files
 and nine files of HOL Light's `Sieve/`, among them `Sieve/linear.ml`, `Sieve/jurkat.ml` and
 `Sieve/dde.ml`, the files of the linear sieve.
 The load of `Extras/check_zero_counting.ml` contains that of `Extras/lindelof_hypothesis.ml`, the
-top file of the Lindelof hypothesis, and takes 10 seconds more, for two files of `Extras/`. A
+top file of the Lindelof hypothesis, and takes 10 seconds more, for two files of `Extras/`.
+The load of `Extras/check_franel_landau.ml` is that of `RH/riemann_hypothesis.ml` and
+74 seconds more: beyond it the load reads eight files of `Extras/`, five of which the load of
+`Extras/check_mertens.ml` reads as well, and two files of HOL Light's `Sieve/`. A
 top file can also be loaded by itself (`needs "RH/riemann_hypothesis.ml";;`), and the
 proofs can be loaded from a running session of HOL Light that was started in the root of
 this repository, by `loadt "check.ml";;` or `loadt "RH/check.ml";;` and so on; that way
@@ -2536,6 +2786,30 @@ numbers over the primes p <= x have a limit, with an error of at most 6/x; and t
 the exponential of minus the sum of the -log(1 - 1/p). The Riemann hypothesis enters through
 `VON_KOCH_THETA` and nowhere else.
 
+**The constants of Mertens's theorems** (`Extras/mertens_constant.ml`). Write U(x) for the sum
+of -log(1 - 1/p) over the primes p <= x, so that the product of 1 - 1/p over these primes is
+exp(-U(x)). By Mertens's theorem for the sum of 1/p in HOL Light's library (`MERTENS_RECIP`,
+`Sieve/primes.ml`) and a lemma on the difference between -log(1 - 1/p) and 1/p
+(`RMT_LOG_SERIES`, `Extras/mertens_theorems.ml`), U(x) = log log x + K + O(1 / log x) with a
+constant K that these theorems do not name, and what has to be shown is K = gamma
+(`MERTENS_CONSTANT_EULER`). The classical proof compares the sum of p^(-1-d) over the primes
+with log zeta(1 + d) as d tends to 0 and takes gamma from the integral of exp(-t) log t over the
+positive numbers t. Here the same comparison is made through Abel's limit theorem
+(`REAL_ABEL_LIMIT_THEOREM`, `Multivariate/realanalysis.ml`) against the harmonic series, where
+gamma is present by its definition, and no integral is needed. The primes are put into the
+blocks e^(k-1) < p <= e^k, and A(k) is the part of U of the k-th block. If
+A(1) + ... + A(n) - log n tends to K, then the sum of the A(k) r^k, plus log(1 - r), tends to
+K - gamma as r tends to 1 from below (`MERTENS_ABEL_HARMONIC`). With r = e^(-d) that sum is
+compared with log zeta(1 + d), through the Euler product (`EULER_PRODUCT`, `100/pnt.ml`), and
+log zeta(1 + d) + log d tends to 0 by the pole of zeta at 1 (`RIEMANN_ZETA_POLE`,
+`Multivariate/zeta.ml`): so K = gamma. Hence U(x) = log log x + gamma + O(1 / log x)
+(`MERTENS_PRODUCT_LOG_EULER`), and the exponential of -U(n) is the product: Mertens's third
+theorem. The constants of the statements with the error term of the hypothesis are identified
+through the uniqueness of a limit: the number c of `RH_MERTENS_PRODUCT` is the limit of the
+product times log n, as log(n) / sqrt(n) tends to 0, and the number M of `RH_MERTENS_RECIP` is
+the limit of the sum of 1/p minus log log n. No proof of `Extras/mertens_theorems.ml` is
+repeated.
+
 **Two classical forms of the Riemann hypothesis** (`Extras/riemann_hypothesis_forms.ml`). For
 Re s > 0 the function xi is a product of factors that have no zero there and of a factor that is
 (s - 1) zeta(s) but at s = 1, where it is 1; zeta has no zero with Re s >= 1 (`ZETA_NONZERO`, of
@@ -2639,6 +2913,17 @@ function f as in `LIOUVILLE_MULTIPLICATIVE_BOUND` has f(m r^2) = mu(m); so the s
 the n <= x is the sum of M(x / r^2) over the r >= 1 with r^2 <= x, and the bound for M bounds
 it.
 
+**Redheffer's matrix** (`Extras/redheffer_matrix.ml`). Let T be the n by n array with
+T(k,j) = mu(j/k) if k divides j, and 0 otherwise. It is upper triangular with ones on the
+diagonal, so its determinant is 1. The product R T has the entry [i = j] + [i >= 2] mu(j) in row
+i and column j, where [P] is 1 if P holds and 0 if not (`REDHEFFER_ENTRY`): the sum of mu over
+the divisors of m is [m = 1] (`DIVISORSUM_MOBIUS`, `Library/multiplicative.ml` of HOL Light). So
+R T is the identity plus the product of a column and a row, and by the Weinstein-Aronszajn
+identity, det(I + P Q) = det(I + Q P) for rectangular arrays P and Q
+(`RING_DET_WEINSTEIN_ARONSZAJN`, `Library/ring_det.ml`), its determinant is 1 plus the sum of
+mu(i) over the i from 2 to n, which is M(n). As det T = 1, this is det R. The bound is
+`MERTENS_FUNCTION_BOUND_NUM` for it.
+
 **Cramer's theorem** (`Extras/prime_gaps.ml`, `Extras/prime_gaps_explicit.ml`). Von Koch's
 estimate for theta gives at once a prime in every interval x < p <= x + C sqrt(x) log(x)^2, and
 with it the primes between cubes. Cramer's theorem saves one logarithm. The explicit formula of
@@ -2683,6 +2968,29 @@ the contour, whose left side is to the left of all the zeros, in the logarithm o
 of the critical line, which the left side takes, in the passage from the count on the rectangle
 to N(T), and in the second statement. The order of a zero is the least k such that the k-th
 derivative of zeta is not 0 there (`RVM_ORDER_DERIVATIVE`).
+
+**The Farey fractions and the theorem of Franel and Landau** (`Extras/farey_sums.ml`,
+`Extras/sawtooth_integral.ml`, `Extras/franel_landau.ml`). No coprime pairs, no lowest terms and
+no enumeration of the fractions are used: "k x is an integer" stands where the books have "the
+denominator of x divides k". For a Farey fraction x of order n the sum of M([n/k]) over the
+k <= n such that k x is an integer is 1 (`FAREY_UNIT`), and for 1 <= k <= n the points j/k with
+1 <= j <= k are the Farey fractions x of order n such that k x is an integer
+(`FAREY_MULTIPLES`); this gives `FAREY_SUM`. For h(x) = cos(2 pi x) the inner sums are the real
+parts of the sums of the k-th roots of unity, and the term k = 1 alone is left, which is M(n).
+For the function that is 1 up to t and 0 beyond it, the identity gives the number N(t) of the
+Farey fractions x <= t: N(t) - m t is minus the sum over the k <= n of M([n/k]) {k t}, with the
+fractional part {y} (`FAREY_COUNT`). Franel's formula is the integral of (N(t) - m t)^2 over
+[0,1] in two ways. For any finite nonempty set of m numbers in [0,1], with N(t) the number of
+those up to t, the integral is m times the sum of the squares of the differences between the
+numbers and their places divided by m, plus the sum of the numbers, minus m/2 and minus 1/6
+(`RANK_SQUARE_INTEGRAL`, by an induction that adjoins a number above all the others); for the
+Farey fractions the sum of the numbers is (m + 1) / 2. In the second way the square of the sum
+of the M([n/k]) {k t} is integrated term by term, with the integral of {a t} {b t}
+(`FRAC_PRODUCT_INTEGRAL`), which `Extras/sawtooth_integral.ml` computes on cells of the length
+1 / (a b) with the Chinese remainder theorem, without Fourier series. The bounds follow from a
+bound C n^(1 + e) for the double sum S with absolute values (`FRANEL_SUM_BOUND`), the one place
+where the Riemann hypothesis is used, through `MERTENS_FUNCTION_BOUND_NUM`: the form of Franel
+with m >= n^2 / 8, the form of Landau by Cauchy's inequality.
 
 **Primes in arithmetic progressions** (`Extras/primes_in_progressions.ml`,
 `Extras/least_prime_in_progression.ml`). The files of von Koch's theorem prove it for an entire
@@ -3023,6 +3331,16 @@ library. The Riemann-von Mangoldt formula stands on the proof of the Riemann hyp
 through `VK_XI_ZERO_HALF`, and its second statement cites the theorem itself; it takes lemmas
 of the files of von Koch's theorem and of the Lindelof hypothesis, and Stirling's formula for
 the gamma function from HOL Light's library.
+The bound for the determinant of Redheffer's matrix and the two bounds of Franel and Landau
+stand on the proof of the Riemann hypothesis through one statement, the bound for the Mertens
+function (`MERTENS_FUNCTION_BOUND_NUM`, `Extras/mertens_function.ml`), which the files of the
+determinant, of the sums over the Farey fractions and of the theorem of Franel and Landau cite
+once each; the identities beside them, the determinant itself, Franel's formula and the sum of
+the cosines, do not use it, and the integral of the product of two sawtooth functions stands in
+a file that loads HOL Light's library alone. The two statements of Mertens's theorems with their
+constants named stand on the two statements with the error term of the hypothesis whose
+constants they name; Mertens's third theorem stands on HOL Light's library and on two lemmas of
+the file of Mertens's theorems that do not use the hypothesis.
 
 **Sources.** The foundation and the proofs of the Riemann hypothesis, of the theorem for
 number fields, of abc and of Beal's conjecture were formalized in December 2026 from the
@@ -3124,6 +3442,14 @@ proved along the classical argument that the head of its file names (von Mangold
 Davenport, chapter 15; Titchmarsh, chapter IX; Backlund, 1918, for the change of the argument
 on the horizontal sides), and the head says where the proof here takes another way: the count
 of the zeros uses the Riemann hypothesis.
+The determinant of Redheffer's matrix, the constants of Mertens's theorems and the theorem of
+Franel and Landau are proved by the routes that the heads of their files describe, with the
+literature that they name (Redheffer, 1977; Mertens, 1874; Hardy and Wright, An introduction to
+the theory of numbers, chapter XXII; Franel and Landau, 1924; Edwards, Riemann's zeta function,
+1974, section 12.2): the determinant by the Weinstein-Aronszajn identity of HOL Light's library,
+Mertens's third theorem by Abel's limit theorem against the harmonic series, where the classical
+proof has an integral, and Franel's formula as an integral that is computed in two ways, by
+elementary means.
 
 The classical number theory
 under the proofs is in HOL Light's library, in `Elliptic/` and `Modular/`, and in the files
@@ -3147,7 +3473,7 @@ their statements, and its notice says what was added.
 
 ## Independent re-checking
 
-`holtrace/` re-checks twenty-seven of the loads with [HOLTrace](https://holtrace.cr.yp.to/) (D. J.
+`holtrace/` re-checks twenty-eight of the loads with [HOLTrace](https://holtrace.cr.yp.to/) (D. J.
 Bernstein): `RH/check.ml`, `ABC/check.ml`, `H10/check.ml`, `H10/check_undecidability.ml`,
 `Extras/check_fermat.ml`, `Extras/check_catalan.ml`, `Extras/check_abc_consequences.ml`,
 `Extras/check_mazur.ml`, `Extras/check_von_koch.ml`, `Extras/check_rh_forms.ml`,
@@ -3156,12 +3482,12 @@ Bernstein): `RH/check.ml`, `ABC/check.ml`, `H10/check.ml`, `H10/check_undecidabi
 `Extras/check_least_nonresidue.ml`, `Extras/check_miller.ml`, `Extras/check_prime_ideal.ml`,
 `Extras/check_lindelof_lfunctions.ml`, `Extras/check_quadratic_field_primes.ml`,
 `Extras/check_consecutive_fourfull.ml`, `Extras/check_kummer_fields.ml`, `Extras/check_artin.ml`,
-`Extras/check_prime_ideals_short.ml`, `Extras/check_least_primitive_root.ml` and
-`Extras/check_zero_counting.ml`,
-that is 197 of the 200 theorems that `check.ml` prints and the three of
+`Extras/check_prime_ideals_short.ml`, `Extras/check_least_primitive_root.ml`,
+`Extras/check_zero_counting.ml` and `Extras/check_franel_landau.ml`,
+that is 206 of the 209 theorems that `check.ml` prints and the three of
 the link to logic. For each load one session of HOL Light loads the proof while a tracer
-records the inferences of the kernel, cut into segments: in all 1,657 segments, 91.1 GB,
-3,015,229,063 inferences, 57 h 10 min of tracing (OCaml 5.4.0). HOLTrace's C checker, which is
+records the inferences of the kernel, cut into segments: in all 1,712 segments, 94.2 GB,
+3,115,571,350 inferences, 58 h 41 min of tracing (OCaml 5.4.0). HOLTrace's C checker, which is
 independent of HOL Light, verified every segment; one fresh session of HOL Light with its
 kernel unchanged replayed the segments of each run through that kernel and restored the
 theorems without hypotheses, with the three axioms only and with the statements of the traced
@@ -3208,7 +3534,9 @@ load and no check by HOLTrace: the trace of the finite searches of that proof wo
   (after Hooley), with the Kummer fields Q(zeta_k, a^(1/k)) and their degrees, which stand on HOL
   Light's library alone, and two more: the least primitive root of a prime, a consequence of the
   generalized Riemann hypothesis for Dirichlet L-functions, and the Riemann-von Mangoldt formula
-  for the number of the zeros of the zeta function. The top files are
+  for the number of the zeros of the zeta function, and three more on the Riemann hypothesis: the
+  determinant of Redheffer's matrix, which is the Mertens function, Mertens's third theorem with
+  Euler's constant, and the theorem of Franel and Landau on the Farey fractions. The top files are
   `Extras/beal_fermat_direct.ml`, `Extras/catalan_conjecture.ml`, `Extras/abc_consequences.ml`,
   `Extras/mazur_conjecture.ml`, `Extras/von_koch.ml`, `Extras/riemann_hypothesis_forms.ml`,
   `Extras/abc_consequences_belyi.ml`, `Extras/abc_app_szpiro.ml`, `Extras/lindelof_hypothesis.ml`,
@@ -3218,8 +3546,9 @@ load and no check by HOLTrace: the trace of the finite searches of that proof wo
   `Extras/quadratic_field_primes.ml`, `Extras/mertens_theorems.ml`,
   `Extras/liouville_function.ml`, `Extras/kummer_discriminant.ml`,
   `Extras/artin_primitive_roots.ml`, `Extras/prime_ideals_short.ml`, `Extras/frobenius_erh.ml`,
-  `Extras/least_primitive_root.ml`, `Extras/zero_counting.ml`, `Extras/kummer_degree.ml` and
-  `Extras/artin_conjecture.ml`.
+  `Extras/least_primitive_root.ml`, `Extras/zero_counting.ml`, `Extras/kummer_degree.ml`,
+  `Extras/artin_conjecture.ml`, `Extras/redheffer_matrix.ml`, `Extras/mertens_constant.ml` and
+  `Extras/franel_landau.ml`.
 - `H10/`: the integers are a Diophantine subset of the rationals. The top file is
   `H10/hilbert_tenth_over_q.ml`; `H10/undecidability.ml` is the top file of the optional link
   to logic.
@@ -3254,12 +3583,12 @@ load and no check by HOLTrace: the trace of the finite searches of that proof wo
   `Extras/check_least_nonresidue.ml`, `Extras/check_miller.ml`, `Extras/check_prime_ideal.ml`,
   `Extras/check_lindelof_lfunctions.ml`, `Extras/check_quadratic_field_primes.ml`,
   `Extras/check_consecutive_fourfull.ml`, `Extras/check_kummer_fields.ml`, `Extras/check_artin.ml`,
-  `Extras/check_prime_ideals_short.ml`, `Extras/check_least_primitive_root.ml` and
-  `Extras/check_zero_counting.ml` load one proof each, and
+  `Extras/check_prime_ideals_short.ml`, `Extras/check_least_primitive_root.ml`,
+  `Extras/check_zero_counting.ml` and `Extras/check_franel_landau.ml` load one proof each, and
   `H10/check_undecidability.ml` the optional link to logic.
 - `doc/`: `ROUTES.md` and the six route documents; `LAYOUT.md`, the directories and the
   groups of files; `timing.tsv` and `timing_sessions.tsv`, the times of the loads.
-- `holtrace/`: the scripts that re-check twenty-seven of the loads with HOLTrace, and the results of
+- `holtrace/`: the scripts that re-check twenty-eight of the loads with HOLTrace, and the results of
   our runs; see `holtrace/README.md`.
 
 ## Licence

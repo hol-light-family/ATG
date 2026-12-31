@@ -65,6 +65,37 @@ RH_MERTENS_FIRST =
                C * log x pow 2 / sqrt x
 hypotheses of the theorem: 0
 
+RH_MERTENS_THIRD =
+  |- exists C.
+       forall x.
+           &2 <= x
+           ==> abs
+               (product {p | prime p /\ &p <= x} (\p. &1 - inv (&p)) * log x -
+                exp (--euler_mascheroni)) <=
+               C * log x / sqrt x
+hypotheses of the theorem: 0
+
+RH_MERTENS_SECOND =
+  |- exists B C.
+       ((\n.
+             sum {p | prime p /\ p <= n} (\p. log (&1 - inv (&p)) + inv (&p))) --->
+        B)
+       sequentially /\
+       (forall x.
+            &2 <= x
+            ==> abs
+                (sum {p | prime p /\ &p <= x} (\p. inv (&p)) -
+                 log (log x) -
+                 (euler_mascheroni + B)) <=
+                C * log x / sqrt x)
+hypotheses of the theorem: 0
+
+MERTENS_THIRD =
+  |- ((\n. product {p | prime p /\ p <= n} (\p. &1 - inv (&p)) * log (&n)) --->
+    exp (--euler_mascheroni))
+   sequentially
+hypotheses of the theorem: 0
+
 axioms of the session: 3
   |- exists f. ONE_ONE f /\ ~ONTO f
   |- forall P x. P x ==> P ((@) P)

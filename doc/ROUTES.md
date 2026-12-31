@@ -11,7 +11,7 @@ checked.
 ## 1. What is proved
 
 Each theorem has no hypothesis; each load ends with the three axioms of HOL
-Light. (`check.ml` prints the theorems of the first twenty-nine items with
+Light. (`check.ml` prints the theorems of the first thirty items with
 the number of their hypotheses, and the axioms.)
 
 - The Riemann hypothesis. `RH_MAIN_RIEMANN_HYPOTHESIS`
@@ -108,6 +108,17 @@ the number of their hypotheses, and the axioms.)
   log x + E + O(log(x)^2 / sqrt(x)); the statements say that such
   constants M, c > 0 and E exist and do not name them. From `VON_KOCH_THETA`
   by partial summation.
+  `RH_MERTENS_THIRD` and `RH_MERTENS_SECOND` (`Extras/mertens_constant.ml`)
+  are the theorems on the product and on the sum of 1/p with their constants
+  named: the product of 1 - 1/p times log x is
+  exp(-gamma) + O(log(x) / sqrt(x)), with Euler's constant gamma
+  (`euler_mascheroni` of HOL Light), and the sum of 1/p is
+  log log x + gamma + B + O(log(x) / sqrt(x)), where B is the limit of the
+  sums of log(1 - 1/p) + 1/p over the primes p <= n. `MERTENS_THIRD`: the
+  product over the primes p <= n, times log n, tends to exp(-gamma). This is
+  the third theorem of Mertens; it is proved without the hypothesis, by Abel's
+  limit theorem against the harmonic series. Each of the two error terms is
+  equivalent to the Riemann hypothesis; that direction is not proved.
 - Two classical forms of the Riemann hypothesis. `RH_XI_ZEROS`
   (`Extras/riemann_hypothesis_forms.ml`): every zero of Riemann's function xi
   has Re s = 1/2 (`RH_XI_REAL_ROOTS`: the roots t of xi(1/2 + t i) = 0 are
@@ -173,6 +184,14 @@ the number of their hypotheses, and the axioms.)
   C x^(1/2 + e), a bound that is equivalent to the Riemann hypothesis as
   that for the Mertens function is; `LIOUVILLE_MULTIPLICATIVE_BOUND` is the
   same for every completely multiplicative f with f(p) = -1 at the primes.
+  `REDHEFFER_DETERMINANT` (`Extras/redheffer_matrix.ml`): for n >= 1 the
+  determinant of Redheffer's matrix, the n by n matrix with the entry 1 where
+  j = 1 or i divides j and 0 elsewhere, is the sum of mu(k) over the k from 1
+  to n; an identity without a hypothesis (Redheffer, 1977), written with
+  `ring_det` of HOL Light over the index set 1..n.
+  `REDHEFFER_DETERMINANT_BOUND`: so for every e > 0 the determinant is at most
+  C n^(1/2 + e) in absolute value. That this bound implies the Riemann
+  hypothesis is not proved.
 - Cramer's theorem on the gaps between primes. `CRAMER_PRIME_GAP`
   (`Extras/prime_gaps.ml`): there is C such that for every real x >= 2 a
   prime p has x < p <= x + C sqrt(x) log(x). `CRAMER_CONSECUTIVE_PRIMES`:
@@ -200,6 +219,23 @@ the number of their hypotheses, and the axioms.)
   zero is written out with the derivatives of zeta, since it is not known
   whether the zeros are simple. The remainder is O(log T), and nothing more is
   said of S(T). No value is given for C.
+- The Farey fractions and the theorem of Franel and Landau. With the Farey
+  fractions of order n as the set of the real numbers a/q with
+  1 <= a <= q <= n: `FAREY_COS_SUM` (`Extras/farey_sums.ml`): the sum of
+  cos(2 pi x) over the Farey fractions x of order n is the sum of mu(k) over
+  the k from 1 to n. `FRANEL_FORMULA` (`Extras/franel_landau.ml`): for n >= 1,
+  with m the number of the Farey fractions and d(f) the difference between a
+  fraction f and its place among them divided by m, m times the sum of the
+  d(f)^2 is (S - 1) / 12, where S is the sum over a, b <= n of
+  M([n/a]) M([n/b]) gcd(a,b)^2 / (a b), with the Mertens function M. These two
+  are identities without a hypothesis. `FRANEL_SQUARES`: for every e > 0 the
+  sum of the d(f)^2 is at most C n^(e - 1). `FRANEL_LANDAU`: the sum of
+  the |d(f)| is at most C n^(1/2 + e). The two bounds are consequences of the
+  Riemann hypothesis (Franel and Landau, 1924), each equivalent to it; that
+  direction is not proved. The proof takes the integral of a product of two
+  sawtooth functions (`FRAC_PRODUCT_INTEGRAL`, `Extras/sawtooth_integral.ml`,
+  a file on HOL Light's library alone) and the bound for the Mertens function.
+  No values are given for the constants C.
 - Primes in arithmetic progressions, with the error term of GRH.
   `GRH_PSI_PROGRESSION` (`Extras/primes_in_progressions.ml`): there is C such
   that the sum of von Mangoldt's function over the n <= x that are congruent
@@ -457,6 +493,17 @@ below:
   logarithm `LH_LOG` (`Extras/lindelof_hypothesis.ml`); the second statement
   cites `RH_MAIN_RIEMANN_HYPOTHESIS` itself. `Extras/gamma_argument.ml` stands
   on HOL Light's library alone. Nothing of ERH.
+- The determinant of Redheffer's matrix and the theorem of Franel and Landau
+  from RH, through the bound for the Mertens function in the form
+  `MERTENS_FUNCTION_BOUND_NUM` (`Extras/mertens_function.ml`), which
+  `Extras/redheffer_matrix.ml`, `Extras/farey_sums.ml` and
+  `Extras/franel_landau.ml` cite once each, for a bound; the identities cite
+  nothing that depends on the hypothesis, and `Extras/sawtooth_integral.ml`
+  loads HOL Light's library alone. The constants of Mertens's theorems from
+  `RH_MERTENS_PRODUCT` and `RH_MERTENS_RECIP`, each cited once;
+  `MERTENS_THIRD` takes from `Extras/mertens_theorems.ml` two lemmas that
+  stand on HOL Light's library (`RMT_LOG_SERIES`, `RMT_LOG_SQRT`). Nothing of
+  ERH.
 - Primes in arithmetic progressions, the least non-residue and Miller's test
   from the GRH forms and from RH: `ERH_GRH_DIRICHLET_L_ZEROS`
   (`RH/grh_lfun.ml`), cited once, for the characters that are not principal;
@@ -562,6 +609,9 @@ library of HOL Light (its core, which is loaded before, is not counted).
     Proot   Extras/least_primitive_root.ml         1,385  1,205        180
     Zeros   Extras/zero_counting.ml                  964    835        129
     KumDeg  Extras/kummer_degree.ml                   88      2         86
+    Redh    Extras/redheffer_matrix.ml               963    834        129
+    MertC   Extras/mertens_constant.ml               966    834        132
+    Farey   Extras/franel_landau.ml                  966    836        130
 
 The load of ERH contains 939 of the 956 files of the load of RH and adds
 406; the load of H10 contains that of abc. The line FLT is Fermat's Last
@@ -618,12 +668,20 @@ and 9 files of HOL Light, all of its `Sieve/`; Zeros has the load of LH
 and 2 files of `Extras/`. The line KumDeg is the second top file of
 the check file of the Kummer fields, their degrees: 2 files of `Extras/`,
 one of them of Kummer, and 86 files of HOL Light, and no file of the
-foundation or of a proof. Of the 284 files of the foundation the
+foundation or of a proof. The lines Redh and MertC are the third top
+files of the check files of the Mertens function and of von Koch's
+theorem, the determinant of Redheffer's matrix and the constants of
+Mertens's theorems: the load of RH, 6 files of `Extras/`, 5 of them of
+the load of Mertens, and 1 file of HOL Light; and the load of MertThm
+and its top file. The line Farey is the theorem of Franel and Landau
+on the Farey fractions: the load of RH, 8 files of `Extras/`, 5 of them
+of the load of Mertens, and 2 files of HOL Light, both of its `Sieve/`.
+Of the 284 files of the foundation the
 RH family loads 265, and so do Progr, Nonres, Miller, Ideals, Lfun, Quad,
 Artin, Short, Frob and Proot; Koch, Forms, LH, Mertens, Gaps, MertThm,
-Liouv and Zeros the 263 of the load of RH, abc, H10, Conseq, Mazur,
-Belyi and Szpiro 270, Beal, FLT, Catalan and 4-full 244, and Kummer
-and KumDeg none. The optional file
+Liouv, Zeros, Redh, MertC and Farey the 263 of the load of RH, abc, H10,
+Conseq, Mazur, Belyi and Szpiro 270, Beal, FLT, Catalan and 4-full 244,
+and Kummer and KumDeg none. The optional file
 `H10/undecidability.ml` adds 7 files to the load of H10.
 
 ## 4. The documents

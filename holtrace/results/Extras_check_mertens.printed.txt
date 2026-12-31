@@ -61,6 +61,26 @@ LIOUVILLE_FUNCTION_BOUND =
                         C * x rpow (&1 / &2 + e))
 hypotheses of the theorem: 0
 
+REDHEFFER_DETERMINANT =
+  |- forall n.
+       1 <= n
+       ==> ring_det real_ring (1..n)
+           (\i j. if j = 1 \/ i divides j then &1 else &0) =
+           sum (1..n) mobius
+hypotheses of the theorem: 0
+
+REDHEFFER_DETERMINANT_BOUND =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall n.
+                    1 <= n
+                    ==> abs
+                        (ring_det real_ring (1..n)
+                        (\i j. if j = 1 \/ i divides j then &1 else &0)) <=
+                        C * &n rpow (&1 / &2 + e))
+hypotheses of the theorem: 0
+
 axioms of the session: 3
   |- exists f. ONE_ONE f /\ ~ONTO f
   |- forall P x. P x ==> P ((@) P)
