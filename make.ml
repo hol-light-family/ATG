@@ -35,6 +35,7 @@
 (*   Mertens's third theorem with Euler's constant                           *)
 (*   the Farey fractions and the theorem of Franel and Landau                *)
 (*   the zeros of Dirichlet L-functions counted                              *)
+(*   the extreme orders of Euler's function and of the sum of the divisors   *)
 (*                                                                           *)
 (* Start HOL Light in the root directory of this repository and say          *)
 (*                                                                           *)
@@ -126,3 +127,5 @@ needs "Extras/mertens_constant.ml";;
 needs "Extras/franel_landau.ml";;
 
 needs "Extras/lfunction_zero_counting.ml";;
+
+needs "Extras/landau_gronwall.ml";;

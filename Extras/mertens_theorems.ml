@@ -51,10 +51,10 @@
 (* - M, c and E are bound by quantifiers: the statements say that there are  *)
 (*   such numbers and do not name them. M is Mertens's constant, and         *)
 (*   c = exp(-gamma), which is the third theorem of Mertens:                 *)
-(*   Extras/mertens_constant.ml proves this and states the second and the    *)
-(*   third theorem with their constants named (RH_MERTENS_SECOND,            *)
-(*   RH_MERTENS_THIRD), and the third without the hypothesis                 *)
-(*   (MERTENS_THIRD).                                                        *)
+(*   Extras/mertens_third.ml proves it without the hypothesis                *)
+(*   (MERTENS_THIRD), and Extras/mertens_constant.ml states the second and   *)
+(*   the third theorem with their constants named (RH_MERTENS_SECOND,        *)
+(*   RH_MERTENS_THIRD).                                                      *)
 (*                                                                           *)
 (* The route. Write theta(t) = t + R(t). By VON_KOCH_THETA there is a C >= 0 *)
 (* with abs(R(t)) <= C sqrt(t) log(t)^2 for t >= 2.                          *)
@@ -91,12 +91,9 @@
 (*   x = exp(l) for large l, as l^(k + 1) <= (2 k + 2)^(k + 1) sqrt(exp(l))  *)
 (*   (LOG_POW_LE_SQRT of Sieve/nt.ml; RMT_SMALL). This gives                 *)
 (*   RH_MERTENS_RECIP and RH_MERTENS_FIRST.                                  *)
-(* - The product. For a prime p the number -log(1 - 1/p) - 1/p lies between  *)
-(*   0 and 2/p^2 (LOG_ONE_MINUS_BOUNDS of Sieve/primes.ml), and the sum of   *)
-(*   1/p^2 over the primes from x on is at most 3/x                          *)
-(*   (SUM_PRIME_SQUARES_TAIL). So the sums of these numbers over the primes  *)
-(*   p <= x vary by at most 6/x beyond x, and they have a limit, from which  *)
-(*   they differ by at most 6/x (RMT_LOG_SERIES). With RH_MERTENS_RECIP, and *)
+(* - The product. The sums of the numbers -log(1 - 1/p) - 1/p over the       *)
+(*   primes p <= x have a limit, from which they differ by at most 6/x       *)
+(*   (RMT_LOG_SERIES of Extras/mertens_third.ml). With RH_MERTENS_RECIP, and *)
 (*   as 1/x <= 2 log(x) / sqrt(x), the sum of -log(1 - 1/p) over the primes  *)
 (*   p <= x is log log x + K + r(x) with constants K and C and               *)
 (*   abs(r(x)) <= C log(x) / sqrt(x) (RMT_PRODUCT_LOG). The product is the   *)
@@ -111,13 +108,10 @@
 (*                           weight f, a case of VK_PARTIAL_SUMMATION        *)
 (*   RMT_VARIATION           the variation of T(x) - h(x) is at most         *)
 (*                           2 C G(x)                                        *)
-(*   RMT_LOG_SQRT            what is used of log t and sqrt t for t >= 2     *)
 (*   RMT_SMALL               log(x)^k / sqrt(x) takes arbitrarily small      *)
 (*                           values                                          *)
 (*   RMT_RECIP_VARIATION     the variation of the sum of 1/p minus           *)
 (*                           log log x                                       *)
-(*   RMT_LOG_SERIES          the sums of -log(1 - 1/p) - 1/p have a limit,   *)
-(*                           with the error 6/x                              *)
 (*   RMT_PRODUCT_LOG         the sum of -log(1 - 1/p) with the error         *)
 (*                           C log(x) / sqrt(x)                              *)
 (*   RMT_FIRST_VARIATION     the variation of the sum of log(p)/p minus      *)
@@ -125,21 +119,24 @@
 (* and a tactic, RMT_WEIGHT_TAC, which proves the conditions of              *)
 (* RMT_VARIATION for a weight that is given by a formula.                    *)
 (*                                                                           *)
-(* Needs: Extras/von_koch.ml (VON_KOCH_THETA, VK_PARTIAL_SUMMATION). Of HOL  *)
-(* Light: Sieve/sums.ml (CAUCHY_RATE_LIMIT, HAS_REAL_INTEGRAL_ABS_BOUND),    *)
-(* Sieve/primes.ml (SUM_PRIMES_INTERVAL, FINITE_PRIMES_LE_REAL,              *)
-(* FINITE_PRIMES_LT, LOG_ONE_MINUS_BOUNDS, SUM_PRIME_SQUARES_TAIL),          *)
-(* Sieve/nt.ml (LOG_2_LOWER, LOG_POW_LE_SQRT, REAL_EXP_TAYLOR,               *)
-(* FINITE_NUM_INTERVAL), Multivariate/realanalysis.ml (the integral and the  *)
-(* derivative of real functions, REAL_FUNDAMENTAL_THEOREM_OF_CALCULUS,       *)
-(* REAL_DIFF_TAC), Multivariate/transcendentals.ml (log, exp,                *)
-(* REAL_EXP_SUM), Library/products.ml (PRODUCT_EQ) and Library/prime.ml      *)
-(* (PRIME_GE_2). The load of Extras/von_koch.ml reads them all.              *)
+(* Needs: Extras/von_koch.ml (VON_KOCH_THETA, VK_PARTIAL_SUMMATION) and      *)
+(* Extras/mertens_third.ml (RMT_LOG_SERIES, and RMT_LOG_SQRT: what is used   *)
+(* of log t and sqrt t for t >= 2). Of HOL Light: Sieve/sums.ml              *)
+(* (CAUCHY_RATE_LIMIT, HAS_REAL_INTEGRAL_ABS_BOUND), Sieve/primes.ml         *)
+(* (SUM_PRIMES_INTERVAL, FINITE_PRIMES_LE_REAL), Sieve/nt.ml                 *)
+(* (LOG_POW_LE_SQRT, REAL_EXP_TAYLOR), Multivariate/realanalysis.ml (the     *)
+(* integral and the derivative of real functions,                            *)
+(* REAL_FUNDAMENTAL_THEOREM_OF_CALCULUS, REAL_DIFF_TAC),                     *)
+(* Multivariate/transcendentals.ml (log, exp, REAL_EXP_SUM),                 *)
+(* Library/products.ml (PRODUCT_EQ) and Library/prime.ml (PRIME_GE_2). The   *)
+(* load of Extras/von_koch.ml reads them all.                                *)
 (* Priority: real.                                                           *)
 (* ========================================================================= *)
 
 type_invention_error := false;;
 needs "Extras/von_koch.ml";;
+type_invention_error := false;;
+needs "Extras/mertens_third.ml";;
 type_invention_error := false;;
 needs "Library/prime.ml";;
 needs "Library/products.ml";;
@@ -259,11 +256,8 @@ let RMT_VARIATION = prove
   ASM_SIMP_TAC[REAL_LE_REFL] THEN REAL_ARITH_TAC);;
 
 (* ------------------------------------------------------------------------- *)
-(* Two elementary lemmas.                                                    *)
+(* An elementary lemma.                                                      *)
 (*                                                                           *)
-(* RMT_LOG_SQRT: for t >= 2, log t >= log 2 >= 2/3 (LOG_2_LOWER),            *)
-(* log t <= 2 sqrt(t) (LOG_POW_LE_SQRT with the exponent 1), sqrt(t) >= 1,   *)
-(* and sqrt(t)^2 = t.                                                        *)
 (* RMT_SMALL: for every natural number k, real number C and e > 0 there is   *)
 (* an x >= 2 with C log(x)^k / sqrt(x) < e. Put K = (2 (k + 1))^(k + 1),     *)
 (* l = abs(C) K / e + 1 and x = exp(l), so that log x = l >= 1 and           *)
@@ -271,19 +265,6 @@ let RMT_VARIATION = prove
 (*   abs(C) l^k l <= abs(C) K s < abs(C) K s + e s = (e s) l,                *)
 (* that is, abs(C) l^k / s < e.                                              *)
 (* ------------------------------------------------------------------------- *)
-
-let RMT_LOG_SQRT = prove
- (`!t. &2 <= t
-       ==> &0 < t /\ &0 < log t /\ &2 / &3 <= log t /\
-           log t <= &2 * sqrt t /\ &0 < sqrt t /\ &1 <= sqrt t /\
-           sqrt t pow 2 = t`,
-  GEN_TAC THEN DISCH_TAC THEN
-  MP_TAC(SPECL [`&2`; `t:real`] LOG_MONO_LE_IMP) THEN
-  MP_TAC(SPECL [`1`; `t:real`] LOG_POW_LE_SQRT) THEN
-  MP_TAC(SPECL [`&1`; `t:real`] REAL_LE_RSQRT) THEN
-  MP_TAC(SPEC `t:real` SQRT_POW_2) THEN MP_TAC LOG_2_LOWER THEN
-  REWRITE_TAC[REAL_POW_1; REAL_MUL_RID; REAL_POW_ONE] THEN
-  ASM_REAL_ARITH_TAC);;
 
 let RMT_SMALL = prove
  (`!k C e. &0 < e ==> ?x. &2 <= x /\ C * log x pow k / sqrt x < e`,
@@ -419,18 +400,11 @@ let RH_MERTENS_RECIP = prove
 (* ------------------------------------------------------------------------- *)
 (* The product of 1 - 1/p over the primes p <= x.                            *)
 (*                                                                           *)
-(* RMT_LOG_SERIES: the sums of -log(1 - 1/p) - 1/p over the primes p <= x    *)
-(* have a limit, from which they differ by at most 6/x. For a prime p the    *)
-(* term lies between 0 and 2/p^2 (LOG_ONE_MINUS_BOUNDS at 1/p <= 1/2). For   *)
-(* 2 <= x <= y the difference of the sums at y and at x is the sum of the    *)
-(* terms over the primes in (x,y] (SUM_PRIMES_INTERVAL): it is not           *)
-(* negative, and at most twice the sum of 1/p^2 over the primes in           *)
-(* [x,y + 1), which is at most 3/x (SUM_PRIME_SQUARES_TAIL). 6/x is small    *)
-(* at x = 6/e + 2: CAUCHY_RATE_LIMIT.                                        *)
 (* RMT_PRODUCT_LOG: the sum of -log(1 - 1/p) over the primes p <= x is       *)
 (* log log x + K + r(x) with abs(r(x)) <= C log(x) / sqrt(x). It is the sum  *)
-(* of 1/p and of the sum of RMT_LOG_SERIES; with the constants M, A of       *)
-(* RH_MERTENS_RECIP and G, B of RMT_LOG_SERIES, K = M + G and                *)
+(* of 1/p and of the sum of -log(1 - 1/p) - 1/p, which differs from its      *)
+(* limit G by at most B / x (RMT_LOG_SERIES of Extras/mertens_third.ml);     *)
+(* with the constants M, A of RH_MERTENS_RECIP, K = M + G and                *)
 (* C = abs A + 2 abs B, as 1/x = (1 / sqrt(x))^2 <= 2 log(x) / sqrt(x).      *)
 (* RH_MERTENS_PRODUCT: the product is the exponential of minus the sum of    *)
 (* RMT_PRODUCT_LOG (REAL_EXP_SUM), so with r = r(x) as there                 *)
@@ -439,55 +413,6 @@ let RH_MERTENS_RECIP = prove
 (* term. As log x <= 2 sqrt(x), abs r <= 2 abs C, so the constants           *)
 (* c = exp(-K) and exp(-K) exp(2 abs C) abs C serve.                         *)
 (* ------------------------------------------------------------------------- *)
-
-let RMT_LOG_SERIES = prove
- (`?G C. !x. &2 <= x
-             ==> abs(sum {p | prime p /\ &p <= x}
-                         (\p. --log(&1 - inv(&p)) - inv(&p)) - G) <= C / x`,
-  MP_TAC(ISPECL
-   [`\x. sum {p | prime p /\ &p <= x} (\p. --log(&1 - inv(&p)) - inv(&p))`;
-    `\x. &6 / x`; `&2`] CAUCHY_RATE_LIMIT) THEN
-  REWRITE_TAC[] THEN ANTS_TAC THENL
-   [CONJ_TAC THENL
-     [MAP_EVERY X_GEN_TAC [`x:real`; `y:real`] THEN STRIP_TAC THEN
-      SUBGOAL_THEN
-       `!p. prime p
-            ==> &0 <= --log(&1 - inv(&p)) - inv(&p) /\
-                --log(&1 - inv(&p)) - inv(&p) <= &2 * inv(&p pow 2)`
-      ASSUME_TAC THENL
-       [X_GEN_TAC `p:num` THEN DISCH_THEN(MP_TAC o MATCH_MP PRIME_GE_2) THEN
-        REWRITE_TAC[GSYM REAL_OF_NUM_LE] THEN DISCH_TAC THEN
-        MP_TAC(SPEC `inv(&p)` LOG_ONE_MINUS_BOUNDS) THEN
-        REWRITE_TAC[REAL_POW_INV; REAL_LE_INV_EQ; REAL_POS] THEN
-        ANTS_TAC THENL
-         [MATCH_MP_TAC REAL_LE_INV2 THEN ASM_REAL_ARITH_TAC;
-          REAL_ARITH_TAC];
-        ALL_TAC] THEN
-      ASM_SIMP_TAC[GSYM SUM_PRIMES_INTERVAL; GSYM SUM_RESTRICT_SET] THEN
-      MATCH_MP_TAC(REAL_ARITH
-       `!q. &0 <= s /\ s <= &2 * q /\ q <= &3 / x ==> abs s <= &6 / x`) THEN
-      EXISTS_TAC
-       `sum {p | prime p /\ x <= &p /\ &p < y + &1} (\p. inv(&p pow 2))` THEN
-      ASM_SIMP_TAC[SUM_PRIME_SQUARES_TAIL; GSYM SUM_LMUL] THEN CONJ_TAC THENL
-       [MATCH_MP_TAC SUM_POS_LE THEN ASM_SIMP_TAC[IN_ELIM_THM]; ALL_TAC] THEN
-      MATCH_MP_TAC SUM_LE_INCLUDED THEN EXISTS_TAC `\p:num. p` THEN
-      SIMP_TAC[FINITE_RESTRICT; FINITE_NUM_INTERVAL; REAL_LE_MUL;
-               REAL_LE_INV_EQ; REAL_POW_LE; REAL_POS] THEN
-      REWRITE_TAC[IN_ELIM_THM] THEN CONJ_TAC THENL
-       [MATCH_MP_TAC FINITE_SUBSET THEN
-        EXISTS_TAC `{p | prime p /\ &p < y + &1}` THEN
-        REWRITE_TAC[FINITE_PRIMES_LT] THEN SET_TAC[];
-        X_GEN_TAC `p:num` THEN STRIP_TAC THEN EXISTS_TAC `p:num` THEN
-        ASM_SIMP_TAC[] THEN ASM_REAL_ARITH_TAC];
-      X_GEN_TAC `e:real` THEN DISCH_TAC THEN EXISTS_TAC `&6 / e + &2` THEN
-      SUBGOAL_THEN `&0 < &6 / e` ASSUME_TAC THENL
-       [ASM_SIMP_TAC[REAL_LT_DIV; REAL_ARITH `&0 < &6`]; ALL_TAC] THEN
-      ASM_SIMP_TAC[REAL_LT_LDIV_EQ; REAL_ARITH `&0 < a ==> &0 < a + &2`] THEN
-      ASM_SIMP_TAC[REAL_FIELD
-       `&0 < e ==> e * (&6 / e + &2) = &6 + &2 * e`] THEN
-      ASM_REAL_ARITH_TAC];
-    MATCH_MP_TAC MONO_EXISTS THEN GEN_TAC THEN DISCH_TAC THEN
-    EXISTS_TAC `&6` THEN ASM_REWRITE_TAC[]]);;
 
 let RMT_PRODUCT_LOG = prove
  (`?K C. !x. &2 <= x

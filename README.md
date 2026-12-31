@@ -63,7 +63,8 @@ O(log(x)^2 / sqrt(x)) of the hypothesis, and with the constants named for the pr
 the sum of 1/p: the product is exp(-gamma) / log x + O(1 / sqrt(x)) with Euler's constant gamma,
 and the sum of 1/p is log log x + gamma + B + O(log(x) / sqrt(x)), where B is the sum of
 log(1 - 1/p) + 1/p over all primes p. That the product times log x tends to exp(-gamma) is
-**Mertens's third theorem**; it is proved here without the hypothesis as well.
+**Mertens's third theorem**; it is proved here without the hypothesis as well, from HOL Light's
+library alone.
 The second gives the hypothesis in **two classical
 forms**, for a reader who wants to check the statement against a textbook: Riemann's own, on
 the zeros of his function xi, and one on the zeros of a convergent series, with no analytic
@@ -146,6 +147,17 @@ the Riemann hypothesis for the Dedekind zeta functions of the fields Q(zeta_k, a
 that hypothesis is a theorem here. The facts on these fields that the proof needs, their
 degrees among them, are proved from HOL Light's library alone and have a check file of their
 own.
+
+Two theorems stand on none of these proofs: they need no hypothesis and use none, and they are
+proved from HOL Light's library alone. They are the theorems of **Landau** and of **Gronwall**
+on the extreme orders of Euler's function phi and of the sum of the divisors sigma: the lower
+limit of phi(n) log log n / n is exp(-gamma) (E. Landau, 1903), and the upper limit of
+sigma(n) / (n log log n) is exp(gamma) (T. H. Gronwall, 1913), with Euler's constant gamma. They
+are here because they stand on Mertens's third theorem with its constant, named above, and
+because they are the theorems behind two criteria for the Riemann hypothesis: that of
+J.-L. Nicolas (1983), for phi at the products of the first primes, and that of G. Robin (1984),
+sigma(n) < exp(gamma) n log log n for all n > 5040. The criteria themselves are not proved here:
+they need explicit constants in every error term.
 
 Every theorem named below has no hypothesis, and each proof assumes nothing beyond the three
 axioms of HOL Light (`ETA_AX`, `SELECT_AX`, `INFINITY_AX`): no axiom is added and no theorem
@@ -722,28 +734,31 @@ MERTENS_THIRD =
    sequentially
 ```
 
-The constants of Mertens's theorems (`Extras/mertens_constant.ml`). In the usual notation, with
-gamma for Euler's constant and with p running over the primes: for real x >= 2 the product of
-1 - 1/p over the p <= x is exp(-gamma) / log x + O(1 / sqrt(x)), and the sum of 1/p over the
-p <= x is log log x + gamma + B + O(log(x) / sqrt(x)), where B is the sum of log(1 - 1/p) + 1/p
-over all primes p; and the product of 1 - 1/p over the p <= n, times log n, tends to exp(-gamma)
-as n grows. The third statement is the third theorem of Mertens, of the paper of 1874 named
-above: the product is asymptotic to exp(-gamma) / log x. The number gamma + B is Mertens's
-constant, the M of his second theorem (G. H. Hardy and E. M. Wright, An introduction to the
-theory of numbers, chapter XXII).
+The constants of Mertens's theorems (`Extras/mertens_constant.ml`; the third statement is of
+`Extras/mertens_third.ml`). In the usual notation, with gamma for Euler's constant and with p
+running over the primes: for real x >= 2 the product of 1 - 1/p over the p <= x is
+exp(-gamma) / log x + O(1 / sqrt(x)), and the sum of 1/p over the p <= x is
+log log x + gamma + B + O(log(x) / sqrt(x)), where B is the sum of log(1 - 1/p) + 1/p over all
+primes p; and the product of 1 - 1/p over the p <= n, times log n, tends to exp(-gamma) as n
+grows. The third statement is the third theorem of Mertens, of the paper of 1874 named above:
+the product is asymptotic to exp(-gamma) / log x. The number gamma + B is Mertens's constant,
+the M of his second theorem (G. H. Hardy and E. M. Wright, An introduction to the theory of
+numbers, chapter XXII).
 
-The third statement uses no hypothesis: what its proof takes from the file of Mertens's theorems
-are two lemmas that are proved there from HOL Light's library alone (`RMT_LOG_SERIES`,
-`RMT_LOG_SQRT`). It is proved in a stronger form, with the error term of Mertens for the
-logarithm of the product: the sum of -log(1 - 1/p) over the primes p <= x differs from
-log log x + gamma by at most C / log x (`MERTENS_PRODUCT_LOG_EULER`). The first two statements
-have the error terms of the Riemann hypothesis. They are `RH_MERTENS_PRODUCT` and
-`RH_MERTENS_RECIP`, above, with their constants named: c = exp(-gamma) and M = gamma + B. The
-hypothesis is a theorem here, so the statements have none; it enters through those two theorems,
-into the first two statements and nowhere else in the file. Each of the two error terms is in
-fact equivalent to the Riemann hypothesis: by partial summation it gives back von Koch's bound
-for the sum of log p over the primes p <= x, which implies the hypothesis. That direction is not
-proved here.
+The third statement uses no hypothesis, and it is proved from HOL Light's library alone: its
+file, `Extras/mertens_third.ml`, reads no other file of this repository. It is proved in a
+stronger form, with the error term of Mertens for the logarithm of the product: the sum of
+-log(1 - 1/p) over the primes p <= x differs from log log x + gamma by at most C / log x
+(`MERTENS_PRODUCT_LOG_EULER`). And it is proved along every sequence of real numbers that tends
+to infinity, in the place of the sequence of the natural numbers (`MERTENS_THIRD_ALONG`); the
+theorems of Landau and of Gronwall, below, take it in that form. The file of Mertens's theorems
+reads this file for two lemmas (`RMT_LOG_SERIES`, `RMT_LOG_SQRT`). The first two statements have
+the error terms of the Riemann hypothesis. They are `RH_MERTENS_PRODUCT` and `RH_MERTENS_RECIP`,
+above, with their constants named: c = exp(-gamma) and M = gamma + B. The hypothesis is a
+theorem here, so the statements have none; it enters through those two theorems and nowhere else
+in the file `Extras/mertens_constant.ml`. Each of the two error terms is in fact equivalent to
+the Riemann hypothesis: by partial summation it gives back von Koch's bound for the sum of log p
+over the primes p <= x, which implies the hypothesis. That direction is not proved here.
 
 In the statements `euler_mascheroni` is Euler's constant gamma, a constant of HOL Light
 (`Multivariate/gamma.ml`): the limit of 1 + 1/2 + ... + 1/n - log n (`EULER_MASCHERONI`).
@@ -790,6 +805,74 @@ s other than 1 the sum of the series is (1 - 2^(1-s)) zeta(s) (`RH_ALTERNATING_S
 and the factor 1 - 2^(1-s) has no zero off the line Re s = 1: so in the strip the series has the
 sum 0 exactly where zeta is 0 (`RH_ALTERNATING_SERIES_ZETA`). The condition Re s < 1 is needed,
 for the series has a zero on the line Re s = 1 (`RH_ALTERNATING_SERIES_ZERO_RE_1`).
+
+### Extras: the extreme orders of Euler's function and of the sum of the divisors
+
+```
+LANDAU_TOTIENT =
+  |- (forall e.
+        &0 < e
+        ==> (exists N.
+                 forall n.
+                     N <= n
+                     ==> exp (--euler_mascheroni) - e <=
+                         &(phi n) * log (log (&n)) / &n)) /\
+   (forall e N.
+        &0 < e
+        ==> (exists n.
+                 N <= n /\
+                 &(phi n) * log (log (&n)) / &n <=
+                 exp (--euler_mascheroni) + e))
+
+GRONWALL_SIGMA =
+  |- (forall e.
+        &0 < e
+        ==> (exists N.
+                 forall n.
+                     N <= n
+                     ==> &(sigma n) <=
+                         (exp euler_mascheroni + e) * &n * log (log (&n)))) /\
+   (forall e N.
+        &0 < e
+        ==> (exists n.
+                 N <= n /\
+                 (exp euler_mascheroni - e) * &n * log (log (&n)) <=
+                 &(sigma n)))
+```
+
+The theorems of Landau and of Gronwall (`Extras/landau_gronwall.ml`). In the usual notation,
+with gamma for Euler's constant: the lower limit of phi(n) log log n / n is exp(-gamma), and the
+upper limit of sigma(n) / (n log log n) is exp(gamma), where phi(n) is the number of the m from
+1 to n that are coprime to n and sigma(n) is the sum of the divisors of n. The first is the
+theorem of E. Landau ("Ueber den Verlauf der zahlentheoretischen Funktion phi(x)", Archiv der
+Mathematik und Physik 5, 1903), the second that of T. H. Gronwall ("Some asymptotic expressions
+in the theory of numbers", Transactions of the American Mathematical Society 14, 1913); they are
+Theorems 328 and 323 of G. H. Hardy and E. M. Wright, An introduction to the theory of numbers,
+where they are proved in section 22.9. Each statement has two clauses, which together say what
+the limit is, without the notion of a lower or an upper limit: for every e > 0 the quotient
+phi(n) log log n / n is at least exp(-gamma) - e from some N on, and it is at most
+exp(-gamma) + e at some n beyond any given N; and the same for sigma(n) / (n log log n), with
+exp(gamma) + e above and exp(gamma) - e below, the inequalities being multiplied by n log log n.
+
+These theorems need no hypothesis and use none, and they are proved from HOL Light's library
+alone: `Extras/check_landau_gronwall.ml` loads `Extras/mertens_third.ml` and
+`Extras/landau_gronwall.ml` and no other file of this repository, so its load has none of the
+proofs of the repository. Both theorems rest on the third theorem of Mertens with Euler's
+constant, displayed above (`MERTENS_THIRD`, which this check file prints as well), in its form
+along a sequence of real numbers that tends to infinity (`MERTENS_THIRD_ALONG`,
+`Extras/mertens_third.ml`). They are the theorems behind two criteria for the Riemann
+hypothesis, that of J.-L. Nicolas (1983) for phi at the products of the first primes and that of
+G. Robin (1984), sigma(n) < exp(gamma) n log log n for all n > 5040. These criteria are not
+proved here: they need explicit constants in every error term.
+
+In the statements n and N are natural numbers, `&` embeds them in the real numbers, and e is a
+real number. `phi` is Euler's function of HOL Light (`Library/pocklington.ml`), and `sigma` is
+the sum of the divisors (`Library/multiplicative.ml`): for n > 0, `sigma n` is the sum of the d
+that divide n. `euler_mascheroni` is Euler's constant gamma (`Multivariate/gamma.ml`), as in the
+statements of Mertens's theorems above; exp(-gamma) = 0.5614... and exp(gamma) = 1.7810... `log`
+is the natural logarithm. For n >= 3 the number log n is greater than 1, and `log (log (&n))` is
+the logarithm of a positive number; the first clauses hold from an N on and the second ones
+beyond every N, so the values of `log (log (&n))` at n < 3 do not matter.
 
 ### Extras: Roth's theorem, and Mordell's conjecture for hyperelliptic curves
 
@@ -2550,6 +2633,9 @@ for all moduli, all characters and all d; no value is given for it.
   The statements on the zeros of Dirichlet L-functions use constants of HOL Light alone as well:
   those of the statements of the Riemann-von Mangoldt formula, with `dirichlet_lfunction` in the
   place of `riemann_zeta`, and `primitive_character`, `chi_0` and `exp`, which are named above.
+  The statements of the theorems of Landau and of Gronwall use constants of HOL Light alone as
+  well: `phi`, `euler_mascheroni`, `exp` and `log`, which are named above, and `sigma`
+  (`Library/multiplicative.ml`).
 
 ### What the check files print
 
@@ -2628,6 +2714,7 @@ HOL_CHECK=Extras/check_least_primitive_root.ml   HOL_ML_PATH=$PWD/init.ml /path/
 HOL_CHECK=Extras/check_zero_counting.ml          HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 HOL_CHECK=Extras/check_franel_landau.ml          HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 HOL_CHECK=Extras/check_lfunction_zeros.ml        HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_landau_gronwall.ml        HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 ```
 
 The link of Hilbert's tenth problem over Q to logic is not part of these loads: `make.ml`,
@@ -2656,7 +2743,7 @@ blank lines):
 | Catalan's conjecture | `Extras/check_catalan.ml` | 2 | 904 | 495,367 | 232 | 741,123 | 3,886 | 1.4 GB |
 | consequences of the abc conjecture | `Extras/check_abc_consequences.ml` | 9 | 538 | 254,990 | 128 | 626,598 | 2,305 | 1.0 GB |
 | Mazur's conjecture is false | `Extras/check_mazur.ml` | 2 | 896 | 452,910 | 266 | 812,682 | 4,806 | 1.4 GB |
-| von Koch's theorem and Mertens's theorems | `Extras/check_von_koch.ml` | 10 | 835 | 362,098 | 132 | 630,031 | 3,026 | 1.2 GB |
+| von Koch's theorem and Mertens's theorems | `Extras/check_von_koch.ml` | 10 | 836 | 362,273 | 132 | 630,031 | 2,886 | 1.2 GB |
 | two classical forms of the Riemann hypothesis | `Extras/check_rh_forms.ml` | 5 | 830 | 353,942 | 128 | 626,598 | 2,845 | 1.1 GB |
 | Roth's theorem, and Mordell's conjecture for hyperelliptic curves | `Extras/check_abc_consequences_belyi.ml` | 4 | 538 | 256,770 | 132 | 651,914 | 2,646 | 1.1 GB |
 | Szpiro's conjecture | `Extras/check_szpiro.ml` | 2 | 589 | 302,720 | 191 | 713,666 | 3,106 | 1.2 GB |
@@ -2677,16 +2764,17 @@ blank lines):
 | the Riemann-von Mangoldt formula | `Extras/check_zero_counting.ml` | 2 | 836 | 363,602 | 129 | 628,025 | 2,966 | 1.1 GB |
 | the Farey fractions and the theorem of Franel and Landau | `Extras/check_franel_landau.ml` | 4 | 837 | 362,886 | 130 | 629,025 | 3,046 | 1.2 GB |
 | the zeros of Dirichlet L-functions counted | `Extras/check_lfunction_zeros.ml` | 2 | 1,209 | 595,069 | 172 | 708,440 | 4,806 | 1.5 GB |
-| all the proofs in one session | `check.ml` | 211 | 2,634 | 1,280,187 | 304 | 848,677 | 18,889 | 6.6 GB |
+| Mertens's third theorem, and the extreme orders of Euler's function and of the sum of the divisors | `Extras/check_landau_gronwall.ml` | 3 | 3 | 2,396 | 53 | 389,912 | 865 | 0.9 GB |
+| all the proofs in one session | `check.ml` | 213 | 2,636 | 1,281,272 | 304 | 848,677 | 19,149 | 6.5 GB |
 | the link to logic (optional; after `H10/hilbert_tenth_over_q.ml`, which the load has first) | `H10/check_undecidability.ml` | 3 | 901 | 459,852 | 267 | 813,388 | 4,786 | 1.5 GB |
-| the files of the repository (`doc/LAYOUT.md`) | | | 2,639 | 1,361,771 | | | | |
+| the files of the repository (`doc/LAYOUT.md`) | | | 2,641 | 1,362,851 | | | | |
 | of them cut down | | | 1,244 | | | | | |
 
 HOL Light is kept working back to OCaml 4.05, and the proofs load there as well (OCaml 4.05.0
-with camlp5 7.10): each of the thirty-one loads ends with the theorems printed above and the same
+with camlp5 7.10): each of the thirty-two loads ends with the theorems printed above and the same
 three axioms. They need more memory there: between 15 and 30 GB for Beal's conjecture alone and
-for all the proofs in one session, and less than 6 GB for each of the other twenty-nine.
-The thirty-one loads have also been made on OCaml 5.4.0, the OCaml of the re-check with HOLTrace
+for all the proofs in one session, and less than 6 GB for each of the other thirty.
+The thirty-two loads have also been made on OCaml 5.4.0, the OCaml of the re-check with HOLTrace
 (below): the same theorems and axioms, in about the same time.
 
 The load of `H10/check.ml` contains the proof of the abc conjecture, and `RH/check.ml` loads
@@ -2695,8 +2783,8 @@ The load of `Extras/check_abc_consequences.ml` is that of the proof of the abc c
 12 seconds more, and the load of `Extras/check_mazur.ml` that of the proof for
 Hilbert's tenth problem and less than a second more.
 The load of `Extras/check_von_koch.ml` is that of `RH/riemann_hypothesis.ml` and
-76 seconds more, for four files of HOL Light's `Sieve/`, the four files of the
-proof and the two files of Mertens's theorems, and the load of `Extras/check_rh_forms.ml` that of
+74 seconds more, for four files of HOL Light's `Sieve/`, the four files of the
+proof and the three files of Mertens's theorems, and the load of `Extras/check_rh_forms.ml` that of
 `RH/riemann_hypothesis.ml` and about a second more.
 The load of `Extras/check_abc_consequences_belyi.ml` is that of the proof of the abc conjecture
 and 332 seconds more, most of them for HOL Light's `100/transcendence.ml`: beyond that
@@ -2744,7 +2832,9 @@ The load of `Extras/check_franel_landau.ml` is that of `RH/riemann_hypothesis.ml
 `Extras/check_mertens.ml` reads as well, and two files of HOL Light's `Sieve/`.
 The load of `Extras/check_lfunction_zeros.ml` contains those of `Extras/zero_counting.ml`, the top
 file of the Riemann-von Mangoldt formula, and of `RH/grh_lfun.ml` and takes 15 seconds more,
-for three files of `Extras/`. A
+for three files of `Extras/`.
+The load of `Extras/check_landau_gronwall.ml` contains no other load and none of the proofs: it
+reads two files of `Extras/` and 53 files of HOL Light. A
 top file can also be loaded by itself (`needs "RH/riemann_hypothesis.ml";;`), and the
 proofs can be loaded from a running session of HOL Light that was started in the root of
 this repository, by `loadt "check.ml";;` or `loadt "RH/check.ml";;` and so on; that way
@@ -2904,33 +2994,69 @@ which the step from theta to pi is another case). With f(t) = 1 / (t log t) the 
 main term varies beyond x by at most a multiple of log(x)^k / sqrt(x) (`RMT_VARIATION`), so it
 has a limit, from which it differs by at most as much (`CAUCHY_RATE_LIMIT`, `Sieve/sums.ml` of
 HOL Light). For the product, -log(1 - 1/p) - 1/p lies between 0 and 2/p^2, so the sums of these
-numbers over the primes p <= x have a limit, with an error of at most 6/x; and the product is
-the exponential of minus the sum of the -log(1 - 1/p). The Riemann hypothesis enters through
+numbers over the primes p <= x have a limit, with an error of at most 6/x (`RMT_LOG_SERIES`, a
+lemma of `Extras/mertens_third.ml`, which uses no hypothesis); and the product is the
+exponential of minus the sum of the -log(1 - 1/p). The Riemann hypothesis enters through
 `VON_KOCH_THETA` and nowhere else.
 
-**The constants of Mertens's theorems** (`Extras/mertens_constant.ml`). Write U(x) for the sum
-of -log(1 - 1/p) over the primes p <= x, so that the product of 1 - 1/p over these primes is
-exp(-U(x)). By Mertens's theorem for the sum of 1/p in HOL Light's library (`MERTENS_RECIP`,
-`Sieve/primes.ml`) and a lemma on the difference between -log(1 - 1/p) and 1/p
-(`RMT_LOG_SERIES`, `Extras/mertens_theorems.ml`), U(x) = log log x + K + O(1 / log x) with a
-constant K that these theorems do not name, and what has to be shown is K = gamma
-(`MERTENS_CONSTANT_EULER`). The classical proof compares the sum of p^(-1-d) over the primes
-with log zeta(1 + d) as d tends to 0 and takes gamma from the integral of exp(-t) log t over the
-positive numbers t. Here the same comparison is made through Abel's limit theorem
-(`REAL_ABEL_LIMIT_THEOREM`, `Multivariate/realanalysis.ml`) against the harmonic series, where
-gamma is present by its definition, and no integral is needed. The primes are put into the
-blocks e^(k-1) < p <= e^k, and A(k) is the part of U of the k-th block. If
-A(1) + ... + A(n) - log n tends to K, then the sum of the A(k) r^k, plus log(1 - r), tends to
-K - gamma as r tends to 1 from below (`MERTENS_ABEL_HARMONIC`). With r = e^(-d) that sum is
-compared with log zeta(1 + d), through the Euler product (`EULER_PRODUCT`, `100/pnt.ml`), and
-log zeta(1 + d) + log d tends to 0 by the pole of zeta at 1 (`RIEMANN_ZETA_POLE`,
-`Multivariate/zeta.ml`): so K = gamma. Hence U(x) = log log x + gamma + O(1 / log x)
-(`MERTENS_PRODUCT_LOG_EULER`), and the exponential of -U(n) is the product: Mertens's third
-theorem. The constants of the statements with the error term of the hypothesis are identified
-through the uniqueness of a limit: the number c of `RH_MERTENS_PRODUCT` is the limit of the
-product times log n, as log(n) / sqrt(n) tends to 0, and the number M of `RH_MERTENS_RECIP` is
-the limit of the sum of 1/p minus log log n. No proof of `Extras/mertens_theorems.ml` is
-repeated.
+**Mertens's third theorem** (`Extras/mertens_third.ml`). Write U(x) for the sum of -log(1 - 1/p)
+over the primes p <= x, so that the product of 1 - 1/p over these primes is exp(-U(x))
+(`MERTENS_PRODUCT_EXP`). By Mertens's theorem for the sum of 1/p in HOL Light's library
+(`MERTENS_RECIP`, `Sieve/primes.ml`) and a lemma on the difference between -log(1 - 1/p) and 1/p
+(`RMT_LOG_SERIES`), U(x) = log log x + K + O(1 / log x) with a constant K that these theorems do
+not name, and what has to be shown is K = gamma (`MERTENS_CONSTANT_EULER`). The classical proof
+compares the sum of p^(-1-d) over the primes with log zeta(1 + d) as d tends to 0 and takes
+gamma from the integral of exp(-t) log t over the positive numbers t. Here the same comparison
+is made through Abel's limit theorem (`REAL_ABEL_LIMIT_THEOREM`, `Multivariate/realanalysis.ml`)
+against the harmonic series, where gamma is present by its definition, and no integral is
+needed. The primes are put into the blocks e^(k-1) < p <= e^k, and A(k) is the part of U of the
+k-th block. If A(1) + ... + A(n) - log n tends to K, then the sum of the A(k) r^k, plus
+log(1 - r), tends to K - gamma as r tends to 1 from below (`MERTENS_ABEL_HARMONIC`). With
+r = e^(-d) that sum is compared with log zeta(1 + d), through the Euler product
+(`EULER_PRODUCT`, `100/pnt.ml`), and log zeta(1 + d) + log d tends to 0 by the pole of zeta at 1
+(`RIEMANN_ZETA_POLE`, `Multivariate/zeta.ml`): so K = gamma. Hence
+U(x) = log log x + gamma + O(1 / log x) (`MERTENS_PRODUCT_LOG_EULER`). The last step is made
+once, for a sequence f of real numbers that tends to infinity: 1 / log f(n) tends to 0
+(`MERTENS_INV_LOG_ALONG`), so U(f(n)) - log log f(n) tends to gamma (`MERTENS_THIRD_LOG_ALONG`),
+and the exponential of its negative, which is the product of 1 - 1/p over the primes p <= f(n)
+times log f(n), tends to exp(-gamma) (`MERTENS_THIRD_ALONG`). Mertens's third theorem
+(`MERTENS_THIRD`) is the case f(n) = n. The file reads no file of this repository.
+
+**The constants of Mertens's theorems** (`Extras/mertens_constant.ml`). The constants of the
+statements with the error term of the hypothesis are identified through the uniqueness of a
+limit: the number c of `RH_MERTENS_PRODUCT` is the limit of the product times log n, as
+log(n) / sqrt(n) tends to 0 (`MERTENS_LOG_OVER_SQRT`), so c = exp(-gamma) by Mertens's third
+theorem; and the number M of `RH_MERTENS_RECIP` is the limit of the sum of 1/p minus log log n,
+which is gamma minus the limit of the sums of -log(1 - 1/p) - 1/p (`MERTENS_THIRD_LOG` and
+`RMT_LOG_SERIES`, both of `Extras/mertens_third.ml`). No proof of `Extras/mertens_theorems.ml`
+or of `Extras/mertens_third.ml` is repeated.
+
+**The theorems of Landau and of Gronwall** (`Extras/landau_gronwall.ml`). Write P(x) for the
+product of 1 - 1/p over the primes p <= x, and c = exp(-gamma). If f(n) tends to infinity, then
+P(f(n)) log f(n) tends to c (`MERTENS_THIRD_ALONG`, `Extras/mertens_third.ml`); if moreover
+g(n) / log f(n) tends to 0, then P(f(n)) (log f(n) + g(n)) tends to c (`EXTREME_MERTENS_ALONG`).
+The quotient phi(n) / n is the product of 1 - 1/p over the primes that divide n
+(`PHI_PRODUCT_PRIMES`, `Sieve/brun_titchmarsh.ml` of HOL Light). For sigma, with a(p) the
+exponent of p in n and both products over the primes p that divide n, sigma(n) times the product
+of the 1 - 1/p is n times the product of the 1 - p^-(a(p) + 1) (`GRONWALL_SIGMA_PRODUCT`): sigma
+is multiplicative, and (p - 1) sigma(p^a) = p^(a + 1) - 1. Hence sigma(n) phi(n) <= n^2
+(`EXTREME_SIGMA_PHI`), and by this inequality a lower bound for phi is an upper bound for sigma,
+and conversely (`EXTREME_ORDER_DUAL`). The lower bound for phi is, for n >= 1 and real y > 1,
+phi(n) / n >= P(y) (1 - log n / (y log y)) (`LANDAU_PHI_LOWER`): the primes p <= y that divide n
+give at least P(y); for the primes p > y that divide n the product of the 1 - 1/p is at least 1
+minus the sum of the 1/p, 1/p is at most log p / (y log y), and the sum of log p over the primes
+that divide n is at most log n. At y = log n this is
+phi(n) log log n / n >= P(log n) (log log n - 1), and the right side tends to c
+(`LANDAU_LOG_LIMIT`): the first clause of `LANDAU_TOTIENT`. For sigma the proof takes the
+numbers n(k) = ((2^k)!)^(2 k). The primes that divide n(k) are the primes p <= 2^k, at most 2^k
+of them, each with an exponent >= 2 k, so that sigma(n(k)) P(2^k) >= n(k) (1 - 2^-(k + 1))
+(`GRONWALL_FACT_SIGMA`). As m! <= m^m, log log n(k) <= log(2^k) + log 2 + 2 log k
+(`GRONWALL_FACT_SIZE`), and P(2^k) times the right side tends to c (`GRONWALL_FACT_LIMIT`). So
+sigma(n(k)) >= (exp(gamma) - e) n(k) log log n(k) for all large k: the second clause of
+`GRONWALL_SIGMA`. The other two clauses follow by `EXTREME_ORDER_DUAL`: the first of
+`GRONWALL_SIGMA` from the first of `LANDAU_TOTIENT`, and the second of `LANDAU_TOTIENT` from the
+second of `GRONWALL_SIGMA`. For the size of n(k) the bound m! <= m^m is enough: the file cites
+no bound of Chebyshev for the primes.
 
 **Two classical forms of the Riemann hypothesis** (`Extras/riemann_hypothesis_forms.ml`). For
 Re s > 0 the function xi is a product of factors that have no zero there and of a factor that is
@@ -3500,8 +3626,9 @@ once each; the identities beside them, the determinant itself, Franel's formula 
 the cosines, do not use it, and the integral of the product of two sawtooth functions stands in
 a file that loads HOL Light's library alone. The two statements of Mertens's theorems with their
 constants named stand on the two statements with the error term of the hypothesis whose
-constants they name; Mertens's third theorem stands on HOL Light's library and on two lemmas of
-the file of Mertens's theorems that do not use the hypothesis.
+constants they name, and on Mertens's third theorem; that theorem stands on HOL Light's library
+alone, in a file that reads no other file of this repository, and the file of Mertens's theorems
+takes two lemmas from it (`RMT_LOG_SERIES`, `RMT_LOG_SQRT`), which do not use the hypothesis.
 The count of the zeros of Dirichlet L-functions stands on the forms of the generalized Riemann
 hypothesis through `GRH_LFUNCTION_ZERO_HALF` (`Extras/grh_character_sums.ml`), as the primes in
 arithmetic progressions do, and on the general theorem of the file of the Riemann-von Mangoldt
@@ -3512,6 +3639,10 @@ Riemann hypothesis, and of `Extras/zero_counting.ml` it cites `RVM_COUNT_GENERAL
 it the proof of the Riemann hypothesis. The functional equation of the L-function of a primitive
 character is that of `Sieve/lfun_continuation.ml`, and Stirling's formula is taken from
 `Extras/gamma_argument.ml`.
+The theorems of Landau and of Gronwall stand on none of the proofs of this repository: their
+file loads `Extras/mertens_third.ml` and HOL Light's library alone, and it takes from that file
+Mertens's third theorem along a sequence that tends to infinity (`MERTENS_THIRD_ALONG`) and
+three lemmas beside it. No hypothesis is used.
 
 **Sources.** The foundation and the proofs of the Riemann hypothesis, of the theorem for
 number fields, of abc and of Beal's conjecture were formalized in December 2026 from the
@@ -3628,6 +3759,12 @@ principle, the functional equation of a primitive character and Stirling's formu
 count of the zeros uses the generalized Riemann hypothesis, where the books need none. Both
 formulas are cases of one theorem for a function with a functional equation, which the head of
 `Extras/zero_counting.ml` states.
+The theorems of Landau and of Gronwall are proved by the route that the head of their file
+describes, with the literature that it names (Landau, 1903; Gronwall, 1913; Hardy and Wright, An
+introduction to the theory of numbers, Theorems 328 and 323, proved in section 22.9): from
+Mertens's third theorem along a sequence, with the numbers ((2^k)!)^(2 k) for the sum of the
+divisors; for the size of these numbers the bound m! <= m^m is enough, and the file cites no
+bound of Chebyshev for the primes.
 
 The classical number theory
 under the proofs is in HOL Light's library, in `Elliptic/` and `Modular/`, and in the files
@@ -3651,7 +3788,7 @@ their statements, and its notice says what was added.
 
 ## Independent re-checking
 
-`holtrace/` re-checks twenty-nine of the loads with [HOLTrace](https://holtrace.cr.yp.to/) (D. J.
+`holtrace/` re-checks thirty of the loads with [HOLTrace](https://holtrace.cr.yp.to/) (D. J.
 Bernstein): `RH/check.ml`, `ABC/check.ml`, `H10/check.ml`, `H10/check_undecidability.ml`,
 `Extras/check_fermat.ml`, `Extras/check_catalan.ml`, `Extras/check_abc_consequences.ml`,
 `Extras/check_mazur.ml`, `Extras/check_von_koch.ml`, `Extras/check_rh_forms.ml`,
@@ -3661,12 +3798,12 @@ Bernstein): `RH/check.ml`, `ABC/check.ml`, `H10/check.ml`, `H10/check_undecidabi
 `Extras/check_lindelof_lfunctions.ml`, `Extras/check_quadratic_field_primes.ml`,
 `Extras/check_consecutive_fourfull.ml`, `Extras/check_kummer_fields.ml`, `Extras/check_artin.ml`,
 `Extras/check_prime_ideals_short.ml`, `Extras/check_least_primitive_root.ml`,
-`Extras/check_zero_counting.ml`, `Extras/check_franel_landau.ml` and
-`Extras/check_lfunction_zeros.ml`,
-that is 208 of the 211 theorems that `check.ml` prints and the three of
+`Extras/check_zero_counting.ml`, `Extras/check_franel_landau.ml`,
+`Extras/check_lfunction_zeros.ml` and `Extras/check_landau_gronwall.ml`,
+that is 210 of the 213 theorems that `check.ml` prints and the three of
 the link to logic. For each load one session of HOL Light loads the proof while a tracer
-records the inferences of the kernel, cut into segments: in all 1,780 segments, 97.9 GB,
-3,238,563,192 inferences, 61 h 00 min of tracing (OCaml 5.4.0). HOLTrace's C checker, which is
+records the inferences of the kernel, cut into segments: in all 1,804 segments, 99.1 GB,
+3,279,792,925 inferences, 61 h 31 min of tracing (OCaml 5.4.0). HOLTrace's C checker, which is
 independent of HOL Light, verified every segment; one fresh session of HOL Light with its
 kernel unchanged replayed the segments of each run through that kernel and restored the
 theorems without hypotheses, with the three axioms only and with the statements of the traced
@@ -3717,19 +3854,23 @@ load and no check by HOLTrace: the trace of the finite searches of that proof wo
   determinant of Redheffer's matrix, which is the Mertens function, Mertens's third theorem with
   Euler's constant, and the theorem of Franel and Landau on the Farey fractions, and one more on
   the generalized Riemann hypothesis for Dirichlet L-functions: the count of the zeros of the
-  L-function of a primitive character, the Riemann-von Mangoldt formula for Dirichlet L-functions.
-  The top files are `Extras/beal_fermat_direct.ml`, `Extras/catalan_conjecture.ml`,
-  `Extras/abc_consequences.ml`, `Extras/mazur_conjecture.ml`, `Extras/von_koch.ml`,
-  `Extras/riemann_hypothesis_forms.ml`, `Extras/abc_consequences_belyi.ml`,
-  `Extras/abc_app_szpiro.ml`, `Extras/lindelof_hypothesis.ml`, `Extras/mobius_series.ml`,
-  `Extras/prime_gaps.ml`, `Extras/least_prime_in_progression.ml`, `Extras/least_nonresidue.ml`,
-  `Extras/miller_test.ml`, `Extras/consecutive_fourfull.ml`, `Extras/least_prime_ideal.ml`,
-  `Extras/mobius_character_sums.ml`, `Extras/quadratic_field_primes.ml`,
-  `Extras/mertens_theorems.ml`, `Extras/liouville_function.ml`, `Extras/kummer_discriminant.ml`,
+  L-function of a primitive character, the Riemann-von Mangoldt formula for Dirichlet L-functions,
+  and two theorems that need no hypothesis and stand on HOL Light's library alone, with Mertens's
+  third theorem, on which they rest: the theorems of Landau and of Gronwall on the extreme orders
+  of Euler's function and of the sum of the divisors. The top files are
+  `Extras/beal_fermat_direct.ml`, `Extras/catalan_conjecture.ml`, `Extras/abc_consequences.ml`,
+  `Extras/mazur_conjecture.ml`, `Extras/von_koch.ml`, `Extras/riemann_hypothesis_forms.ml`,
+  `Extras/abc_consequences_belyi.ml`, `Extras/abc_app_szpiro.ml`, `Extras/lindelof_hypothesis.ml`,
+  `Extras/mobius_series.ml`, `Extras/prime_gaps.ml`, `Extras/least_prime_in_progression.ml`,
+  `Extras/least_nonresidue.ml`, `Extras/miller_test.ml`, `Extras/consecutive_fourfull.ml`,
+  `Extras/least_prime_ideal.ml`, `Extras/mobius_character_sums.ml`,
+  `Extras/quadratic_field_primes.ml`, `Extras/mertens_theorems.ml`,
+  `Extras/liouville_function.ml`, `Extras/kummer_discriminant.ml`,
   `Extras/artin_primitive_roots.ml`, `Extras/prime_ideals_short.ml`, `Extras/frobenius_erh.ml`,
   `Extras/least_primitive_root.ml`, `Extras/zero_counting.ml`, `Extras/kummer_degree.ml`,
   `Extras/artin_conjecture.ml`, `Extras/redheffer_matrix.ml`, `Extras/mertens_constant.ml`,
-  `Extras/franel_landau.ml` and `Extras/lfunction_zero_counting.ml`.
+  `Extras/franel_landau.ml`, `Extras/lfunction_zero_counting.ml`, `Extras/mertens_third.ml` and
+  `Extras/landau_gronwall.ml`.
 - `H10/`: the integers are a Diophantine subset of the rationals. The top file is
   `H10/hilbert_tenth_over_q.ml`; `H10/undecidability.ml` is the top file of the optional link
   to logic.
@@ -3765,12 +3906,12 @@ load and no check by HOLTrace: the trace of the finite searches of that proof wo
   `Extras/check_lindelof_lfunctions.ml`, `Extras/check_quadratic_field_primes.ml`,
   `Extras/check_consecutive_fourfull.ml`, `Extras/check_kummer_fields.ml`, `Extras/check_artin.ml`,
   `Extras/check_prime_ideals_short.ml`, `Extras/check_least_primitive_root.ml`,
-  `Extras/check_zero_counting.ml`, `Extras/check_franel_landau.ml` and
-  `Extras/check_lfunction_zeros.ml` load one proof each, and
+  `Extras/check_zero_counting.ml`, `Extras/check_franel_landau.ml`,
+  `Extras/check_lfunction_zeros.ml` and `Extras/check_landau_gronwall.ml` load one proof each, and
   `H10/check_undecidability.ml` the optional link to logic.
 - `doc/`: `ROUTES.md` and the six route documents; `LAYOUT.md`, the directories and the
   groups of files; `timing.tsv` and `timing_sessions.tsv`, the times of the loads.
-- `holtrace/`: the scripts that re-check twenty-nine of the loads with HOLTrace, and the results of
+- `holtrace/`: the scripts that re-check thirty of the loads with HOLTrace, and the results of
   our runs; see `holtrace/README.md`.
 
 ## Licence

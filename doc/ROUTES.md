@@ -11,7 +11,7 @@ checked.
 ## 1. What is proved
 
 Each theorem has no hypothesis; each load ends with the three axioms of HOL
-Light. (`check.ml` prints the theorems of the first thirty-one items with
+Light. (`check.ml` prints the theorems of the first thirty-two items with
 the number of their hypotheses, and the axioms.)
 
 - The Riemann hypothesis. `RH_MAIN_RIEMANN_HYPOTHESIS`
@@ -114,9 +114,10 @@ the number of their hypotheses, and the axioms.)
   exp(-gamma) + O(log(x) / sqrt(x)), with Euler's constant gamma
   (`euler_mascheroni` of HOL Light), and the sum of 1/p is
   log log x + gamma + B + O(log(x) / sqrt(x)), where B is the limit of the
-  sums of log(1 - 1/p) + 1/p over the primes p <= n. `MERTENS_THIRD`: the
-  product over the primes p <= n, times log n, tends to exp(-gamma). This is
-  the third theorem of Mertens; it is proved without the hypothesis, by Abel's
+  sums of log(1 - 1/p) + 1/p over the primes p <= n. `MERTENS_THIRD`
+  (`Extras/mertens_third.ml`): the product over the primes p <= n, times
+  log n, tends to exp(-gamma). This is the third theorem of Mertens; it is
+  proved without the hypothesis, from HOL Light's library alone, by Abel's
   limit theorem against the harmonic series. Each of the two error terms is
   equivalent to the Riemann hypothesis; that direction is not proved.
 - Two classical forms of the Riemann hypothesis. `RH_XI_ZEROS`
@@ -128,6 +129,22 @@ the number of their hypotheses, and the axioms.)
   textbook without the definition of the zeta function on the whole plane;
   `RH_XI_EQ_0` and `RH_ALTERNATING_SERIES_ZETA`, proved without the
   hypothesis, show that they say no less.
+- The theorems of Landau and of Gronwall. `LANDAU_TOTIENT`
+  (`Extras/landau_gronwall.ml`): the lower limit of phi(n) log log n / n is
+  exp(-gamma), for Euler's function phi and Euler's constant gamma.
+  `GRONWALL_SIGMA`: the upper limit of sigma(n) / (n log log n) is exp(gamma),
+  for the sum of the divisors sigma. Each statement has two clauses, which say
+  what the limit is without the notion of a lower or an upper limit: from some
+  N on the quotient is at least exp(-gamma) - e, and beyond every N it is
+  somewhere at most exp(-gamma) + e; and the same for sigma, with the
+  inequalities multiplied out. These are Theorems 328 and 323 of Hardy and
+  Wright (Landau, 1903; Gronwall, 1913). They need no hypothesis and use none,
+  and they are proved from HOL Light's library alone: the load reads
+  `Extras/mertens_third.ml`, for Mertens's third theorem along a sequence that
+  tends to infinity (`MERTENS_THIRD_ALONG`), and no other file of this
+  repository. They are the theorems behind the criteria of Nicolas (1983) and
+  of Robin (1984) for the Riemann hypothesis; these criteria need explicit
+  constants in every error term, and they are not proved here.
 - Roth's theorem, and Mordell's conjecture for hyperelliptic curves:
   consequences of the abc conjecture by way of Belyi maps
   (`Extras/abc_consequences_belyi.ml` loads their three files).
@@ -537,10 +554,18 @@ below:
   `Extras/franel_landau.ml` cite once each, for a bound; the identities cite
   nothing that depends on the hypothesis, and `Extras/sawtooth_integral.ml`
   loads HOL Light's library alone. The constants of Mertens's theorems from
-  `RH_MERTENS_PRODUCT` and `RH_MERTENS_RECIP`, each cited once;
-  `MERTENS_THIRD` takes from `Extras/mertens_theorems.ml` two lemmas that
-  stand on HOL Light's library (`RMT_LOG_SERIES`, `RMT_LOG_SQRT`). Nothing of
-  ERH.
+  `RH_MERTENS_PRODUCT` and `RH_MERTENS_RECIP`, each cited once, and from
+  Mertens's third theorem (`MERTENS_THIRD`, `MERTENS_THIRD_LOG` and the lemma
+  `RMT_LOG_SERIES`, `Extras/mertens_third.ml`), which stands on HOL Light's
+  library alone. Nothing of ERH.
+- Mertens's third theorem and the theorems of Landau and of Gronwall from HOL
+  Light's library alone: `Extras/mertens_third.ml` loads no file of this
+  repository, and `Extras/landau_gronwall.ml` loads that file and no other,
+  for `MERTENS_THIRD_ALONG` and three lemmas (`MERTENS_INV_LOG_ALONG`,
+  `MERTENS_PRODUCT_EXP`, `MERTENS_FINITE_PRIMES_LE`). Nothing of RH, of ERH or
+  of the foundation: no hypothesis is used. `Extras/mertens_theorems.ml` takes
+  two lemmas from `Extras/mertens_third.ml` (`RMT_LOG_SERIES`,
+  `RMT_LOG_SQRT`).
 - Primes in arithmetic progressions, the least non-residue and Miller's test
   from the GRH forms and from RH: `ERH_GRH_DIRICHLET_L_ZEROS`
   (`RH/grh_lfun.ml`), cited once, for the characters that are not principal;
@@ -637,7 +662,7 @@ library of HOL Light (its core, which is loaded before, is not counted).
     Lfun    Extras/mobius_character_sums.ml        1,381  1,209        172
     Quad    Extras/quadratic_field_primes.ml       1,390  1,208        182
     4-full  Extras/consecutive_fourfull.ml         1,136    904        232
-    MertThm Extras/mertens_theorems.ml               965    833        132
+    MertThm Extras/mertens_theorems.ml               966    834        132
     Liouv   Extras/liouville_function.ml             963    834        129
     Kummer  Extras/kummer_discriminant.ml             94      2         92
     Artin   Extras/artin_conjecture.ml             1,403  1,214        189
@@ -647,9 +672,11 @@ library of HOL Light (its core, which is loaded before, is not counted).
     Zeros   Extras/zero_counting.ml                  964    835        129
     KumDeg  Extras/kummer_degree.ml                   88      2         86
     Redh    Extras/redheffer_matrix.ml               963    834        129
-    MertC   Extras/mertens_constant.ml               966    834        132
+    MertC   Extras/mertens_constant.ml               967    835        132
     Farey   Extras/franel_landau.ml                  966    836        130
     Lzeros  Extras/lfunction_zero_counting.ml      1,380  1,208        172
+    Mert3   Extras/mertens_third.ml                   49      1         48
+    Gronw   Extras/landau_gronwall.ml                 55      2         53
 
 The load of ERH contains 939 of the 956 files of the load of RH and adds
 406; the load of H10 contains that of abc. The line FLT is Fermat's Last
@@ -689,9 +716,10 @@ them 11 files of `Extras/` and 1 file of HOL Light, and 10 and 11. The
 line 4-full is the statement on consecutive 4-full numbers: the load of
 Catalan and its top file. The lines MertThm and Liouv are the second top
 files of the check files of von Koch's theorem and of the Mertens
-function: the load of Koch and its top file; and the load of RH, 6
-files of `Extras/`, 3 of them of the load of Koch, and 1 file of HOL
-Light. The line Kummer is the Kummer fields: 2 files of `Extras/` and 92
+function: the load of Koch, its top file and the file of Mert3; and the
+load of RH, 6 files of `Extras/`, 3 of them of the load of Koch, and 1
+file of HOL Light. The line Kummer is the Kummer fields: 2 files of
+`Extras/` and 92
 files of HOL Light, and no file of the foundation or of a proof. The
 lines Artin and Short are Artin's conjecture and the prime ideals in
 short intervals: each has the load of Ideals, and beyond it Artin 8
@@ -717,12 +745,18 @@ of the load of Mertens, and 2 files of HOL Light, both of its `Sieve/`.
 The line Lzeros is the count of the zeros of Dirichlet L-functions: the
 load of Zeros and the load of `RH/grh_lfun.ml`, and beyond them 3 files
 of `Extras/`.
+The lines Mert3 and Gronw are the two top files of the check file of
+the theorems of Landau and of Gronwall, Mertens's third theorem and
+these theorems: Mert3 is its top file and 48 files of HOL Light, and
+Gronw the load of Mert3, its top file and 5 files of HOL Light, all of
+its `Sieve/`; neither has a file of the foundation or of a proof. The
+loads of MertThm and of MertC contain the load of Mert3.
 Of the 284 files of the foundation the
 RH family loads 265, and so do Progr, Nonres, Miller, Ideals, Lfun, Quad,
 Artin, Short, Frob, Proot and Lzeros; Koch, Forms, LH, Mertens, Gaps,
 MertThm, Liouv, Zeros, Redh, MertC and Farey the 263 of the load of RH,
 abc, H10, Conseq, Mazur, Belyi and Szpiro 270, Beal, FLT, Catalan and
-4-full 244, and Kummer and KumDeg none. The optional file
+4-full 244, and Kummer, KumDeg, Mert3 and Gronw none. The optional file
 `H10/undecidability.ml` adds 7 files to the load of H10.
 
 ## 4. The documents

@@ -1,0 +1,42 @@
+MERTENS_THIRD =
+  |- ((\n. product {p | prime p /\ p <= n} (\p. &1 - inv (&p)) * log (&n)) --->
+    exp (--euler_mascheroni))
+   sequentially
+hypotheses of the theorem: 0
+
+LANDAU_TOTIENT =
+  |- (forall e.
+        &0 < e
+        ==> (exists N.
+                 forall n.
+                     N <= n
+                     ==> exp (--euler_mascheroni) - e <=
+                         &(phi n) * log (log (&n)) / &n)) /\
+   (forall e N.
+        &0 < e
+        ==> (exists n.
+                 N <= n /\
+                 &(phi n) * log (log (&n)) / &n <=
+                 exp (--euler_mascheroni) + e))
+hypotheses of the theorem: 0
+
+GRONWALL_SIGMA =
+  |- (forall e.
+        &0 < e
+        ==> (exists N.
+                 forall n.
+                     N <= n
+                     ==> &(sigma n) <=
+                         (exp euler_mascheroni + e) * &n * log (log (&n)))) /\
+   (forall e N.
+        &0 < e
+        ==> (exists n.
+                 N <= n /\
+                 (exp euler_mascheroni - e) * &n * log (log (&n)) <=
+                 &(sigma n)))
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t
