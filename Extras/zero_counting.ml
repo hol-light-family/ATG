@@ -61,8 +61,11 @@
 (*   theorem, and the two sums are equal.                                    *)
 (* - The books have two more terms,                                          *)
 (*     N(T) = (T / 2 pi) log(T / 2 pi) - T / 2 pi + 7/8 + S(T) + O(1/T)      *)
-(*   with S(T) = O(log T); the statements here have the remainder O(log T)   *)
-(*   and say nothing more of S(T).                                           *)
+(*   with S(T) = O(log T); the statements here have the remainder O(log T).  *)
+(*   By the Riemann hypothesis S(T) = O(log T / log log T), a theorem of     *)
+(*   Littlewood: Extras/zero_counting_littlewood.ml has the two statements   *)
+(*   with that remainder (RIEMANN_VON_MANGOLDT_LITTLEWOOD,                   *)
+(*   RIEMANN_VON_MANGOLDT_LITTLEWOOD_LINE), from the lemmas of this file.    *)
 (*                                                                           *)
 (* The general theorem is for a function f that a functional equation ties   *)
 (* to a second function g:                                                   *)
@@ -247,42 +250,49 @@
 (*                                                                           *)
 (* The second section has the left side, by the functional equation, the     *)
 (* passage from the contour to the count, the theorem, and the order.        *)
-(* - The left side (RVM_PRIMITIVE_SEGMENT, RVM_LEFT_LOG, RVM_RIGHT_LOG_IM,   *)
-(*   RVM_LEFT_SIDE). Let h be a logarithm of g in the half-plane             *)
-(*   Re s > 1/2. Then F(s) = clog w + h(1 - s) + A(1 - s) - A(s) is          *)
-(*   holomorphic in the strip 0 < Re s < 1/2, and exp(F) = f there by the    *)
-(*   functional equation; so F' = f'/f (LH_LOG_DERIV of                      *)
-(*   Extras/lindelof_hypothesis.ml), and the integral of f'/f from           *)
-(*   9/20 + i T down to 9/20 - i T is                                        *)
+(* - The left side (RVM_PRIMITIVE_SEGMENT, RVM_LEFT_LOG, RVM_LEFT_SEGMENT,   *)
+(*   RVM_RIGHT_LOG_SEGMENT, RVM_RIGHT_LOG_IM, RVM_LEFT_SIDE). Let h be a     *)
+(*   logarithm of g in the half-plane Re s > 1/2. Then                       *)
+(*   F(s) = clog w + h(1 - s) + A(1 - s) - A(s) is holomorphic in the strip  *)
+(*   0 < Re s < 1/2, and exp(F) = f there by the functional equation; so     *)
+(*   F' = f'/f (LH_LOG_DERIV of Extras/lindelof_hypothesis.ml), and the      *)
+(*   integral of f'/f over a segment from p to q in the strip is             *)
+(*   F(q) - F(p) (RVM_LEFT_SEGMENT). From 9/20 + i T down to 9/20 - i T it   *)
+(*   is                                                                      *)
 (*       F(9/20 - i T) - F(9/20 + i T)                                       *)
 (*         = h(11/20 + i T) - h(11/20 - i T)                                 *)
 (*           + A(11/20 + i T) - A(11/20 - i T)                               *)
 (*           + A(9/20 + i T) - A(9/20 - i T).                                *)
 (*   The first difference is the integral of g'/g = h' over the three        *)
 (*   segments from 11/20 - i T by way of 2 - i T and 2 + i T to              *)
-(*   11/20 + i T, with an imaginary part O(log K + (m + 1) log T) by the     *)
-(*   first section; the four values of A have the imaginary parts            *)
-(*   (T/2) log(Q T / 2 pi) - T/2 and its negative, each up to B. This        *)
-(*   holds for every T >= 2: no height has to be avoided. Of f the lemma     *)
-(*   uses that it is entire; g is admissible with its zeros on the line and  *)
-(*   with its Dirichlet series.                                              *)
+(*   11/20 + i T (RVM_RIGHT_LOG_SEGMENT), with an imaginary part             *)
+(*   O(log K + (m + 1) log T) by the first section; the four values of A     *)
+(*   have the imaginary parts (T/2) log(Q T / 2 pi) - T/2 and its negative,  *)
+(*   each up to B. This holds for every T >= 2: no height has to be          *)
+(*   avoided. Of f the lemma uses that it is entire; g is admissible with    *)
+(*   its zeros on the line and with its Dirichlet series.                    *)
 (* - The remainders (RVM_ABSORB): a (log K + (m + 1) log u) + b is           *)
 (*   O(log K + (m + 1) log t) for K >= 1, t >= 2 and 1 <= u <= t + 3.        *)
-(* - The count at a good height (RVM_COUNT_GOOD_HEIGHT,                      *)
+(* - The count at a good height (RVM_COUNT_SIDES, RVM_COUNT_GOOD_HEIGHT,     *)
 (*   RVM_COUNT_NORMALIZE). If b >= 2 and f has no zero on the upper and on   *)
-(*   the lower side of the rectangle, the four sides (VK_RECTANGLE_SIDES of  *)
-(*   Extras/von_koch_contour.ml) give 2 pi N as the imaginary part of the    *)
-(*   integral over the left side, up to O(log K + (m + 1) log b); so N is    *)
-(*   (b / pi) log(Q b / 2 pi) - b / pi up to the two remainders.             *)
+(*   the lower side of the rectangle, 2 pi N is the sum of the imaginary     *)
+(*   parts of the integrals over the four sides (VK_RECTANGLE_SIDES of       *)
+(*   Extras/von_koch_contour.ml), the upper side taken from the left to      *)
+(*   the right and with the sign minus (RVM_COUNT_SIDES): this is the        *)
+(*   imaginary part of the integral over the left side, up to                *)
+(*   O(log K + (m + 1) log b); so N is (b / pi) log(Q b / 2 pi) - b / pi up  *)
+(*   to the two remainders.                                                  *)
 (* - Every T (RVM_ZEROS_FINITE, RVM_SUM_SUBSET_UNION, RVM_COUNT_WINDOW,      *)
-(*   RVM_MAIN_TERM_STEP, RVM_COUNT_GENERAL). There is a b in [T,T + 1] such  *)
-(*   that f has no zero on the two sides at the heights b and -b             *)
-(*   (VK_LD_GOOD_HEIGHT of Extras/von_koch_zeta.ml; one height serves both,  *)
-(*   so that no symmetry of f is needed). The zeros with T < |Im s| < b lie  *)
-(*   in the windows |Im s - (T + 1/2)| <= 1/2 and                            *)
-(*   |Im s + (T + 1/2)| <= 1/2, in each of which the sum of the orders is    *)
-(*   O(log K + (m + 1) log T) (VK_ZEROS_WINDOW), and the main term moves by  *)
-(*   at most log Q + 6 log T between T and b, by the mean value theorem.     *)
+(*   RVM_MAIN_TERM_SHORT_STEP, RVM_MAIN_TERM_STEP, RVM_COUNT_GENERAL).       *)
+(*   There is a b in [T,T + 1] such that f has no zero on the two sides at   *)
+(*   the heights b and -b (VK_LD_GOOD_HEIGHT of Extras/von_koch_zeta.ml;     *)
+(*   one height serves both, so that no symmetry of f is needed). The        *)
+(*   zeros with T < |Im s| < b lie in the windows                            *)
+(*   |Im s - (T + 1/2)| <= 1/2 and |Im s + (T + 1/2)| <= 1/2, in each of     *)
+(*   which the sum of the orders is O(log K + (m + 1) log T)                 *)
+(*   (VK_ZEROS_WINDOW), and the main term moves by at most                   *)
+(*   (b - T) (log Q + 6 log T) <= log Q + 6 log T between T and b, by the    *)
+(*   mean value theorem.                                                     *)
 (* - The order (RVM_ORDER_FACTOR, RVM_ORDER_MINIMAL, RVM_ORDER_ENTIRE). The  *)
 (*   order of an admissible f at z is the limit of (w - z) f'(w) / f(w) at   *)
 (*   z. Let f = q g on an open connected set that contains z, with q and g   *)
@@ -312,13 +322,15 @@
 (*   |y| >= 1: this is GARG_IM_LGAMMA of Extras/gamma_argument.ml. So        *)
 (*   Im A(x + i t) = (t/2) log(|t| / 2 pi) - t/2 + O(1) for 0 < x <= 2 and   *)
 (*   |t| >= 2.                                                               *)
-(* - The count (RVM_COUNT_SYMMETRIC, RVM_COUNT_ZETA). Z is admissible with   *)
-(*   m = 2 and K = 12 (VK_XI_ADMISSIBLE), its zeros in Re s > 0 lie on the   *)
-(*   line Re s = 1/2 (VK_XI_ZERO_HALF), and 1/(s - 1) - Z'/Z(s) is the       *)
-(*   Dirichlet series of Lambda for Re s > 1 (VK_XI_LD_DSERIES of            *)
-(*   Extras/von_koch_contour.ml). So the general theorem holds for           *)
-(*   f = g = Z with w = 1, Q = 1 and the logarithm A of G: the zeros of Z    *)
-(*   in Re s > 0 with |Im s| <= T, counted with their orders, are            *)
+(* - The count (RVM_ZETA_HYPOTHESES, RVM_COUNT_SYMMETRIC, RVM_COUNT_ZETA).   *)
+(*   Z is admissible with m = 2 and K = 12 (VK_XI_ADMISSIBLE), its zeros in  *)
+(*   Re s > 0 lie on the line Re s = 1/2 (VK_XI_ZERO_HALF), and              *)
+(*   1/(s - 1) - Z'/Z(s) is the Dirichlet series of Lambda for Re s > 1      *)
+(*   (VK_XI_LD_DSERIES of Extras/von_koch_contour.ml); with the logarithm A  *)
+(*   of G the functional equation is exp(A(s)) Z(s) = exp(A(1 - s)) Z(1 - s) *)
+(*   (RVM_ZETA_HYPOTHESES has these together). So the general theorem holds  *)
+(*   for f = g = Z with w = 1, Q = 1 and the logarithm A of G: the zeros of  *)
+(*   Z in Re s > 0 with |Im s| <= T, counted with their orders, are          *)
 (*   (T / pi) log(T / 2 pi) - T / pi + O(log T). Conjugation maps the zeros  *)
 (*   with -T <= Im s < 0 onto those with 0 < Im s <= T and keeps the         *)
 (*   orders (RH_PRIMES_ZETA_XI_CNJ, RH_PRIMES_ZETA_ORDER_CNJ), and the real  *)
@@ -329,10 +341,12 @@
 (*   zeta (RH_PRIMES_ZETA_XI_ZERO); so at a point z other than 1 the order   *)
 (*   of Z is the least k such that the k-th derivative of zeta at z is not   *)
 (*   0 (RVM_ORDER_MINIMAL on the plane without the point 1).                 *)
-(* - The theorems (RVM_ZERO_STRIP, RIEMANN_VON_MANGOLDT,                     *)
-(*   RIEMANN_VON_MANGOLDT_LINE): the sum over the zeros of zeta in the       *)
-(*   strip is the sum over the zeros of Z, with the orders written by        *)
-(*   derivatives; and the zeros of the strip are the points 1/2 + i t.       *)
+(* - The theorems (RVM_ZERO_STRIP, RVM_ZETA_STRIP_SUM, RVM_ZETA_LINE_SUM,    *)
+(*   RIEMANN_VON_MANGOLDT, RIEMANN_VON_MANGOLDT_LINE): the sum over the      *)
+(*   zeros of zeta in the strip is the sum over the zeros of Z, with the     *)
+(*   orders written by derivatives (RVM_ZETA_STRIP_SUM); and the zeros of    *)
+(*   the strip are the points 1/2 + i t, so that it is the sum over their    *)
+(*   ordinates (RVM_ZETA_LINE_SUM).                                          *)
 (*                                                                           *)
 (* Lemmas:                                                                   *)
 (*   RVM_COUNT_INTEGRAL     the integral of f'/f over the boundary of the    *)
@@ -350,17 +364,25 @@
 (*   RVM_PRIMITIVE_SEGMENT  the integral over a segment in a convex set on   *)
 (*                          which the integrand has a primitive              *)
 (*   RVM_LEFT_LOG           the logarithm F of f in the strip 0 < Re s < 1/2 *)
+(*   RVM_LEFT_SEGMENT       the integral of f'/f over a segment in that      *)
+(*                          strip, by the functional equation                *)
 (*   RVM_ABSORB             a (log K + (m + 1) log u) + b is                 *)
 (*                          O(log K + (m + 1) log t) for 1 <= u <= t + 3     *)
+(*   RVM_RIGHT_LOG_SEGMENT  the integral of g'/g over a segment in the       *)
+(*                          half-plane Re s > 1/2 is h(q) - h(p)             *)
 (*   RVM_RIGHT_LOG_IM       Im(h(11/20 + i t) - h(11/20 - i t)) is           *)
 (*                          O(log K + (m + 1) log(|t| + 2))                  *)
 (*   RVM_LEFT_SIDE          the left side of the rectangle                   *)
-(*   RVM_COUNT_GOOD_HEIGHT  at a height without a zero, 2 pi times the count *)
-(*                          against the left side                            *)
+(*   RVM_COUNT_SIDES        at a height without a zero, 2 pi times the count *)
+(*                          as the four sides                                *)
+(*   RVM_COUNT_GOOD_HEIGHT  at such a height, 2 pi times the count against   *)
+(*                          the left side                                    *)
 (*   RVM_COUNT_NORMALIZE    from 2 pi N to the count of the theorem          *)
 (*   RVM_ZEROS_FINITE       the zeros up to a height are finitely many       *)
 (*   RVM_SUM_SUBSET_UNION   a sum over a subset of the union of three sets   *)
 (*   RVM_COUNT_WINDOW       the zeros between the heights t and b            *)
+(*   RVM_MAIN_TERM_SHORT_STEP   the main term between t and u <= t + 1:      *)
+(*                          at most (u - t) (log Q + 6 log t)                *)
 (*   RVM_MAIN_TERM_STEP     the main term between T and T + 1                *)
 (*   RVM_COUNT_GENERAL      the theorem for f and g                          *)
 (*   RVM_ORDER_FACTOR       the limit of (w - p) f'(w) / f(w) for            *)
@@ -376,10 +398,15 @@
 (*   RVM_GAMMA_LOG_IM       the imaginary part of A on vertical lines        *)
 (*   RVM_COUNT_SYMMETRIC    the zeros of Z under a condition on |Im s|, and  *)
 (*                          those of them with Im s > 0                      *)
+(*   RVM_ZETA_HYPOTHESES    the hypotheses of the theorem for f = g = Z      *)
 (*   RVM_COUNT_ZETA         the formula for every T, for the zeros of Z      *)
 (*   RVM_ORDER_DERIVATIVE   the order of Z as the least derivative of zeta   *)
 (*                          that is not 0                                    *)
 (*   RVM_ZERO_STRIP         the zeros of zeta in the strip and those of Z    *)
+(*   RVM_ZETA_STRIP_SUM     the sum of the first theorem as the sum of the   *)
+(*                          orders of the zeros of Z                         *)
+(*   RVM_ZETA_LINE_SUM      the sum of the second theorem as that of the     *)
+(*                          first                                            *)
 (*                                                                           *)
 (* Needs: RH/riemann_hypothesis.ml (RH_MAIN_RIEMANN_HYPOTHESIS),             *)
 (* RH/rh_rational.ml (rh_zeta_continuation, rh_riemann_hypothesis),          *)
@@ -937,6 +964,47 @@ let RVM_LEFT_LOG = prove
     CONV_TAC COMPLEX_FIELD]);;
 
 (* ------------------------------------------------------------------------- *)
+(* The integral of f'/f over a segment in the strip 0 < Re s < 1/2, by the   *)
+(* functional equation. The strip is convex and the logarithm F of           *)
+(* RVM_LEFT_LOG is a primitive of f'/f in it, so the integral from p to q is *)
+(* F(q) - F(p) (RVM_PRIMITIVE_SEGMENT), in which the constant clog w         *)
+(* cancels:                                                                  *)
+(*   (h(1 - q) + A(1 - q) - A(q)) - (h(1 - p) + A(1 - p) - A(p)).            *)
+(* The points 1 - p and 1 - q lie in the half-plane Re s > 1/2.              *)
+(* ------------------------------------------------------------------------- *)
+
+let RVM_LEFT_SEGMENT = prove
+ (`!f g A w h p q.
+        f holomorphic_on (:complex) /\
+        A holomorphic_on {s | Re s > &0} /\ ~(w = Cx(&0)) /\
+        (!s. &0 < Re s /\ Re s < &1
+             ==> cexp(A s) * f s =
+                 w * cexp(A(Cx(&1) - s)) * g(Cx(&1) - s)) /\
+        h holomorphic_on {s | Re s > &1 / &2} /\
+        (!s. Re s > &1 / &2 ==> g s = cexp(h s)) /\
+        &0 < Re p /\ Re p < &1 / &2 /\ &0 < Re q /\ Re q < &1 / &2
+        ==> path_integral (linepath(p,q))
+                          (\s. complex_derivative f s / f s) =
+            (h(Cx(&1) - q) + A(Cx(&1) - q) - A q) -
+            (h(Cx(&1) - p) + A(Cx(&1) - p) - A p)`,
+  REPEAT STRIP_TAC THEN MATCH_MP_TAC PATH_INTEGRAL_UNIQUE THEN
+  MP_TAC(ISPECL
+   [`\s. clog w + h(Cx(&1) - s) + A(Cx(&1) - s) - A s`;
+    `\s. complex_derivative f s / f s`;
+    `{s | Re s > &0} INTER {s | Re s < &1 / &2}`;
+    `p:complex`; `q:complex`]
+   RVM_PRIMITIVE_SEGMENT) THEN
+  ANTS_TAC THENL
+   [SIMP_TAC[CONVEX_INTER; CONVEX_HALFSPACE_RE_GT; CONVEX_HALFSPACE_RE_LT] THEN
+    REWRITE_TAC[IN_INTER; IN_ELIM_THM; real_gt] THEN ASM_REWRITE_TAC[] THEN
+    MP_TAC(ISPECL [`f:complex->complex`; `g:complex->complex`;
+                   `A:complex->complex`; `w:complex`; `h:complex->complex`]
+      RVM_LEFT_LOG) THEN
+    ASM_REWRITE_TAC[];
+    REWRITE_TAC[] THEN MATCH_MP_TAC EQ_IMP THEN AP_THM_TAC THEN
+    AP_TERM_TAC THEN CONV_TAC COMPLEX_RING]);;
+
+(* ------------------------------------------------------------------------- *)
 (* The remainders. Let L(x) = log K + (m + 1) log x, with K >= 1. A          *)
 (* remainder a L(u) + b with 1 <= u <= t + 3 is O(L(t)) for t >= 2, as       *)
 (* log t >= log 2 >= 1/2 and u <= t + 3 <= t^3, so that 0 <= L(u) <= 3 L(t)  *)
@@ -982,14 +1050,40 @@ let RVM_ABSORB = prove
   ASM_REAL_ARITH_TAC);;
 
 (* ------------------------------------------------------------------------- *)
+(* A logarithm h of an entire function g in the half-plane Re s > 1/2 is a   *)
+(* primitive of g'/g there (LH_LOG_DERIV of Extras/lindelof_hypothesis.ml),  *)
+(* and the half-plane is convex: the integral of g'/g over a segment from p  *)
+(* to q in it is h(q) - h(p) (RVM_PRIMITIVE_SEGMENT).                        *)
+(* ------------------------------------------------------------------------- *)
+
+let RVM_RIGHT_LOG_SEGMENT = prove
+ (`!g h. g holomorphic_on (:complex) /\
+         h holomorphic_on {s | Re s > &1 / &2} /\
+         (!s. Re s > &1 / &2 ==> g s = cexp(h s))
+         ==> !p q. Re p > &1 / &2 /\ Re q > &1 / &2
+                   ==> path_integral (linepath(p,q))
+                                     (\s. complex_derivative g s / g s) =
+                       h q - h p`,
+  REPEAT STRIP_TAC THEN MATCH_MP_TAC PATH_INTEGRAL_UNIQUE THEN
+  MATCH_MP_TAC RVM_PRIMITIVE_SEGMENT THEN
+  EXISTS_TAC `{s | Re s > &1 / &2}` THEN
+  ASM_REWRITE_TAC[CONVEX_HALFSPACE_RE_GT; IN_ELIM_THM] THEN
+  MP_TAC(ISPECL [`g:complex->complex`; `h:complex->complex`;
+                 `{s | Re s > &1 / &2}`] LH_LOG_DERIV) THEN
+  ASM_REWRITE_TAC[OPEN_HALFSPACE_RE_GT; IN_ELIM_THM] THEN
+  DISCH_THEN MATCH_MP_TAC THEN
+  ASM_MESON_TAC[HOLOMORPHIC_ON_SUBSET; SUBSET_UNIV]);;
+
+(* ------------------------------------------------------------------------- *)
 (* The variation of the argument of g between 11/20 - i t and 11/20 + i t,   *)
 (* measured by a logarithm h of g in the half-plane Re s > 1/2: it is        *)
 (* O(log K + (m + 1) log(|t| + 2)) for an admissible g whose logarithmic     *)
 (* derivative is a Dirichlet series as in RVM_SIDE_RIGHT_BOUND. The          *)
-(* difference of the two values of h is the integral of g'/g = h' over the   *)
-(* three segments through 2 - i t and 2 + i t, which lie in the half-plane,  *)
-(* where g = exp(h) has no zero; the two horizontal ones are bounded by      *)
-(* RVM_HORIZONTAL_ARG, the vertical one by RVM_SIDE_RIGHT_BOUND.             *)
+(* difference of the two values of h is the integral of g'/g over the three  *)
+(* segments through 2 - i t and 2 + i t, which lie in the half-plane         *)
+(* (RVM_RIGHT_LOG_SEGMENT), where g = exp(h) has no zero; the two horizontal *)
+(* ones are bounded by RVM_HORIZONTAL_ARG, the vertical one by               *)
+(* RVM_SIDE_RIGHT_BOUND.                                                     *)
 (* ------------------------------------------------------------------------- *)
 
 let RVM_RIGHT_LOG_IM = prove
@@ -1009,21 +1103,9 @@ let RVM_RIGHT_LOG_IM = prove
   REPEAT GEN_TAC THEN INTRO_TAC "adm an e ds h gh" THEN
   X_GEN_TAC `t:real` THEN
   USE_THEN "adm" (STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [vk_admissible]) THEN
-  MP_TAC(ISPECL [`g:complex->complex`; `h:complex->complex`;
-                 `{s | Re s > &1 / &2}`] LH_LOG_DERIV) THEN
-  ASM_REWRITE_TAC[OPEN_HALFSPACE_RE_GT; IN_ELIM_THM] THEN
-  ANTS_TAC THENL
-   [ASM_MESON_TAC[HOLOMORPHIC_ON_SUBSET; SUBSET_UNIV]; DISCH_TAC] THEN
-  SUBGOAL_THEN
-   `!p q. Re p > &1 / &2 /\ Re q > &1 / &2
-          ==> path_integral (linepath(p,q))
-                            (\s. complex_derivative g s / g s) = h q - h p`
-  (LABEL_TAC "P") THENL
-   [REPEAT STRIP_TAC THEN MATCH_MP_TAC PATH_INTEGRAL_UNIQUE THEN
-    MATCH_MP_TAC RVM_PRIMITIVE_SEGMENT THEN
-    EXISTS_TAC `{s | Re s > &1 / &2}` THEN
-    ASM_REWRITE_TAC[CONVEX_HALFSPACE_RE_GT; IN_ELIM_THM];
-    ALL_TAC] THEN
+  MP_TAC(ISPECL [`g:complex->complex`; `h:complex->complex`]
+    RVM_RIGHT_LOG_SEGMENT) THEN
+  ASM_REWRITE_TAC[] THEN DISCH_THEN(LABEL_TAC "P") THEN
   SUBGOAL_THEN
    `!u v. &11 / &20 <= u ==> ~(g(Cx u + ii * Cx v) = Cx(&0))`
   ASSUME_TAC THENL
@@ -1069,9 +1151,8 @@ let RVM_RIGHT_LOG_IM = prove
 (* Then for every T >= 2 the imaginary part of the integral of f'/f down the *)
 (* line Re s = 9/20, from 9/20 + i T to 9/20 - i T, is                       *)
 (*   2 T log(Q T / (2 pi)) - 2 T + O(log K + (m + 1) log T) + 4 B.           *)
-(* With a logarithm h of g in the half-plane Re s > 1/2 (LH_LOG) and the     *)
-(* logarithm F of RVM_LEFT_LOG the integral is                               *)
-(* F(9/20 - i T) - F(9/20 + i T), that is                                    *)
+(* With a logarithm h of g in the half-plane Re s > 1/2 (LH_LOG) the         *)
+(* integral is, by RVM_LEFT_SEGMENT for p = 9/20 + i T and q = 9/20 - i T,   *)
 (*   h(11/20 + i T) - h(11/20 - i T) + A(11/20 + i T) - A(11/20 - i T)       *)
 (*                                   + A(9/20 + i T) - A(9/20 - i T);        *)
 (* the first difference is bounded by RVM_RIGHT_LOG_IM, and each of the four *)
@@ -1110,19 +1191,14 @@ let RVM_LEFT_SIDE = prove
   MP_TAC(SPEC `g:complex->complex` LH_LOG) THEN ASM_REWRITE_TAC[] THEN
   DISCH_THEN(X_CHOOSE_THEN `h:complex->complex` STRIP_ASSUME_TAC) THEN
   MP_TAC(ISPECL
-   [`\s. clog w + h(Cx(&1) - s) + A(Cx(&1) - s) - A s`;
-    `\s. complex_derivative f s / f s`;
-    `{s | Re s > &0} INTER {s | Re s < &1 / &2}`;
+   [`f:complex->complex`; `g:complex->complex`; `A:complex->complex`;
+    `w:complex`; `h:complex->complex`;
     `Cx(&9 / &20) + ii * Cx t`; `Cx(&9 / &20) - ii * Cx t`]
-   RVM_PRIMITIVE_SEGMENT) THEN
+   RVM_LEFT_SEGMENT) THEN
   ANTS_TAC THENL
-   [SIMP_TAC[CONVEX_INTER; CONVEX_HALFSPACE_RE_GT; CONVEX_HALFSPACE_RE_LT] THEN
-    REWRITE_TAC[IN_INTER; IN_ELIM_THM; RE_ADD; RE_SUB; RE_CX; RE_MUL_II;
-                IM_CX; real_gt] THEN
-    CONV_TAC REAL_RAT_REDUCE_CONV THEN
-    MATCH_MP_TAC RVM_LEFT_LOG THEN EXISTS_TAC `g:complex->complex` THEN
-    ASM_REWRITE_TAC[];
-    DISCH_THEN(SUBST1_TAC o MATCH_MP PATH_INTEGRAL_UNIQUE)] THEN
+   [ASM_REWRITE_TAC[RE_ADD; RE_SUB; RE_CX; RE_MUL_II; IM_CX] THEN
+    CONV_TAC REAL_RAT_REDUCE_CONV;
+    DISCH_THEN SUBST1_TAC] THEN
   SUBGOAL_THEN
    `Cx(&1) - (Cx(&9 / &20) - ii * Cx t) = Cx(&11 / &20) + ii * Cx t /\
     Cx(&1) - (Cx(&9 / &20) + ii * Cx t) = Cx(&11 / &20) - ii * Cx t`
@@ -1148,20 +1224,73 @@ let RVM_LEFT_SIDE = prove
   ANTS_TAC THENL [ASM_REAL_ARITH_TAC; REAL_ARITH_TAC]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The count at a good height. Let f be admissible, with its zeros in        *)
-(* Re s > 0 on the line Re s = 1/2 and with a Dirichlet series for its       *)
-(* logarithmic derivative, and let b >= 2 be a height such that f has no     *)
-(* zero on the upper and on the lower side of the rectangle                  *)
+(* The count as the four sides. Let f be admissible with its zeros in        *)
+(* Re s > 0 on the line Re s = 1/2, and let b >= 2 be a height such that f   *)
+(* has no zero on the upper and on the lower side of the rectangle           *)
 (* [9/20,2] x [-b,b]. RVM_COUNT_INTEGRAL gives 2 pi times the sum N of the   *)
 (* orders of the zeros with |Im z| < b as the imaginary part of the integral *)
 (* of f'/f over the four sides (VK_RECTANGLE_SIDES of                        *)
-(* Extras/von_koch_contour.ml): O(log K + (m + 1) log b) for the lower and   *)
-(* the upper side (RVM_HORIZONTAL_ARG), at most pi + 2 for the right side    *)
-(* (RVM_SIDE_RIGHT_BOUND). The upper side is run through from the right to   *)
-(* the left; its integral is minus that from the left to the right           *)
-(* (HAS_PATH_INTEGRAL_REVERSE_LINEPATH). So 2 pi N is the imaginary part of  *)
-(* the integral over the left side, from 9/20 + i b down to 9/20 - i b, up   *)
-(* to O(log K + (m + 1) log b).                                              *)
+(* Extras/von_koch_contour.ml). The upper side is run through from the right *)
+(* to the left; its integral is minus that from the left to the right        *)
+(* (HAS_PATH_INTEGRAL_REVERSE_LINEPATH). So                                  *)
+(*   2 pi N = Im(lower side) + Im(right side) - Im(upper side) + Im(left     *)
+(*            side),                                                         *)
+(* where the lower and the upper side are run through from the left to the   *)
+(* right, the right side from the bottom to the top and the left side from   *)
+(* the top to the bottom.                                                    *)
+(* ------------------------------------------------------------------------- *)
+
+let RVM_COUNT_SIDES = prove
+ (`!m K f b.
+        vk_admissible m K f /\
+        (!s. f s = Cx(&0) /\ &0 < Re s ==> Re s = &1 / &2) /\
+        &2 <= b /\
+        (!u. &9 / &20 <= u /\ u <= &2
+             ==> ~(f(Cx u + ii * Cx b) = Cx(&0)) /\
+                 ~(f(Cx u - ii * Cx b) = Cx(&0)))
+        ==> &2 * pi *
+            sum {z | f z = Cx(&0) /\ &0 < Re z /\ abs(Im z) < b}
+                (\z. &(vk_order f z)) =
+            Im(path_integral
+                (linepath(Cx(&9 / &20) - ii * Cx b,Cx(&2) - ii * Cx b))
+                (\s. complex_derivative f s / f s)) +
+            Im(path_integral
+                (linepath(Cx(&2) - ii * Cx b,Cx(&2) + ii * Cx b))
+                (\s. complex_derivative f s / f s)) -
+            Im(path_integral
+                (linepath(Cx(&9 / &20) + ii * Cx b,Cx(&2) + ii * Cx b))
+                (\s. complex_derivative f s / f s)) +
+            Im(path_integral
+                (linepath(Cx(&9 / &20) + ii * Cx b,Cx(&9 / &20) - ii * Cx b))
+                (\s. complex_derivative f s / f s))`,
+  REPEAT STRIP_TAC THEN
+  MP_TAC(SPECL [`m:num`; `K:real`; `f:complex->complex`; `b:real`]
+    RVM_COUNT_INTEGRAL) THEN
+  ASM_SIMP_TAC[REAL_ARITH `&2 <= b ==> &0 < b`] THEN
+  DISCH_THEN(MP_TAC o MATCH_MP VK_RECTANGLE_SIDES) THEN
+  REWRITE_TAC[CX_NEG; COMPLEX_MUL_RNEG; GSYM complex_sub] THEN STRIP_TAC THEN
+  SUBGOAL_THEN
+   `path_integral (linepath(Cx(&9 / &20) + ii * Cx b,Cx(&2) + ii * Cx b))
+                  (\s. complex_derivative f s / f s) =
+    --(path_integral (linepath(Cx(&2) + ii * Cx b,Cx(&9 / &20) + ii * Cx b))
+                     (\s. complex_derivative f s / f s))`
+  SUBST1_TAC THENL
+   [MATCH_MP_TAC PATH_INTEGRAL_UNIQUE THEN
+    MATCH_MP_TAC HAS_PATH_INTEGRAL_REVERSE_LINEPATH THEN
+    MATCH_MP_TAC HAS_PATH_INTEGRAL_INTEGRAL THEN ASM_REWRITE_TAC[];
+    ALL_TAC] THEN
+  FIRST_X_ASSUM(MP_TAC o AP_TERM `Im`) THEN
+  REWRITE_TAC[IM_ADD; IM_NEG; IM_MUL_CX; IM_MUL_II; RE_CX] THEN
+  REAL_ARITH_TAC);;
+
+(* ------------------------------------------------------------------------- *)
+(* The count at a good height. Let f be as in RVM_COUNT_SIDES, with a        *)
+(* Dirichlet series for its logarithmic derivative. Of the four sides the    *)
+(* lower and the upper one are O(log K + (m + 1) log b)                      *)
+(* (RVM_HORIZONTAL_ARG) and the right one is at most pi + 2                  *)
+(* (RVM_SIDE_RIGHT_BOUND). So 2 pi N is the imaginary part of the integral   *)
+(* over the left side, from 9/20 + i b down to 9/20 - i b, up to             *)
+(* O(log K + (m + 1) log b).                                                 *)
 (* ------------------------------------------------------------------------- *)
 
 let RVM_COUNT_GOOD_HEIGHT = prove
@@ -1189,17 +1318,8 @@ let RVM_COUNT_GOOD_HEIGHT = prove
   REPEAT GEN_TAC THEN STRIP_TAC THEN
   FIRST_ASSUM(STRIP_ASSUME_TAC o GEN_REWRITE_RULE I [vk_admissible]) THEN
   MP_TAC(ISPECL [`m:num`; `K:real`; `f:complex->complex`; `b:real`]
-    RVM_COUNT_INTEGRAL) THEN
-  ANTS_TAC THENL [ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-  DISCH_THEN(MP_TAC o MATCH_MP VK_RECTANGLE_SIDES) THEN
-  REWRITE_TAC[CX_NEG; COMPLEX_MUL_RNEG; GSYM complex_sub] THEN
-  DISCH_THEN(CONJUNCTS_THEN2 (K ALL_TAC) (CONJUNCTS_THEN2 (K ALL_TAC)
-   (CONJUNCTS_THEN2
-     (ASSUME_TAC o MATCH_MP PATH_INTEGRAL_UNIQUE o
-      MATCH_MP HAS_PATH_INTEGRAL_REVERSE_LINEPATH o
-      MATCH_MP HAS_PATH_INTEGRAL_INTEGRAL)
-     (CONJUNCTS_THEN2 (K ALL_TAC) (MP_TAC o AP_TERM `Im`))))) THEN
-  REWRITE_TAC[IM_ADD; IM_MUL_CX; IM_MUL_II; RE_CX] THEN DISCH_TAC THEN
+    RVM_COUNT_SIDES) THEN
+  ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
   REMOVE_THEN "E3" (fun th ->
     MP_TAC(ISPECL [`m:num`; `K:real`; `f:complex->complex`; `&9 / &20`;
                    `&2`; `b:real`] th) THEN
@@ -1364,18 +1484,19 @@ let RVM_COUNT_WINDOW = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The main term M(t) = (t / pi) log(Q t / (2 pi)) - t / pi moves by at most *)
-(* log Q + 6 log t between t and u, for Q >= 1 and 2 <= t <= u <= t + 1: its *)
-(* derivative at v is log(Q v / (2 pi)) / pi, and                            *)
+(* (u - t) (log Q + 6 log t) between t and u, for Q >= 1 and                 *)
+(* 2 <= t <= u <= t + 1: its derivative at v is log(Q v / (2 pi)) / pi, and  *)
 (* log(Q v / (2 pi)) = log Q + log v - log(2 pi), where log Q >= 0 and       *)
 (* |log v - log(2 pi)| is at most max(3 log t, 3), as v <= t + 3 and         *)
-(* 2 pi <= 2^3 (REAL_MVT_VERY_SIMPLE).                                       *)
+(* 2 pi <= 2^3 (REAL_MVT_VERY_SIMPLE). As u - t <= 1, it moves by at most    *)
+(* log Q + 6 log t (RVM_MAIN_TERM_STEP).                                     *)
 (* ------------------------------------------------------------------------- *)
 
-let RVM_MAIN_TERM_STEP = prove
+let RVM_MAIN_TERM_SHORT_STEP = prove
  (`!Q t u. &1 <= Q /\ &2 <= t /\ t <= u /\ u <= t + &1
            ==> abs((u / pi * log(Q * u / (&2 * pi)) - u / pi) -
                    (t / pi * log(Q * t / (&2 * pi)) - t / pi))
-               <= log Q + &6 * log t`,
+               <= (u - t) * (log Q + &6 * log t)`,
   REPEAT STRIP_TAC THEN
   SUBGOAL_THEN `&3 < pi /\ pi < &4` STRIP_ASSUME_TAC THENL
    [MP_TAC PI_APPROX_32 THEN REAL_ARITH_TAC; ALL_TAC] THEN
@@ -1401,7 +1522,7 @@ let RVM_MAIN_TERM_STEP = prove
   SUBGOAL_THEN
    `abs(inv pi) <= &1 /\
     abs(log(Q * v / (&2 * pi))) <= log Q + &6 * log t /\
-    abs(u - t) <= &1`
+    abs(u - t) = u - t`
   STRIP_ASSUME_TAC THENL
    [REPEAT CONJ_TAC THENL
      [REWRITE_TAC[REAL_ABS_INV] THEN MATCH_MP_TAC REAL_INV_LE_1 THEN
@@ -1421,12 +1542,27 @@ let RVM_MAIN_TERM_STEP = prove
         REWRITE_TAC[LOG_1] THEN ASM_REAL_ARITH_TAC];
       ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
-  TRANS_TAC REAL_LE_TRANS `(&1 * (log Q + &6 * log t)) * &1` THEN
+  ASM_REWRITE_TAC[] THEN
+  GEN_REWRITE_TAC LAND_CONV [REAL_MUL_SYM] THEN
+  MATCH_MP_TAC REAL_LE_LMUL THEN
+  CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+  TRANS_TAC REAL_LE_TRANS `&1 * (log Q + &6 * log t)` THEN
   CONJ_TAC THENL [ALL_TAC; REAL_ARITH_TAC] THEN
-  MATCH_MP_TAC REAL_LE_MUL2 THEN ASM_REWRITE_TAC[REAL_ABS_POS] THEN
-  CONJ_TAC THENL
-   [MATCH_MP_TAC REAL_LE_MUL THEN REWRITE_TAC[REAL_ABS_POS];
-    MATCH_MP_TAC REAL_LE_MUL2 THEN ASM_REWRITE_TAC[REAL_ABS_POS]]);;
+  MATCH_MP_TAC REAL_LE_MUL2 THEN ASM_REWRITE_TAC[REAL_ABS_POS]);;
+
+let RVM_MAIN_TERM_STEP = prove
+ (`!Q t u. &1 <= Q /\ &2 <= t /\ t <= u /\ u <= t + &1
+           ==> abs((u / pi * log(Q * u / (&2 * pi)) - u / pi) -
+                   (t / pi * log(Q * t / (&2 * pi)) - t / pi))
+               <= log Q + &6 * log t`,
+  REPEAT STRIP_TAC THEN
+  MP_TAC(SPECL [`Q:real`; `t:real`; `u:real`] RVM_MAIN_TERM_SHORT_STEP) THEN
+  ASM_REWRITE_TAC[] THEN
+  MATCH_MP_TAC(REAL_ARITH
+   `&0 <= (&1 - d) * l ==> a <= d * l ==> a <= l`) THEN
+  MATCH_MP_TAC REAL_LE_MUL THEN
+  MP_TAC(SPEC `Q:real` LOG_POS) THEN MP_TAC(SPEC `t:real` LOG_POS) THEN
+  ASM_REAL_ARITH_TAC);;
 
 (* ------------------------------------------------------------------------- *)
 (* The zeros of a function with a functional equation, counted. Let f and g  *)
@@ -1883,17 +2019,53 @@ let RVM_COUNT_SYMMETRIC = prove
   ASM_REWRITE_TAC[COMPLEX_EQ; RE_CX; IM_CX]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The count for every T >= 2, for the zeros of Z in the half-plane          *)
-(* Re s > 0 with 0 < Im z <= T. The function Z is admissible with m = 2 and  *)
-(* K = 12 (VK_XI_ADMISSIBLE), its zeros in Re s > 0 lie on the line          *)
-(* Re s = 1/2 (VK_XI_ZERO_HALF, the Riemann hypothesis), and                 *)
+(* The hypotheses of the count for f = g = Z. The function Z is admissible   *)
+(* with m = 2 and K = 12 (VK_XI_ADMISSIBLE), its zeros in Re s > 0 lie on    *)
+(* the line Re s = 1/2 (VK_XI_ZERO_HALF, the Riemann hypothesis), and        *)
 (* 1/(s - 1) - Z'/Z(s) is the Dirichlet series of the von Mangoldt function  *)
-(* (VK_XI_LD_DSERIES of Extras/von_koch_contour.ml). So RVM_COUNT_GENERAL    *)
-(* applies with f = g = Z, w = 1, Q = 1 and the logarithm A = rvm_gamma_log  *)
-(* of the factor G: the zeros with |Im z| <= T, counted with their orders,   *)
-(* are (T / pi) log(T / (2 pi)) - T / pi + O(log T). By RVM_COUNT_SYMMETRIC  *)
-(* this is twice the count of the zeros with 0 < Im z <= T, up to the order  *)
-(* of Z at 1/2.                                                              *)
+(* (VK_XI_LD_DSERIES of Extras/von_koch_contour.ml), whose values are not    *)
+(* negative; the logarithm A = rvm_gamma_log of the factor G is holomorphic  *)
+(* in the half-plane Re s > 0, and with it the functional equation           *)
+(* RVM_XI_REFLECT reads exp(A(s)) Z(s) = exp(A(1 - s)) Z(1 - s) in the strip *)
+(* 0 < Re s < 1 (RVM_GAMMA_LOG_EXP). These are the hypotheses of             *)
+(* RVM_COUNT_GENERAL for f = g = Z with m = 2, K = 12, e = e' = 1,           *)
+(* a = a' = Lambda, w = 1 and Q = 1, but for the one on the imaginary part   *)
+(* of A, which is RVM_GAMMA_LOG_IM.                                          *)
+(* ------------------------------------------------------------------------- *)
+
+let RVM_ZETA_HYPOTHESES = prove
+ (`vk_admissible 2 (&12) rh_zeta_continuation /\
+   (!s. rh_zeta_continuation s = Cx(&0) /\ &0 < Re s ==> Re s = &1 / &2) /\
+   (!n. 1 <= n ==> norm(Cx(mangoldt n)) <= mangoldt n) /\
+   (!s. &1 < Re s
+        ==> Cx(&1) / (s - Cx(&1)) -
+            complex_derivative rh_zeta_continuation s /
+            rh_zeta_continuation s =
+            dseries (\n. Cx(mangoldt n)) s) /\
+   rvm_gamma_log holomorphic_on {s | Re s > &0} /\
+   (!s. &0 < Re s /\ Re s < &1
+        ==> cexp(rvm_gamma_log s) * rh_zeta_continuation s =
+            cexp(rvm_gamma_log(Cx(&1) - s)) *
+            rh_zeta_continuation(Cx(&1) - s))`,
+  REWRITE_TAC[VK_XI_ADMISSIBLE; VK_XI_ZERO_HALF; VK_XI_LD_DSERIES;
+              RVM_GAMMA_LOG_HOLOMORPHIC; COMPLEX_NORM_CX; MANGOLDT_POS_LE;
+              REAL_ARITH `abs x <= x <=> &0 <= x`] THEN
+  X_GEN_TAC `s:complex` THEN STRIP_TAC THEN
+  MP_TAC(SPEC `s:complex` RVM_XI_REFLECT) THEN
+  MP_TAC(SPEC `s:complex` RVM_GAMMA_LOG_EXP) THEN
+  MP_TAC(SPEC `Cx(&1) - s` RVM_GAMMA_LOG_EXP) THEN
+  ASM_REWRITE_TAC[RE_SUB; RE_CX; REAL_SUB_LT] THEN
+  DISCH_THEN SUBST1_TAC THEN DISCH_THEN SUBST1_TAC THEN
+  REWRITE_TAC[GSYM COMPLEX_MUL_ASSOC]);;
+
+(* ------------------------------------------------------------------------- *)
+(* The count for every T >= 2, for the zeros of Z in the half-plane          *)
+(* Re s > 0 with 0 < Im z <= T. By RVM_ZETA_HYPOTHESES and RVM_GAMMA_LOG_IM, *)
+(* RVM_COUNT_GENERAL applies with f = g = Z, w = 1, Q = 1 and the logarithm  *)
+(* A = rvm_gamma_log of the factor G: the zeros with |Im z| <= T, counted    *)
+(* with their orders, are (T / pi) log(T / (2 pi)) - T / pi + O(log T). By   *)
+(* RVM_COUNT_SYMMETRIC this is twice the count of the zeros with             *)
+(* 0 < Im z <= T, up to the order of Z at 1/2.                               *)
 (* ------------------------------------------------------------------------- *)
 
 let RVM_COUNT_ZETA = prove
@@ -1914,22 +2086,12 @@ let RVM_COUNT_ZETA = prove
    [`2`; `&12`; `rh_zeta_continuation`; `rh_zeta_continuation`; `&1`;
     `\n. Cx(mangoldt n)`; `&1`; `\n. Cx(mangoldt n)`; `rvm_gamma_log`;
     `Cx(&1)`; `&1`; `C2:real`]) THEN
-  REWRITE_TAC[VK_XI_ADMISSIBLE; VK_XI_ZERO_HALF; VK_XI_LD_DSERIES;
-              RVM_GAMMA_LOG_HOLOMORPHIC; COMPLEX_NORM_CX; REAL_ABS_NUM;
-              REAL_LE_REFL; REAL_POS; CX_INJ; REAL_OF_NUM_EQ; ARITH_EQ;
-              COMPLEX_MUL_LID; REAL_MUL_LID; LOG_1; GSYM VK_XI_ORDER;
-              REAL_ARITH `abs x <= x <=> &0 <= x`; MANGOLDT_POS_LE] THEN
+  REWRITE_TAC[RVM_ZETA_HYPOTHESES; REAL_ABS_NUM; REAL_LE_REFL; CX_INJ;
+              REAL_OF_NUM_EQ; ARITH_EQ; COMPLEX_MUL_LID; REAL_MUL_LID;
+              LOG_1; GSYM VK_XI_ORDER] THEN
   ANTS_TAC THENL
-   [CONJ_TAC THENL
-     [X_GEN_TAC `s:complex` THEN STRIP_TAC THEN
-      MP_TAC(SPEC `s:complex` RVM_XI_REFLECT) THEN
-      MP_TAC(SPEC `s:complex` RVM_GAMMA_LOG_EXP) THEN
-      MP_TAC(SPEC `Cx(&1) - s` RVM_GAMMA_LOG_EXP) THEN
-      ASM_REWRITE_TAC[RE_SUB; RE_CX; REAL_SUB_LT] THEN
-      DISCH_THEN SUBST1_TAC THEN DISCH_THEN SUBST1_TAC THEN
-      REWRITE_TAC[GSYM COMPLEX_MUL_ASSOC];
-      REPEAT STRIP_TAC THEN REMOVE_THEN "A" MATCH_MP_TAC THEN
-      ASM_REAL_ARITH_TAC];
+   [REPEAT STRIP_TAC THEN REMOVE_THEN "A" MATCH_MP_TAC THEN
+    ASM_REAL_ARITH_TAC;
     DISCH_THEN(MP_TAC o SPEC `t:real`)] THEN
   ASM_REWRITE_TAC[] THEN
   MP_TAC(ISPEC `\y:real. y <= t` RVM_COUNT_SYMMETRIC) THEN REWRITE_TAC[] THEN
@@ -1999,24 +2161,22 @@ let RVM_ZERO_STRIP = prove
   ASM_SIMP_TAC[RH_PRIMES_ZETA_XI_ZERO] THEN REAL_ARITH_TAC);;
 
 (* ------------------------------------------------------------------------- *)
-(* The Riemann-von Mangoldt formula: the number N(T) of the zeros of zeta in *)
-(* the critical strip with 0 < Im z <= T, each counted with its order, is    *)
-(* (T / (2 pi)) log(T / (2 pi)) - T / (2 pi) + O(log T).                     *)
+(* The sums of the two theorems. The sum, over the zeros z of zeta in the    *)
+(* critical strip with 0 < Im z <= t, of the least k such that the k-th      *)
+(* derivative of zeta at z is not 0 is the sum of the orders of Z over the   *)
+(* zeros of Z in the half-plane Re s > 0 with 0 < Im z <= t (RVM_ZERO_STRIP, *)
+(* RVM_ORDER_DERIVATIVE: no such z is the point 1).                          *)
 (* ------------------------------------------------------------------------- *)
 
-let RIEMANN_VON_MANGOLDT = prove
- (`?C. !T. &2 <= T
-           ==> abs(sum {z | riemann_zeta z = Cx(&0) /\ &0 < Re z /\
-                            Re z < &1 /\ &0 < Im z /\ Im z <= T}
-                       (\z. &(minimal k. ~(higher_complex_derivative k
-                                             riemann_zeta z = Cx(&0)))) -
-                   (T / (&2 * pi) * log(T / (&2 * pi)) - T / (&2 * pi)))
-               <= C * log T`,
-  MP_TAC RVM_COUNT_ZETA THEN MATCH_MP_TAC MONO_EXISTS THEN GEN_TAC THEN
-  MATCH_MP_TAC MONO_FORALL THEN X_GEN_TAC `t:real` THEN
-  MATCH_MP_TAC MONO_IMP THEN REWRITE_TAC[RVM_ZERO_STRIP] THEN
-  MATCH_MP_TAC(REAL_ARITH
-   `s' = s ==> abs(s - m) <= c ==> abs(s' - m) <= c`) THEN
+let RVM_ZETA_STRIP_SUM = prove
+ (`!t. sum {z | riemann_zeta z = Cx(&0) /\ &0 < Re z /\ Re z < &1 /\
+                &0 < Im z /\ Im z <= t}
+           (\z. &(minimal k. ~(higher_complex_derivative k
+                                 riemann_zeta z = Cx(&0)))) =
+       sum {z | rh_zeta_continuation z = Cx(&0) /\ &0 < Re z /\
+                &0 < Im z /\ Im z <= t}
+           (\z. &(rh_primes_zeta_order z))`,
+  GEN_TAC THEN REWRITE_TAC[RVM_ZERO_STRIP] THEN
   MATCH_MP_TAC SUM_EQ THEN REWRITE_TAC[IN_ELIM_THM] THEN
   X_GEN_TAC `z:complex` THEN DISCH_TAC THEN AP_TERM_TAC THEN
   CONV_TAC SYM_CONV THEN MATCH_MP_TAC RVM_ORDER_DERIVATIVE THEN
@@ -2024,27 +2184,24 @@ let RIEMANN_VON_MANGOLDT = prove
   REWRITE_TAC[IM_CX; REAL_LT_REFL]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The same for the zeros 1/2 + i t on the critical line, 0 < t <= T: by the *)
-(* Riemann hypothesis (RH_MAIN_RIEMANN_HYPOTHESIS) these are all the zeros   *)
-(* of the strip with 0 < Im z <= T, and t |-> 1/2 + i t is injective         *)
-(* (SUM_IMAGE).                                                              *)
+(* The same sum over the ordinates t in (0,b] of the zeros 1/2 + i t on the  *)
+(* critical line: by the Riemann hypothesis (RH_MAIN_RIEMANN_HYPOTHESIS)     *)
+(* these are all the zeros of the strip with 0 < Im z <= b, and              *)
+(* t |-> 1/2 + i t is injective (SUM_IMAGE).                                 *)
 (* ------------------------------------------------------------------------- *)
 
-let RIEMANN_VON_MANGOLDT_LINE = prove
- (`?C. !T. &2 <= T
-           ==> abs(sum {t | &0 < t /\ t <= T /\
-                            riemann_zeta(Cx(&1 / &2) + ii * Cx t) = Cx(&0)}
-                       (\t. &(minimal k. ~(higher_complex_derivative k
-                                             riemann_zeta
-                                             (Cx(&1 / &2) + ii * Cx t) =
-                                           Cx(&0)))) -
-                   (T / (&2 * pi) * log(T / (&2 * pi)) - T / (&2 * pi)))
-               <= C * log T`,
-  MP_TAC RIEMANN_VON_MANGOLDT THEN MATCH_MP_TAC MONO_EXISTS THEN GEN_TAC THEN
-  MATCH_MP_TAC MONO_FORALL THEN X_GEN_TAC `b:real` THEN
-  MATCH_MP_TAC MONO_IMP THEN REWRITE_TAC[] THEN
-  MATCH_MP_TAC(REAL_ARITH
-   `s' = s ==> abs(s - m) <= c ==> abs(s' - m) <= c`) THEN
+let RVM_ZETA_LINE_SUM = prove
+ (`!b. sum {t | &0 < t /\ t <= b /\
+                riemann_zeta(Cx(&1 / &2) + ii * Cx t) = Cx(&0)}
+           (\t. &(minimal k. ~(higher_complex_derivative k
+                                 riemann_zeta
+                                 (Cx(&1 / &2) + ii * Cx t) =
+                               Cx(&0)))) =
+       sum {z | riemann_zeta z = Cx(&0) /\ &0 < Re z /\ Re z < &1 /\
+                &0 < Im z /\ Im z <= b}
+           (\z. &(minimal k. ~(higher_complex_derivative k
+                                 riemann_zeta z = Cx(&0))))`,
+  GEN_TAC THEN
   MP_TAC(ISPECL
    [`\t. Cx(&1 / &2) + ii * Cx t`;
     `\z. &(minimal k. ~(higher_complex_derivative k riemann_zeta z =
@@ -2072,6 +2229,40 @@ let RIEMANN_VON_MANGOLDT_LINE = prove
     MP_TAC RH_MAIN_RIEMANN_HYPOTHESIS THEN
     REWRITE_TAC[rh_riemann_hypothesis] THEN DISCH_THEN MATCH_MP_TAC THEN
     ASM_REWRITE_TAC[]]);;
+
+(* ------------------------------------------------------------------------- *)
+(* The Riemann-von Mangoldt formula: the number N(T) of the zeros of zeta in *)
+(* the critical strip with 0 < Im z <= T, each counted with its order, is    *)
+(* (T / (2 pi)) log(T / (2 pi)) - T / (2 pi) + O(log T): RVM_COUNT_ZETA with *)
+(* the sum written as in RVM_ZETA_STRIP_SUM.                                 *)
+(* ------------------------------------------------------------------------- *)
+
+let RIEMANN_VON_MANGOLDT = prove
+ (`?C. !T. &2 <= T
+           ==> abs(sum {z | riemann_zeta z = Cx(&0) /\ &0 < Re z /\
+                            Re z < &1 /\ &0 < Im z /\ Im z <= T}
+                       (\z. &(minimal k. ~(higher_complex_derivative k
+                                             riemann_zeta z = Cx(&0)))) -
+                   (T / (&2 * pi) * log(T / (&2 * pi)) - T / (&2 * pi)))
+               <= C * log T`,
+  REWRITE_TAC[RVM_ZETA_STRIP_SUM; RVM_COUNT_ZETA]);;
+
+(* ------------------------------------------------------------------------- *)
+(* The same for the zeros 1/2 + i t on the critical line, 0 < t <= T: the    *)
+(* sum is that of the first theorem (RVM_ZETA_LINE_SUM).                     *)
+(* ------------------------------------------------------------------------- *)
+
+let RIEMANN_VON_MANGOLDT_LINE = prove
+ (`?C. !T. &2 <= T
+           ==> abs(sum {t | &0 < t /\ t <= T /\
+                            riemann_zeta(Cx(&1 / &2) + ii * Cx t) = Cx(&0)}
+                       (\t. &(minimal k. ~(higher_complex_derivative k
+                                             riemann_zeta
+                                             (Cx(&1 / &2) + ii * Cx t) =
+                                           Cx(&0)))) -
+                   (T / (&2 * pi) * log(T / (&2 * pi)) - T / (&2 * pi)))
+               <= C * log T`,
+  REWRITE_TAC[RVM_ZETA_LINE_SUM; RIEMANN_VON_MANGOLDT]);;
 
 prioritize_real();;
 prioritize_num();;

@@ -1,0 +1,81 @@
+RIEMANN_VON_MANGOLDT_LITTLEWOOD =
+  |- exists C.
+       forall T.
+           &3 <= T
+           ==> abs
+               (sum
+                {z | riemann_zeta z = Cx (&0) /\
+                     &0 < Re z /\
+                     Re z < &1 /\
+                     &0 < Im z /\
+                     Im z <= T}
+                (\z.
+                     &(minimal k.
+                           ~(higher_complex_derivative k riemann_zeta z =
+                             Cx (&0)))) -
+                (T / (&2 * pi) * log (T / (&2 * pi)) - T / (&2 * pi))) <=
+               C * log T / log (log T)
+hypotheses of the theorem: 0
+
+RIEMANN_VON_MANGOLDT_LITTLEWOOD_LINE =
+  |- exists C.
+       forall T.
+           &3 <= T
+           ==> abs
+               (sum
+                {t | &0 < t /\
+                     t <= T /\
+                     riemann_zeta (Cx (&1 / &2) + ii * Cx t) = Cx (&0)}
+                (\t.
+                     &(minimal k.
+                           ~(higher_complex_derivative k riemann_zeta
+                             (Cx (&1 / &2) + ii * Cx t) =
+                             Cx (&0)))) -
+                (T / (&2 * pi) * log (T / (&2 * pi)) - T / (&2 * pi))) <=
+               C * log T / log (log T)
+hypotheses of the theorem: 0
+
+ZETA_ZEROS_SHORT_INTERVAL =
+  |- exists C.
+       forall T h.
+           &3 <= T /\ &0 <= h /\ h <= &1
+           ==> abs
+               (sum
+                {t | T < t /\
+                     t <= T + h /\
+                     riemann_zeta (Cx (&1 / &2) + ii * Cx t) = Cx (&0)}
+                (\t.
+                     &(minimal k.
+                           ~(higher_complex_derivative k riemann_zeta
+                             (Cx (&1 / &2) + ii * Cx t) =
+                             Cx (&0)))) -
+                h / (&2 * pi) * log T) <=
+               C * log T / log (log T)
+hypotheses of the theorem: 0
+
+ZETA_ZERO_GAP_LITTLEWOOD =
+  |- exists C.
+       &3 <= C /\
+       (forall T.
+            C <= T
+            ==> (exists t.
+                     T < t /\
+                     t <= T + C / log (log T) /\
+                     riemann_zeta (Cx (&1 / &2) + ii * Cx t) = Cx (&0)))
+hypotheses of the theorem: 0
+
+ZETA_ZERO_ORDER_LITTLEWOOD =
+  |- exists C.
+       forall t.
+           &3 <= t
+           ==> &(minimal k.
+                     ~(higher_complex_derivative k riemann_zeta
+                       (Cx (&1 / &2) + ii * Cx t) =
+                       Cx (&0))) <=
+               C * log t / log (log t)
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

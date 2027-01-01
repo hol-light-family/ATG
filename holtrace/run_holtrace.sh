@@ -30,6 +30,8 @@
 #                  Extras/check_squarefree.ml
 #                  Extras/check_littlewood.ml
 #                  Extras/check_abc_powers.ml
+#                  Extras/check_littlewood_critical.ml
+#                  Extras/check_zero_gaps.ml
 #                  Beal/check.ml, and check.ml, which loads it, are REFUSED: the finite searches
 #                  of Beal's conjecture are not re-checked with HOLTrace (README.md, "What is
 #                  re-checked and what is not")
@@ -88,6 +90,8 @@ LOADS="$LOADS Extras/check_riesz.ml"
 LOADS="$LOADS Extras/check_squarefree.ml"
 LOADS="$LOADS Extras/check_littlewood.ml"
 LOADS="$LOADS Extras/check_abc_powers.ml"
+LOADS="$LOADS Extras/check_littlewood_critical.ml"
+LOADS="$LOADS Extras/check_zero_gaps.ml"
 [ $# -eq 3 ] || { [ $# -eq 2 ] && [ -n "$SETUP_ONLY" ]; } ||
   { echo "usage: $0 HOL_LIGHT_DIR WORK_DIR CHECK_FILE" >&2
     echo "  CHECK_FILE: one of $LOADS" >&2; exit 2; }

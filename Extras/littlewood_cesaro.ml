@@ -43,6 +43,10 @@
 (*     |- !f t. (!s. f s = Cx(&0) /\ &0 < Re s ==> Re s = &1 / &2)           *)
 (*              ==> (!s. f(s + ii * Cx t) = Cx(&0) /\ &0 < Re s              *)
 (*                       ==> Re s = &1 / &2)                                 *)
+(*   LW_SHIFT_DERIVATIVE                                                     *)
+(*     |- !f t s. f holomorphic_on (:complex)                                *)
+(*                ==> complex_derivative (\s. f(s + ii * Cx t)) s =          *)
+(*                    complex_derivative f (s + ii * Cx t)                   *)
 (*   LW_SHIFT_DSERIES                                                        *)
 (*     |- !f a e t.                                                          *)
 (*          f holomorphic_on (:complex) /\                                   *)
@@ -73,13 +77,14 @@
 (* The second theorem is the contribution of the pole that the shift by i t  *)
 (* moves from 1 to b: the integral of x^s / (s (s + 1) (s - b)) from         *)
 (* 2 - i Th to 2 + i Th is 2 pi i times the sum of the three residues, up to *)
-(* R / Th, where R depends on b and x only. The last three theorems say that *)
+(* R / Th, where R depends on b and x only. The last four theorems say that  *)
 (* s |-> f(s + i t) is admissible, with the same m and with K (|t| + 1)^m in *)
 (* the place of K; that its zeros in Re s > 0 are on the critical line if    *)
-(* those of f are; and that the Dirichlet series of the a(n) n^(-i t) is     *)
+(* those of f are; that its derivative at s is f'(s + i t) if f is entire;   *)
+(* and that the Dirichlet series of the a(n) n^(-i t) is                     *)
 (* e/(s - b) - g'/g(s), where g(s) = f(s + i t).                             *)
 (*                                                                           *)
-(* All five are statements about a function f, a sequence a and numbers m,   *)
+(* All six are statements about a function f, a sequence a and numbers m,    *)
 (* K, e, t, x, b, with the hypotheses written out, and their proofs use no   *)
 (* proof of a Riemann hypothesis. The zeta function is the case f = Z,       *)
 (* Z(s) = (s - 1) zeta(s), a = Lambda, e = 1, m = 2, K = 12                  *)
@@ -122,11 +127,12 @@
 (* The route.                                                                *)
 (* - The shift. As |s + i t| + 1 <= (|t| + 1) (|s| + 1), the function g is   *)
 (*   admissible with m and K (|t| + 1)^m (LW_SHIFT_ADMISSIBLE); a zero of g  *)
-(*   is a zero of f with the same real part (LW_SHIFT_ZEROS); and for        *)
-(*   Re s > 1 the value of e/(s - b) - g'/g at s is that of e/(s - 1) - f'/f *)
-(*   at s + i t, which is D(s) (LW_SHIFT_DSERIES). So g has the properties   *)
-(*   that the theorems of von Koch ask of f, except that the first term has  *)
-(*   its pole at b and not at 1.                                             *)
+(*   is a zero of f with the same real part (LW_SHIFT_ZEROS);                *)
+(*   g'(s) = f'(s + i t) (LW_SHIFT_DERIVATIVE); and for Re s > 1 the value   *)
+(*   of e/(s - b) - g'/g at s is that of e/(s - 1) - f'/f at s + i t, which  *)
+(*   is D(s) (LW_SHIFT_DSERIES). So g has the properties that the theorems   *)
+(*   of von Koch ask of f, except that the first term has its pole at b and  *)
+(*   not at 1.                                                               *)
 (* - The theorem for a kernel, VON_KOCH_GENERAL_KERNEL of                    *)
 (*   Extras/von_koch_cesaro.ml, asks for no Dirichlet series. It is applied  *)
 (*   to g with e = 0, so that the function in it is -g'/g(s), which is       *)
@@ -213,12 +219,14 @@ type_invention_error := true;;
 (* |g(s)| <= K (|t| + 1)^m (|s| + 1)^m; and g(2 + i u) = f(2 + i (u + t)).   *)
 (* LW_SHIFT_ZEROS: a zero s of g is the zero s + i t of f, with the same     *)
 (* real part.                                                                *)
-(* LW_SHIFT_DSERIES: if e/(s - 1) - f'/f(s) is the Dirichlet series of a for *)
-(* Re s > 1, then e/(s + i t - 1) - g'/g(s) is the Dirichlet series of the   *)
-(* a(n) n^(-i t) there. For g'(s) = f'(s + i t) by the chain rule, and       *)
-(* n^(-(s + i t)) = n^(-s) n^(-i t). (The chain rule for a shift is also     *)
+(* LW_SHIFT_DERIVATIVE: if f is entire, then g'(s) = f'(s + i t), by the     *)
+(* chain rule. (The chain rule for a shift is also                           *)
 (* HAS_COMPLEX_DERIVATIVE_SHIFT of Modular/weierstrass.ml; that file is not  *)
 (* read here.)                                                               *)
+(* LW_SHIFT_DSERIES: if e/(s - 1) - f'/f(s) is the Dirichlet series of a for *)
+(* Re s > 1, then e/(s + i t - 1) - g'/g(s) is the Dirichlet series of the   *)
+(* a(n) n^(-i t) there. For g'(s) = f'(s + i t) (LW_SHIFT_DERIVATIVE), and   *)
+(* n^(-(s + i t)) = n^(-s) n^(-i t).                                         *)
 (* ------------------------------------------------------------------------- *)
 
 let LW_SHIFT_ADMISSIBLE = prove
@@ -263,6 +271,22 @@ let LW_SHIFT_ZEROS = prove
   REPEAT STRIP_TAC THEN FIRST_X_ASSUM(MP_TAC o SPEC `s + ii * Cx t`) THEN
   ASM_REWRITE_TAC[RE_ADD; RE_MUL_II; IM_CX; REAL_NEG_0; REAL_ADD_RID]);;
 
+let LW_SHIFT_DERIVATIVE = prove
+ (`!f t s. f holomorphic_on (:complex)
+           ==> complex_derivative (\s. f(s + ii * Cx t)) s =
+               complex_derivative f (s + ii * Cx t)`,
+  REPEAT STRIP_TAC THEN
+  MATCH_MP_TAC HAS_COMPLEX_DERIVATIVE_DERIVATIVE THEN
+  MP_TAC(ISPECL [`\s:complex. s + ii * Cx t`; `f:complex->complex`;
+                 `Cx(&1)`; `complex_derivative f (s + ii * Cx t)`;
+                 `s:complex`] COMPLEX_DIFF_CHAIN_AT) THEN
+  REWRITE_TAC[o_DEF; COMPLEX_MUL_RID] THEN DISCH_THEN MATCH_MP_TAC THEN
+  CONJ_TAC THENL
+   [COMPLEX_DIFF_TAC THEN REWRITE_TAC[COMPLEX_ADD_RID];
+    REWRITE_TAC[HAS_COMPLEX_DERIVATIVE_DIFFERENTIABLE] THEN
+    MATCH_MP_TAC HOLOMORPHIC_ON_IMP_DIFFERENTIABLE_AT THEN
+    EXISTS_TAC `(:complex)` THEN ASM_REWRITE_TAC[OPEN_UNIV; IN_UNIV]]);;
+
 let LW_SHIFT_DSERIES = prove
  (`!f a e t.
         f holomorphic_on (:complex) /\
@@ -276,22 +300,8 @@ let LW_SHIFT_DSERIES = prove
                     dseries (\n. a n / Cx(&n) cpow (ii * Cx t)) s`,
   REPEAT STRIP_TAC THEN
   FIRST_X_ASSUM(MP_TAC o SPEC `s + ii * Cx t`) THEN
-  ASM_REWRITE_TAC[RE_ADD; RE_MUL_II; IM_CX; REAL_NEG_0; REAL_ADD_RID] THEN
-  SUBGOAL_THEN
-   `complex_derivative (\s. f(s + ii * Cx t)) s =
-    complex_derivative f (s + ii * Cx t)`
-  SUBST1_TAC THENL
-   [MATCH_MP_TAC HAS_COMPLEX_DERIVATIVE_DERIVATIVE THEN
-    MP_TAC(ISPECL [`\s:complex. s + ii * Cx t`; `f:complex->complex`;
-                   `Cx(&1)`; `complex_derivative f (s + ii * Cx t)`;
-                   `s:complex`] COMPLEX_DIFF_CHAIN_AT) THEN
-    REWRITE_TAC[o_DEF; COMPLEX_MUL_RID] THEN DISCH_THEN MATCH_MP_TAC THEN
-    CONJ_TAC THENL
-     [COMPLEX_DIFF_TAC THEN REWRITE_TAC[COMPLEX_ADD_RID];
-      REWRITE_TAC[HAS_COMPLEX_DERIVATIVE_DIFFERENTIABLE] THEN
-      MATCH_MP_TAC HOLOMORPHIC_ON_IMP_DIFFERENTIABLE_AT THEN
-      EXISTS_TAC `(:complex)` THEN ASM_REWRITE_TAC[OPEN_UNIV; IN_UNIV]];
-    ALL_TAC] THEN
+  ASM_SIMP_TAC[LW_SHIFT_DERIVATIVE; RE_ADD; RE_MUL_II; IM_CX; REAL_NEG_0;
+               REAL_ADD_RID] THEN
   REWRITE_TAC[COMPLEX_RING `(s + i) - c = s + i - c:complex`] THEN
   DISCH_THEN SUBST1_TAC THEN REWRITE_TAC[dseries] THEN
   AP_TERM_TAC THEN REWRITE_TAC[FUN_EQ_THM] THEN X_GEN_TAC `n:num` THEN

@@ -42,6 +42,8 @@
 (*   Littlewood's bounds on the line 1, and the sums of a character          *)
 (*   powerful values of polynomials, and the prime factors of 2^n - 1        *)
 (*   the zeros of Dirichlet L-functions in short intervals                   *)
+(*   Littlewood's bounds near the critical line, and the Mertens function    *)
+(*   the zeros counted with Littlewood's remainder, and their gaps           *)
 (*                                                                           *)
 (* Start HOL Light in the root directory of this repository and say          *)
 (*                                                                           *)
@@ -151,3 +153,7 @@ needs "Extras/abc_app_powerful_values.ml";;
 needs "Extras/abc_app_mersenne.ml";;
 
 needs "Extras/lfunction_zero_ordinates.ml";;
+
+needs "Extras/mertens_littlewood.ml";;
+
+needs "Extras/zero_gaps.ml";;

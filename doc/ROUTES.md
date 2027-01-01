@@ -11,7 +11,7 @@ checked.
 ## 1. What is proved
 
 Each theorem has no hypothesis; each load ends with the three axioms of HOL
-Light. (`check.ml` prints the theorems of the first thirty-six items with
+Light. (`check.ml` prints the theorems of the first thirty-eight items with
 the number of their hypotheses, and the axioms.)
 
 - The Riemann hypothesis. `RH_MAIN_RIEMANN_HYPOTHESIS`
@@ -245,6 +245,32 @@ the number of their hypotheses, and the axioms.)
   n a prime lies between n^3 and (n + 1)^3; this is known without a
   hypothesis (Ingham) and follows here from von Koch's theorem. The
   statements give no value for C or N.
+- Littlewood's bounds near the critical line, and the Mertens function.
+  `LITTLEWOOD_ZETA_NEAR_LINE` (`Extras/littlewood_critical_line.ml`): there is
+  C such that for |t| >= 3 and Re s >= 1/2 + 2 / log log |t| the absolute
+  value of zeta(s) lies between exp(-C log |t| / log log |t|) and
+  exp(C log |t| / log log |t|). `LITTLEWOOD_ZETA_LOGDERIV_NEAR_LINE`: in the
+  same range zeta'/zeta(s) is at most C log |t| in absolute value.
+  `LITTLEWOOD_ZETA_CRITICAL_LINE` and `LITTLEWOOD_ZETA_HALFPLANE`: the
+  absolute value of zeta(s) is at most exp(C log |t| / log log |t|) on the
+  critical line and in Re s >= 1/2, for |t| >= 3; they sharpen
+  `LINDELOF_HYPOTHESIS` and `LINDELOF_HYPOTHESIS_HALFPLANE`.
+  `MERTENS_FUNCTION_LITTLEWOOD` and `LIOUVILLE_FUNCTION_LITTLEWOOD`
+  (`Extras/mertens_littlewood.ml`): the sums of the Moebius function and of
+  the Liouville function over the n <= x are at most
+  sqrt(x) exp(C log x / log log x) in absolute value, for real x >= 3; they
+  sharpen `MERTENS_FUNCTION_BOUND` and `LIOUVILLE_FUNCTION_BOUND`. These are
+  theorems of Littlewood (1924) under the Riemann hypothesis, and for M(x) the
+  bound of the classical kind (Titchmarsh, chapter XIV); sharper bounds for
+  M(x) are known under the hypothesis (Soundararajan, 2009) and are not
+  proved. The proofs are an explicit formula for a kernel with a simple pole
+  (`LWK_POLE_EXPLICIT`, `Extras/littlewood_pole_kernel.ml`), an inequality of
+  the kind of A. Selberg's for the logarithmic derivative (`LWK_SELBERG`,
+  `Extras/littlewood_selberg.ml`) and four general lemmas for an admissible
+  function whose zeros in Re s > 0 lie on the line Re s = 1/2; all of them
+  lemmas here. The exponent 2 - 2 sigma of the books inside the strip, the
+  same bounds for Dirichlet L-functions and values of the constants are not
+  proved.
 - The series of Riesz and of Hardy and Littlewood. `RIESZ_SERIES_BOUND`
   (`Extras/riesz_criterion.ml`): for every e > 0 there is C such that for real
   x >= 1 the series of the (-1)^(k+1) x^k / ((k-1)! zeta(2k)) over k >= 1
@@ -291,8 +317,8 @@ the number of their hypotheses, and the axioms.)
   one another, with the hypothesis that their zeros in Re s > 0 lie on the
   line); the two statements are its case of (s - 1) zeta(s). The order of a
   zero is written out with the derivatives of zeta, since it is not known
-  whether the zeros are simple. The remainder is O(log T), and nothing more is
-  said of S(T). No value is given for C.
+  whether the zeros are simple. The remainder is O(log T); the remainder that
+  the Riemann hypothesis gives is in the item below. No value is given for C.
   `ZETA_ZEROS_UNIT_INTERVAL`, `ZETA_ZERO_GAP_BOUNDED`,
   `ZETA_ZERO_ORDINATE_EXISTS`, `ZETA_ZERO_ORDINATE_ASYMPTOTIC` and
   `ZETA_ZERO_COUNT_LIMIT` (`Extras/zero_ordinates.ml`) are corollaries of the
@@ -303,8 +329,31 @@ the number of their hypotheses, and the axioms.)
   it is (2 pi n / log n) (1 + o(1)); and N(T) / (T log T) tends to 1 / (2 pi).
   As they are stated, for the zeros on the line, they use the Riemann
   hypothesis; the classical theorems without hypothesis are about all the
-  zeros of the strip. That the gaps between the ordinates tend to 0
-  (Littlewood, 1924) is not proved.
+  zeros of the strip. That the gaps between the ordinates tend to 0 is
+  `ZETA_ZERO_GAP_LITTLEWOOD`, in the item below.
+- The zeros counted with Littlewood's remainder, and their gaps.
+  `RIEMANN_VON_MANGOLDT_LITTLEWOOD` (`Extras/zero_counting_littlewood.ml`):
+  there is C such that for real T >= 3 the number of the zeros of zeta with
+  0 < Re s < 1 and 0 < Im s <= T, each counted with its order, differs from
+  (T / 2 pi) log(T / 2 pi) - T / 2 pi by at most C log T / log log T.
+  `RIEMANN_VON_MANGOLDT_LITTLEWOOD_LINE` is the same for the zeros 1/2 + i t
+  on the critical line. They sharpen `RIEMANN_VON_MANGOLDT` and
+  `RIEMANN_VON_MANGOLDT_LINE`. In the usual notation this is
+  S(T) = O(log T / log log T), a theorem of Littlewood (1924) under the
+  Riemann hypothesis; S(T) does not occur in the statements. The file proves
+  the count for a general function first (`RVM_COUNT_LITTLEWOOD_GENERAL`, a
+  lemma). `ZETA_ZEROS_SHORT_INTERVAL`, `ZETA_ZERO_GAP_LITTLEWOOD` and
+  `ZETA_ZERO_ORDER_LITTLEWOOD` (`Extras/zero_gaps.ml`) are corollaries of the
+  second statement: the zeros with an ordinate in (T, T + h], with their
+  orders, are (h / 2 pi) log T + O(log T / log log T) for T >= 3 and
+  0 <= h <= 1; there is C >= 3 such that every interval (T, T + C / log log T]
+  with T >= C has the ordinate of a zero, so that the gaps between the
+  ordinates tend to 0, which sharpens `ZETA_ZERO_GAP_BOUNDED`; and the order
+  of zeta at 1/2 + i t is at most C log t / log log t for t >= 3. As they are
+  stated, for the zeros on the line, they use the Riemann hypothesis.
+  Littlewood's theorem without hypothesis on the gaps, with log log log T, is
+  not proved; S_1(T) is not treated, and no count with this remainder is
+  proved for Dirichlet L-functions. No values are given for the constants.
 - The zeros of Dirichlet L-functions counted. `GRH_LFUNCTION_ZERO_COUNT`
   (`Extras/lfunction_zero_counting.ml`): there is C such that for every
   primitive character chi modulo q > 1 and every real T >= 2 the number
@@ -633,8 +682,9 @@ below:
   residue theorem `VK_LD_RESIDUES` (`Extras/von_koch_contour.ml`), the local
   formula for the logarithmic derivative (`Extras/von_koch_zeta.ml`) and the
   logarithm `LH_LOG` (`Extras/lindelof_hypothesis.ml`); the second statement
-  cites `RH_MAIN_RIEMANN_HYPOTHESIS` itself. `Extras/gamma_argument.ml` stands
-  on HOL Light's library alone. Nothing of ERH.
+  cites `RH_MAIN_RIEMANN_HYPOTHESIS` through its lemma `RVM_ZETA_LINE_SUM`.
+  `Extras/gamma_argument.ml` stands on HOL Light's library alone. Nothing of
+  ERH.
 - The zeros of Dirichlet L-functions from the GRH forms:
   `GRH_LFUNCTION_ZERO_HALF` (`Extras/grh_character_sums.ml`), which cites
   `ERH_GRH_DIRICHLET_L_ZEROS` (`RH/grh_lfun.ml`), and
@@ -712,6 +762,24 @@ below:
   abc through `ABC_APP_LANGEVIN`; the step is algebra of polynomials with
   rational coefficients (`ABC/abc_app_belyi_lib.ml`,
   `ABC/abc_polar_linear_reduction.ml`).
+- Littlewood's bounds near the critical line, the Mertens function with his
+  bound, the zeros counted with his remainder and their gaps from RH: the
+  lemma `VK_XI_ZERO_HALF` as the hypothesis on the zeros of the general lemmas
+  of `Extras/littlewood_critical_line.ml` and, through `RVM_ZETA_HYPOTHESES`
+  (`Extras/zero_counting.ml`), of the general theorem
+  `RVM_COUNT_LITTLEWOOD_GENERAL`; the statement for the zeros on the line
+  cites `RVM_ZETA_LINE_SUM`. Under them the residue theorem `VK_LD_RESIDUES`
+  and the bound of the left side `VK_LD_LEFT_DECAY` of the files of von Koch's
+  theorem, which serve as they stand, and the local formula `VK_LOCAL`;
+  `LH_LD_BOUND`, `LH_LOG` and `LH_MONOTONE` (`Extras/lindelof_hypothesis.ml`);
+  lemmas of `Extras/littlewood_line_one.ml` and of
+  `Extras/littlewood_cesaro.ml`; for the Mertens function the general theorem
+  `MF_PARTIAL_SUMS_HALFPLANE` (`Extras/mertens_function.ml`) and
+  `LVF_SUM_MERTENS` (`Extras/liouville_function.ml`); for the count the lemmas
+  of `Extras/zero_counting.ml`, `RVM_COUNT_SIDES`, `RVM_LEFT_SEGMENT` and
+  `RVM_COUNT_GENERAL` among them; for the gaps
+  `RIEMANN_VON_MANGOLDT_LITTLEWOOD_LINE` and four lemmas of
+  `Extras/zero_ordinates.ml`. Nothing of ERH.
 - Primes in arithmetic progressions, the least non-residue and Miller's test
   from the GRH forms and from RH: `ERH_GRH_DIRICHLET_L_ZEROS`
   (`RH/grh_lfun.ml`), cited once, for the characters that are not principal;
@@ -831,6 +899,10 @@ library of HOL Light (its core, which is loaded before, is not counted).
     PowVal  Extras/abc_app_powerful_values.ml        661    529        132
     Mers    Extras/abc_app_mersenne.ml               673    524        149
     LOrdin  Extras/lfunction_zero_ordinates.ml     1,382  1,210        172
+    LCrit   Extras/littlewood_critical_line.ml       969    840        129
+    MertLw  Extras/mertens_littlewood.ml             972    843        129
+    ZerosLw Extras/zero_counting_littlewood.ml       972    843        129
+    ZGaps   Extras/zero_gaps.ml                      974    845        129
 
 The load of ERH contains 939 of the 956 files of the load of RH and adds
 406; the load of H10 contains that of abc. The line FLT is Fermat's Last
@@ -927,13 +999,21 @@ files of HOL Light, and beyond them PowVal 5 files of `ABC/`, 3 files of
 The line LOrdin is the second top file of the check file of the zeros of
 Dirichlet L-functions, their zeros in short intervals: the loads of
 Lzeros and of Ordin and its top file.
+The lines LCrit and MertLw are the two top files of the check file of
+Littlewood's bounds near the critical line and of the Mertens function:
+LCrit has the load of LH and 7 files of `Extras/`, MertLw the loads of
+LCrit and of Liouv and its top file. The lines ZerosLw and ZGaps are the
+two top files of the check file of the zeros counted with Littlewood's
+remainder and of their gaps: ZerosLw has the loads of Zeros and of LCrit
+and its top file, ZGaps the loads of ZerosLw and of Ordin and its top
+file. None of the four reads a file of HOL Light beyond the load of LH.
 Of the 284 files of the foundation the
 RH family loads 265, and so do Progr, Nonres, Miller, Ideals, Lfun, Quad,
 Artin, Short, Frob, Proot, Lzeros, Littl, ChSums and LOrdin; Koch, Forms, LH,
-Mertens, Gaps, MertThm, Liouv, Zeros, Redh, MertC, Farey, Riesz, Sqfree
-and Ordin the 263 of the load of RH, abc, H10, Conseq, Mazur, Belyi,
-Szpiro, PowVal and Mers 270, Beal, FLT, Catalan and 4-full 244, and
-Kummer, KumDeg, Mert3 and Gronw none. The optional file
+Mertens, Gaps, MertThm, Liouv, Zeros, Redh, MertC, Farey, Riesz, Sqfree,
+Ordin, LCrit, MertLw, ZerosLw and ZGaps the 263 of the load of RH, abc,
+H10, Conseq, Mazur, Belyi, Szpiro, PowVal and Mers 270, Beal, FLT, Catalan
+and 4-full 244, and Kummer, KumDeg, Mert3 and Gronw none. The optional file
 `H10/undecidability.ml` adds 7 files to the load of H10.
 
 ## 4. The documents

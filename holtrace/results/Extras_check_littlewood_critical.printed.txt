@@ -1,0 +1,58 @@
+LITTLEWOOD_ZETA_NEAR_LINE =
+  |- exists C.
+       forall s.
+           &3 <= abs (Im s) /\ &1 / &2 + &2 / log (log (abs (Im s))) <= Re s
+           ==> exp (--(C * log (abs (Im s)) / log (log (abs (Im s))))) <=
+               norm (riemann_zeta s) /\
+               norm (riemann_zeta s) <=
+               exp (C * log (abs (Im s)) / log (log (abs (Im s))))
+hypotheses of the theorem: 0
+
+LITTLEWOOD_ZETA_LOGDERIV_NEAR_LINE =
+  |- exists C.
+       forall s.
+           &3 <= abs (Im s) /\ &1 / &2 + &2 / log (log (abs (Im s))) <= Re s
+           ==> norm (complex_derivative riemann_zeta s / riemann_zeta s) <=
+               C * log (abs (Im s))
+hypotheses of the theorem: 0
+
+LITTLEWOOD_ZETA_CRITICAL_LINE =
+  |- exists C.
+       forall t.
+           &3 <= abs t
+           ==> norm (riemann_zeta (Cx (&1 / &2) + ii * Cx t)) <=
+               exp (C * log (abs t) / log (log (abs t)))
+hypotheses of the theorem: 0
+
+LITTLEWOOD_ZETA_HALFPLANE =
+  |- exists C.
+       forall s.
+           &1 / &2 <= Re s /\ &3 <= abs (Im s)
+           ==> norm (riemann_zeta s) <=
+               exp (C * log (abs (Im s)) / log (log (abs (Im s))))
+hypotheses of the theorem: 0
+
+MERTENS_FUNCTION_LITTLEWOOD =
+  |- exists C.
+       forall x.
+           &3 <= x
+           ==> abs (sum {n | 1 <= n /\ &n <= x} mobius) <=
+               sqrt x * exp (C * log x / log (log x))
+hypotheses of the theorem: 0
+
+LIOUVILLE_FUNCTION_LITTLEWOOD =
+  |- exists C.
+       forall x.
+           &3 <= x
+           ==> abs
+               (sum {n | 1 <= n /\ &n <= x}
+               (\n.
+                    -- &1 pow
+                    nsum {p | prime p /\ p divides n} (\p. index p n))) <=
+               sqrt x * exp (C * log x / log (log x))
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

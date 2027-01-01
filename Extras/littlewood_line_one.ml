@@ -135,12 +135,13 @@
 (*   changes by at most (|C| l + 1) d <= |C|/2 + 1.                          *)
 (* - From 1 + d + i t to 2 + i t. There |f'/f(s)| <= 1 / (sigma - 1) + B     *)
 (*   (LW_LOGDERIV_POLE): the Dirichlet series of a is at most that of        *)
-(*   Lambda at sigma, which is 1 / (sigma - 1) - Z'/Z(sigma), and Z'/Z is    *)
-(*   bounded on the interval [1,2] of the real line, where Z has no zero     *)
-(*   (LW_LAMBDA_PARTIAL). The mean value theorem for the real part of        *)
-(*   B s + log(s - 1 - i t) - h(s) and of B s + log(s - 1 - i t) + h(s),     *)
-(*   whose derivatives have real parts >= 0 on the segment, shows that Re h  *)
-(*   changes by at most log(1 / d) + B = log(2 l) + B (LW_LOG_SEGMENT).      *)
+(*   Lambda at sigma (LW_DSERIES_MAJORANT), which is                         *)
+(*   1 / (sigma - 1) - Z'/Z(sigma), and Z'/Z is bounded on the interval      *)
+(*   [1,2] of the real line, where Z has no zero (LW_LAMBDA_PARTIAL). The    *)
+(*   mean value theorem for the real part of B s + log(s - 1 - i t) - h(s)   *)
+(*   and of B s + log(s - 1 - i t) + h(s), whose derivatives have real       *)
+(*   parts >= 0 on the segment, shows that Re h changes by at most           *)
+(*   log(1 / d) + B = log(2 l) + B (LW_LOG_SEGMENT).                         *)
 (* - Together (LW_LINE_ONE_GENERAL):                                         *)
 (*       |Re h(1 + i t) - Re h(2 + i t)| <= log(2 l) + |C|/2 + B + 1,        *)
 (*   so that each of |f(1 + i t)|, |f(2 + i t)| is at most                   *)
@@ -148,8 +149,9 @@
 (* - zeta on the line 1. For Z, X = log 12 + 3 log(|t| + 2), and for         *)
 (*   |t| >= 3, l <= c log log |t| (LW_LOG_LOG). As                           *)
 (*   Z(1 + i t) = i t zeta(1 + i t), and as |Z(2 + i t)| lies between |t|/8  *)
-(*   and 3 |t| (ZH_XI_OVER_S_RIGHT of Extras/zeta_halfplane.ml), the two     *)
-(*   inequalities of LW_LINE_ONE_GENERAL give the theorem (LW_SANDWICH).     *)
+(*   and 3 |t| (LW_XI_LINE_2, from ZH_XI_OVER_S_RIGHT of                     *)
+(*   Extras/zeta_halfplane.ml), the two inequalities of LW_LINE_ONE_GENERAL  *)
+(*   give the theorem (LW_SANDWICH).                                         *)
 (* - zeta'/zeta. At a point s other than the pole and the zeros,             *)
 (*   zeta'/zeta(s) = Z'/Z(s) - 1 / (s - 1) (LH_ZETA_LOGDERIV), which is      *)
 (*   minus the function of LW_LOGDERIV_GENERAL for Z.                        *)
@@ -168,10 +170,17 @@
 (*   LW_POLE_TERM           |e / (s - 1)| <= 1                               *)
 (*   LW_LAMBDA_PARTIAL      the sums of Lambda(n) n^(-x), 1 < x <= 2, are    *)
 (*                          at most 1 / (x - 1) + B                          *)
-(*   LW_LOGDERIV_POLE       |f'/f(s)| <= 1 / (Re s - 1) + B, 1 < Re s <= 2   *)
+(*   LW_DSERIES_MAJORANT    a Dirichlet series with |a(n)| <= Lambda(n) is   *)
+(*                          at most 1 / (Re s - 1) + B for 1 < Re s <= 2     *)
+(*   LW_DSERIES_RIGHT       |f'/f(s)| <= 2 / (Re s - 1) + B, 1 < Re s <= 2   *)
+(*   LW_LOGDERIV_POLE       |f'/f(s)| <= 1 / (Re s - 1) + B there, if e = 0  *)
+(*                          or |Im s| >= 1                                   *)
 (*   LW_LOG_SEGMENT         the mean value theorem against a logarithm       *)
 (*   LW_LOG_LOG             log(X + 2) <= c log log |t| for Z, |t| >= 3      *)
 (*   LW_SANDWICH            the arithmetic of the two-sided bound            *)
+(*   LW_XI_LINE_2           |t|/8 <= |Z(2 + i t)| <= 3 |t| for |t| >= 3      *)
+(* LW_DSERIES_RIGHT has no condition on Im s and is not used below: it       *)
+(* serves Extras/littlewood_critical_line.ml, as LW_XI_LINE_2 does too.      *)
 (*                                                                           *)
 (* Needs: Extras/littlewood_cesaro.ml (LW_CESARO_TWIST,                      *)
 (* LW_TWIST_LOG_BOUND), Extras/littlewood_summation.ml (LW_DSERIES_LINE),    *)
@@ -598,13 +607,73 @@ let LW_LAMBDA_PARTIAL = prove
   REWRITE_TAC[RE_CX; IM_CX] THEN ASM_REAL_ARITH_TAC);;
 
 (* ------------------------------------------------------------------------- *)
-(* The size of f'/f(s) for 1 < Re s <= 2: at most 1 / (Re s - 1) + B. Here   *)
-(* f'/f(s) = e / (s - 1) - D(s) with the Dirichlet series D of a. The        *)
-(* first term is at most 1 (LW_POLE_TERM), and |D(s)| is at most any bound   *)
-(* for the partial sums of the |a(n)| n^(-Re s) (DSERIES_NORM_BOUND of       *)
-(* Sieve/dseries.ml), which are at most those of the Lambda(n) n^(-Re s)     *)
-(* (LW_LAMBDA_PARTIAL). Of f only the identity for f'/f is used.             *)
+(* A Dirichlet series D with coefficients a(n), |a(n)| <= Lambda(n), at a    *)
+(* point s with 1 < Re s <= 2: |D(s)| <= 1 / (Re s - 1) + B, with the B of   *)
+(* LW_LAMBDA_PARTIAL. For |D(s)| is at most any bound for the partial sums   *)
+(* of the |a(n)| n^(-Re s) (DSERIES_NORM_BOUND of Sieve/dseries.ml), which   *)
+(* are at most those of the Lambda(n) n^(-Re s).                             *)
 (* ------------------------------------------------------------------------- *)
+
+let LW_DSERIES_MAJORANT = prove
+ (`?B. &0 <= B /\
+       !a s. (!n. 1 <= n ==> norm(a n) <= mangoldt n) /\
+             &1 < Re s /\ Re s <= &2
+             ==> norm(dseries a s) <= inv(Re s - &1) + B`,
+  X_CHOOSE_THEN `B:real` STRIP_ASSUME_TAC LW_LAMBDA_PARTIAL THEN
+  EXISTS_TAC `B:real` THEN ASM_REWRITE_TAC[] THEN REPEAT STRIP_TAC THEN
+  MATCH_MP_TAC DSERIES_NORM_BOUND THEN
+  MAP_EVERY EXISTS_TAC [`&1`; `1`] THEN ASM_REWRITE_TAC[] THEN
+  CONJ_TAC THENL
+   [X_GEN_TAC `n:num` THEN DISCH_TAC THEN
+    MP_TAC(SPEC `n:num` VK_MANGOLDT_BOUND) THEN
+    FIRST_X_ASSUM(MP_TAC o SPEC `n:num`) THEN
+    ASM_REWRITE_TAC[COMPLEX_NORM_CX] THEN REAL_ARITH_TAC;
+    X_GEN_TAC `N:num` THEN
+    TRANS_TAC REAL_LE_TRANS
+     `sum(1..N) (\n. mangoldt n * &n rpow (--Re s))` THEN
+    ASM_SIMP_TAC[] THEN MATCH_MP_TAC SUM_LE_NUMSEG THEN
+    X_GEN_TAC `n:num` THEN STRIP_TAC THEN REWRITE_TAC[] THEN
+    MATCH_MP_TAC REAL_LE_RMUL THEN ASM_SIMP_TAC[RPOW_POS_LE; REAL_POS]]);;
+
+(* ------------------------------------------------------------------------- *)
+(* The size of f'/f(s) for 1 < Re s <= 2. Here                               *)
+(* f'/f(s) = e / (s - 1) - D(s) with the Dirichlet series D of a, and        *)
+(* |D(s)| <= 1 / (Re s - 1) + B by LW_DSERIES_MAJORANT. Of f only the        *)
+(* identity for f'/f is used.                                                *)
+(* LW_DSERIES_RIGHT: |f'/f(s)| <= 2 / (Re s - 1) + B at every such s, as     *)
+(* |e / (s - 1)| <= 1 / (Re s - 1).                                          *)
+(* LW_LOGDERIV_POLE: |f'/f(s)| <= 1 / (Re s - 1) + B + 1 if e = 0 or         *)
+(* |Im s| >= 1, as then |e / (s - 1)| <= 1 (LW_POLE_TERM).                   *)
+(* ------------------------------------------------------------------------- *)
+
+let LW_DSERIES_RIGHT = prove
+ (`?B. &0 <= B /\
+       !f e a s.
+          abs e <= &1 /\
+          (!n. 1 <= n ==> norm(a n) <= mangoldt n) /\
+          (!s. &1 < Re s
+               ==> Cx e / (s - Cx(&1)) - complex_derivative f s / f s =
+                   dseries a s) /\
+          &1 < Re s /\ Re s <= &2
+          ==> norm(complex_derivative f s / f s)
+              <= &2 * inv(Re s - &1) + B`,
+  X_CHOOSE_THEN `B:real` (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "ser"))
+    LW_DSERIES_MAJORANT THEN
+  EXISTS_TAC `B:real` THEN ASM_REWRITE_TAC[] THEN REPEAT GEN_TAC THEN
+  DISCH_THEN(REPEAT_TCL CONJUNCTS_THEN ASSUME_TAC) THEN
+  REMOVE_THEN "ser" (MP_TAC o SPECL [`a:num->complex`; `s:complex`]) THEN
+  ASM_REWRITE_TAC[] THEN
+  SUBGOAL_THEN `norm(Cx e / (s - Cx(&1))) <= inv(Re s - &1)` MP_TAC THENL
+   [REWRITE_TAC[COMPLEX_NORM_DIV; COMPLEX_NORM_CX; real_div] THEN
+    GEN_REWRITE_TAC RAND_CONV [GSYM REAL_MUL_LID] THEN
+    MATCH_MP_TAC REAL_LE_MUL2 THEN
+    ASM_REWRITE_TAC[REAL_ABS_POS; REAL_LE_INV_EQ; NORM_POS_LE] THEN
+    MATCH_MP_TAC REAL_LE_INV2 THEN
+    MP_TAC(SPEC `s - Cx(&1)` COMPLEX_NORM_GE_RE_IM) THEN
+    REWRITE_TAC[RE_SUB; RE_CX] THEN ASM_REAL_ARITH_TAC;
+    ALL_TAC] THEN
+  FIRST_X_ASSUM(MP_TAC o SPEC `s:complex`) THEN ASM_REWRITE_TAC[] THEN
+  DISCH_THEN(SUBST1_TAC o SYM) THEN CONV_TAC NORM_ARITH);;
 
 let LW_LOGDERIV_POLE = prove
  (`?B. &0 <= B /\
@@ -616,28 +685,15 @@ let LW_LOGDERIV_POLE = prove
                    dseries a s) /\
           &1 < Re s /\ Re s <= &2 /\ (e = &0 \/ &1 <= abs(Im s))
           ==> norm(complex_derivative f s / f s) <= inv(Re s - &1) + B`,
-  X_CHOOSE_THEN `B:real` STRIP_ASSUME_TAC LW_LAMBDA_PARTIAL THEN
+  X_CHOOSE_THEN `B:real` (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "ser"))
+    LW_DSERIES_MAJORANT THEN
   EXISTS_TAC `B + &1` THEN
   CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   REPEAT GEN_TAC THEN
   DISCH_THEN(REPEAT_TCL CONJUNCTS_THEN ASSUME_TAC) THEN
+  REMOVE_THEN "ser" (MP_TAC o SPECL [`a:num->complex`; `s:complex`]) THEN
   MP_TAC(SPECL [`e:real`; `s:complex`] LW_POLE_TERM) THEN
   ASM_REWRITE_TAC[] THEN
-  SUBGOAL_THEN `norm(dseries a s) <= inv(Re s - &1) + B` MP_TAC THENL
-   [MATCH_MP_TAC DSERIES_NORM_BOUND THEN
-    MAP_EVERY EXISTS_TAC [`&1`; `1`] THEN ASM_REWRITE_TAC[] THEN
-    CONJ_TAC THENL
-     [X_GEN_TAC `n:num` THEN DISCH_TAC THEN
-      MP_TAC(SPEC `n:num` VK_MANGOLDT_BOUND) THEN
-      FIRST_X_ASSUM(MP_TAC o SPEC `n:num`) THEN
-      ASM_REWRITE_TAC[COMPLEX_NORM_CX] THEN REAL_ARITH_TAC;
-      X_GEN_TAC `N:num` THEN
-      TRANS_TAC REAL_LE_TRANS
-       `sum(1..N) (\n. mangoldt n * &n rpow (--Re s))` THEN
-      ASM_SIMP_TAC[] THEN MATCH_MP_TAC SUM_LE_NUMSEG THEN
-      X_GEN_TAC `n:num` THEN STRIP_TAC THEN REWRITE_TAC[] THEN
-      MATCH_MP_TAC REAL_LE_RMUL THEN ASM_SIMP_TAC[RPOW_POS_LE; REAL_POS]];
-    ALL_TAC] THEN
   FIRST_X_ASSUM(MP_TAC o SPEC `s:complex`) THEN ASM_REWRITE_TAC[] THEN
   DISCH_THEN(SUBST1_TAC o SYM) THEN CONV_TAC NORM_ARITH);;
 
@@ -1004,13 +1060,42 @@ let LW_SANDWICH = prove
   ASM_REAL_ARITH_TAC);;
 
 (* ------------------------------------------------------------------------- *)
+(* The size of Z on the line 2. Let |t| >= 3. |Z(2 + i t)| lies between      *)
+(* |2 + i t|/8 and 7 |2 + i t|/4 (ZH_XI_OVER_S_RIGHT of                      *)
+(* Extras/zeta_halfplane.ml), hence between |t|/8 and 3 |t|, as              *)
+(* |t| <= |2 + i t| <= |t| + 2.                                              *)
+(* ------------------------------------------------------------------------- *)
+
+let LW_XI_LINE_2 = prove
+ (`!t. &3 <= abs t
+       ==> abs t / &8 <= norm(rh_zeta_continuation(Cx(&2) + ii * Cx t)) /\
+           norm(rh_zeta_continuation(Cx(&2) + ii * Cx t)) <= &3 * abs t`,
+  GEN_TAC THEN DISCH_TAC THEN
+  SUBGOAL_THEN
+   `abs t <= norm(Cx(&2) + ii * Cx t) /\
+    norm(Cx(&2) + ii * Cx t) <= abs t + &2`
+  STRIP_ASSUME_TAC THENL
+   [CONJ_TAC THENL
+     [MP_TAC(SPEC `Cx(&2) + ii * Cx t` COMPLEX_NORM_GE_RE_IM) THEN
+      REWRITE_TAC[IM_ADD; IM_CX; IM_MUL_II; RE_CX] THEN REAL_ARITH_TAC;
+      MP_TAC(ISPECL [`Cx(&2)`; `ii * Cx t`] NORM_TRIANGLE) THEN
+      REWRITE_TAC[COMPLEX_NORM_MUL; COMPLEX_NORM_II; COMPLEX_NORM_CX] THEN
+      REAL_ARITH_TAC];
+    ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < norm(Cx(&2) + ii * Cx t)` ASSUME_TAC THENL
+   [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+  MP_TAC(SPEC `Cx(&2) + ii * Cx t` ZH_XI_OVER_S_RIGHT) THEN
+  ASM_SIMP_TAC[RE_ADD; RE_CX; RE_MUL_II; IM_CX; REAL_NEG_0; REAL_ADD_RID;
+               REAL_LE_REFL; COMPLEX_NORM_DIV; REAL_LE_RDIV_EQ;
+               REAL_LE_LDIV_EQ] THEN
+  ASM_REAL_ARITH_TAC);;
+
+(* ------------------------------------------------------------------------- *)
 (* zeta on the line 1. Let |t| >= 3. Z(1 + i t) = i t zeta(1 + i t)          *)
 (* (RH_PRIMES_ZETA_XI_EQ of RH/rh_primes_zeta.ml), and |Z(2 + i t)| lies     *)
-(* between |2 + i t|/8 and 7 |2 + i t|/4 (ZH_XI_OVER_S_RIGHT of              *)
-(* Extras/zeta_halfplane.ml), hence between |t|/8 and 3 |t|, as              *)
-(* |t| <= |2 + i t| <= |t| + 2. By LW_LINE_ONE_GENERAL for Z (m = 2,         *)
-(* K = 12, e = 1, a = Lambda), with p = C log(X + 2) <= C c log log |t|      *)
-(* (LW_LOG_LOG),                                                             *)
+(* between |t|/8 and 3 |t| (LW_XI_LINE_2). By LW_LINE_ONE_GENERAL for Z      *)
+(* (m = 2, K = 12, e = 1, a = Lambda), with                                  *)
+(* p = C log(X + 2) <= C c log log |t| (LW_LOG_LOG),                         *)
 (*     |t| |zeta(1 + i t)| <= p |Z(2 + i t)|,                                *)
 (*     |Z(2 + i t)| <= p |t| |zeta(1 + i t)|,                                *)
 (* and LW_SANDWICH gives the theorem with the constant 8 C c.                *)
@@ -1057,23 +1142,7 @@ let LITTLEWOOD_ZETA_LINE_1 = prove
                 COMPLEX_NORM_MUL; COMPLEX_NORM_II; COMPLEX_NORM_CX;
                 REAL_MUL_LID];
     ALL_TAC] THEN
-  SUBGOAL_THEN
-   `abs t <= norm(Cx(&2) + ii * Cx t) /\
-    norm(Cx(&2) + ii * Cx t) <= abs t + &2`
-  STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THENL
-     [MP_TAC(SPEC `Cx(&2) + ii * Cx t` COMPLEX_NORM_GE_RE_IM) THEN
-      REWRITE_TAC[IM_ADD; IM_CX; IM_MUL_II; RE_CX] THEN REAL_ARITH_TAC;
-      MP_TAC(ISPECL [`Cx(&2)`; `ii * Cx t`] NORM_TRIANGLE) THEN
-      REWRITE_TAC[COMPLEX_NORM_MUL; COMPLEX_NORM_II; COMPLEX_NORM_CX] THEN
-      REAL_ARITH_TAC];
-    ALL_TAC] THEN
-  SUBGOAL_THEN `&0 < norm(Cx(&2) + ii * Cx t)` ASSUME_TAC THENL
-   [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-  MP_TAC(SPEC `Cx(&2) + ii * Cx t` ZH_XI_OVER_S_RIGHT) THEN
-  ASM_SIMP_TAC[RE_ADD; RE_CX; RE_MUL_II; IM_CX; REAL_NEG_0; REAL_ADD_RID;
-               REAL_LE_REFL; COMPLEX_NORM_DIV; REAL_LE_RDIV_EQ;
-               REAL_LE_LDIV_EQ] THEN
+  FIRST_ASSUM(MP_TAC o MATCH_MP LW_XI_LINE_2) THEN
   REPEAT(DISCH_THEN STRIP_ASSUME_TAC) THEN
   SUBGOAL_THEN `&0 < C * q /\ C * q <= C * c * ll` STRIP_ASSUME_TAC THENL
    [CONJ_TAC THENL
