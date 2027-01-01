@@ -114,7 +114,95 @@ with types:
     (log:(real->real) ((real_mul:(real->(real->real)) (real_of_num:(num->real) q:num))
     T:real)))))))))))))
 
-the 190 definitions under these 2 statements, as the last segment gives them:
+TOP GRH_LFUNCTION_ZEROS_UNIT_INTERVAL hypotheses=0
+  sha256=315bec2ad4d9161263b618c1fe8201fcff85f3361e8c9a45799bac4cb5adf30e
+  with its definitions: sha256=8cb4854e16d10e2ef7cee86907077bea11d1856a97afd9c4491d7cb7480deebf (175
+    constants, 15 types)
+|- (? (\C. (! (\q. (! (\c. (! (\T. ((==> ((/\ ((primitive_character q) c)) ((/\ (~ ((= c) (chi_0
+    q)))) ((real_le (real_of_num (NUMERAL (BIT0 (BIT1 _0))))) T)))) ((real_le ((sum (GSPEC
+    (\GEN%PVAR%0. (? (\t. (((SETSPEC GEN%PVAR%0) ((/\ ((real_lt T) (real_abs t))) ((/\ ((real_le
+    (real_abs t)) ((real_add T) (real_of_num (NUMERAL (BIT1 _0)))))) ((= (((dirichlet_lfunction q)
+    c) ((vector_add (Cx ((real_div (real_of_num (NUMERAL (BIT1 _0)))) (real_of_num (NUMERAL (BIT0
+    (BIT1 _0))))))) ((complex_mul ii) (Cx t))))) (Cx (real_of_num (NUMERAL _0))))))) t)))))) (\t.
+    (real_of_num (minimal (\k. (~ ((= (((higher_complex_derivative k) ((dirichlet_lfunction q) c))
+    ((vector_add (Cx ((real_div (real_of_num (NUMERAL (BIT1 _0)))) (real_of_num (NUMERAL (BIT0 (BIT1
+    _0))))))) ((complex_mul ii) (Cx t))))) (Cx (real_of_num (NUMERAL _0))))))))))) ((real_mul C)
+    (log ((real_mul (real_of_num q)) T)))))))))))))
+with types:
+|- (?:((real->bool)->bool) (\C:real. (!:((num->bool)->bool) (\q:num.
+    (!:(((num->(real,(1)tybit0)cart)->bool)->bool) (\c:(num->(real,(1)tybit0)cart).
+    (!:((real->bool)->bool) (\T:real. ((==>:(bool->(bool->bool)) ((/\:(bool->(bool->bool))
+    ((primitive_character:(num->((num->(real,(1)tybit0)cart)->bool)) q:num)
+    c:(num->(real,(1)tybit0)cart))) ((/\:(bool->(bool->bool)) (~:(bool->bool)
+    ((=:((num->(real,(1)tybit0)cart)->((num->(real,(1)tybit0)cart)->bool))
+    c:(num->(real,(1)tybit0)cart)) (chi_0:(num->(num->(real,(1)tybit0)cart)) q:num))))
+    ((real_le:(real->(real->bool)) (real_of_num:(num->real) (NUMERAL:(num->num) (BIT0:(num->num)
+    (BIT1:(num->num) _0:num))))) T:real)))) ((real_le:(real->(real->bool))
+    ((sum:((real->bool)->((real->real)->real)) (GSPEC:((real->bool)->(real->bool))
+    (\GEN%PVAR%0:real. (?:((real->bool)->bool) (\t:real. (((SETSPEC:(real->(bool->(real->bool)))
+    GEN%PVAR%0:real) ((/\:(bool->(bool->bool)) ((real_lt:(real->(real->bool)) T:real)
+    (real_abs:(real->real) t:real))) ((/\:(bool->(bool->bool)) ((real_le:(real->(real->bool))
+    (real_abs:(real->real) t:real)) ((real_add:(real->(real->real)) T:real) (real_of_num:(num->real)
+    (NUMERAL:(num->num) (BIT1:(num->num) _0:num))))))
+    ((=:((real,(1)tybit0)cart->((real,(1)tybit0)cart->bool)) (((dirichlet_lfunction:(num->((num->(re
+    al,(1)tybit0)cart)->((real,(1)tybit0)cart->(real,(1)tybit0)cart))) q:num)
+    c:(num->(real,(1)tybit0)cart))
+    ((vector_add:((real,(1)tybit0)cart->((real,(1)tybit0)cart->(real,(1)tybit0)cart))
+    (Cx:(real->(real,(1)tybit0)cart) ((real_div:(real->(real->real)) (real_of_num:(num->real)
+    (NUMERAL:(num->num) (BIT1:(num->num) _0:num)))) (real_of_num:(num->real) (NUMERAL:(num->num)
+    (BIT0:(num->num) (BIT1:(num->num) _0:num)))))))
+    ((complex_mul:((real,(1)tybit0)cart->((real,(1)tybit0)cart->(real,(1)tybit0)cart))
+    ii:(real,(1)tybit0)cart) (Cx:(real->(real,(1)tybit0)cart) t:real)))))
+    (Cx:(real->(real,(1)tybit0)cart) (real_of_num:(num->real) (NUMERAL:(num->num) _0:num)))))))
+    t:real)))))) (\t:real. (real_of_num:(num->real) (minimal:((num->bool)->num) (\k:num.
+    (~:(bool->bool) ((=:((real,(1)tybit0)cart->((real,(1)tybit0)cart->bool)) (((higher_complex_deriv
+    ative:(num->(((real,(1)tybit0)cart->(real,(1)tybit0)cart)->((real,(1)tybit0)cart->(real,(1)tybit
+    0)cart))) k:num) ((dirichlet_lfunction:(num->((num->(real,(1)tybit0)cart)->((real,(1)tybit0)cart
+    ->(real,(1)tybit0)cart))) q:num) c:(num->(real,(1)tybit0)cart)))
+    ((vector_add:((real,(1)tybit0)cart->((real,(1)tybit0)cart->(real,(1)tybit0)cart))
+    (Cx:(real->(real,(1)tybit0)cart) ((real_div:(real->(real->real)) (real_of_num:(num->real)
+    (NUMERAL:(num->num) (BIT1:(num->num) _0:num)))) (real_of_num:(num->real) (NUMERAL:(num->num)
+    (BIT0:(num->num) (BIT1:(num->num) _0:num)))))))
+    ((complex_mul:((real,(1)tybit0)cart->((real,(1)tybit0)cart->(real,(1)tybit0)cart))
+    ii:(real,(1)tybit0)cart) (Cx:(real->(real,(1)tybit0)cart) t:real)))))
+    (Cx:(real->(real,(1)tybit0)cart) (real_of_num:(num->real) (NUMERAL:(num->num) _0:num)))))))))))
+    ((real_mul:(real->(real->real)) C:real) (log:(real->real) ((real_mul:(real->(real->real))
+    (real_of_num:(num->real) q:num)) T:real)))))))))))))
+
+TOP GRH_LFUNCTION_ZERO_GAP_BOUNDED hypotheses=0
+  sha256=e2734c0c110645ff50dd8423007307a355f01f4afeba31b5d25195271347cab0
+  with its definitions: sha256=64d047369e0796788923a22c1e0f4e757a76f5581ed9a74ea786550b047881f0 (159
+    constants, 14 types)
+|- (? (\C. (! (\q. (! (\c. (! (\T. ((==> ((/\ ((primitive_character q) c)) ((/\ (~ ((= c) (chi_0
+    q)))) ((real_le C) T)))) (? (\t. ((/\ ((real_lt T) (real_abs t))) ((/\ ((real_le (real_abs t))
+    ((real_add T) C))) ((= (((dirichlet_lfunction q) c) ((vector_add (Cx ((real_div (real_of_num
+    (NUMERAL (BIT1 _0)))) (real_of_num (NUMERAL (BIT0 (BIT1 _0))))))) ((complex_mul ii) (Cx t)))))
+    (Cx (real_of_num (NUMERAL _0)))))))))))))))))
+with types:
+|- (?:((real->bool)->bool) (\C:real. (!:((num->bool)->bool) (\q:num.
+    (!:(((num->(real,(1)tybit0)cart)->bool)->bool) (\c:(num->(real,(1)tybit0)cart).
+    (!:((real->bool)->bool) (\T:real. ((==>:(bool->(bool->bool)) ((/\:(bool->(bool->bool))
+    ((primitive_character:(num->((num->(real,(1)tybit0)cart)->bool)) q:num)
+    c:(num->(real,(1)tybit0)cart))) ((/\:(bool->(bool->bool)) (~:(bool->bool)
+    ((=:((num->(real,(1)tybit0)cart)->((num->(real,(1)tybit0)cart)->bool))
+    c:(num->(real,(1)tybit0)cart)) (chi_0:(num->(num->(real,(1)tybit0)cart)) q:num))))
+    ((real_le:(real->(real->bool)) C:real) T:real)))) (?:((real->bool)->bool) (\t:real.
+    ((/\:(bool->(bool->bool)) ((real_lt:(real->(real->bool)) T:real) (real_abs:(real->real)
+    t:real))) ((/\:(bool->(bool->bool)) ((real_le:(real->(real->bool)) (real_abs:(real->real)
+    t:real)) ((real_add:(real->(real->real)) T:real) C:real)))
+    ((=:((real,(1)tybit0)cart->((real,(1)tybit0)cart->bool)) (((dirichlet_lfunction:(num->((num->(re
+    al,(1)tybit0)cart)->((real,(1)tybit0)cart->(real,(1)tybit0)cart))) q:num)
+    c:(num->(real,(1)tybit0)cart))
+    ((vector_add:((real,(1)tybit0)cart->((real,(1)tybit0)cart->(real,(1)tybit0)cart))
+    (Cx:(real->(real,(1)tybit0)cart) ((real_div:(real->(real->real)) (real_of_num:(num->real)
+    (NUMERAL:(num->num) (BIT1:(num->num) _0:num)))) (real_of_num:(num->real) (NUMERAL:(num->num)
+    (BIT0:(num->num) (BIT1:(num->num) _0:num)))))))
+    ((complex_mul:((real,(1)tybit0)cart->((real,(1)tybit0)cart->(real,(1)tybit0)cart))
+    ii:(real,(1)tybit0)cart) (Cx:(real->(real,(1)tybit0)cart) t:real)))))
+    (Cx:(real->(real,(1)tybit0)cart) (real_of_num:(num->real) (NUMERAL:(num->num)
+    _0:num)))))))))))))))))
+
+the 190 definitions under these 4 statements, as the last segment gives them:
 DEFINITION !: ((= !) (\P. ((= P) (\x. T))))
 DEFINITION $: ((= $) (\x. (\i. ((dest_cart x) (finite_index i)))))
 DEFINITION %: ((= %) (\c. (\x. (lambda (\i. ((real_mul c) (($ x) i)))))))

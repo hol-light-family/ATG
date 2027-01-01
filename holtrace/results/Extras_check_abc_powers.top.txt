@@ -120,7 +120,113 @@ with types:
     (real_of_num:(num->real) (NUMERAL:(num->num) (BIT0:(num->num) (BIT1:(num->num) _0:num)))))
     e:real))) (real_of_num:(num->real) p:num))))))))))))))
 
-the 152 definitions under these 3 statements, as the last segment gives them:
+TOP ABC_APP_POWERFUL_VALUES_GENERAL hypotheses=0
+  sha256=73e0890bb122edf11b2be5af7b04c58b341edadd863c1ecd1a3b4cc0967773ed
+  with its definitions: sha256=b4141041d426569baff60dd2209093652b1395dfad07768d71f8187a3d53195c (113
+    constants, 13 types)
+|- (! (\a. (! (\d. ((==> ((/\ (! (\i. (rational (a i))))) ((<= (NUMERAL (BIT1 (BIT1 _0)))) (CARD
+    (GSPEC (\GEN%PVAR%0. (? (\z. (((SETSPEC GEN%PVAR%0) ((/\ ((= ((vsum ((.. (NUMERAL _0)) d)) (\i.
+    ((complex_mul (Cx (a i))) ((complex_pow z) i))))) (Cx (real_of_num (NUMERAL _0))))) (~ ((=
+    ((vsum ((.. (NUMERAL (BIT1 _0))) d)) (\i. ((complex_mul (Cx ((real_mul (real_of_num i)) (a i))))
+    ((complex_pow z) ((- i) (NUMERAL (BIT1 _0)))))))) (Cx (real_of_num (NUMERAL _0))))))) z)))))))))
+    (FINITE (GSPEC (\GEN%PVAR%0. (? (\x. (((SETSPEC GEN%PVAR%0) (? (\m. ((/\ ((= (real_of_num m))
+    (real_abs ((sum ((.. (NUMERAL _0)) d)) (\i. ((real_mul (a i)) ((real_pow (real_of_int x))
+    i))))))) ((/\ (~ ((= m) (NUMERAL _0)))) (! (\p. ((==> ((/\ (prime p)) ((num_divides p) m)))
+    ((num_divides ((EXP p) (NUMERAL (BIT0 (BIT1 _0))))) m))))))))) x)))))))))))
+with types:
+|- (!:(((num->real)->bool)->bool) (\a:(num->real). (!:((num->bool)->bool) (\d:num.
+    ((==>:(bool->(bool->bool)) ((/\:(bool->(bool->bool)) (!:((num->bool)->bool) (\i:num.
+    (rational:(real->bool) (a:(num->real) i:num))))) ((<=:(num->(num->bool)) (NUMERAL:(num->num)
+    (BIT1:(num->num) (BIT1:(num->num) _0:num)))) (CARD:(((real,(1)tybit0)cart->bool)->num)
+    (GSPEC:(((real,(1)tybit0)cart->bool)->((real,(1)tybit0)cart->bool))
+    (\GEN%PVAR%0:(real,(1)tybit0)cart. (?:(((real,(1)tybit0)cart->bool)->bool)
+    (\z:(real,(1)tybit0)cart.
+    (((SETSPEC:((real,(1)tybit0)cart->(bool->((real,(1)tybit0)cart->bool)))
+    GEN%PVAR%0:(real,(1)tybit0)cart) ((/\:(bool->(bool->bool))
+    ((=:((real,(1)tybit0)cart->((real,(1)tybit0)cart->bool))
+    ((vsum:((num->bool)->((num->(real,(1)tybit0)cart)->(real,(1)tybit0)cart))
+    ((..:(num->(num->(num->bool))) (NUMERAL:(num->num) _0:num)) d:num)) (\i:num.
+    ((complex_mul:((real,(1)tybit0)cart->((real,(1)tybit0)cart->(real,(1)tybit0)cart))
+    (Cx:(real->(real,(1)tybit0)cart) (a:(num->real) i:num)))
+    ((complex_pow:((real,(1)tybit0)cart->(num->(real,(1)tybit0)cart)) z:(real,(1)tybit0)cart)
+    i:num))))) (Cx:(real->(real,(1)tybit0)cart) (real_of_num:(num->real) (NUMERAL:(num->num)
+    _0:num))))) (~:(bool->bool) ((=:((real,(1)tybit0)cart->((real,(1)tybit0)cart->bool))
+    ((vsum:((num->bool)->((num->(real,(1)tybit0)cart)->(real,(1)tybit0)cart))
+    ((..:(num->(num->(num->bool))) (NUMERAL:(num->num) (BIT1:(num->num) _0:num))) d:num)) (\i:num.
+    ((complex_mul:((real,(1)tybit0)cart->((real,(1)tybit0)cart->(real,(1)tybit0)cart))
+    (Cx:(real->(real,(1)tybit0)cart) ((real_mul:(real->(real->real)) (real_of_num:(num->real)
+    i:num)) (a:(num->real) i:num))))
+    ((complex_pow:((real,(1)tybit0)cart->(num->(real,(1)tybit0)cart)) z:(real,(1)tybit0)cart)
+    ((-:(num->(num->num)) i:num) (NUMERAL:(num->num) (BIT1:(num->num) _0:num))))))))
+    (Cx:(real->(real,(1)tybit0)cart) (real_of_num:(num->real) (NUMERAL:(num->num) _0:num)))))))
+    z:(real,(1)tybit0)cart))))))))) (FINITE:((int->bool)->bool) (GSPEC:((int->bool)->(int->bool))
+    (\GEN%PVAR%0:int. (?:((int->bool)->bool) (\x:int. (((SETSPEC:(int->(bool->(int->bool)))
+    GEN%PVAR%0:int) (?:((num->bool)->bool) (\m:num. ((/\:(bool->(bool->bool))
+    ((=:(real->(real->bool)) (real_of_num:(num->real) m:num)) (real_abs:(real->real)
+    ((sum:((num->bool)->((num->real)->real)) ((..:(num->(num->(num->bool))) (NUMERAL:(num->num)
+    _0:num)) d:num)) (\i:num. ((real_mul:(real->(real->real)) (a:(num->real) i:num))
+    ((real_pow:(real->(num->real)) (real_of_int:(int->real) x:int)) i:num)))))))
+    ((/\:(bool->(bool->bool)) (~:(bool->bool) ((=:(num->(num->bool)) m:num) (NUMERAL:(num->num)
+    _0:num)))) (!:((num->bool)->bool) (\p:num. ((==>:(bool->(bool->bool)) ((/\:(bool->(bool->bool))
+    (prime:(num->bool) p:num)) ((num_divides:(num->(num->bool)) p:num) m:num)))
+    ((num_divides:(num->(num->bool)) ((EXP:(num->(num->num)) p:num) (NUMERAL:(num->num)
+    (BIT0:(num->num) (BIT1:(num->num) _0:num))))) m:num))))))))) x:int)))))))))))
+
+TOP ABC_APP_SCHINZEL_TIJDEMAN hypotheses=0
+  sha256=0bb441ef527bbfa9b22d76a59b4599782d91223455f7fb4ec40b867b799f47d6
+  with its definitions: sha256=2787413b459b05fdc433f0bc506002c197caf46623584e65373c122f2746f68b (111
+    constants, 13 types)
+|- (! (\a. (! (\d. ((==> ((/\ (! (\i. (rational (a i))))) ((<= (NUMERAL (BIT1 (BIT1 _0)))) (CARD
+    (GSPEC (\GEN%PVAR%0. (? (\z. (((SETSPEC GEN%PVAR%0) ((/\ ((= ((vsum ((.. (NUMERAL _0)) d)) (\i.
+    ((complex_mul (Cx (a i))) ((complex_pow z) i))))) (Cx (real_of_num (NUMERAL _0))))) (~ ((=
+    ((vsum ((.. (NUMERAL (BIT1 _0))) d)) (\i. ((complex_mul (Cx ((real_mul (real_of_num i)) (a i))))
+    ((complex_pow z) ((- i) (NUMERAL (BIT1 _0)))))))) (Cx (real_of_num (NUMERAL _0))))))) z)))))))))
+    (FINITE (GSPEC (\GEN%PVAR%0. (? (\x. (((SETSPEC GEN%PVAR%0) (? (\y. (? (\z. ((/\ (~ ((= y)
+    (int_of_num (NUMERAL _0))))) ((/\ (~ ((= z) (int_of_num (NUMERAL _0))))) ((= (real_of_int
+    ((int_mul ((int_pow y) (NUMERAL (BIT0 (BIT1 _0))))) ((int_pow z) (NUMERAL (BIT1 (BIT1 _0)))))))
+    ((sum ((.. (NUMERAL _0)) d)) (\i. ((real_mul (a i)) ((real_pow (real_of_int x)) i))))))))))))
+    x)))))))))))
+with types:
+|- (!:(((num->real)->bool)->bool) (\a:(num->real). (!:((num->bool)->bool) (\d:num.
+    ((==>:(bool->(bool->bool)) ((/\:(bool->(bool->bool)) (!:((num->bool)->bool) (\i:num.
+    (rational:(real->bool) (a:(num->real) i:num))))) ((<=:(num->(num->bool)) (NUMERAL:(num->num)
+    (BIT1:(num->num) (BIT1:(num->num) _0:num)))) (CARD:(((real,(1)tybit0)cart->bool)->num)
+    (GSPEC:(((real,(1)tybit0)cart->bool)->((real,(1)tybit0)cart->bool))
+    (\GEN%PVAR%0:(real,(1)tybit0)cart. (?:(((real,(1)tybit0)cart->bool)->bool)
+    (\z:(real,(1)tybit0)cart.
+    (((SETSPEC:((real,(1)tybit0)cart->(bool->((real,(1)tybit0)cart->bool)))
+    GEN%PVAR%0:(real,(1)tybit0)cart) ((/\:(bool->(bool->bool))
+    ((=:((real,(1)tybit0)cart->((real,(1)tybit0)cart->bool))
+    ((vsum:((num->bool)->((num->(real,(1)tybit0)cart)->(real,(1)tybit0)cart))
+    ((..:(num->(num->(num->bool))) (NUMERAL:(num->num) _0:num)) d:num)) (\i:num.
+    ((complex_mul:((real,(1)tybit0)cart->((real,(1)tybit0)cart->(real,(1)tybit0)cart))
+    (Cx:(real->(real,(1)tybit0)cart) (a:(num->real) i:num)))
+    ((complex_pow:((real,(1)tybit0)cart->(num->(real,(1)tybit0)cart)) z:(real,(1)tybit0)cart)
+    i:num))))) (Cx:(real->(real,(1)tybit0)cart) (real_of_num:(num->real) (NUMERAL:(num->num)
+    _0:num))))) (~:(bool->bool) ((=:((real,(1)tybit0)cart->((real,(1)tybit0)cart->bool))
+    ((vsum:((num->bool)->((num->(real,(1)tybit0)cart)->(real,(1)tybit0)cart))
+    ((..:(num->(num->(num->bool))) (NUMERAL:(num->num) (BIT1:(num->num) _0:num))) d:num)) (\i:num.
+    ((complex_mul:((real,(1)tybit0)cart->((real,(1)tybit0)cart->(real,(1)tybit0)cart))
+    (Cx:(real->(real,(1)tybit0)cart) ((real_mul:(real->(real->real)) (real_of_num:(num->real)
+    i:num)) (a:(num->real) i:num))))
+    ((complex_pow:((real,(1)tybit0)cart->(num->(real,(1)tybit0)cart)) z:(real,(1)tybit0)cart)
+    ((-:(num->(num->num)) i:num) (NUMERAL:(num->num) (BIT1:(num->num) _0:num))))))))
+    (Cx:(real->(real,(1)tybit0)cart) (real_of_num:(num->real) (NUMERAL:(num->num) _0:num)))))))
+    z:(real,(1)tybit0)cart))))))))) (FINITE:((int->bool)->bool) (GSPEC:((int->bool)->(int->bool))
+    (\GEN%PVAR%0:int. (?:((int->bool)->bool) (\x:int. (((SETSPEC:(int->(bool->(int->bool)))
+    GEN%PVAR%0:int) (?:((int->bool)->bool) (\y:int. (?:((int->bool)->bool) (\z:int.
+    ((/\:(bool->(bool->bool)) (~:(bool->bool) ((=:(int->(int->bool)) y:int) (int_of_num:(num->int)
+    (NUMERAL:(num->num) _0:num))))) ((/\:(bool->(bool->bool)) (~:(bool->bool) ((=:(int->(int->bool))
+    z:int) (int_of_num:(num->int) (NUMERAL:(num->num) _0:num))))) ((=:(real->(real->bool))
+    (real_of_int:(int->real) ((int_mul:(int->(int->int)) ((int_pow:(int->(num->int)) y:int)
+    (NUMERAL:(num->num) (BIT0:(num->num) (BIT1:(num->num) _0:num))))) ((int_pow:(int->(num->int))
+    z:int) (NUMERAL:(num->num) (BIT1:(num->num) (BIT1:(num->num) _0:num)))))))
+    ((sum:((num->bool)->((num->real)->real)) ((..:(num->(num->(num->bool))) (NUMERAL:(num->num)
+    _0:num)) d:num)) (\i:num. ((real_mul:(real->(real->real)) (a:(num->real) i:num))
+    ((real_pow:(real->(num->real)) (real_of_int:(int->real) x:int)) i:num))))))))))))
+    x:int)))))))))))
+
+the 153 definitions under these 5 statements, as the last segment gives them:
 DEFINITION !: ((= !) (\P. ((= P) (\x. T))))
 DEFINITION $: ((= $) (\x. (\i. ((dest_cart x) (finite_index i)))))
 DEFINITION *: ((= *) ((@ (\*. (! (\tag. ((/\ (! (\n. ((= (((* tag) (NUMERAL _0)) n)) (NUMERAL
@@ -345,6 +451,8 @@ DEFINITION neutral: ((= neutral) (\op. (@ (\x. (! (\y. ((/\ ((= ((op x) y)) y)) 
 DEFINITION num_divides: ((= num_divides) (\a. (\b. ((int_divides (int_of_num a)) (int_of_num b)))))
 DEFINITION prime: ((= prime) (\p. ((/\ (~ ((= p) (NUMERAL (BIT1 _0))))) (! (\x. ((==> ((num_divides
     x) p)) ((\/ ((= x) (NUMERAL (BIT1 _0)))) ((= x) p))))))))
+DEFINITION rational: ((= rational) (\x. (? (\m. (? (\n. ((/\ (integer m)) ((/\ (integer n)) ((/\ (~
+    ((= n) (real_of_num (NUMERAL _0))))) ((= x) ((real_div m) n)))))))))))
 DEFINITION real_abs: ((= real_abs) (\x. (((COND ((real_le (real_of_num (NUMERAL _0))) x)) x)
     (real_neg x))))
 DEFINITION real_add: ((= real_add) (\x1. (\y1. (mk_real (\u. (? (\x1. (? (\y1. ((/\ ((treal_eq

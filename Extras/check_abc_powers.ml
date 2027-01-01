@@ -4,12 +4,14 @@
 (* and print the theorems, the number of hypotheses of each, and the axioms  *)
 (* that the session holds:                                                   *)
 (*                                                                           *)
-(*   for a polynomial f with integer coefficients, of degree at least 3 and  *)
-(*   without multiple root, only finitely many integers x have a powerful    *)
-(*   value f(x) <> 0, and y^2 z^3 = f(x) with y z <> 0 holds for only        *)
-(*   finitely many x (the conjecture of Schinzel and Tijdeman for the        *)
-(*   polynomials all of whose roots are simple); for every e > 0 and all     *)
-(*   large n the number 2^n - 1 has a prime factor p >= n^(2 - e)            *)
+(*   for a polynomial f with rational coefficients and at least three        *)
+(*   simple roots, only finitely many integers x have a powerful value       *)
+(*   f(x) <> 0, and y^2 z^3 = f(x) with y z <> 0 holds for only finitely     *)
+(*   many x (the conjecture of Schinzel and Tijdeman); the same two          *)
+(*   statements for the polynomials with integer coefficients, of degree at  *)
+(*   least 3 and without multiple root, of which the first is the base of    *)
+(*   the proof; for every e > 0 and all large n the number 2^n - 1 has a     *)
+(*   prime factor p >= n^(2 - e)                                             *)
 (*                                                                           *)
 (* Start HOL Light in the root directory of this repository and say          *)
 (*                                                                           *)
@@ -38,7 +40,9 @@ let print_headline_theorems l =
 print_headline_theorems
  ["ABC_APP_POWERFUL_VALUES",ABC_APP_POWERFUL_VALUES;
   "ABC_APP_SCHINZEL_TIJDEMAN_SIMPLE",ABC_APP_SCHINZEL_TIJDEMAN_SIMPLE;
-  "ABC_APP_MERSENNE_PRIME_FACTOR",ABC_APP_MERSENNE_PRIME_FACTOR];;
+  "ABC_APP_MERSENNE_PRIME_FACTOR",ABC_APP_MERSENNE_PRIME_FACTOR;
+  "ABC_APP_POWERFUL_VALUES_GENERAL",ABC_APP_POWERFUL_VALUES_GENERAL;
+  "ABC_APP_SCHINZEL_TIJDEMAN",ABC_APP_SCHINZEL_TIJDEMAN];;
 
 Printf.printf "\naxioms of the session: %d\n%!" (List.length (axioms()));;
 List.iter (fun th -> Printf.printf "  %s\n%!" (string_of_thm th)) (axioms());;

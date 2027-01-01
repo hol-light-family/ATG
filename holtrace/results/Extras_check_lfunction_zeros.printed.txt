@@ -37,6 +37,35 @@ GRH_LFUNCTION_ZERO_COUNT_LINE =
                C * log (&q * T)
 hypotheses of the theorem: 0
 
+GRH_LFUNCTION_ZEROS_UNIT_INTERVAL =
+  |- exists C.
+       forall q c T.
+           primitive_character q c /\ ~(c = chi_0 q) /\ &2 <= T
+           ==> sum
+               {t | T < abs t /\
+                    abs t <= T + &1 /\
+                    dirichlet_lfunction q c (Cx (&1 / &2) + ii * Cx t) =
+                    Cx (&0)}
+               (\t.
+                    &(minimal k.
+                          ~(higher_complex_derivative k
+                            (dirichlet_lfunction q c)
+                            (Cx (&1 / &2) + ii * Cx t) =
+                            Cx (&0)))) <=
+               C * log (&q * T)
+hypotheses of the theorem: 0
+
+GRH_LFUNCTION_ZERO_GAP_BOUNDED =
+  |- exists C.
+       forall q c T.
+           primitive_character q c /\ ~(c = chi_0 q) /\ C <= T
+           ==> (exists t.
+                    T < abs t /\
+                    abs t <= T + C /\
+                    dirichlet_lfunction q c (Cx (&1 / &2) + ii * Cx t) =
+                    Cx (&0))
+hypotheses of the theorem: 0
+
 axioms of the session: 3
   |- exists f. ONE_ONE f /\ ~ONTO f
   |- forall P x. P x ==> P ((@) P)

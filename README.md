@@ -50,13 +50,14 @@ second has those that come by way of Belyi maps: **Roth's theorem**, and **Morde
 conjecture for hyperelliptic curves** y^2 = f(x) with f of degree at least 5. The third is
 **Szpiro's conjecture** for elliptic curves over Q: the minimal discriminant is bounded by a
 power of the conductor, with the conductor defined by Ogg's formula.
-The fourth has **powerful values of polynomials** and **the prime factors of 2^n - 1**: a
-polynomial f with integer coefficients, of degree at least 3 and without multiple root, takes
-only finitely many powerful values at the integers, where a number is powerful when every prime
-that divides it divides it at least twice; and y^2 z^3 = f(x) has a solution in integers y and z
-other than 0 for only finitely many integers x, which is the conjecture of Schinzel and Tijdeman
-for the polynomials all of whose roots are simple. And for every e > 0 and all large n the
-number 2^n - 1 has a prime factor of at least n^(2 - e).
+The fourth has **powerful values of polynomials**, with **the conjecture of Schinzel and
+Tijdeman**, and **the prime factors of 2^n - 1**: a polynomial f with rational coefficients that
+has at least three simple roots takes only finitely many powerful values at the integers, the
+value 0 not counted, where a number is powerful when every prime that divides it divides it at
+least twice; and y^2 z^3 = f(x) has a solution in integers y and z other than 0 for only
+finitely many integers x, which is the conjecture of Schinzel and Tijdeman as they state it: the
+other roots of f may have any multiplicity. And for every e > 0 and all large n the number
+2^n - 1 has a prime factor of at least n^(2 - e).
 They give no bounds and
 no lists of solutions, since the proof of abc is not effective. One stands on the theorem on
 Hilbert's tenth problem over Q, as its corollary: **Mazur's conjecture** on the topology of
@@ -139,6 +140,10 @@ all q, chi and T, and the same holds for the zeros on the critical line. This is
 Mangoldt formula for Dirichlet L-functions. In the books it has no hypothesis, and the classical
 proofs need none; the proof here uses the generalized Riemann hypothesis, as that for zeta uses
 the Riemann hypothesis.
+With the formula come two corollaries for the zeros 1/2 + i t of L(s, chi) on the critical line:
+those with T < |t| <= T + 1, counted with their orders, are O(log(q T)); and there is a constant
+C such that for every T >= C some zero has T < |t| <= T + C. The constants are the same for all
+q and chi.
 The eighth has **Littlewood's bounds on the line 1**: for a character chi modulo q that is not
 principal, L(1, chi) and 1 / L(1, chi) are O(log log q), and on the whole line L(1 + i t, chi)
 and its reciprocal are O(log log(q (|t| + 2))); L'/L(s, chi) is O(log log(q (|t| + 2))) in the
@@ -1078,9 +1083,36 @@ ABC_APP_MERSENNE_PRIME_FACTOR =
                              prime p /\
                              p divides 2 EXP n - 1 /\
                              &n rpow (&2 - e) <= &p))
+
+ABC_APP_POWERFUL_VALUES_GENERAL =
+  |- forall a d.
+       (forall i. rational (a i)) /\
+       3 <=
+       CARD
+       {z | vsum (0..d) (\i. Cx (a i) * z pow i) = Cx (&0) /\
+            ~(vsum (1..d) (\i. Cx (&i * a i) * z pow (i - 1)) = Cx (&0))}
+       ==> FINITE
+           {x | exists m.
+                    &m = abs (sum (0..d) (\i. a i * real_of_int x pow i)) /\
+                    ~(m = 0) /\
+                    (forall p. prime p /\ p divides m ==> p EXP 2 divides m)}
+
+ABC_APP_SCHINZEL_TIJDEMAN =
+  |- forall a d.
+       (forall i. rational (a i)) /\
+       3 <=
+       CARD
+       {z | vsum (0..d) (\i. Cx (a i) * z pow i) = Cx (&0) /\
+            ~(vsum (1..d) (\i. Cx (&i * a i) * z pow (i - 1)) = Cx (&0))}
+       ==> FINITE
+           {x | exists y z.
+                    ~(y = &0) /\
+                    ~(z = &0) /\
+                    real_of_int (y pow 2 * z pow 3) =
+                    sum (0..d) (\i. a i * real_of_int x pow i)}
 ```
 
-Three more consequences of the abc conjecture (`Extras/abc_app_powerful_values.ml`,
+Five more consequences of the abc conjecture (`Extras/abc_app_powerful_values.ml`,
 `Extras/abc_app_mersenne.ml`), each proved from the abc conjecture as a theorem
 (`ABC_RATIONAL_REDUCTION`, `ABC/abc_rational_deduction.ml`); none has the conjecture as a
 hypothesis. Let f(x) = a_0 + a_1 x + ... + a_d x^d be a polynomial with integer coefficients, of
@@ -1090,14 +1122,24 @@ statement: there are only finitely many integers x for which |f(x)| is powerful 
 second: there are only finitely many integers x for which y^2 z^3 = f(x) has a solution in
 integers y and z that are both different from 0.
 
-The second statement is the conjecture of A. Schinzel and R. Tijdeman ("On the equation
-y^m = P(x)", Acta Arithmetica 31 (1976), 199-204) for the polynomials all of whose roots are
-simple. The conjecture itself is for a polynomial that has at least three simple roots, and it
-allows multiple roots beside them: that form is not proved here. P. G. Walsh derived the
-conjecture from the abc conjecture ("On a conjecture of Schinzel and Tijdeman", in Number theory
-in progress (Zakopane 1997), de Gruyter 1999, 577-582). HOL Light has the theorem of Schinzel
-and Tijdeman of the same paper, on the equation y^m = P(x), which needs no abc
-(`Baker/schinzel_general.ml`); it is not used here.
+The fourth and the fifth statement are the same two conclusions for every polynomial f with
+rational coefficients that has at least three simple roots, that is, complex numbers z with
+f(z) = 0 and f'(z) not 0. The other roots of f may have any multiplicity, and nothing is asked
+of the degree: `d` only bounds it. The fifth statement is the conjecture of A. Schinzel and
+R. Tijdeman ("On the equation y^m = P(x)", Acta Arithmetica 31 (1976), 199-204) as they state
+it: if a polynomial P with rational coefficients has at least three simple zeros, then
+y^2 z^3 = P(x) has only finitely many solutions in integers x, y, z with y z different from 0.
+It is a consequence of the abc conjecture: P. G. Walsh derived it from that conjecture ("On a
+conjecture of Schinzel and Tijdeman", in Number theory in progress (Zakopane 1997), de Gruyter
+1999, 577-582). The first two statements are the case in which all the roots of f are simple,
+and the first of them is the base of the proof of the fourth: the simple roots of f are the
+roots of a factor G of f with rational coefficients that has no multiple root, and the powerful
+values of f give powerful values of a multiple of G with integer coefficients ("The proofs in
+brief", below). The number three cannot be lowered: x^2 - 2 and x^2 + 1 have two simple roots
+and infinitely many powerful values, by equations of Pell's kind. This remark stands in the head
+of the file and is not proved there. HOL Light has the theorem of Schinzel and Tijdeman of the
+same paper, on the equation y^m = P(x), which needs no abc (`Baker/schinzel_general.ml`); it is
+not used here.
 
 The third statement: for every e > 0 and all large n, the number 2^n - 1 has a prime factor
 p >= n^(2 - e). M. Ram Murty and S. Wong derived a bound of this kind from the abc conjecture
@@ -1113,19 +1155,24 @@ n^(2 - e).
 As for the other consequences of the abc conjecture, nothing comes with a bound: the proof of
 abc is not effective, so that "finitely many" and "all large n" come without bounds. The
 theorems give no bound for the integers x and no value for N. The abc conjecture enters the
-first two statements through the bound of Langevin for the radical of the values of a polynomial
-(`ABC_APP_LANGEVIN`, above) and nowhere else, and the third in the form `ABC_APP_COPRIME`
-(`ABC/abc_app_lib.ml`).
+first two statements and the last two through the bound of Langevin for the radical of the
+values of a polynomial (`ABC_APP_LANGEVIN`, above), in the proof of the first statement, and
+nowhere else, and the third in the form `ABC_APP_COPRIME` (`ABC/abc_app_lib.ml`).
 
 In the statements the polynomial is the sum of the `a i` times x^i for i from 0 to `d`, as in
-the statements on Roth's theorem above, and that it has no multiple root is said by its complex
-zeros: none of them is a zero of the derivative. The coefficients are real numbers that are
-integers (`integer`). The variables x, y and z of the two sets are of the type of the integers,
-and `real_of_int` embeds them in the real numbers; m, n, p and N are natural numbers. The
-powerful numbers are written out, `forall p. prime p /\ p divides m ==> p EXP 2 divides m`, so
-that 1 is powerful. For a given x the equation has only finitely many solutions y, z, as |y|
-and |z| are at most |f(x)|. `2 EXP n - 1` is the number 2^n - 1, and `x rpow t` is the power of
-a real number x > 0 with a real exponent.
+the statements on Roth's theorem above. In the first two statements the coefficients are real
+numbers that are integers (`integer`), `a d` is not 0, and that the polynomial has no multiple
+root is said by its complex zeros: none of them is a zero of the derivative. In the last two the
+coefficients are rational numbers (`rational`) and `a d` may be 0; the set of the hypothesis is
+the set of the simple roots, the complex numbers z at which the polynomial is 0 and its
+derivative is not, and `CARD` is the number of its elements: the set is finite for every
+polynomial, and empty for the zero polynomial. The variables x, y and z of the sets of the
+conclusions are of the type of the integers, and `real_of_int` embeds them in the real numbers;
+m, n, p and N are natural numbers. The powerful numbers are written out,
+`forall p. prime p /\ p divides m ==> p EXP 2 divides m`, so that 1 is powerful. For a given x
+the equation has only finitely many solutions y, z, as |y| and |z| are at most |f(x)|.
+`2 EXP n - 1` is the number 2^n - 1, and `x rpow t` is the power of a real number x > 0 with a
+real exponent.
 
 ### Extras: the Lindelof hypothesis, the Mertens and the Liouville function, and Cramer's theorem
 
@@ -1831,6 +1878,62 @@ such that the k-th derivative of L(s, chi) at z is not 0, which at a zero is its
 of the two statements are finite, and the map from t to 1/2 + i t takes the set of the second
 one-to-one onto the set of the first, so the sums are sums over the zeros. `&q` is the modulus
 as a real number. No constant is defined in this file.
+
+The zeros of Dirichlet L-functions in short intervals:
+
+```
+GRH_LFUNCTION_ZEROS_UNIT_INTERVAL =
+  |- exists C.
+       forall q c T.
+           primitive_character q c /\ ~(c = chi_0 q) /\ &2 <= T
+           ==> sum
+               {t | T < abs t /\
+                    abs t <= T + &1 /\
+                    dirichlet_lfunction q c (Cx (&1 / &2) + ii * Cx t) =
+                    Cx (&0)}
+               (\t.
+                    &(minimal k.
+                          ~(higher_complex_derivative k
+                            (dirichlet_lfunction q c)
+                            (Cx (&1 / &2) + ii * Cx t) =
+                            Cx (&0)))) <=
+               C * log (&q * T)
+
+GRH_LFUNCTION_ZERO_GAP_BOUNDED =
+  |- exists C.
+       forall q c T.
+           primitive_character q c /\ ~(c = chi_0 q) /\ C <= T
+           ==> (exists t.
+                    T < abs t /\
+                    abs t <= T + C /\
+                    dirichlet_lfunction q c (Cx (&1 / &2) + ii * Cx t) =
+                    Cx (&0))
+```
+
+Corollaries of the formula for the zeros on the critical line
+(`Extras/lfunction_zero_ordinates.ml`). Let chi be a primitive character modulo q > 1 and let
+N(T, chi) be the count of `GRH_LFUNCTION_ZERO_COUNT_LINE`, above: the number of the real t
+with |t| <= T such that 1/2 + i t is a zero of L(s, chi), a zero of order m counted m times;
+such t are called ordinates here. The first statement: N(T + 1, chi) - N(T, chi) <= C log(q T)
+for T >= 2, so that the zeros with T < |t| <= T + 1, with their orders, are O(log(q T)). The
+second: for every T >= C there is an ordinate t with T < |t| <= T + C; one constant serves as
+the threshold and as the length. In each of the two statements the constant C is the same for
+all moduli q, all primitive characters chi modulo q and all T. The ordinates are taken on both
+sides of the real axis, as the formula counts them: the first statement is about the ordinates
+in (T, T + 1] and in [-T - 1, -T) together, and the second gives an ordinate in (T, T + C] or in
+[-T - C, -T) and does not say in which of the two. For the zeta function these are
+`ZETA_ZEROS_UNIT_INTERVAL` and `ZETA_ZERO_GAP_BOUNDED`, above.
+
+The statements have no hypothesis. As they are stated, for the zeros on the critical line, they
+use the generalized Riemann hypothesis for Dirichlet L-functions: they are derived from
+`GRH_LFUNCTION_ZERO_COUNT_LINE`, whose proof here uses it. The classical theorems, which need no
+hypothesis, are the same statements for the ordinates of all the zeros in the critical strip.
+The n-th zero of L(s, chi) is not treated. The statements give no value for C.
+
+The two statements are written as those above: the summand of the first is the order of the zero
+1/2 + i t, by `minimal` and the derivatives, and its set is finite
+(`GRH_LFUNCTION_ZERO_ORDINATES_FINITE`), so that the sum is a sum over the ordinates. `log` is
+the natural logarithm. No constant is defined in this file either.
 
 ### Extras: the Farey fractions and the theorem of Franel and Landau
 
@@ -3198,6 +3301,9 @@ for all moduli, all characters and all d; no value is given for it.
   alone as well: besides those named above, `real_summable` and `real_infsum`
   (`Multivariate/realanalysis.ml`), `at_posinfinity` (`Multivariate/topology.ml`) and `vsum`
   (`Multivariate/vectors.ml`).
+  The statements on the conjecture of Schinzel and Tijdeman for at least three simple roots and on
+  the zeros of Dirichlet L-functions in short intervals use constants of HOL Light alone as well,
+  all of them named above: `rational` and `CARD` among them.
 
 ### What the check files print
 
@@ -3327,17 +3433,17 @@ blank lines):
 | Artin's conjecture on primitive roots | `Extras/check_artin.ml` | 10 | 1,215 | 601,127 | 189 | 724,798 | 4,206 | 1.5 GB |
 | prime ideals of degree one in short intervals | `Extras/check_prime_ideals_short.ml` | 6 | 1,210 | 597,495 | 173 | 709,526 | 5,067 | 1.5 GB |
 | the least primitive root of a prime | `Extras/check_least_primitive_root.ml` | 3 | 1,206 | 591,935 | 180 | 716,635 | 4,986 | 1.5 GB |
-| the Riemann-von Mangoldt formula, the zeros in short intervals, and the n-th zero | `Extras/check_zero_counting.ml` | 7 | 837 | 364,464 | 129 | 628,025 | 3,086 | 1.2 GB |
+| the Riemann-von Mangoldt formula, the zeros in short intervals, and the n-th zero | `Extras/check_zero_counting.ml` | 7 | 837 | 364,470 | 129 | 628,025 | 2,966 | 1.2 GB |
 | the Farey fractions and the theorem of Franel and Landau | `Extras/check_franel_landau.ml` | 4 | 837 | 362,886 | 130 | 629,025 | 3,046 | 1.2 GB |
-| the zeros of Dirichlet L-functions counted | `Extras/check_lfunction_zeros.ml` | 2 | 1,209 | 595,069 | 172 | 708,440 | 4,806 | 1.5 GB |
+| the zeros of Dirichlet L-functions counted | `Extras/check_lfunction_zeros.ml` | 4 | 1,211 | 596,270 | 172 | 708,440 | 4,786 | 1.5 GB |
 | Mertens's third theorem, and the extreme orders of Euler's function and of the sum of the divisors | `Extras/check_landau_gronwall.ml` | 3 | 3 | 2,399 | 53 | 389,912 | 1,005 | 0.9 GB |
 | the series of Riesz and of Hardy and Littlewood | `Extras/check_riesz.ml` | 4 | 839 | 363,731 | 129 | 628,025 | 3,106 | 1.1 GB |
 | the squarefree numbers | `Extras/check_squarefree.ml` | 5 | 837 | 362,763 | 129 | 628,025 | 3,106 | 1.2 GB |
 | Littlewood's bounds on the line 1, and the sums of a character | `Extras/check_littlewood.ml` | 6 | 1,213 | 597,006 | 172 | 708,440 | 4,886 | 1.5 GB |
-| powerful values of polynomials, and the prime factors of 2^n - 1 | `Extras/check_abc_powers.ml` | 3 | 531 | 256,246 | 153 | 680,604 | 2,986 | 1.2 GB |
-| all the proofs in one session | `check.ml` | 236 | 2,648 | 1,289,018 | 310 | 858,076 | 19,349 | 6.6 GB |
+| powerful values of polynomials, and the prime factors of 2^n - 1 | `Extras/check_abc_powers.ml` | 5 | 531 | 256,872 | 153 | 680,604 | 2,886 | 1.2 GB |
+| all the proofs in one session | `check.ml` | 240 | 2,649 | 1,289,992 | 310 | 858,076 | 19,529 | 6.6 GB |
 | the link to logic (optional; after `H10/hilbert_tenth_over_q.ml`, which the load has first) | `H10/check_undecidability.ml` | 3 | 901 | 459,852 | 267 | 813,388 | 4,786 | 1.5 GB |
-| the files of the repository (`doc/LAYOUT.md`) | | | 2,653 | 1,370,555 | | | | |
+| the files of the repository (`doc/LAYOUT.md`) | | | 2,654 | 1,371,522 | | | | |
 | of them cut down | | | 1,244 | | | | | |
 
 HOL Light is kept working back to OCaml 4.05, and the proofs load there as well (OCaml 4.05.0
@@ -3401,8 +3507,8 @@ The load of `Extras/check_franel_landau.ml` is that of `RH/riemann_hypothesis.ml
 74 seconds more: beyond it the load reads eight files of `Extras/`, five of which the load of
 `Extras/check_mertens.ml` reads as well, and two files of HOL Light's `Sieve/`.
 The load of `Extras/check_lfunction_zeros.ml` contains those of `Extras/zero_counting.ml`, the top
-file of the Riemann-von Mangoldt formula, and of `RH/grh_lfun.ml` and takes 15 seconds more,
-for three files of `Extras/`.
+file of the Riemann-von Mangoldt formula, and of `RH/grh_lfun.ml` and takes 23 seconds more,
+for five files of `Extras/`.
 The load of `Extras/check_landau_gronwall.ml` contains no other load and none of the proofs: it
 reads two files of `Extras/` and 53 files of HOL Light.
 The loads of `Extras/check_riesz.ml` and `Extras/check_squarefree.ml` are that of
@@ -3422,7 +3528,7 @@ as the loads of the other consequences of abc do: its two files reach the conjec
 `ABC/abc_conjecture.ml`: not that top file and five files below it. Beyond them it reads five
 files of `ABC/` that the proof for Hilbert's tenth problem loads as well, four files of `Extras/`
 and 25 files of HOL Light, 21 of them of its `Sieve/`; these files take
-520 seconds. A
+524 seconds. A
 top file can also be loaded by itself (`needs "RH/riemann_hypothesis.ml";;`), and the
 proofs can be loaded from a running session of HOL Light that was started in the root of
 this repository, by `loadt "check.ml";;` or `loadt "RH/check.ml";;` and so on; that way
@@ -3700,20 +3806,38 @@ number has rad(m)^2 <= m (`ABC_APP_RADICAL_POWERFUL`, `Extras/abc_app_restored.m
 m <= A n^d with A the sum of the |a_i|. Together c^4 n^(4 d - 5) <= A^2 n^(2 d), and as
 4 d - 5 >= 2 d + 1 this bounds n (`ABC_APP_POWERFUL_BOUND`). The negative integers are the
 natural numbers for the polynomial f(-x), which has no multiple root either
-(`ABC_APP_POWERFUL_REFLECT`). For y and z other than 0 the number |y|^2 |z|^3 is powerful and
-not 0 (`ABC_APP_SCHINZEL_POWERFUL`), so that the set of the second theorem is a subset of the
-set of the first. For 2^n - 1: a number p divides 2^n - 1 exactly if the order of 2 modulo p
-divides n. The primes p <= y modulo which 2 has the order d are distinct divisors of 2^d - 1 and
-lie among the numbers 1 + j d <= y, so that the sum of their logarithms is at most
-min(d log 2, (y/d) log y) (`MERSENNE_ORDER_CLASS`), which is at most sqrt(y) log y; summed over
-the divisors d of n, the sum of log p over the prime factors p <= y of 2^n - 1 is at most
-tau(n) sqrt(y) log y, where tau(n) is the number of the divisors of n (`MERSENNE_SMALL_PRIMES`).
-These two lemmas use no hypothesis. With tau(n) <= C n^(e/8) (`DIVISOR_BOUND`,
-`Sieve/waring_major.ml` of HOL Light), at y = n^(2 - e) the sum is at most K n^(1 - e/4)
-(`MERSENNE_DIVISORS_RPOW`). The abc conjecture with the exponent 3/2, for 1 + (2^n - 1) = 2^n,
-gives n log 2 <= C'' + (3/2) log rad(2^n - 1) (`ABC_APP_MERSENNE_RADICAL`). If every prime
-factor of 2^n - 1 were below y, the logarithm of the radical would be at most K n^(1 - e/4),
-which is false for all large n. The exponent 2 rests on the divisor bound: with
+(`ABC_APP_POWERFUL_REFLECT`). With at least three simple roots: let f have rational coefficients
+and let s be the set of its simple roots. Among the polynomial functions with rational
+coefficients that vanish on s and are not zero, let G be one of least degree. By the division
+with remainder G divides every such function (`ABC_APP_POWERFUL_IDEAL`), so that f = G H, where
+H has rational coefficients. If q has rational coefficients and no zero in s, then U G + V q = 1
+with U and V of rational coefficients (`ABC_APP_POWERFUL_BEZOUT`). For q = f' this shows that G
+and f' have no common root: the roots of G are the simple roots of f, and as f' = G' H + G H',
+neither G' nor H vanishes at a root of G. So G has no multiple root, and U G + V H = 1 for some
+U and V (`ABC_APP_POWERFUL_SIMPLE_ROOTS`). Let D be an integer, not 0, for which D G, D H, D U
+and D V have integer coefficients (`ABC_POLAR_RATIONAL_COMMON_DENOM`,
+`ABC/abc_polar_linear_reduction.ml`), and let x be an integer. The integers g = D G(x),
+h = D H(x), u = D U(x) and v = D V(x) satisfy g h = D^2 f(x) and u g + v h = D^2. If |f(x)| is
+powerful and not 0, then D^2 |g| is powerful and not 0 (`ABC_APP_POWERFUL_FACTOR`): a prime p
+that divides D^2 g and not D divides g, then g h, and then f(x); so p^2 divides f(x), and it
+divides D^2 g = u g^2 + v D^2 f(x). The polynomial D^3 G has integer coefficients and no
+multiple root, its degree is at least 3 because G has at least three roots, and its value at x
+is D^2 g: the theorem without multiple root holds for it, and the x of the fourth theorem are
+among its x. For y and z other than 0 the number |y|^2 |z|^3 is powerful and not 0
+(`ABC_APP_SCHINZEL_POWERFUL`), so that for every polynomial the set of the equation is a subset
+of the set of the powerful values (`ABC_APP_SCHINZEL_SUBSET`), and the two theorems on the
+equation follow from the two on the powerful values. For 2^n - 1: a number p divides 2^n - 1
+exactly if the order of 2 modulo p divides n. The primes p <= y modulo which 2 has the order d
+are distinct divisors of 2^d - 1 and lie among the numbers 1 + j d <= y, so that the sum of
+their logarithms is at most min(d log 2, (y/d) log y) (`MERSENNE_ORDER_CLASS`), which is at most
+sqrt(y) log y; summed over the divisors d of n, the sum of log p over the prime factors p <= y
+of 2^n - 1 is at most tau(n) sqrt(y) log y, where tau(n) is the number of the divisors of n
+(`MERSENNE_SMALL_PRIMES`). These two lemmas use no hypothesis. With tau(n) <= C n^(e/8)
+(`DIVISOR_BOUND`, `Sieve/waring_major.ml` of HOL Light), at y = n^(2 - e) the sum is at most
+K n^(1 - e/4) (`MERSENNE_DIVISORS_RPOW`). The abc conjecture with the exponent 3/2, for
+1 + (2^n - 1) = 2^n, gives n log 2 <= C'' + (3/2) log rad(2^n - 1) (`ABC_APP_MERSENNE_RADICAL`).
+If every prime factor of 2^n - 1 were below y, the logarithm of the radical would be at most
+K n^(1 - e/4), which is false for all large n. The exponent 2 rests on the divisor bound: with
 tau(n) <= 2 sqrt(n) in its place the same argument gives the exponent 1 - e only.
 
 **The Lindelof hypothesis** (`Extras/lindelof_hypothesis.ml`). To the right of the critical line
@@ -3894,19 +4018,21 @@ in (0,b] are finitely many (`ZETA_ZERO_ORDINATES_FINITE`, from `RVM_ZEROS_FINITE
 `Extras/zero_counting.ml`), so that a sum over the ordinates in (a,b] is a difference of two
 counts (`ZETA_ZERO_COUNT_WINDOW`), and N does not decrease (`ZETA_ZERO_COUNT_MONO`). The unit
 interval: F moves by at most 3 log T from T to T + 1 (`RVM_MAIN_TERM_STEP`,
-`Extras/zero_counting.ml`), so that C = 3 |B| + 3 serves. The gap: x log x - x lies above its
-tangents (`ZETA_ZERO_MAIN_TERM_STEP`), so that F(T + C) - F(T) >= (C / 2 pi) log(T / 2 pi); with
-C = 48 |B| + 64 and T >= C this gives N(T + C) - N(T) >= 4 log T > 0. For the last three
-statements a weaker form of the formula is enough: |2 pi N(T) - T log T| <= A T for T >= 2
-(`ZETA_ZERO_COUNT_LINEAR`). The n-th ordinate exists: by the linear form N(b) >= n at some b; if
-N(b) is not 0, the largest ordinate g in (0,b] has N(g) = N(b) (`ZETA_ZERO_COUNT_ATTAINED`), so
-that the set of the ordinates t <= b with N(t) >= n is finite and not empty, and its least
-element is the g of the statement; two numbers with the two properties cannot differ. The
-asymptotic formula is proved for a counting function in general (`ZETA_ZERO_ORDINATE_GENERAL`):
-if N does not decrease and |b N(t) - t log t| <= A t for t >= 2, with b > 0, then for all large
-n every g with N(g) >= n and N(u) < n for all u < g has |g log n / (b n) - 1| <= e. Under it is
-an inversion: if |b x - g log g| <= C g, then g log x / (b x) is within e of 1 for all large g
-(`ZETA_ZERO_ORDINATE_INVERSION`). The
+`Extras/zero_counting.ml`), and each of the two remainders B log(T + 1) and B log T is at most
+3 |B| log T (`RVM_ABSORB` of the same file), so that C = 6 |B| + 3 serves. The gap: x log x - x
+lies above its tangents (`ZETA_ZERO_MAIN_TERM_STEP`), so that
+F(T + C) - F(T) >= (C / 2 pi) log(T / 2 pi); with C = 48 |B| + 64 and T >= C, and with two
+bounds for logarithms (`ZETA_ZERO_GAP_LOG_BOUNDS`), this gives N(T + C) - N(T) >= 4 log T > 0.
+For the last three statements a weaker form of the formula is
+enough: |2 pi N(T) - T log T| <= A T for T >= 2 (`ZETA_ZERO_COUNT_LINEAR`). The n-th ordinate
+exists: by the linear form N(b) >= n at some b; if N(b) is not 0, the largest ordinate g in
+(0,b] has N(g) = N(b) (`ZETA_ZERO_COUNT_ATTAINED`), so that the set of the ordinates t <= b with
+N(t) >= n is finite and not empty, and its least element is the g of the statement; two numbers
+with the two properties cannot differ. The asymptotic formula is proved for a counting function
+in general (`ZETA_ZERO_ORDINATE_GENERAL`): if N does not decrease and |b N(t) - t log t| <= A t
+for t >= 2, with b > 0, then for all large n every g with N(g) >= n and N(u) < n for all u < g
+has |g log n / (b n) - 1| <= e. Under it is an inversion: if |b x - g log g| <= C g, then
+g log x / (b x) is within e of 1 for all large g (`ZETA_ZERO_ORDINATE_INVERSION`). The
 limit: |N(T) / (T log T) - 1 / (2 pi)| <= |A| / (2 pi log T). The Riemann hypothesis enters
 through `RIEMANN_VON_MANGOLDT_LINE` and, for the finiteness of the sets, through
 `VK_XI_ZERO_HALF`.
@@ -3939,6 +4065,25 @@ passage to the zeros of the strip, in the second statement, and in the finitenes
 and the upper bound for every character that is not principal (`LZC_ZEROS_FINITE`,
 `GRH_LFUNCTION_ZERO_UPPER`), which come from the count of the zeros of an admissible function up
 to a height in the files of von Koch's theorem (`VK_LD_ZEROS_FINITE`, `VK_LD_ZERO_COUNT`).
+
+**The zeros of Dirichlet L-functions in short intervals**
+(`Extras/lfunction_zero_ordinates.ml`). Both statements are real analysis on
+`GRH_LFUNCTION_ZERO_COUNT_LINE`: with a constant B and
+M(T) = (T / pi) log(q T / (2 pi)) - T / pi, |N(T, chi) - M(T)| <= B log(q T) for T >= 2; the
+main term of that theorem, which is written there as one logarithm, is M(T) (`LZC_MAIN_TERM`).
+The ordinates t with |t| <= b are finitely many (`GRH_LFUNCTION_ZERO_ORDINATES_FINITE`, from
+`LZC_ZEROS_FINITE` of `Extras/lfunction_zero_counting.ml`), so that a sum over the ordinates
+with a < |t| <= b is a difference of two counts (`GRH_LFUNCTION_ZERO_COUNT_WINDOW`). The unit
+interval: M moves by at most log q + 6 log T <= 6 log(q T) from T to T + 1 (`RVM_MAIN_TERM_STEP`
+of `Extras/zero_counting.ml` with Q = q), and each of the two remainders is at most
+3 |B| log(q T) (`RVM_ABSORB` of the same file), so that C = 6 |B| + 6 serves. The gap: with
+F(x) = x log x - x, which lies above its tangents (`ZETA_ZERO_MAIN_TERM_STEP` of
+`Extras/zero_ordinates.ml`), M(T) = F(T / pi) + (T / pi) (log q + log pi - log(2 pi)), so that
+M(T + C) - M(T) >= (C / pi) log(q T / (2 pi)); with C = 24 |B| + 64 and T >= C, and with the two
+bounds for logarithms of the file of the zeros of zeta (`ZETA_ZERO_GAP_LOG_BOUNDS`), this gives
+N(T + C, chi) - N(T, chi) >= 8 log(q T) > 0, while a sum over an empty set of ordinates is 0.
+The generalized Riemann hypothesis enters through `GRH_LFUNCTION_ZERO_COUNT_LINE` and, for the
+finiteness of the sets, through `LZC_ZEROS_FINITE`.
 
 **The Farey fractions and the theorem of Franel and Landau** (`Extras/farey_sums.ml`,
 `Extras/sawtooth_integral.ml`, `Extras/franel_landau.ml`). No coprime pairs, no lowest terms and
@@ -4398,6 +4543,19 @@ Belyi's theorem, as Roth's theorem does; the prime factors of 2^n - 1 stand on i
 Neither file loads the top file of the proof of abc: each reads 521 of the 527 files of its
 load, which are those of the load of `ABC/abc_rational_deduction.ml`, and `ABC/abc_app_lib.ml`
 cites the theorem of that file, `ABC_RATIONAL_REDUCTION`.
+The conjecture of Schinzel and Tijdeman for at least three simple roots stands on the theorem
+for the polynomials without multiple root (`ABC_APP_POWERFUL_VALUES`), and through it on the
+proof of abc: the bound of Langevin is cited once in the file, in the lemma
+`ABC_APP_POWERFUL_BOUND` under that theorem. The step from the one to the other is algebra of
+polynomials with rational coefficients, with the polynomial functions of the files of Belyi's
+theorem (`ABC/abc_app_belyi_lib.ml`) and a common denominator
+(`ABC/abc_polar_linear_reduction.ml`); the load of the file is the one that it had. The zeros of
+Dirichlet L-functions in short intervals stand on the Riemann-von Mangoldt formula for Dirichlet
+L-functions for the zeros on the critical line (`GRH_LFUNCTION_ZERO_COUNT_LINE`), and so on the
+forms of the generalized Riemann hypothesis; their file takes two lemmas of real analysis from
+the file of the zeros of zeta in short intervals (`ZETA_ZERO_MAIN_TERM_STEP`,
+`ZETA_ZERO_GAP_LOG_BOUNDS`) and two from the file of the formula for zeta (`RVM_MAIN_TERM_STEP`,
+`RVM_ABSORB`), so that its load contains those of both files.
 
 **Sources.** The foundation and the proofs of the Riemann hypothesis, of the theorem for
 number fields, of abc and of Beal's conjecture were formalized in December 2026 from the
@@ -4533,6 +4691,14 @@ two summations, and the bounds use powers of n in the place of a cut of the sum;
 the line 1 use the weight 1 - n/x of Cesaro and summation by parts twice, where the books use a
 smooth weight and the gamma function; and the proof for 2^n - 1 is not taken from the paper of
 Murty and Wong.
+The conjecture of Schinzel and Tijdeman for at least three simple roots and the zeros of
+Dirichlet L-functions in short intervals are proved by the routes that the heads of their files
+describe, with the literature that they name (Schinzel and Tijdeman, 1976, where the conjecture
+is stated; Walsh, 1999, where it is derived from the abc conjecture; Davenport, Multiplicative
+number theory, chapter 16, and Montgomery and Vaughan, Multiplicative number theory I, chapter
+14, for the Riemann-von Mangoldt formula for L(s, chi)). The head of the first file gives its
+route: the factor of the simple roots, an identity of Bezout for it, a common denominator, and
+the theorem for the polynomials without multiple root.
 
 The classical number theory
 under the proofs is in HOL Light's library, in `Elliptic/` and `Modular/`, and in the files
@@ -4569,10 +4735,10 @@ Bernstein): `RH/check.ml`, `ABC/check.ml`, `H10/check.ml`, `H10/check_undecidabi
 `Extras/check_zero_counting.ml`, `Extras/check_franel_landau.ml`,
 `Extras/check_lfunction_zeros.ml`, `Extras/check_landau_gronwall.ml`, `Extras/check_riesz.ml`,
 `Extras/check_squarefree.ml`, `Extras/check_littlewood.ml` and `Extras/check_abc_powers.ml`,
-that is 233 of the 236 theorems that `check.ml` prints and the three of
+that is 237 of the 240 theorems that `check.ml` prints and the three of
 the link to logic. For each load one session of HOL Light loads the proof while a tracer
 records the inferences of the kernel, cut into segments: in all 2,036 segments, 111.8 GB,
-3,700,335,353 inferences, 69 h 05 min of tracing (OCaml 5.4.0). HOLTrace's C checker, which is
+3,700,435,312 inferences, 69 h 09 min of tracing (OCaml 5.4.0). HOLTrace's C checker, which is
 independent of HOL Light, verified every segment; one fresh session of HOL Light with its
 kernel unchanged replayed the segments of each run through that kernel and restored the
 theorems without hypotheses, with the three axioms only and with the statements of the traced
@@ -4630,22 +4796,25 @@ load and no check by HOLTrace: the trace of the finite searches of that proof wo
   series of Riesz and of Hardy and Littlewood, the count of the squarefree numbers with the
   exponent 2/5, and the zeros of zeta in short intervals with the n-th zero; on the Riemann
   hypothesis and its generalized form Littlewood's bounds on the line 1, with the sums of a
-  character; and on the abc conjecture the powerful values of polynomials and the prime factors of
-  2^n - 1. The top files are `Extras/beal_fermat_direct.ml`, `Extras/catalan_conjecture.ml`,
-  `Extras/abc_consequences.ml`, `Extras/mazur_conjecture.ml`, `Extras/von_koch.ml`,
-  `Extras/riemann_hypothesis_forms.ml`, `Extras/abc_consequences_belyi.ml`,
-  `Extras/abc_app_szpiro.ml`, `Extras/lindelof_hypothesis.ml`, `Extras/mobius_series.ml`,
-  `Extras/prime_gaps.ml`, `Extras/least_prime_in_progression.ml`, `Extras/least_nonresidue.ml`,
-  `Extras/miller_test.ml`, `Extras/consecutive_fourfull.ml`, `Extras/least_prime_ideal.ml`,
-  `Extras/mobius_character_sums.ml`, `Extras/quadratic_field_primes.ml`,
-  `Extras/mertens_theorems.ml`, `Extras/liouville_function.ml`, `Extras/kummer_discriminant.ml`,
+  character; and on the abc conjecture the powerful values of polynomials, with the conjecture of
+  Schinzel and Tijdeman, and the prime factors of 2^n - 1; and with the count of the zeros of
+  Dirichlet L-functions their zeros in short intervals. The top files are
+  `Extras/beal_fermat_direct.ml`, `Extras/catalan_conjecture.ml`, `Extras/abc_consequences.ml`,
+  `Extras/mazur_conjecture.ml`, `Extras/von_koch.ml`, `Extras/riemann_hypothesis_forms.ml`,
+  `Extras/abc_consequences_belyi.ml`, `Extras/abc_app_szpiro.ml`, `Extras/lindelof_hypothesis.ml`,
+  `Extras/mobius_series.ml`, `Extras/prime_gaps.ml`, `Extras/least_prime_in_progression.ml`,
+  `Extras/least_nonresidue.ml`, `Extras/miller_test.ml`, `Extras/consecutive_fourfull.ml`,
+  `Extras/least_prime_ideal.ml`, `Extras/mobius_character_sums.ml`,
+  `Extras/quadratic_field_primes.ml`, `Extras/mertens_theorems.ml`,
+  `Extras/liouville_function.ml`, `Extras/kummer_discriminant.ml`,
   `Extras/artin_primitive_roots.ml`, `Extras/prime_ideals_short.ml`, `Extras/frobenius_erh.ml`,
   `Extras/least_primitive_root.ml`, `Extras/zero_counting.ml`, `Extras/kummer_degree.ml`,
   `Extras/artin_conjecture.ml`, `Extras/redheffer_matrix.ml`, `Extras/mertens_constant.ml`,
   `Extras/franel_landau.ml`, `Extras/lfunction_zero_counting.ml`, `Extras/mertens_third.ml`,
   `Extras/landau_gronwall.ml`, `Extras/riesz_criterion.ml`, `Extras/squarefree_count.ml`,
   `Extras/zero_ordinates.ml`, `Extras/littlewood_lfunctions.ml`, `Extras/character_sums.ml`,
-  `Extras/abc_app_powerful_values.ml` and `Extras/abc_app_mersenne.ml`.
+  `Extras/abc_app_powerful_values.ml`, `Extras/abc_app_mersenne.ml` and
+  `Extras/lfunction_zero_ordinates.ml`.
 - `H10/`: the integers are a Diophantine subset of the rationals. The top file is
   `H10/hilbert_tenth_over_q.ml`; `H10/undecidability.ml` is the top file of the optional link
   to logic.

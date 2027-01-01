@@ -145,7 +145,8 @@
 (* The unit interval. N(T + 1) - N(T) is at most                             *)
 (* F(T + 1) - F(T) + B (log(T + 1) + log T). The main term moves by at most  *)
 (* 3 log T (RVM_MAIN_TERM_STEP of Extras/zero_counting.ml with Q = 1, whose  *)
-(* main term is 2 F), and log(T + 1) <= 2 log T. So C = 3 |B| + 3 serves.    *)
+(* main term is 2 F), and each of the two remainders is at most 3 |B| log T  *)
+(* (RVM_ABSORB of the same file). So C = 6 |B| + 3 serves.                   *)
 (*                                                                           *)
 (* The gap. The function x log x - x has the derivative log x and lies above *)
 (* its tangents: (y - x) log x <= (y log y - y) - (x log x - x) for          *)
@@ -154,7 +155,7 @@
 (*   F(T + C) - F(T) >= (C / 2 pi) log(T / 2 pi).                            *)
 (* Let C = 48 |B| + 64 and T >= C. Then (2 pi)^2 <= 64 <= T, so that         *)
 (* log(T / 2 pi) >= (log T) / 2, and C / 2 pi >= C / 8; and                  *)
-(* log(T + C) <= 2 log T. Hence                                              *)
+(* log(T + C) <= 2 log T (the logarithms: ZETA_ZERO_GAP_LOG_BOUNDS). Hence   *)
 (*   N(T + C) - N(T) >= (C / 16 - 3 |B|) log T = 4 log T > 0,                *)
 (* while a sum over an empty set of ordinates is 0.                          *)
 (*                                                                           *)
@@ -213,6 +214,9 @@
 (*                                 function without negative values does not *)
 (*                                 decrease with b                           *)
 (*   ZETA_ZERO_MAIN_TERM_STEP      x log x - x lies above its tangents       *)
+(*   ZETA_ZERO_GAP_LOG_BOUNDS      for b >= 64 and 0 <= c <= b: log b > 0,   *)
+(*                                 2 log(2 pi) <= log b and                  *)
+(*                                 0 <= log(b + c) <= 2 log b                *)
 (*   ZETA_ZERO_COUNT_LINEAR        2 pi N(T) = T log T + O(T)                *)
 (*   ZETA_ZERO_COUNT_ATTAINED      a sum over the ordinates in (0,b] that is *)
 (*                                 not 0 is the sum over those in (0,g], for *)
@@ -223,7 +227,7 @@
 (*                                 not decrease, with                        *)
 (*                                 b N(t) = t log t + O(t)                   *)
 (*                                                                           *)
-(* Needs: Extras/zero_counting.ml (RIEMANN_VON_MANGOLDT_LINE,                *)
+(* Needs: Extras/zero_counting.ml (RIEMANN_VON_MANGOLDT_LINE, RVM_ABSORB,    *)
 (* RVM_ZEROS_FINITE, RVM_ZERO_STRIP, RVM_MAIN_TERM_STEP) and, in its load,   *)
 (* RH/rh_rational.ml (rh_zeta_continuation), Extras/von_koch_zeta.ml         *)
 (* (VK_XI_ADMISSIBLE, VK_XI_ZERO_HALF) and Extras/von_koch_contour.ml        *)
@@ -324,8 +328,9 @@ let ZETA_ZERO_COUNT_MONO = prove
 (* F(T) = (T / 2 pi) log(T / 2 pi) - T / 2 pi. The sum is N(T + 1) - N(T),   *)
 (* which is at most F(T + 1) - F(T) + B (log(T + 1) + log T). The main term  *)
 (* of RVM_MAIN_TERM_STEP is 2 F for Q = 1, so that F(T + 1) - F(T) is at     *)
-(* most 3 log T; and log(T + 1) <= 2 log T, as T + 1 <= T^2 (VK_LOG_LE of    *)
-(* Extras/von_koch_contour.ml). So C = 3 |B| + 3 serves.                     *)
+(* most 3 log T; and B log u <= 3 |B| log T for 1 <= u <= T + 3 (RVM_ABSORB  *)
+(* of Extras/zero_counting.ml with m = 0 and K = 1), here for u = T + 1 and  *)
+(* for u = T. So C = 6 |B| + 3 serves.                                       *)
 (* ------------------------------------------------------------------------- *)
 
 let ZETA_ZEROS_UNIT_INTERVAL = prove
@@ -338,27 +343,16 @@ let ZETA_ZEROS_UNIT_INTERVAL = prove
                                        Cx(&0))))
                <= C * log T`,
   X_CHOOSE_TAC `B:real` RIEMANN_VON_MANGOLDT_LINE THEN
-  EXISTS_TAC `&3 * abs B + &3` THEN X_GEN_TAC `b:real` THEN DISCH_TAC THEN
+  EXISTS_TAC `&6 * abs B + &3` THEN X_GEN_TAC `b:real` THEN DISCH_TAC THEN
   ASM_SIMP_TAC[ZETA_ZERO_COUNT_WINDOW;
                REAL_ARITH `&2 <= b ==> &0 <= b /\ b <= b + &1`] THEN
-  SUBGOAL_THEN
-   `&0 <= log b /\ &0 <= log(b + &1) /\ log(b + &1) <= &2 * log b`
-  STRIP_ASSUME_TAC THENL
-   [REPEAT CONJ_TAC THENL
-     [MATCH_MP_TAC LOG_POS THEN ASM_REAL_ARITH_TAC;
-      MATCH_MP_TAC LOG_POS THEN ASM_REAL_ARITH_TAC;
-      MATCH_MP_TAC VK_LOG_LE THEN
-      MP_TAC(SPECL [`b - &2`; `b:real`] REAL_LE_MUL) THEN
-      ASM_REAL_ARITH_TAC];
-    ALL_TAC] THEN
-  MP_TAC(SPECL [`B:real`; `log(b + &1)`; `&2 * log b`] REAL_LE_LMUL_ABS) THEN
-  MP_TAC(SPECL [`B:real`; `log b`; `log b`] REAL_LE_LMUL_ABS) THEN
+  MP_TAC(SPECL [`B:real`; `&0`; `0`; `&1`; `b:real`; `b + &1`] RVM_ABSORB) THEN
+  MP_TAC(SPECL [`B:real`; `&0`; `0`; `&1`; `b:real`; `b:real`] RVM_ABSORB) THEN
   MP_TAC(SPECL [`&1`; `b:real`; `b + &1`] RVM_MAIN_TERM_STEP) THEN
   FIRST_X_ASSUM(fun th ->
     MP_TAC(SPEC `b + &1` th) THEN MP_TAC(SPEC `b:real` th)) THEN
-  ASM_SIMP_TAC[REAL_LE_REFL; REAL_MUL_LID; LOG_1; REAL_ARITH `b <= b + &1`;
-               REAL_ARITH `&2 <= b ==> &2 <= b + &1`] THEN
-  REWRITE_TAC[real_div; REAL_INV_MUL] THEN REAL_ARITH_TAC);;
+  ASM_SIMP_TAC[REAL_MUL_LID; LOG_1; REAL_ARITH `&2 <= b ==> &2 <= b + &1`] THEN
+  REWRITE_TAC[real_div; REAL_INV_MUL] THEN ASM_REAL_ARITH_TAC);;
 
 (* ------------------------------------------------------------------------- *)
 (* The function x log x - x, whose derivative is log x, lies above its       *)
@@ -378,12 +372,37 @@ let ZETA_ZERO_MAIN_TERM_STEP = prove
   REAL_ARITH_TAC);;
 
 (* ------------------------------------------------------------------------- *)
+(* The logarithms of the gap. Let b >= 64 and 0 <= c <= b. Then log b > 0,   *)
+(* as b > 1; 2 log(2 pi) <= log b, as (2 pi)^2 <= 8^2 = 64 <= b (LOG_POW,    *)
+(* LOG_MONO_LE_IMP); and 0 <= log(b + c) <= 2 log b, as 1 <= b + c <= b^2    *)
+(* (VK_LOG_LE of Extras/von_koch_contour.ml).                                *)
+(* ------------------------------------------------------------------------- *)
+
+let ZETA_ZERO_GAP_LOG_BOUNDS = prove
+ (`!b c. &64 <= b /\ &0 <= c /\ c <= b
+         ==> &0 < log b /\ &2 * log(&2 * pi) <= log b /\
+             &0 <= log(b + c) /\ log(b + c) <= &2 * log b`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  SUBGOAL_THEN `&0 < &2 * pi /\ &2 * pi <= &8` STRIP_ASSUME_TAC THENL
+   [MP_TAC PI_APPROX_32 THEN REAL_ARITH_TAC; ALL_TAC] THEN
+  REPEAT CONJ_TAC THENL
+   [MATCH_MP_TAC LOG_POS_LT THEN ASM_REAL_ARITH_TAC;
+    ASM_SIMP_TAC[GSYM LOG_POW] THEN MATCH_MP_TAC LOG_MONO_LE_IMP THEN
+    ASM_SIMP_TAC[REAL_POW_LT] THEN
+    MP_TAC(SPECL [`2`; `&2 * pi`; `&8`] REAL_POW_LE2) THEN
+    CONV_TAC REAL_RAT_REDUCE_CONV THEN ASM_REAL_ARITH_TAC;
+    MATCH_MP_TAC LOG_POS THEN ASM_REAL_ARITH_TAC;
+    MATCH_MP_TAC VK_LOG_LE THEN
+    MP_TAC(SPECL [`b - &2`; `b:real`] REAL_LE_MUL) THEN
+    ASM_REAL_ARITH_TAC]);;
+
+(* ------------------------------------------------------------------------- *)
 (* A zero in every interval (T, T + C] with T >= C. Let B and F be as above, *)
-(* C = 48 |B| + 64 and T >= C. By the last lemma at x = T / 2 pi and         *)
-(* y = (T + C) / 2 pi,                                                       *)
+(* C = 48 |B| + 64 and T >= C. By ZETA_ZERO_MAIN_TERM_STEP at x = T / 2 pi   *)
+(* and y = (T + C) / 2 pi,                                                   *)
 (*   F(T + C) - F(T) >= (C / 2 pi) log(T / 2 pi) >= (C / 8) (log T) / 2,     *)
-(* because 2 pi <= 8 and (2 pi)^2 <= 64 <= T. Also log(T + C) <= 2 log T, as *)
-(* T + C <= T^2. So                                                          *)
+(* because 2 pi <= 8 and 2 log(2 pi) <= log T. Also log(T + C) <= 2 log T.   *)
+(* Both bounds are in ZETA_ZERO_GAP_LOG_BOUNDS, at b = T and c = C. So       *)
 (*   N(T + C) - N(T) >= (C / 16 - 3 |B|) log T = 4 log T > 0,                *)
 (* and N(T + C) - N(T) is the sum of the orders over the ordinates in        *)
 (* (T, T + C] (ZETA_ZERO_COUNT_WINDOW), which would be 0 if there were none. *)
@@ -413,26 +432,13 @@ let ZETA_ZERO_GAP_BOUNDED = prove
   SUBGOAL_THEN `&0 < pi /\ pi <= &4` STRIP_ASSUME_TAC THENL
    [MP_TAC PI_APPROX_32 THEN REAL_ARITH_TAC; ALL_TAC] THEN
   ABBREV_TAC `c = &48 * abs B + &64` THEN
+  MP_TAC(SPECL [`b:real`; `c:real`] ZETA_ZERO_GAP_LOG_BOUNDS) THEN
+  ANTS_TAC THENL [ASM_REAL_ARITH_TAC; STRIP_TAC] THEN
   ABBREV_TAC `p = &2 * pi` THEN
   SUBGOAL_THEN
    `&0 < p /\ p <= &8 /\ &0 <= c /\ &0 < b /\ &0 < b + c /\ &2 <= b /\
     &2 <= b + c`
   STRIP_ASSUME_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-  SUBGOAL_THEN
-   `&0 < log b /\ &2 * log p <= log b /\ &0 <= log(b + c) /\
-    log(b + c) <= &2 * log b`
-  STRIP_ASSUME_TAC THENL
-   [REPEAT CONJ_TAC THENL
-     [MATCH_MP_TAC LOG_POS_LT THEN ASM_REAL_ARITH_TAC;
-      ASM_SIMP_TAC[GSYM LOG_POW] THEN MATCH_MP_TAC LOG_MONO_LE_IMP THEN
-      ASM_SIMP_TAC[REAL_POW_LT] THEN
-      MP_TAC(SPECL [`2`; `p:real`; `&8`] REAL_POW_LE2) THEN
-      CONV_TAC REAL_RAT_REDUCE_CONV THEN ASM_REAL_ARITH_TAC;
-      MATCH_MP_TAC LOG_POS THEN ASM_REAL_ARITH_TAC;
-      MATCH_MP_TAC VK_LOG_LE THEN
-      MP_TAC(SPECL [`b - &2`; `b:real`] REAL_LE_MUL) THEN
-      ASM_REAL_ARITH_TAC];
-    ALL_TAC] THEN
   MP_TAC(SPECL [`b / p`; `(b + c) / p`] ZETA_ZERO_MAIN_TERM_STEP) THEN
   MP_TAC(SPECL [`c / &8`; `c / p`; `log b / &2`; `log b - log p`]
     REAL_LE_MUL2) THEN

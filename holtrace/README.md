@@ -47,9 +47,10 @@ zeros of the zeta function in the critical strip, the same for the zeros on the 
 line, and what follows from it for the ordinates of the zeros: their number in a unit
 interval, a bound for their gaps, the n-th ordinate with its asymptotic, and the limit of the
 count), `Extras/check_franel_landau.ml` (4: the Farey fractions and the theorem of Franel and
-Landau), `Extras/check_lfunction_zeros.ml` (2: the number of the zeros of the L-function
+Landau), `Extras/check_lfunction_zeros.ml` (4: the number of the zeros of the L-function
 of a primitive Dirichlet character in the critical strip, with one constant for all moduli
-and characters, and the same for the zeros on the critical line),
+and characters, the same for the zeros on the critical line, and what follows from it for the
+ordinates of the zeros: their number in a unit interval and a bound for their gaps),
 `Extras/check_landau_gronwall.ml` (3: Mertens's third theorem with Euler's constant, the
 plain limit that `Extras/check_von_koch.ml` prints too, and the theorems of Landau and of
 Gronwall on the extreme orders of Euler's function and of the sum of the divisors, from HOL
@@ -60,10 +61,12 @@ the two series, and the two series as sums over the Moebius function),
 x, with the elementary error term and with that of the Riemann hypothesis, and the density of
 the squarefree numbers), `Extras/check_littlewood.ml` (6: Littlewood's bounds on the line 1
 for the zeta function and for Dirichlet L-functions, with their logarithmic derivatives, and
-a bound for character sums) and `Extras/check_abc_powers.ml` (3: more consequences of the abc
-conjecture: the powerful values of polynomials, with the conjecture of Schinzel and Tijdeman
-for polynomials without multiple roots, and the prime factors of 2^n - 1). These are 233 of
-the 236 headline theorems that the joint load `check.ml` of the main README prints.
+a bound for character sums) and `Extras/check_abc_powers.ml` (5: more consequences of the abc
+conjecture: the powerful values of polynomials and the conjecture of Schinzel and Tijdeman,
+for the polynomials with rational coefficients and at least three simple roots and again for
+those with integer coefficients, of degree at least 3 and without multiple root; and the
+prime factors of 2^n - 1). These are 237 of the 240 headline theorems that the joint load
+`check.ml` of the main README prints.
 
 NOT RE-CHECKED: `Beal/check.ml`, that is `BEAL_CONJECTURE`, `BEAL_FERMAT` and
 `BEAL_SPECTRAL_INEQUALITY`, and with it the joint load `check.ml`. These three theorems have
@@ -314,7 +317,7 @@ else of the session: a theorem that two check files both print has the same line
 (We laid the 88 lines of a load of `check.ml` without tracing, the five proofs in one session,
 beside the lines of the loads of the single check files: the same, byte for byte. That was
 before `check.ml` loaded the twenty-nine other proofs of `Extras/`, from Catalan's conjecture
-on: the 88 statements have not changed since, and for the 148 theorems of those twenty-nine
+on: the 88 statements have not changed since, and for the 152 theorems of those twenty-nine
 there are the lines of the loads of their twenty-nine check files of `Extras/`
 alone.)
 
@@ -401,15 +404,15 @@ inferences are the count of the C checker):
 | `Extras/check_artin.ml` | 3.72 | 1.57 | 42 % | 124,199,506 | 47,112,242 | 38 % |
 | `Extras/check_prime_ideals_short.ml` | 3.72 | 1.47 | 39 % | 123,716,317 | 44,538,238 | 36 % |
 | `Extras/check_least_primitive_root.ml` | 3.71 | 1.54 | 42 % | 123,459,919 | 46,791,790 | 38 % |
-| `Extras/check_zero_counting.ml` | 3.04 | 1.20 | 40 % | 100,345,352 | 35,505,906 | 35 % |
+| `Extras/check_zero_counting.ml` | 3.04 | 1.20 | 40 % | 100,346,593 | 35,506,994 | 35 % |
 | `Extras/check_franel_landau.ml` | 3.04 | 1.20 | 39 % | 100,287,644 | 35,444,734 | 35 % |
-| `Extras/check_lfunction_zeros.ml` | 3.69 | 1.49 | 40 % | 122,965,220 | 45,107,401 | 37 % |
+| `Extras/check_lfunction_zeros.ml` | 3.69 | 1.49 | 40 % | 123,031,011 | 45,121,410 | 37 % |
 | `Extras/check_landau_gronwall.ml` | 1.20 | 0.27 | 22 % | 41,228,190 | 8,328,911 | 20 % |
 | `Extras/check_riesz.ml` | 3.04 | 1.20 | 39 % | 100,263,184 | 35,437,542 | 35 % |
 | `Extras/check_squarefree.ml` | 3.04 | 1.20 | 39 % | 100,235,284 | 35,461,865 | 35 % |
 | `Extras/check_littlewood.ml` | 3.70 | 1.58 | 43 % | 123,109,618 | 47,517,595 | 39 % |
-| `Extras/check_abc_powers.ml` | 2.93 | 0.99 | 34 % | 96,883,672 | 29,016,541 | 30 % |
-| all | 111.76 | 44.31 | 40 % | 3,700,335,353 | 1,319,770,715 | 36 % |
+| `Extras/check_abc_powers.ml` | 2.93 | 1.00 | 34 % | 96,916,599 | 29,036,939 | 30 % |
+| all | 111.77 | 44.31 | 40 % | 3,700,435,312 | 1,319,806,210 | 36 % |
 
 The pruning itself (cpu time of `holtrace-prune` over all segments and its peak memory) and the
 three checks of the pruned segments (cpu time, peak memory in GiB):
@@ -442,14 +445,14 @@ three checks of the pruned segments (cpu time, peak memory in GiB):
 | `Extras/check_artin.ml` | 48 s, 0.2 | 23 s, 0.6 | 16 min, 1.3 | 209 s, 0.3 |
 | `Extras/check_prime_ideals_short.ml` | 50 s, 0.3 | 23 s, 0.6 | 15 min, 1.4 | 197 s, 0.3 |
 | `Extras/check_least_primitive_root.ml` | 49 s, 0.3 | 24 s, 0.6 | 16 min, 1.3 | 212 s, 0.3 |
-| `Extras/check_zero_counting.ml` | 37 s, 0.3 | 18 s, 0.6 | 12 min, 1.4 | 164 s, 0.3 |
+| `Extras/check_zero_counting.ml` | 37 s, 0.3 | 18 s, 0.6 | 12 min, 1.4 | 165 s, 0.3 |
 | `Extras/check_franel_landau.ml` | 37 s, 0.3 | 18 s, 0.6 | 12 min, 1.4 | 166 s, 0.3 |
-| `Extras/check_lfunction_zeros.ml` | 47 s, 0.3 | 22 s, 0.6 | 16 min, 1.3 | 201 s, 0.3 |
+| `Extras/check_lfunction_zeros.ml` | 47 s, 0.3 | 22 s, 0.6 | 15 min, 1.3 | 200 s, 0.3 |
 | `Extras/check_landau_gronwall.ml` | 10 s, 0.2 | 4 s, 0.2 | 158 s, 0.7 | 37 s, 0.1 |
 | `Extras/check_riesz.ml` | 37 s, 0.3 | 18 s, 0.6 | 12 min, 1.4 | 164 s, 0.3 |
 | `Extras/check_squarefree.ml` | 37 s, 0.3 | 18 s, 0.6 | 12 min, 1.4 | 163 s, 0.3 |
 | `Extras/check_littlewood.ml` | 48 s, 0.3 | 23 s, 0.6 | 16 min, 1.3 | 212 s, 0.3 |
-| `Extras/check_abc_powers.ml` | 32 s, 0.3 | 15 s, 0.6 | 10 min, 1.3 | 138 s, 0.3 |
+| `Extras/check_abc_powers.ml` | 32 s, 0.3 | 15 s, 0.6 | 11 min, 1.3 | 136 s, 0.3 |
 
 Of the segments that hold HOL Light's library a quarter to a third is kept, of the segments
 of the proofs themselves a half to two thirds. In the runs of
@@ -502,7 +505,7 @@ two, seven, ten, eleven, ten, eleven, twelve and ten more; the run of
 `Extras/check_lindelof_lfunctions.ml`, `Extras/check_quadratic_field_primes.ml`,
 `Extras/check_least_primitive_root.ml`, `Extras/check_lfunction_zeros.ml` and
 `Extras/check_littlewood.ml` read the files of `RH/check.ml` but eight, in another order, and
-seventeen, ten, fourteen, thirteen, 22, seventeen, twelve and sixteen more;
+seventeen, ten, fourteen, thirteen, 22, seventeen, fourteen and sixteen more;
 `Extras/check_prime_ideal.ml` and `Extras/check_prime_ideals_short.ml` read them but eleven,
 and twenty and seventeen more; `Extras/check_artin.ml` reads them but ten, and 37 more.
 `Extras/check_consecutive_fourfull.ml` reads the files of `Extras/check_catalan.ml` and two
@@ -652,15 +655,15 @@ python3 -I holtrace/seglink.py --headlines "NAME1 NAME2 ..." --statements FILE \
 | `Extras/check_artin.ml` | 1 h 03 min | 2 h 17 min | 34 min | 58 s | 500 s |
 | `Extras/check_prime_ideals_short.ml` | 1 h 14 min | 2 h 35 min | 36 min | 59 s | 489 s |
 | `Extras/check_least_primitive_root.ml` | 1 h 15 min | 2 h 29 min | 36 min | 58 s | 497 s |
-| `Extras/check_zero_counting.ml` | 44 min | 1 h 43 min | 28 min | 47 s | 408 s |
+| `Extras/check_zero_counting.ml` | 45 min | 1 h 43 min | 28 min | 47 s | 406 s |
 | `Extras/check_franel_landau.ml` | 44 min | 1 h 44 min | 28 min | 47 s | 404 s |
-| `Extras/check_lfunction_zeros.ml` | 1 h 12 min | 2 h 23 min | 35 min | 57 s | 496 s |
+| `Extras/check_lfunction_zeros.ml` | 1 h 14 min | 2 h 24 min | 35 min | 57 s | 495 s |
 | `Extras/check_landau_gronwall.ml` | 14 min | 36 min | 10 min | 19 s | 161 s |
 | `Extras/check_riesz.ml` | 44 min | 1 h 43 min | 28 min | 47 s | 407 s |
 | `Extras/check_squarefree.ml` | 44 min | 1 h 43 min | 28 min | 47 s | 407 s |
 | `Extras/check_littlewood.ml` | 1 h 12 min | 2 h 24 min | 35 min | 57 s | 486 s |
-| `Extras/check_abc_powers.ml` | 42 min | 1 h 42 min | 29 min | 46 s | 397 s |
-| all 34 | 31 h 42 min | 69 h 05 min | 19 h 24 min | 29 min | 4 h 08 min |
+| `Extras/check_abc_powers.ml` | 43 min | 1 h 45 min | 29 min | 45 s | 394 s |
+| all 34 | 31 h 46 min | 69 h 09 min | 19 h 24 min | 29 min | 4 h 08 min |
 | `Beal/check.ml` | 2 h 58 min | NOT RE-CHECKED | | | |
 
   The peak memory:
@@ -695,12 +698,12 @@ python3 -I holtrace/seglink.py --headlines "NAME1 NAME2 ..." --statements FILE \
 | `Extras/check_least_primitive_root.ml` | 1.6 GiB | 2.7 GiB | 1.8 GiB | 0.7 GiB | 0.3 GiB |
 | `Extras/check_zero_counting.ml` | 1.3 GiB | 2.9 GiB | 2.0 GiB | 0.9 GiB | 0.4 GiB |
 | `Extras/check_franel_landau.ml` | 1.3 GiB | 2.9 GiB | 2.0 GiB | 0.9 GiB | 0.4 GiB |
-| `Extras/check_lfunction_zeros.ml` | 1.5 GiB | 2.7 GiB | 1.8 GiB | 0.7 GiB | 0.3 GiB |
+| `Extras/check_lfunction_zeros.ml` | 1.5 GiB | 2.6 GiB | 1.8 GiB | 0.7 GiB | 0.3 GiB |
 | `Extras/check_landau_gronwall.ml` | 1.2 GiB | 2.0 GiB | 1.3 GiB | 0.4 GiB | 0.2 GiB |
 | `Extras/check_riesz.ml` | 1.3 GiB | 3.0 GiB | 2.0 GiB | 0.9 GiB | 0.4 GiB |
 | `Extras/check_squarefree.ml` | 1.3 GiB | 2.9 GiB | 2.0 GiB | 0.9 GiB | 0.4 GiB |
 | `Extras/check_littlewood.ml` | 1.5 GiB | 2.6 GiB | 1.8 GiB | 0.7 GiB | 0.3 GiB |
-| `Extras/check_abc_powers.ml` | 1.3 GiB | 2.7 GiB | 1.8 GiB | 0.7 GiB | 0.4 GiB |
+| `Extras/check_abc_powers.ml` | 1.3 GiB | 2.7 GiB | 1.8 GiB | 0.7 GiB | 0.3 GiB |
 | `Beal/check.ml` | 6.7 GiB | NOT RE-CHECKED | | | |
 
 - The memory of a run does not grow with the length of the load. The tracing session needs
@@ -782,21 +785,21 @@ changed since), wrote the same 66 segments, byte for byte, and ended with `GOOD 
 | `Extras/check_artin.ml` | 10 | 69 | 3.72 GB | 124,199,506 |
 | `Extras/check_prime_ideals_short.ml` | 6 | 68 | 3.72 GB | 123,716,317 |
 | `Extras/check_least_primitive_root.ml` | 3 | 68 | 3.71 GB | 123,459,919 |
-| `Extras/check_zero_counting.ml` | 7 | 55 | 3.04 GB | 100,345,352 |
+| `Extras/check_zero_counting.ml` | 7 | 55 | 3.04 GB | 100,346,593 |
 | `Extras/check_franel_landau.ml` | 4 | 55 | 3.04 GB | 100,287,644 |
-| `Extras/check_lfunction_zeros.ml` | 2 | 68 | 3.69 GB | 122,965,220 |
+| `Extras/check_lfunction_zeros.ml` | 4 | 68 | 3.69 GB | 123,031,011 |
 | `Extras/check_landau_gronwall.ml` | 3 | 24 | 1.20 GB | 41,228,190 |
 | `Extras/check_riesz.ml` | 4 | 55 | 3.04 GB | 100,263,184 |
 | `Extras/check_squarefree.ml` | 5 | 55 | 3.04 GB | 100,235,284 |
 | `Extras/check_littlewood.ml` | 6 | 68 | 3.70 GB | 123,109,618 |
-| `Extras/check_abc_powers.ml` | 3 | 54 | 2.93 GB | 96,883,672 |
-| all 34 | 264 | 2,036 | 111.76 GB | 3,700,335,353 |
+| `Extras/check_abc_powers.ml` | 5 | 54 | 2.93 GB | 96,916,599 |
+| all 34 | 268 | 2,036 | 111.77 GB | 3,700,435,312 |
 | `Beal/check.ml` | 3 | NOT RE-CHECKED | | |
 
-The 264 lines of the 34 runs are 252 different theorems (the 11 of `H10/check.ml` are among
+The 268 lines of the 34 runs are 256 different theorems (the 11 of `H10/check.ml` are among
 the 14 of `H10/check_undecidability.ml`, and `MERTENS_THIRD` is one of the 10 of
-`Extras/check_von_koch.ml` and one of the 3 of `Extras/check_landau_gronwall.ml`): 233 of the
-236 that the joint load `check.ml` prints, the 3 that `H10/check_undecidability.ml` alone
+`Extras/check_von_koch.ml` and one of the 3 of `Extras/check_landau_gronwall.ml`): 237 of the
+240 that the joint load `check.ml` prints, the 3 that `H10/check_undecidability.ml` alone
 prints, and the 16 definitions that `Extras/check_szpiro.ml` prints under its two theorems.
 The joint load is not traced: it loads `Beal/check.ml`.
 

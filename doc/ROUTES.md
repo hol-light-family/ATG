@@ -175,16 +175,24 @@ the number of their hypotheses, and the axioms.)
   polynomial f with integer coefficients, of degree at least 3 and without
   multiple root, has only finitely many integers x at which |f(x)| is powerful
   and not 0. `ABC_APP_SCHINZEL_TIJDEMAN_SIMPLE`: for such f only finitely many
-  integers x have integers y and z other than 0 with y^2 z^3 = f(x). This is
-  the conjecture of Schinzel and Tijdeman (1976) for the polynomials all of
-  whose roots are simple; the conjecture allows multiple roots beside three
-  simple ones, and that form is not proved. `ABC_APP_MERSENNE_PRIME_FACTOR`
+  integers x have integers y and z other than 0 with y^2 z^3 = f(x).
+  `ABC_APP_POWERFUL_VALUES_GENERAL` and `ABC_APP_SCHINZEL_TIJDEMAN`: the same
+  two conclusions for every polynomial f with rational coefficients that has
+  at least three simple roots, complex numbers z with f(z) = 0 and f'(z) not
+  0; the other roots may have any multiplicity. The last is the conjecture of
+  Schinzel and Tijdeman (1976) as they state it; Walsh (1999) derived it from
+  abc. The proof here takes the factor G of f whose roots are the simple roots
+  of f, which has rational coefficients and no multiple root, and applies the
+  first theorem to a multiple of G with integer coefficients: where |f(x)| is
+  powerful and not 0, the value of that multiple is so. That three simple
+  roots cannot be lowered to two (x^2 - 2, x^2 + 1) is a remark of the head
+  and is not proved. `ABC_APP_MERSENNE_PRIME_FACTOR`
   (`Extras/abc_app_mersenne.ml`): for every e > 0 and all large n the number
   2^n - 1 has a prime factor of at least n^(2 - e). Murty and Wong (2002)
   derived such a bound from abc for a^n - b^n; the proof here is not taken
   from their paper: it sorts the prime factors by the order of 2 and uses the
   bound for the number of the divisors of HOL Light's library
-  (`DIVISOR_BOUND`, `Sieve/waring_major.ml`). All three from the theorem
+  (`DIVISOR_BOUND`, `Sieve/waring_major.ml`). All five from the theorem
   `ABC_RATIONAL_REDUCTION`; nothing comes with a bound, as the proof of abc is
   not effective.
 - The Lindelof hypothesis. `LINDELOF_HYPOTHESIS`
@@ -319,6 +327,15 @@ the number of their hypotheses, and the axioms.)
   upper bound C T log(q T) (`GRH_LFUNCTION_ZERO_UPPER`), which is not printed.
   The orders are written out with the derivatives, as for zeta. No value is
   given for C.
+  `GRH_LFUNCTION_ZEROS_UNIT_INTERVAL` and `GRH_LFUNCTION_ZERO_GAP_BOUNDED`
+  (`Extras/lfunction_zero_ordinates.ml`) are corollaries of the second
+  statement, for the zeros 1/2 + i t on the critical line: those with
+  T < |t| <= T + 1 are at most C log(q T) with their orders, for T >= 2; and
+  for every T >= C there is one with T < |t| <= T + C; one constant C serves
+  all q and chi. As they are stated, for the zeros on the line, they use the
+  generalized Riemann hypothesis; the classical theorems without hypothesis
+  are about all the zeros of the strip. The n-th zero of L(s, chi) is not
+  treated.
 - The Farey fractions and the theorem of Franel and Landau. With the Farey
   fractions of order n as the set of the real numbers a/q with
   1 <= a <= q <= n: `FAREY_COS_SUM` (`Extras/farey_sums.ml`): the sum of
@@ -660,8 +677,9 @@ below:
   numbers without the hypothesis stand on none of the proofs. Nothing of ERH.
 - The zeros of zeta in short intervals and the n-th zero from the Riemann-von
   Mangoldt formula: `RIEMANN_VON_MANGOLDT_LINE` and the lemmas
-  `RVM_ZEROS_FINITE` and `RVM_MAIN_TERM_STEP` (`Extras/zero_counting.ml`), and
-  for the finiteness of the sets `VK_XI_ZERO_HALF`. Nothing of ERH.
+  `RVM_ZEROS_FINITE`, `RVM_MAIN_TERM_STEP` and `RVM_ABSORB`
+  (`Extras/zero_counting.ml`), and for the finiteness of the sets
+  `VK_XI_ZERO_HALF`. Nothing of ERH.
 - Littlewood's bounds from RH and from the GRH forms: for zeta the lemma
   `VK_XI_ZERO_HALF`, and for the L-functions `GRH_LFUNCTION_ZERO_HALF` in
   `GCS_LFUNCTION_HYPOTHESES` (`Extras/grh_character_sums.ml`), each as the
@@ -682,6 +700,18 @@ below:
   of the 527 files of the load of `ABC/abc_conjecture.ml`: not that top file
   and five files below it. The 521 are the files of the load of
   `ABC/abc_rational_deduction.ml`, the file of that theorem.
+- The zeros of Dirichlet L-functions in short intervals from the Riemann-von
+  Mangoldt formula for Dirichlet L-functions: `GRH_LFUNCTION_ZERO_COUNT_LINE`
+  and the lemmas `LZC_ZEROS_FINITE` and `LZC_MAIN_TERM`
+  (`Extras/lfunction_zero_counting.ml`), with two lemmas of real analysis from
+  `Extras/zero_ordinates.ml` (`ZETA_ZERO_MAIN_TERM_STEP`,
+  `ZETA_ZERO_GAP_LOG_BOUNDS`) and two from `Extras/zero_counting.ml`
+  (`RVM_MAIN_TERM_STEP`, `RVM_ABSORB`). The conjecture of Schinzel and
+  Tijdeman for at least three simple roots from the theorem for the
+  polynomials without multiple root, `ABC_APP_POWERFUL_VALUES`, and so from
+  abc through `ABC_APP_LANGEVIN`; the step is algebra of polynomials with
+  rational coefficients (`ABC/abc_app_belyi_lib.ml`,
+  `ABC/abc_polar_linear_reduction.ml`).
 - Primes in arithmetic progressions, the least non-residue and Miller's test
   from the GRH forms and from RH: `ERH_GRH_DIRICHLET_L_ZEROS`
   (`RH/grh_lfun.ml`), cited once, for the characters that are not principal;
@@ -800,6 +830,7 @@ library of HOL Light (its core, which is loaded before, is not counted).
     ChSums  Extras/character_sums.ml               1,380  1,208        172
     PowVal  Extras/abc_app_powerful_values.ml        661    529        132
     Mers    Extras/abc_app_mersenne.ml               673    524        149
+    LOrdin  Extras/lfunction_zero_ordinates.ml     1,382  1,210        172
 
 The load of ERH contains 939 of the 956 files of the load of RH and adds
 406; the load of H10 contains that of abc. The line FLT is Fermat's Last
@@ -893,9 +924,12 @@ of its 527 files of the repository, without its top file, and its 128
 files of HOL Light, and beyond them PowVal 5 files of `ABC/`, 3 files of
 `Extras/` and 4 files of HOL Light, Mers 1 file of `ABC/`, 2 files of
 `Extras/` and 21 files of HOL Light, all of its `Sieve/`.
+The line LOrdin is the second top file of the check file of the zeros of
+Dirichlet L-functions, their zeros in short intervals: the loads of
+Lzeros and of Ordin and its top file.
 Of the 284 files of the foundation the
 RH family loads 265, and so do Progr, Nonres, Miller, Ideals, Lfun, Quad,
-Artin, Short, Frob, Proot, Lzeros, Littl and ChSums; Koch, Forms, LH,
+Artin, Short, Frob, Proot, Lzeros, Littl, ChSums and LOrdin; Koch, Forms, LH,
 Mertens, Gaps, MertThm, Liouv, Zeros, Redh, MertC, Farey, Riesz, Sqfree
 and Ordin the 263 of the load of RH, abc, H10, Conseq, Mazur, Belyi,
 Szpiro, PowVal and Mers 270, Beal, FLT, Catalan and 4-full 244, and

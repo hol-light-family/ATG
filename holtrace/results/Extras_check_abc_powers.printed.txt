@@ -41,6 +41,35 @@ ABC_APP_MERSENNE_PRIME_FACTOR =
                              &n rpow (&2 - e) <= &p))
 hypotheses of the theorem: 0
 
+ABC_APP_POWERFUL_VALUES_GENERAL =
+  |- forall a d.
+       (forall i. rational (a i)) /\
+       3 <=
+       CARD
+       {z | vsum (0..d) (\i. Cx (a i) * z pow i) = Cx (&0) /\
+            ~(vsum (1..d) (\i. Cx (&i * a i) * z pow (i - 1)) = Cx (&0))}
+       ==> FINITE
+           {x | exists m.
+                    &m = abs (sum (0..d) (\i. a i * real_of_int x pow i)) /\
+                    ~(m = 0) /\
+                    (forall p. prime p /\ p divides m ==> p EXP 2 divides m)}
+hypotheses of the theorem: 0
+
+ABC_APP_SCHINZEL_TIJDEMAN =
+  |- forall a d.
+       (forall i. rational (a i)) /\
+       3 <=
+       CARD
+       {z | vsum (0..d) (\i. Cx (a i) * z pow i) = Cx (&0) /\
+            ~(vsum (1..d) (\i. Cx (&i * a i) * z pow (i - 1)) = Cx (&0))}
+       ==> FINITE
+           {x | exists y z.
+                    ~(y = &0) /\
+                    ~(z = &0) /\
+                    real_of_int (y pow 2 * z pow 3) =
+                    sum (0..d) (\i. a i * real_of_int x pow i)}
+hypotheses of the theorem: 0
+
 axioms of the session: 3
   |- exists f. ONE_ONE f /\ ~ONTO f
   |- forall P x. P x ==> P ((@) P)
