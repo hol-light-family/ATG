@@ -54,6 +54,31 @@ HARDY_LITTLEWOOD_SERIES_MOBIUS =
        (from 1)
 hypotheses of the theorem: 0
 
+BAEZ_DUARTE_BOUND =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall k.
+                    1 <= k
+                    ==> abs
+                        (sum (0..k)
+                        (\j.
+                             -- &1 pow j *
+                             &(binom (k,j)) /
+                             Re (riemann_zeta (Cx (&(2 * j + 2)))))) <=
+                        C * &k rpow (--(&3 / &4) + e))
+hypotheses of the theorem: 0
+
+BAEZ_DUARTE_MOBIUS =
+  |- forall k.
+       ((\n. mobius n / &n pow 2 * (&1 - inv (&n pow 2)) pow k) real_sums
+        sum (0..k)
+        (\j.
+             -- &1 pow j *
+             &(binom (k,j)) / Re (riemann_zeta (Cx (&(2 * j + 2))))))
+       (from 1)
+hypotheses of the theorem: 0
+
 axioms of the session: 3
   |- exists f. ONE_ONE f /\ ~ONTO f
   |- forall P x. P x ==> P ((@) P)

@@ -58,3 +58,25 @@ ARTIN_PRIMITIVE_ROOT_INFINITE
   !(a:int). INFINITE {p:num | prime p /\
                              (!(n:num). (a pow n == &1) (mod &p) <=> p - 1 divides n)}
      <=> ~(a = -- &1) /\ ~(?(b:int). a = b pow 2)
+ABC_APP_NAGELL_LJUNGGREN
+  FINITE {(x:num,y:num,n:num,q:num) | x,y,n,q |
+          2 <= x /\ 2 <= y /\ 3 <= n /\ 2 <= q /\
+          x EXP n - 1 = (x - 1) * y EXP q}
+ABC_APP_CONSECUTIVE_FULL
+  !(k:num) (l:num). ~(k = 0) /\ ~(l = 0) /\ inv(&k) + inv(&l) < &1
+     ==> FINITE {n | 0 < (n:num) /\
+                     (!(p:num). prime p /\ p divides n ==> p EXP k divides n) /\
+                     (!(p:num). prime p /\ p divides n + 1 ==> p EXP l divides n + 1)}
+ABC_APP_CONSECUTIVE_THREEFULL
+  FINITE {n | 0 < (n:num) /\
+              !(i:num) (p:num). i <= 1 /\ prime p /\ p divides n + i
+                                ==> p EXP 3 divides n + i}
+ABC_APP_POWERFUL_POWER_MINUS_ONE
+  FINITE {(x:num,n:num) | x,n |
+          2 <= x /\ 3 <= n /\
+          !(p:num). prime p /\ p divides x EXP n - 1
+                    ==> p EXP 2 divides x EXP n - 1}
+ABC_APP_POWERFUL_MERSENNE
+  !(a:num). 2 <= a
+     ==> FINITE {n | !(p:num). prime p /\ p divides a EXP (n:num) - 1
+                               ==> p EXP 2 divides a EXP n - 1}

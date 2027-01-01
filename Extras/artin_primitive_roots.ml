@@ -46,6 +46,18 @@
 (*                              A * real_integral (real_interval[&2,x])      *)
 (*                                                (\t. inv(log t)))          *)
 (*                          <= C * x * log(log x) / log x pow 2              *)
+(*   ARTIN_DENSITY_LIMIT_GENERAL                                             *)
+(*     |- !P A E.                                                            *)
+(*          (!x. &3 <= x                                                     *)
+(*               ==> abs(&(CARD {p | prime p /\ &p <= x /\ P p}) -           *)
+(*                       A * real_integral (real_interval[&2,x])             *)
+(*                                         (\t. inv(log t)))                 *)
+(*                   <= E x) /\                                              *)
+(*          ((\n. E(&n) * log(&n) / &n) ---> &0) sequentially                *)
+(*          ==> ((\n. &(CARD {p | prime p /\ p <= n /\ P p}) *               *)
+(*                    log(&n) / &n) ---> A) sequentially /\                  *)
+(*              ((\n. &(CARD {p | prime p /\ p <= n /\ P p}) /               *)
+(*                    &(CARD {p | prime p /\ p <= n})) ---> A) sequentially  *)
 (*   ARTIN_DENSITY_LIMIT                                                     *)
 (*     |- !a A. (?C. !x. &3 <= x                                             *)
 (*                       ==> abs(&(CARD {p | prime p /\ &p <= x /\           *)
@@ -110,7 +122,13 @@
 (* every base other than -1 and the squares (ARTIN_PRIMITIVE_ROOT_HOOLEY and *)
 (* its companions) is in Extras/artin_conjecture.ml, on the count of         *)
 (* Extras/kummer_split_primes.ml (KUMMER_SPLIT_COUNT) and the main term of   *)
-(* Extras/artin_density.ml. In these statements:                             *)
+(* Extras/artin_density.ml. The step from such a formula to the limit does   *)
+(* not depend on the set of the primes or on Hooley's error term. Let P be   *)
+(* a property of primes, N(x) the number of the primes p <= x with P, and    *)
+(* pi(n) the number of all primes p <= n. If |N(x) - A Li(x)| <= E(x) for    *)
+(* x >= 3 and E(n) log(n) / n tends to 0, then N(n) log(n) / n tends to A,   *)
+(* and so does N(n) / pi(n) (ARTIN_DENSITY_LIMIT_GENERAL). In these          *)
+(* statements:                                                               *)
 (*                                                                           *)
 (* - a is of the type int, d of the type num->real, and "a is a primitive    *)
 (*   root modulo p" is written with congruences of integers, as in           *)
@@ -121,6 +139,8 @@
 (*   and mobius is the Moebius function with real values                     *)
 (*   (Library/multiplicative.ml). abs a is the absolute value of the integer *)
 (*   a, and DIV the division of natural numbers.                             *)
+(* - P is of the type num->bool and E of the type real->real. No sign is     *)
+(*   asked of E: the first hypothesis gives E(x) >= 0 for x >= 3.            *)
 (*                                                                           *)
 (* E. Artin conjectured in 1927 that an integer a other than -1 and the      *)
 (* squares is a primitive root modulo infinitely many primes, and that       *)
@@ -190,9 +210,14 @@
 (*   log(log x) >= log(log 3) > 0 (ARTIN_HOOLEY_SMALL): ARTIN_HOOLEY_SIEVE.  *)
 (* - Li(n) log(n) / n tends to 1 (ARTIN_LI_PNT), by the prime number theorem *)
 (*   (PNT of 100/pnt.ml) and pi(x) = Li(x) + O(sqrt(x) log x) (VON_KOCH_PI   *)
-(*   of Extras/von_koch.ml; any o(x / log x) would do). With the formula,    *)
-(*   N_a(n) log(n) / n differs from A Li(n) log(n) / n by at most            *)
-(*   C log(log n) / log n <= 2 C / sqrt(log n): ARTIN_DENSITY_LIMIT.         *)
+(*   of Extras/von_koch.ml; any o(x / log x) would do). If                   *)
+(*   |N(x) - A Li(x)| <= E(x) for x >= 3, then N(n) log(n) / n differs from  *)
+(*   A Li(n) log(n) / n by at most E(n) log(n) / n for n >= 3; so if that    *)
+(*   tends to 0, N(n) log(n) / n tends to A, and so does N(n) / pi(n), its   *)
+(*   quotient by pi(n) log(n) / n, which tends to 1 (PNT):                   *)
+(*   ARTIN_DENSITY_LIMIT_GENERAL. With Hooley's formula                      *)
+(*   E(n) log(n) / n is C log(log n) / log n, at most 2 |C| / sqrt(log n)    *)
+(*   in absolute value: ARTIN_DENSITY_LIMIT.                                 *)
 (* - If only finitely many primes had the primitive root a, N_a(n) would be  *)
 (*   bounded and N_a(n) log(n) / n would tend to 0, not to A > 0:            *)
 (*   ARTIN_INFINITE.                                                         *)
@@ -249,8 +274,9 @@
 (* LOG_POS, LOG_POS_LT, LOG_MONO_LE, LOG_MONO_LE_IMP, REAL_EXP_LE_X,         *)
 (* REAL_EXP_POS_LT), Multivariate/metric.ml (EVENTUALLY_SEQUENTIALLY,        *)
 (* TRIVIAL_LIMIT_SEQUENTIALLY) and Multivariate/realanalysis.ml              *)
-(* (REALLIM_TRANSFORM, REALLIM_NULL_COMPARISON, REALLIM_NULL_LMUL,           *)
-(* REALLIM_LMUL, REALLIM_UNIQUE, REALLIM_1_OVER_LOG, REALLIM_LOG_OVER_N,     *)
+(* (REALLIM_TRANSFORM, REALLIM_TRANSFORM_EVENTUALLY,                         *)
+(* REALLIM_NULL_COMPARISON, REALLIM_NULL_LMUL, REALLIM_LMUL, REALLIM_DIV,    *)
+(* REALLIM_UNIQUE, REALLIM_1_OVER_LOG, REALLIM_LOG_OVER_N,                   *)
 (* REALLIM_REAL_CONTINUOUS_FUNCTION, REAL_CONTINUOUS_AT_SQRT), with the      *)
 (* files below them.                                                         *)
 (* Priority: real.                                                           *)
@@ -1060,10 +1086,79 @@ let ARTIN_LI_PNT = prove
   ASM_SIMP_TAC[REAL_LE_DIV2_EQ; REAL_LT_MUL]);;
 
 (* ------------------------------------------------------------------------- *)
+(* The density, for any set of primes. Let P be a property of primes and     *)
+(* N(x) the number of the primes p <= x with P. If |N(x) - A Li(x)| <= E(x)  *)
+(* for x >= 3 and E(n) log(n) / n tends to 0, then N(n) log(n) / n tends to  *)
+(* A, and so does N(n) / pi(n), pi(n) being the number of the primes up to   *)
+(* n. For N(n) log(n) / n differs from A Li(n) log(n) / n, which tends to A  *)
+(* (ARTIN_LI_PNT), by at most E(n) log(n) / n for n >= 3; and N(n) / pi(n)   *)
+(* is for n >= 2 the quotient of N(n) log(n) / n by pi(n) / (n / log n),     *)
+(* which tends to 1 (PNT).                                                   *)
+(* ------------------------------------------------------------------------- *)
+
+let ARTIN_DENSITY_LIMIT_GENERAL = prove
+ (`!P A E.
+        (!x. &3 <= x
+             ==> abs(&(CARD {p | prime p /\ &p <= x /\ P p}) -
+                     A * real_integral (real_interval[&2,x])
+                                       (\t. inv(log t)))
+                 <= E x) /\
+        ((\n. E(&n) * log(&n) / &n) ---> &0) sequentially
+        ==> ((\n. &(CARD {p | prime p /\ p <= n /\ P p}) * log(&n) / &n)
+             ---> A) sequentially /\
+            ((\n. &(CARD {p | prime p /\ p <= n /\ P p}) /
+                  &(CARD {p | prime p /\ p <= n})) ---> A) sequentially`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  MATCH_MP_TAC(TAUT `a /\ (a ==> b) ==> a /\ b`) THEN CONJ_TAC THENL
+   [MATCH_MP_TAC REALLIM_TRANSFORM THEN
+    EXISTS_TAC
+     `\n. A * real_integral (real_interval[&2,&n]) (\t. inv(log t)) *
+              log(&n) / &n` THEN
+    CONJ_TAC THENL
+     [ALL_TAC;
+      MP_TAC(SPEC `A:real` (MATCH_MP REALLIM_LMUL ARTIN_LI_PNT)) THEN
+      REWRITE_TAC[REAL_MUL_RID]] THEN
+    MATCH_MP_TAC REALLIM_NULL_COMPARISON THEN
+    EXISTS_TAC `\n. E(&n) * log(&n) / &n` THEN ASM_REWRITE_TAC[] THEN
+    REWRITE_TAC[EVENTUALLY_SEQUENTIALLY] THEN EXISTS_TAC `3` THEN
+    X_GEN_TAC `n:num` THEN DISCH_TAC THEN
+    FIRST_X_ASSUM(MP_TAC o SPEC `&n`) THEN
+    ASM_REWRITE_TAC[REAL_OF_NUM_LE] THEN
+    SUBGOAL_THEN `&0 <= log(&n) / &n` MP_TAC THENL
+     [MATCH_MP_TAC REAL_LE_DIV THEN REWRITE_TAC[REAL_POS] THEN
+      MATCH_MP_TAC LOG_POS THEN REWRITE_TAC[REAL_OF_NUM_LE] THEN
+      ASM_ARITH_TAC;
+      ALL_TAC] THEN
+    SPEC_TAC(`log(&n) / &n`,`y:real`) THEN GEN_TAC THEN REPEAT DISCH_TAC THEN
+    REWRITE_TAC[REAL_ARITH `a * li * y - c * y = --((c - a * li) * y)`] THEN
+    REWRITE_TAC[REAL_ABS_NEG; REAL_ABS_MUL] THEN
+    ASM_SIMP_TAC[REAL_ARITH `&0 <= y ==> abs y = y`; REAL_LE_RMUL];
+    DISCH_TAC THEN
+    MP_TAC(ISPECL
+     [`sequentially`;
+      `\n. &(CARD {p | prime p /\ p <= n /\ P p}) * log(&n) / &n`;
+      `\n. &(CARD {p | prime p /\ p <= n}) / (&n / log(&n))`;
+      `A:real`; `&1`] REALLIM_DIV) THEN
+    ASM_REWRITE_TAC[PNT; REAL_DIV_1; REAL_OF_NUM_EQ; ARITH_EQ] THEN
+    MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ] REALLIM_TRANSFORM_EVENTUALLY) THEN
+    REWRITE_TAC[EVENTUALLY_SEQUENTIALLY] THEN EXISTS_TAC `2` THEN
+    X_GEN_TAC `n:num` THEN DISCH_TAC THEN
+    SUBGOAL_THEN `&0 < &n /\ &0 < log(&n)` MP_TAC THENL
+     [CONJ_TAC THENL [ALL_TAC; MATCH_MP_TAC LOG_POS_LT] THEN
+      REWRITE_TAC[REAL_OF_NUM_LT] THEN ASM_ARITH_TAC;
+      ALL_TAC] THEN
+    REWRITE_TAC[real_div; REAL_INV_MUL; REAL_INV_INV] THEN
+    SPEC_TAC(`inv(&(CARD {p | prime p /\ p <= n}))`,`b:real`) THEN
+    CONV_TAC REAL_FIELD]);;
+
+(* ------------------------------------------------------------------------- *)
 (* The density. If the number N(x) of the primes p <= x with the primitive   *)
 (* root a is A Li(x) with Hooley's error term, then N(n) log(n) / n tends to *)
 (* A: by the prime number theorem the proportion of these primes among the   *)
-(* primes is A.                                                              *)
+(* primes is A. This is ARTIN_DENSITY_LIMIT_GENERAL for the error term       *)
+(* E(x) = C x log(log x) / log(x)^2: for n >= 3 the number                   *)
+(* E(n) log(n) / n = C log(log n) / log n is at most 2 |C| / sqrt(log n) in  *)
+(* absolute value, as log(log n) <= 2 sqrt(log n) (LOG_POW_LE_SQRT).         *)
 (* ------------------------------------------------------------------------- *)
 
 let ARTIN_DENSITY_LIMIT = prove
@@ -1079,14 +1174,11 @@ let ARTIN_DENSITY_LIMIT = prove
                                    (p - 1) divides m}) *
                    log(&n) / &n) ---> A) sequentially`,
   REPEAT GEN_TAC THEN DISCH_THEN(X_CHOOSE_TAC `C:real`) THEN
-  MATCH_MP_TAC REALLIM_TRANSFORM THEN
-  EXISTS_TAC
-   `\n. A * real_integral (real_interval[&2,&n]) (\t. inv(log t)) *
-            log(&n) / &n` THEN
-  CONJ_TAC THENL
-   [ALL_TAC;
-    MP_TAC(SPEC `A:real` (MATCH_MP REALLIM_LMUL ARTIN_LI_PNT)) THEN
-    REWRITE_TAC[REAL_MUL_RID]] THEN
+  MP_TAC(ISPECL
+   [`\p. !n. ((a:int) pow n == &1) (mod &p) <=> (p - 1) divides n`;
+    `A:real`; `\x. C * x * log(log x) / log x pow 2`]
+   ARTIN_DENSITY_LIMIT_GENERAL) THEN
+  ASM_REWRITE_TAC[] THEN ANTS_TAC THENL [ALL_TAC; SIMP_TAC[]] THEN
   MATCH_MP_TAC REALLIM_NULL_COMPARISON THEN
   EXISTS_TAC `\n. (&2 * abs C) * sqrt(inv(log(&n)))` THEN CONJ_TAC THENL
    [ALL_TAC;
@@ -1112,23 +1204,9 @@ let ARTIN_DENSITY_LIMIT = prove
       MP_TAC(SPECL [`1`; `log(&n)`] LOG_POW_LE_SQRT) THEN
       ASM_REWRITE_TAC[REAL_POW_1; REAL_MUL_RID]];
     ALL_TAC] THEN
-  FIRST_X_ASSUM(MP_TAC o SPEC `&n`) THEN
-  ASM_REWRITE_TAC[REAL_OF_NUM_LE; SQRT_INV] THEN
-  MAP_EVERY ABBREV_TAC
-   [`l = log(&n)`; `w = sqrt l`; `ll = log l`;
-    `li = real_integral (real_interval[&2,&n]) (\t. inv(log t))`;
-    `N = &(CARD {p | prime p /\ p <= n /\
-                     !m. ((a:int) pow m == &1) (mod &p) <=>
-                         (p - 1) divides m})`] THEN
+  REWRITE_TAC[SQRT_INV] THEN
+  MAP_EVERY ABBREV_TAC [`l = log(&n)`; `w = sqrt l`; `ll = log l`] THEN
   REPEAT STRIP_TAC THEN
-  REWRITE_TAC[REAL_ARITH `a * l * i - n * i = (a * l - n) * i`] THEN
-  SUBGOAL_THEN `&0 <= l / &n` ASSUME_TAC THENL
-   [MATCH_MP_TAC REAL_LE_DIV THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-  REWRITE_TAC[REAL_ABS_MUL] THEN
-  FIRST_ASSUM(SUBST1_TAC o GEN_REWRITE_RULE I [GSYM REAL_ABS_REFL]) THEN
-  ONCE_REWRITE_TAC[REAL_ABS_SUB] THEN
-  TRANS_TAC REAL_LE_TRANS `(C * &n * ll / l pow 2) * l / &n` THEN
-  ASM_SIMP_TAC[REAL_LE_RMUL] THEN
   SUBGOAL_THEN
    `(C * &n * ll / l pow 2) * l / &n = C * ll / l /\
     (&2 * abs C) * inv w = abs C * (&2 * w) / l`
@@ -1136,11 +1214,11 @@ let ARTIN_DENSITY_LIMIT = prove
    [UNDISCH_THEN `w pow 2 = l` (SUBST1_TAC o SYM) THEN
     MAP_EVERY UNDISCH_TAC [`&0 < &n`; `&0 < w`] THEN CONV_TAC REAL_FIELD;
     ALL_TAC] THEN
-  TRANS_TAC REAL_LE_TRANS `abs C * ll / l` THEN CONJ_TAC THENL
-   [MATCH_MP_TAC REAL_LE_RMUL THEN
-    CONJ_TAC THENL [REAL_ARITH_TAC; ALL_TAC] THEN
-    MATCH_MP_TAC REAL_LE_DIV THEN ASM_REAL_ARITH_TAC;
-    MATCH_MP_TAC REAL_LE_LMUL THEN REWRITE_TAC[REAL_ABS_POS] THEN
+  REWRITE_TAC[REAL_ABS_MUL] THEN MATCH_MP_TAC REAL_LE_LMUL THEN
+  REWRITE_TAC[REAL_ABS_POS] THEN
+  SUBGOAL_THEN `abs(ll / l) = ll / l` SUBST1_TAC THENL
+   [REWRITE_TAC[REAL_ABS_REFL] THEN MATCH_MP_TAC REAL_LE_DIV THEN
+    ASM_REAL_ARITH_TAC;
     ASM_SIMP_TAC[REAL_LE_DIV2_EQ; REAL_ARITH `&1 <= l ==> &0 < l`]]);;
 
 (* ------------------------------------------------------------------------- *)

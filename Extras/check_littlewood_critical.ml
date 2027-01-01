@@ -8,7 +8,14 @@
 (*   critical line and in the closed half-plane Re s >= 1/2,                 *)
 (*   |zeta(s)| <= exp(C log |t| / log log |t|); and the Mertens function     *)
 (*   and the sum of the Liouville function up to x are at most               *)
-(*   sqrt x exp(C log x / log log x) in absolute value. From the Riemann     *)
+(*   sqrt x exp(C log x / log log x) in absolute value. The order of zeta    *)
+(*   in the left half of the critical strip: for 0 <= Re s <= 1/2,           *)
+(*   zeta(s) is O(|t|^(1/2 - Re s + e)) for every e > 0, and                 *)
+(*   |zeta(s)| <= |t|^(1/2 - Re s) exp(C log |t| / log log |t|) for          *)
+(*   |t| >= 3. The moments of zeta on the critical line: the integral of     *)
+(*   |zeta(1/2 + i t)|^(2k) over [0, T] is O(T^(1 + e)) for every k and      *)
+(*   every e > 0, and the integral of |zeta(1/2 + i t)|^k over [0, T] is     *)
+(*   at most T exp(C log T / log log T) for T >= 3. From the Riemann         *)
 (*   hypothesis                                                              *)
 (*                                                                           *)
 (* Start HOL Light in the root directory of this repository and say          *)
@@ -29,6 +36,7 @@ Gc.set { (Gc.get ()) with Gc.space_overhead = 40 };;
 
 needs "Extras/littlewood_critical_line.ml";;
 needs "Extras/mertens_littlewood.ml";;
+needs "Extras/zeta_strip_order.ml";;
 
 let print_headline_theorems l =
   List.iter (fun (name,th) ->
@@ -41,7 +49,11 @@ print_headline_theorems
   "LITTLEWOOD_ZETA_CRITICAL_LINE",LITTLEWOOD_ZETA_CRITICAL_LINE;
   "LITTLEWOOD_ZETA_HALFPLANE",LITTLEWOOD_ZETA_HALFPLANE;
   "MERTENS_FUNCTION_LITTLEWOOD",MERTENS_FUNCTION_LITTLEWOOD;
-  "LIOUVILLE_FUNCTION_LITTLEWOOD",LIOUVILLE_FUNCTION_LITTLEWOOD];;
+  "LIOUVILLE_FUNCTION_LITTLEWOOD",LIOUVILLE_FUNCTION_LITTLEWOOD;
+  "ZETA_ORDER_CRITICAL_STRIP",ZETA_ORDER_CRITICAL_STRIP;
+  "ZETA_ORDER_LITTLEWOOD",ZETA_ORDER_LITTLEWOOD;
+  "ZETA_MOMENTS",ZETA_MOMENTS;
+  "ZETA_MOMENTS_LITTLEWOOD",ZETA_MOMENTS_LITTLEWOOD];;
 
 Printf.printf "\naxioms of the session: %d\n%!" (List.length (axioms()));;
 List.iter (fun th -> Printf.printf "  %s\n%!" (string_of_thm th)) (axioms());;

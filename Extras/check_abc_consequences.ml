@@ -3,7 +3,7 @@
 (* print the theorems, the number of hypotheses of each, and the axioms that *)
 (* the session holds:                                                        *)
 (*                                                                           *)
-(*   nine classical consequences of the abc conjecture                       *)
+(*   seventeen classical consequences of the abc conjecture                  *)
 (*                                                                           *)
 (* Start HOL Light in the root directory of this repository and say          *)
 (*                                                                           *)
@@ -37,7 +37,15 @@ print_headline_theorems
   "ABC_APP_PILLAI",ABC_APP_PILLAI;
   "ABC_APP_HALL_WEAK",ABC_APP_HALL_WEAK;
   "ABC_APP_FERMAT_CATALAN",ABC_APP_FERMAT_CATALAN;
-  "ABC_APP_FERMAT_TYPE_CURVES",ABC_APP_FERMAT_TYPE_CURVES];;
+  "ABC_APP_FERMAT_TYPE_CURVES",ABC_APP_FERMAT_TYPE_CURVES;
+  "ABC_APP_NAGELL_LJUNGGREN",ABC_APP_NAGELL_LJUNGGREN;
+  "ABC_APP_CONSECUTIVE_FULL",ABC_APP_CONSECUTIVE_FULL;
+  "ABC_APP_CONSECUTIVE_THREEFULL",ABC_APP_CONSECUTIVE_THREEFULL;
+  "ABC_APP_COCHRANE_DRESSLER",ABC_APP_COCHRANE_DRESSLER;
+  "ABC_APP_NON_WIEFERICH_COUNT",ABC_APP_NON_WIEFERICH_COUNT;
+  "ABC_APP_POWERFUL_POWER_MINUS_ONE",ABC_APP_POWERFUL_POWER_MINUS_ONE;
+  "ABC_APP_POWERFUL_MERSENNE",ABC_APP_POWERFUL_MERSENNE;
+  "ABC_APP_POWERFUL_FIBONACCI",ABC_APP_POWERFUL_FIBONACCI];;
 
 Printf.printf "\naxioms of the session: %d\n%!" (List.length (axioms()));;
 List.iter (fun th -> Printf.printf "  %s\n%!" (string_of_thm th)) (axioms());;

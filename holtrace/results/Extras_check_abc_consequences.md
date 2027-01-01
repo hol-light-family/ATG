@@ -4,10 +4,10 @@ The tables of `python3 -I holtrace/results_table.py WORK_DIR/run/Extras_check_ab
 
 | step | cpu time | peak memory |
 | --- | --- | --- |
-| traced load (one session) | 1 h 25 min | 2.6 GiB |
-| replay of the segments (one session) | 24 min | 1.8 GiB |
-| C checker, all 49 segments (a segment: 1 to 2 s) | 41 s | 0.7 GiB (largest segment) |
-| link check (all its processes) | 369 s | 0.3 GiB (largest process) |
+| traced load (one session) | 1 h 32 min | 2.5 GiB |
+| replay of the segments (one session) | 25 min | 1.8 GiB |
+| C checker, all 49 segments (a segment: 1 to 2 s) | 42 s | 0.7 GiB (largest segment) |
+| link check (all its processes) | 371 s | 0.3 GiB (largest process) |
 
 | segment | bytes | lines | types | terms | inferences | type definitions | C checker |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -59,61 +59,61 @@ The tables of `python3 -I holtrace/results_table.py WORK_DIR/run/Extras_check_ab
 | 46 | 67,734,707 | 9,386,727 | 14,324 | 6,106,674 | 1,631,494 | 30 | verified |
 | 47 | 59,355,208 | 8,338,704 | 3,642 | 5,776,214 | 1,279,379 | 20 | verified |
 | 48 | 52,779,623 | 7,281,068 | 22,966 | 4,150,460 | 1,551,447 | 43 | verified |
-| 49 | 36,243,491 | 4,961,140 | 19,830 | 2,430,106 | 1,255,597 | 33 | verified |
-| all | 2,680,476,504 | 375,806,902 | 1,110,575 | 198,359,340 | 88,084,928 | 1,018 | 49 of 49 |
+| 49 | 43,684,961 | 5,989,527 | 20,675 | 2,910,518 | 1,529,158 | 33 | verified |
+| all | 2,687,917,974 | 376,835,289 | 1,111,420 | 198,839,752 | 88,358,489 | 1,018 | 49 of 49 |
 
 | segment | alive | named | linked | axioms | constants matched | new | types matched | new | cpu |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 8,109 | 7,795 | 0 | 3 | 263 | 13 | 19 | 0 | 16 s |
+| 1 | 8,109 | 7,795 | 0 | 3 | 263 | 13 | 19 | 0 | 17 s |
 | 2 | 4,356 | 2,617 | 1,427 | 1 | 217 | 64 | 13 | 2 | 17 s |
-| 3 | 3,575 | 1,912 | 1,374 | 2 | 215 | 48 | 10 | 2 | 18 s |
-| 4 | 3,482 | 2,217 | 977 | 1 | 163 | 96 | 12 | 2 | 16 s |
-| 5 | 4,075 | 1,907 | 1,847 | 1 | 257 | 37 | 13 | 0 | 19 s |
-| 6 | 4,605 | 2,381 | 1,779 | 1 | 330 | 72 | 21 | 0 | 21 s |
-| 7 | 4,760 | 2,636 | 1,751 | 1 | 283 | 51 | 19 | 0 | 102 s |
-| 8 | 4,767 | 1,891 | 2,492 | 1 | 334 | 13 | 18 | 0 | 20 s |
-| 9 | 4,832 | 2,121 | 2,352 | 1 | 309 | 19 | 15 | 0 | 21 s |
-| 10 | 4,492 | 1,443 | 2,666 | 1 | 331 | 15 | 18 | 0 | 24 s |
-| 11 | 4,508 | 1,428 | 2,686 | 1 | 340 | 17 | 18 | 0 | 26 s |
+| 3 | 3,575 | 1,912 | 1,374 | 2 | 215 | 48 | 10 | 2 | 19 s |
+| 4 | 3,482 | 2,217 | 977 | 1 | 163 | 96 | 12 | 2 | 17 s |
+| 5 | 4,075 | 1,907 | 1,847 | 1 | 257 | 37 | 13 | 0 | 20 s |
+| 6 | 4,605 | 2,381 | 1,779 | 1 | 330 | 72 | 21 | 0 | 22 s |
+| 7 | 4,760 | 2,636 | 1,751 | 1 | 283 | 51 | 19 | 0 | 95 s |
+| 8 | 4,767 | 1,891 | 2,492 | 1 | 334 | 13 | 18 | 0 | 21 s |
+| 9 | 4,832 | 2,121 | 2,352 | 1 | 309 | 19 | 15 | 0 | 22 s |
+| 10 | 4,492 | 1,443 | 2,666 | 1 | 331 | 15 | 18 | 0 | 25 s |
+| 11 | 4,508 | 1,428 | 2,686 | 1 | 340 | 17 | 18 | 0 | 27 s |
 | 12 | 4,766 | 1,661 | 2,668 | 1 | 386 | 16 | 17 | 0 | 28 s |
-| 13 | 4,004 | 1,968 | 1,696 | 1 | 266 | 41 | 15 | 1 | 23 s |
+| 13 | 4,004 | 1,968 | 1,696 | 1 | 266 | 41 | 15 | 1 | 25 s |
 | 14 | 4,972 | 1,825 | 2,717 | 1 | 384 | 9 | 18 | 0 | 23 s |
-| 15 | 5,331 | 2,297 | 2,604 | 1 | 375 | 24 | 15 | 0 | 22 s |
-| 16 | 8,086 | 3,196 | 4,225 | 1 | 582 | 43 | 20 | 0 | 21 s |
-| 17 | 5,538 | 1,652 | 3,330 | 1 | 498 | 19 | 19 | 0 | 24 s |
+| 15 | 5,331 | 2,297 | 2,604 | 1 | 375 | 24 | 15 | 0 | 23 s |
+| 16 | 8,086 | 3,196 | 4,225 | 1 | 582 | 43 | 20 | 0 | 22 s |
+| 17 | 5,538 | 1,652 | 3,330 | 1 | 498 | 19 | 19 | 0 | 26 s |
 | 18 | 4,937 | 947 | 3,588 | 2 | 364 | 4 | 16 | 0 | 24 s |
-| 19 | 5,644 | 1,172 | 4,071 | 1 | 339 | 31 | 15 | 0 | 20 s |
+| 19 | 5,644 | 1,172 | 4,071 | 1 | 339 | 31 | 15 | 0 | 21 s |
 | 20 | 4,844 | 821 | 3,601 | 1 | 337 | 54 | 15 | 0 | 24 s |
-| 21 | 2,559 | 30 | 2,346 | 0 | 155 | 0 | 14 | 0 | 24 s |
-| 22 | 2,302 | 2 | 2,143 | 0 | 131 | 0 | 13 | 0 | 35 s |
-| 23 | 4,069 | 741 | 3,019 | 1 | 243 | 33 | 15 | 1 | 19 s |
-| 24 | 3,388 | 1,888 | 1,182 | 2 | 215 | 81 | 10 | 0 | 18 s |
-| 25 | 3,525 | 1,533 | 1,666 | 2 | 275 | 29 | 10 | 0 | 23 s |
-| 26 | 3,684 | 1,298 | 1,963 | 2 | 344 | 45 | 16 | 0 | 20 s |
-| 27 | 3,137 | 1,011 | 1,654 | 1 | 390 | 45 | 18 | 0 | 22 s |
-| 28 | 4,202 | 1,901 | 1,831 | 2 | 379 | 59 | 15 | 0 | 22 s |
-| 29 | 3,225 | 1,182 | 1,566 | 1 | 357 | 87 | 16 | 0 | 32 s |
-| 30 | 3,546 | 694 | 2,333 | 1 | 462 | 20 | 18 | 0 | 24 s |
-| 31 | 7,027 | 4,130 | 2,304 | 1 | 483 | 176 | 20 | 4 | 23 s |
-| 32 | 13,394 | 10,291 | 2,365 | 1 | 508 | 173 | 23 | 5 | 23 s |
-| 33 | 4,568 | 2,132 | 2,072 | 1 | 395 | 113 | 20 | 1 | 25 s |
-| 34 | 12,389 | 9,641 | 1,879 | 1 | 618 | 190 | 27 | 3 | 23 s |
-| 35 | 11,550 | 8,893 | 1,875 | 1 | 567 | 158 | 28 | 0 | 21 s |
-| 36 | 11,241 | 8,629 | 2,017 | 1 | 511 | 99 | 21 | 0 | 21 s |
+| 21 | 2,559 | 30 | 2,346 | 0 | 155 | 0 | 14 | 0 | 25 s |
+| 22 | 2,302 | 2 | 2,143 | 0 | 131 | 0 | 13 | 0 | 36 s |
+| 23 | 4,069 | 741 | 3,019 | 1 | 243 | 33 | 15 | 1 | 20 s |
+| 24 | 3,388 | 1,888 | 1,182 | 2 | 215 | 81 | 10 | 0 | 19 s |
+| 25 | 3,525 | 1,533 | 1,666 | 2 | 275 | 29 | 10 | 0 | 25 s |
+| 26 | 3,684 | 1,298 | 1,963 | 2 | 344 | 45 | 16 | 0 | 21 s |
+| 27 | 3,137 | 1,011 | 1,654 | 1 | 390 | 45 | 18 | 0 | 24 s |
+| 28 | 4,202 | 1,901 | 1,831 | 2 | 379 | 59 | 15 | 0 | 23 s |
+| 29 | 3,225 | 1,182 | 1,566 | 1 | 357 | 87 | 16 | 0 | 33 s |
+| 30 | 3,546 | 694 | 2,333 | 1 | 462 | 20 | 18 | 0 | 25 s |
+| 31 | 7,027 | 4,130 | 2,304 | 1 | 483 | 176 | 20 | 4 | 24 s |
+| 32 | 13,394 | 10,291 | 2,365 | 1 | 508 | 173 | 23 | 5 | 24 s |
+| 33 | 4,568 | 2,132 | 2,072 | 1 | 395 | 113 | 20 | 1 | 26 s |
+| 34 | 12,389 | 9,641 | 1,879 | 1 | 618 | 190 | 27 | 3 | 24 s |
+| 35 | 11,550 | 8,893 | 1,875 | 1 | 567 | 158 | 28 | 0 | 22 s |
+| 36 | 11,241 | 8,629 | 2,017 | 1 | 511 | 99 | 21 | 0 | 22 s |
 | 37 | 12,581 | 9,593 | 2,172 | 1 | 679 | 78 | 29 | 0 | 24 s |
-| 38 | 10,906 | 8,052 | 2,182 | 1 | 600 | 105 | 25 | 3 | 22 s |
-| 39 | 16,106 | 13,386 | 1,923 | 1 | 574 | 168 | 26 | 1 | 25 s |
-| 40 | 10,635 | 6,864 | 3,044 | 1 | 381 | 284 | 23 | 13 | 64 s |
-| 41 | 9,257 | 6,107 | 2,731 | 1 | 258 | 126 | 16 | 1 | 41 s |
-| 42 | 4,322 | 1,238 | 2,620 | 1 | 346 | 89 | 14 | 0 | 50 s |
-| 43 | 10,527 | 6,830 | 2,838 | 1 | 561 | 221 | 27 | 11 | 32 s |
-| 44 | 3,616 | 320 | 2,777 | 1 | 480 | 36 | 33 | 0 | 48 s |
-| 45 | 13,002 | 9,224 | 2,959 | 1 | 501 | 239 | 28 | 11 | 40 s |
-| 46 | 6,316 | 2,740 | 2,939 | 1 | 488 | 88 | 27 | 3 | 53 s |
-| 47 | 2,714 | 89 | 2,284 | 1 | 300 | 0 | 20 | 0 | 44 s |
-| 48 | 9,226 | 4,747 | 3,302 | 1 | 855 | 235 | 35 | 8 | 40 s |
-| 49 | 0 | 0 | 2,209 | 1 | 769 | 53 | 33 | 0 | 16 s |
-| all | 302,697 | 167,073 | 114,046 | 55 | 19,398 | 3,716 | 946 | 72 | 1,388 s |
+| 38 | 10,906 | 8,052 | 2,182 | 1 | 600 | 105 | 25 | 3 | 23 s |
+| 39 | 16,106 | 13,386 | 1,923 | 1 | 574 | 168 | 26 | 1 | 26 s |
+| 40 | 10,635 | 6,864 | 3,044 | 1 | 381 | 284 | 23 | 13 | 68 s |
+| 41 | 9,257 | 6,107 | 2,731 | 1 | 258 | 126 | 16 | 1 | 43 s |
+| 42 | 4,322 | 1,238 | 2,620 | 1 | 346 | 89 | 14 | 0 | 51 s |
+| 43 | 10,527 | 6,830 | 2,838 | 1 | 561 | 221 | 27 | 11 | 33 s |
+| 44 | 3,616 | 320 | 2,777 | 1 | 480 | 36 | 33 | 0 | 50 s |
+| 45 | 13,002 | 9,224 | 2,959 | 1 | 501 | 239 | 28 | 11 | 42 s |
+| 46 | 6,316 | 2,740 | 2,939 | 1 | 488 | 88 | 27 | 3 | 56 s |
+| 47 | 2,714 | 89 | 2,284 | 1 | 300 | 0 | 20 | 0 | 46 s |
+| 48 | 9,226 | 4,747 | 3,302 | 1 | 855 | 235 | 35 | 8 | 42 s |
+| 49 | 0 | 0 | 2,455 | 1 | 779 | 57 | 33 | 0 | 20 s |
+| all | 302,697 | 167,073 | 114,292 | 55 | 19,408 | 3,720 | 946 | 72 | 1,433 s |
 
 | theorem | sha256 of the statement | sha256 with the definitions | constants | types |
 | --- | --- | --- | --- | --- |
@@ -126,8 +126,17 @@ The tables of `python3 -I holtrace/results_table.py WORK_DIR/run/Extras_check_ab
 | `ABC_APP_HALL_WEAK` | `3bca6b779aae..` | `896157c0b4db..` | 131 | 13 |
 | `ABC_APP_FERMAT_CATALAN` | `e6a1c3fb0a82..` | `fc2862d041d9..` | 70 | 6 |
 | `ABC_APP_FERMAT_TYPE_CURVES` | `56a06c9d236d..` | `a360f864c81a..` | 68 | 5 |
+| `ABC_APP_NAGELL_LJUNGGREN` | `dbd736e118fe..` | `4ff22bc47bc5..` | 30 | 2 |
+| `ABC_APP_CONSECUTIVE_FULL` | `1680b86f9dfe..` | `565fc1ea08e0..` | 70 | 6 |
+| `ABC_APP_CONSECUTIVE_THREEFULL` | `272bc4d8c24c..` | `a90d43a1e722..` | 61 | 6 |
+| `ABC_APP_COCHRANE_DRESSLER` | `e34156c22e8d..` | `cefe067716d7..` | 137 | 14 |
+| `ABC_APP_NON_WIEFERICH_COUNT` | `366dfa242c08..` | `82d4ff2572f5..` | 139 | 14 |
+| `ABC_APP_POWERFUL_POWER_MINUS_ONE` | `14a208985c51..` | `c530f41f0a20..` | 60 | 6 |
+| `ABC_APP_POWERFUL_MERSENNE` | `9f2569e10d5b..` | `de369097d51c..` | 60 | 6 |
+| `ABC_APP_POWERFUL_FIBONACCI` | `0004e784ad2f..` | `d04704adc7d0..` | 61 | 6 |
 
-The 9 lines of the traced session; the replay has the same lines, the link check has the same lines.
+The 17 lines of the traced session; the replay has the same lines, the link check has the same
+lines.
 
 ```
 CORE-STATEMENT ABC_APP_NON_WIEFERICH hypotheses=0 statement_equal=true statement_aconv=true
@@ -137,11 +146,17 @@ CORE-STATEMENT ABC_APP_POWERFUL_TRIPLES hypotheses=0 statement_equal=true statem
 CORE-STATEMENT ABC_APP_ERDOS_WOODS hypotheses=0 statement_equal=true statement_aconv=true
 CORE-STATEMENT ABC_APP_PILLAI hypotheses=0 statement_equal=true statement_aconv=true
 CORE-STATEMENT ABC_APP_FERMAT_CATALAN hypotheses=0 statement_equal=true statement_aconv=true
-HEADLINES listed=9 same=9 different=0 missing=0 with_hypotheses=0 lines_of_the_traced_session=9
-    over_the_core=7 core_statements=7 core_different=0
+CORE-STATEMENT ABC_APP_NAGELL_LJUNGGREN hypotheses=0 statement_equal=true statement_aconv=true
+CORE-STATEMENT ABC_APP_CONSECUTIVE_FULL hypotheses=0 statement_equal=true statement_aconv=true
+CORE-STATEMENT ABC_APP_CONSECUTIVE_THREEFULL hypotheses=0 statement_equal=true statement_aconv=true
+CORE-STATEMENT ABC_APP_POWERFUL_POWER_MINUS_ONE hypotheses=0 statement_equal=true
+    statement_aconv=true
+CORE-STATEMENT ABC_APP_POWERFUL_MERSENNE hypotheses=0 statement_equal=true statement_aconv=true
+HEADLINES listed=17 same=17 different=0 missing=0 with_hypotheses=0 lines_of_the_traced_session=17
+    over_the_core=12 core_statements=12 core_different=0
 AXIOM exists f. ONE_ONE f /\ ~ONTO f
 AXIOM forall P x. P x ==> P ((@) P)
 AXIOM forall t. (\x. t x) = t
-REPLAY-DONE ok=true segments=49 axioms=3 definitions=3979 typedef_thms=182 headlines_ok=true
-    cpu=1484.7 rss_kb=845516 hwm_kb=1870680
+REPLAY-DONE ok=true segments=49 axioms=3 definitions=3983 typedef_thms=182 headlines_ok=true
+    cpu=1534.1 rss_kb=910688 hwm_kb=1868524
 ```

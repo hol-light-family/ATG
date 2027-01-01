@@ -11,7 +11,7 @@ checked.
 ## 1. What is proved
 
 Each theorem has no hypothesis; each load ends with the three axioms of HOL
-Light. (`check.ml` prints the theorems of the first thirty-eight items with
+Light. (`check.ml` prints the theorems of the first forty-one items with
 the number of their hypotheses, and the axioms.)
 
 - The Riemann hypothesis. `RH_MAIN_RIEMANN_HYPOTHESIS`
@@ -71,16 +71,28 @@ the number of their hypotheses, and the axioms.)
   (n + 1 < 2^63) and none of its searches, and a search over 43,057 numbers
   whose every step is checked in the logic. The question whether three
   pairwise coprime 4-full numbers can add up is not settled.
-- Consequences of the abc conjecture. Nine classical ones, each from the
-  theorem `ABC_RATIONAL_REDUCTION` (`Extras/abc_consequences.ml` loads
-  their seven files), among them `ABC_APP_PILLAI` (for every k > 0 the
-  equation x^m = y^n + k has finitely many solutions with x, y, m, n >= 2),
-  `ABC_APP_FERMAT_CATALAN` (x^p + y^q = z^r has finitely many solutions
-  with coprime x, y >= 2, positive exponents and 1/p + 1/q + 1/r < 1) and
-  `ABC_APP_NON_WIEFERICH` (to every base a >= 2 infinitely many primes p
-  with a^(p-1) not 1 modulo p^2). None has a bound or a list of
-  solutions: the proof of abc is not effective. The head of the file
-  lists the nine with their sources in the literature.
+- Consequences of the abc conjecture. Seventeen classical ones, each from the
+  theorem `ABC_RATIONAL_REDUCTION` (`Extras/abc_consequences.ml` loads their
+  eleven files), among them `ABC_APP_PILLAI` (for every k > 0 the equation
+  x^m = y^n + k has finitely many solutions with x, y, m, n >= 2),
+  `ABC_APP_FERMAT_CATALAN` (x^p + y^q = z^r has finitely many solutions with
+  coprime x, y >= 2, positive exponents and 1/p + 1/q + 1/r < 1) and
+  `ABC_APP_NON_WIEFERICH` (to every base a >= 2 infinitely many primes p with
+  a^(p-1) not 1 modulo p^2). Eight came later: `ABC_APP_NAGELL_LJUNGGREN` (the
+  equation (x^n - 1) / (x - 1) = y^q has finitely many solutions with x,
+  y >= 2, n >= 3 and q >= 2), `ABC_APP_CONSECUTIVE_FULL` and
+  `ABC_APP_CONSECUTIVE_THREEFULL` (if 1/k + 1/l < 1, finitely many n have n
+  k-full and n + 1 l-full; finitely many n have n and n + 1 both 3-full),
+  `ABC_APP_COCHRANE_DRESSLER` (two numbers a < b with the same prime factors
+  differ by at least C a^(1/2 - e)), `ABC_APP_NON_WIEFERICH_COUNT`
+  (Silverman's count: at least c log x primes p <= x with a^(p-1) not 1 modulo
+  p^2, and no more than that is proved; `ABC_APP_NON_WIEFERICH` is its
+  corollary now), and `ABC_APP_POWERFUL_POWER_MINUS_ONE`,
+  `ABC_APP_POWERFUL_MERSENNE` and `ABC_APP_POWERFUL_FIBONACCI` (finitely many
+  powerful numbers x^n - 1 with x >= 2 and n >= 3, finitely many powerful
+  a^n - 1 for each a >= 2, finitely many powerful Fibonacci numbers). None has
+  a bound or a list of solutions: the proof of abc is not effective. The head
+  of the file lists the seventeen with their sources in the literature.
 - Mazur's conjecture on the topology of rational points is false.
   `MAZUR_CONJECTURE_FALSE` (`Extras/mazur_conjecture.ml`): there are n and
   a polynomial in n variables with integer coefficients such that the
@@ -245,6 +257,13 @@ the number of their hypotheses, and the axioms.)
   n a prime lies between n^3 and (n + 1)^3; this is known without a
   hypothesis (Ingham) and follows here from von Koch's theorem. The
   statements give no value for C or N.
+  `PRIMES_SHORT_INTERVAL_COUNT` and `NTH_PRIME_VON_KOCH`
+  (`Extras/primes_short_intervals.ml`), which the same check file prints: for
+  every e > 0 the number of the primes in (x, x + h] differs from h / log x by
+  at most C h / log(x)^2 for x^(1/2 + e) <= h <= x, and the n-th prime p
+  differs from the y with Li(y) = n by at most C sqrt(p) log(p)^2. Both follow
+  from `VON_KOCH_PI`. Selberg's theorem on almost all short intervals is not
+  proved.
 - Littlewood's bounds near the critical line, and the Mertens function.
   `LITTLEWOOD_ZETA_NEAR_LINE` (`Extras/littlewood_critical_line.ml`): there is
   C such that for |t| >= 3 and Re s >= 1/2 + 2 / log log |t| the absolute
@@ -271,6 +290,47 @@ the number of their hypotheses, and the axioms.)
   lemmas here. The exponent 2 - 2 sigma of the books inside the strip, the
   same bounds for Dirichlet L-functions and values of the constants are not
   proved.
+  `ZETA_ORDER_CRITICAL_STRIP`, `ZETA_ORDER_LITTLEWOOD`, `ZETA_MOMENTS` and
+  `ZETA_MOMENTS_LITTLEWOOD` (`Extras/zeta_strip_order.ml`), which the same
+  check file prints: for 0 <= Re s <= 1/2 and |t| >= 1 the absolute value of
+  zeta(s) is at most C |t|^(1/2 - Re s + e), for every e > 0, and for |t| >= 3
+  at most |t|^(1/2 - Re s) exp(C log |t| / log log |t|); the integral
+  of |zeta(1/2 + i t)|^(2k) over [0, T] is at most C T^(1 + e) for every k and
+  every e > 0, and that of |zeta(1/2 + i t)|^k at most
+  T exp(C log T / log log T) for T >= 3. The first is the upper half of
+  mu(sigma) = 1/2 - sigma for Lindelof's function mu; that it is an equality
+  is not proved. The third is the Lindelof hypothesis in the form of the mean
+  values (Hardy and Littlewood, 1923); that this form gives the hypothesis
+  back is not proved, and no asymptotic formula for a moment is proved.
+- The divisor problems of Piltz and of Dirichlet. `PILTZ_DIVISOR_PROBLEM`
+  (`Extras/piltz_divisor_problem.ml`): for every k >= 1 there is a polynomial
+  P of degree k - 1 with the leading coefficient 1 / (k - 1)! such that the
+  number of the k-tuples of positive integers with product at most x is
+  x P(log x) + O(x^(1/2 + e)) for every e > 0. This is the divisor problem of
+  Piltz with the exponent 1/2, which Hardy and Littlewood (1923) showed to be
+  equivalent to the Lindelof hypothesis; here the direction from the
+  hypothesis, in the form of the bound O(|t|^e) for zeta in the half-planes
+  Re s >= 1/2 + d (`ZH_XI_OVER_S_BOUND`, `Extras/zeta_halfplane.ml`), a
+  consequence of the Riemann hypothesis. The converse is not proved, and for
+  small k better exponents are known without hypothesis (for k = 2 Voronoi's
+  1/3 of 1903 and later improvements), which are not proved.
+  `DIRICHLET_DIVISOR_PROBLEM` (`Extras/dirichlet_divisor_problem.ml`): the sum
+  of the number of the divisors tau(n) over the n <= x is
+  x log x + (2 gamma - 1) x + O(sqrt(x)), Dirichlet's theorem (1849), by the
+  hyperbola method; it uses no hypothesis and reads HOL Light's library and
+  `Extras/kfree_numbers.ml` alone. No values are given for the constants; the
+  file of the second statement has the constant 8 in a lemma.
+- Cramer's mean value theorem. `CRAMER_MEAN_VALUE`
+  (`Extras/cramer_mean_value.ml`): there is C such that for every X >= 2 the
+  function (psi(x) - x)^2 is integrable over [X, 2 X] and its integral is at
+  most C X^2, where psi(x) is the sum of von Mangoldt's function over the
+  n <= x: psi(x) - x is O(sqrt(x)) in mean square (Cramer, 1922). A
+  consequence of the Riemann hypothesis, by the explicit formula of the files
+  of von Koch's theorem for a smooth weight, a mean value lemma for sums over
+  the zeros and the sum over the pairs of the zeros (`CM_MEAN_SQUARE`,
+  `CM_ZERO_PAIRS`, `Extras/zero_pair_sums.ml`; lemmas here). No value of the
+  constant and no asymptotic formula is proved; Selberg's theorem on the
+  primes in almost all short intervals is not proved.
 - The series of Riesz and of Hardy and Littlewood. `RIESZ_SERIES_BOUND`
   (`Extras/riesz_criterion.ml`): for every e > 0 there is C such that for real
   x >= 1 the series of the (-1)^(k+1) x^k / ((k-1)! zeta(2k)) over k >= 1
@@ -286,6 +346,13 @@ the number of their hypotheses, and the axioms.)
   is not proved. The two identities use no hypothesis and are proved from HOL
   Light's library and `Extras/kfree_numbers.ml` alone, by a change of the
   order of two summations. No value is given for C.
+  `BAEZ_DUARTE_BOUND` and `BAEZ_DUARTE_MOBIUS` (`Extras/baez_duarte.ml`), which
+  the same check file prints: the numbers of Maslanka, the sums c(k) of the
+  (-1)^j binom(k,j) / zeta(2j + 2) over j <= k, are at most C k^(-3/4 + e) in
+  absolute value for every e > 0, and c(k) is the sum of the
+  (mu(n) / n^2) (1 - 1/n^2)^k over n >= 1. The bound is the direction from the
+  hypothesis of the criterion of Baez-Duarte (2005); the other direction is
+  not proved. The identity uses no hypothesis.
 - The squarefree numbers. `SQUAREFREE_COUNT` (`Extras/squarefree_count.ml`):
   for every e > 0 there is C such that the number of the squarefree n <= x
   differs from 6 x / pi^2 by at most C x^(2/5 + e), for real x >= 1.
@@ -544,6 +611,32 @@ the number of their hypotheses, and the axioms.)
   modulo the base field. These are the facts on the fields in Hooley's proof.
   They are proved from HOL Light's library alone: the load reads no other file
   of this repository.
+  `KUMMER_ODD_PRIME_POWER_DEGREE`, `KUMMER_ODD_PRIME_POWER_DEGREE_POW`,
+  `KUMMER_2_POWER_DEGREE` and `KUMMER_4_POWER_DEGREE`
+  (`Extras/kummer_prime_power.ml`), which the same check file prints: the
+  degrees for k = q^j a power of a prime: k phi(k) for q odd and a not a q-th
+  power, k phi(k) / q for the base a^q, and for q = 2 the degrees 2, 8 and
+  2^(2j-2) for the base 2 and 1, 4 and 2^(2j-3) for the base 4 (j = 1, j = 2,
+  j >= 3). They use no hypothesis; the degree for every index and every base
+  is not proved.
+- Hasse's densities. `HASSE_TWO_POWER_PLUS_ONE` (`Extras/hasse_density.ml`):
+  the number of the primes p <= x that divide some number 2^n + 1 differs from
+  (17/24) times the integral of 1 / log t from 2 to x by at most
+  C sqrt(x) log(x)^2. `HASSE_ORDER_DIVISIBLE`: for an odd prime q and an
+  integer a that is not a q-th power the number of the primes p <= x, not
+  dividing a, for which q divides the order of a modulo p differs from
+  q / (q^2 - 1) times the integral by at most C sqrt(x) log(x)^2, with C
+  depending on q and a. `HASSE_DENSITY_TWO` and `HASSE_DENSITY_ODD`: the
+  proportions of these primes among the primes up to N tend to 17/24 and to
+  q / (q^2 - 1). Hasse's densities (1965, 1966) themselves need no hypothesis;
+  what is proved here is the count with the error term of the extended Riemann
+  hypothesis, which is a theorem here, and the densities from it; the proof
+  without hypothesis is not here. The hypothesis enters through
+  `KUMMER_SPLIT_COUNT_FIELD` (`Extras/kummer_split_primes.ml`), the count of
+  the primes that split completely in a Kummer field in terms of its degree, a
+  lemma here; the elementary part is `Extras/hasse_orders.ml`, and the passage
+  to the density `ARTIN_DENSITY_LIMIT_GENERAL`
+  (`Extras/artin_primitive_roots.ml`).
 - Dirichlet L-functions to the right of the critical line.
   `GRH_LFUNCTION_HALFPLANE_BOUND` (`Extras/lindelof_lfunctions.ml`): for a
   character chi modulo q that is not principal, L(s, chi) and 1/L(s, chi)
@@ -662,7 +755,7 @@ below:
   the theorem `ABC_RATIONAL_REDUCTION` through the radical bound for binary
   forms, `ABC_APP_LANGEVIN_FORM` (`ABC/abc_app_langevin.ml`), which rests on
   Belyi's theorem for polynomials (`ABC/abc_app_belyi.ml`); these are files
-  that H10 uses as well. Of the nine consequences only the lemmas of
+  that H10 uses as well. Of the seventeen consequences only the lemmas of
   `Extras/abc_app_restored.ml`.
 - Szpiro's conjecture from abc: the theorem `ABC_RATIONAL_REDUCTION` in the
   form `ABC_APP_GCD` (`Extras/abc_app_restored.ml`). For the curves it takes
@@ -780,6 +873,29 @@ below:
   `RVM_COUNT_GENERAL` among them; for the gaps
   `RIEMANN_VON_MANGOLDT_LITTLEWOOD_LINE` and four lemmas of
   `Extras/zero_ordinates.ml`. Nothing of ERH.
+- The theorems of the items on the order of zeta in the critical strip, the
+  primes in short intervals, the numbers of Maslanka, Cramer's mean value
+  theorem and the divisor problem of Piltz from RH: the first through the four
+  bounds for zeta in Re s >= 1/2 (`LINDELOF_HYPOTHESIS`,
+  `LINDELOF_HYPOTHESIS_HALFPLANE`, `LITTLEWOOD_ZETA_CRITICAL_LINE`,
+  `LITTLEWOOD_ZETA_HALFPLANE`) and the functional equation
+  (`RVM_ZETA_HYPOTHESES`, `Extras/zero_counting.ml`; `GARG_LGAMMA_STIRLING`,
+  `Extras/gamma_argument.ml`); the second through `VON_KOCH_PI`; the third
+  through `RZ_MOBIUS_DECAY` (`Extras/riesz_criterion.ml`); the fourth through
+  the lemma `VK_XI_ZERO_HALF`, cited in three lemmas of
+  `Extras/zero_pair_sums.ml` (`CM_ZEROS_ORDINATES` among them), with
+  `VK_EXPLICIT_ZEROS`, `VK_LD_ZERO_RING` and `VK_LD_RING_SUM` of the files of
+  von Koch's theorem, which serve as they stand; the fifth through
+  `ZH_XI_OVER_S_BOUND` (`Extras/zeta_halfplane.ml`) and the general theorem
+  `MF_PARTIAL_SUMS_HALFPLANE` (`Extras/mertens_function.ml`). Dirichlet's
+  theorem on the divisors, the identity for the numbers of Maslanka, the
+  degrees of the Kummer fields of prime power index and
+  `Extras/hasse_orders.ml` stand on HOL Light's library and on files of
+  `Extras/` that read the library alone. The counts with the error term under
+  Hasse's densities from ERH, through `SPLIT_PRIMES_COUNT` in
+  `KUMMER_SPLIT_COUNT_FIELD`. The eight further consequences of abc through
+  `ABC_APP_COPRIME` (`ABC/abc_app_lib.ml`) and `ABC_APP_HALL_ABC`
+  (`Extras/abc_app_hall.ml`).
 - Primes in arithmetic progressions, the least non-residue and Miller's test
   from the GRH forms and from RH: `ERH_GRH_DIRICHLET_L_ZEROS`
   (`RH/grh_lfun.ml`), cited once, for the characters that are not principal;
@@ -815,7 +931,9 @@ below:
   ramified in a Galois extension from `Extras/ramified_primes.ml`.
 - Artin's conjecture from ERH, through the prime ideal theorem:
   `SPLIT_PRIMES_COUNT` (`Extras/least_prime_ideal.ml`), cited once, in
-  `KUMMER_SPLIT_COUNT`; and `VON_KOCH_PI` for the density. The Kummer fields
+  `KUMMER_SPLIT_COUNT_FIELD`, the count for a general Kummer field, of which
+  `KUMMER_SPLIT_COUNT` is the case of squarefree k; and `VON_KOCH_PI` for
+  the density. The Kummer fields
   with their degrees (`Extras/kummer_fields.ml`,
   `Extras/kummer_discriminant.ml`, `Extras/kummer_degree.ml`), the part of
   Hooley's sieve that needs no number field (`Extras/hooley_sieve.ml`) and the
@@ -860,7 +978,7 @@ library of HOL Light (its core, which is loaded before, is not counted).
     Beal    Beal/beal_conjecture.ml                1,229  1,049        180
     FLT     Extras/beal_fermat_direct.ml           1,079    901        178
     Catalan Extras/catalan_conjecture.ml           1,135    903        232
-    Conseq  Extras/abc_consequences.ml               665    537        128
+    Conseq  Extras/abc_consequences.ml               671    541        130
     Mazur   Extras/mazur_conjecture.ml             1,161    895        266
     Koch    Extras/von_koch.ml                       964    832        132
     Forms   Extras/riemann_hypothesis_forms.ml       957    829        128
@@ -903,6 +1021,14 @@ library of HOL Light (its core, which is loaded before, is not counted).
     MertLw  Extras/mertens_littlewood.ml             972    843        129
     ZerosLw Extras/zero_counting_littlewood.ml       972    843        129
     ZGaps   Extras/zero_gaps.ml                      974    845        129
+    ZStrip  Extras/zeta_strip_order.ml               972    843        129
+    PShort  Extras/primes_short_intervals.ml         968    836        132
+    BaezD   Extras/baez_duarte.ml                    968    839        129
+    CramMV  Extras/cramer_mean_value.ml              969    840        129
+    KumPow  Extras/kummer_prime_power.ml              89      3         86
+    Hasse   Extras/hasse_density.ml                1,404  1,215        189
+    Piltz   Extras/piltz_divisor_problem.ml          986    837        149
+    DirDiv  Extras/dirichlet_divisor_problem.ml       53      2         51
 
 The load of ERH contains 939 of the 956 files of the load of RH and adds
 406; the load of H10 contains that of abc. The line FLT is Fermat's Last
@@ -910,15 +1036,16 @@ Theorem without the searches: its top file and 1,078 of the 1,229 files of
 the load of Beal. The line Catalan is Catalan's conjecture: the load of
 FLT, its top file, one more file of `Beal/` and 54 files of HOL Light, 51
 of them of its `Baker/`. The line Conseq is the consequences of the abc
-conjecture: the load of abc, one more file of `ABC/` and 9 files of
-`Extras/`. The line Mazur is the statement on Mazur's conjecture: the
+conjecture: the load of abc, one more file of `ABC/`, 13 files of
+`Extras/` and 2 files of HOL Light. The line Mazur is the statement on
+Mazur's conjecture: the
 load of H10 and its top file. The line Koch is von Koch's theorem: the
 load of RH, 4 files of `Extras/` and 4 files of HOL Light, all of its
 `Sieve/`. The line Forms is the two classical forms of the Riemann
 hypothesis: the load of RH and its top file. The line Belyi is Roth's
 theorem and Mordell's conjecture for hyperelliptic curves: the load of
 abc, 5 more files of `ABC/`, 5 files of `Extras/` and 4 files of HOL
-Light; it has none of the seven files of the nine consequences. The
+Light; it has none of the eleven files of the seventeen consequences. The
 line Szpiro is Szpiro's conjecture: the load of abc, 52 files of the
 repository that the load of H10 has as well (47 of them of `Elliptic/`),
 9 files of `Extras/` and 63 files of HOL Light. The line LH is the
@@ -999,7 +1126,7 @@ files of HOL Light, and beyond them PowVal 5 files of `ABC/`, 3 files of
 The line LOrdin is the second top file of the check file of the zeros of
 Dirichlet L-functions, their zeros in short intervals: the loads of
 Lzeros and of Ordin and its top file.
-The lines LCrit and MertLw are the two top files of the check file of
+The lines LCrit and MertLw are the first two top files of the check file of
 Littlewood's bounds near the critical line and of the Mertens function:
 LCrit has the load of LH and 7 files of `Extras/`, MertLw the loads of
 LCrit and of Liouv and its top file. The lines ZerosLw and ZGaps are the
@@ -1007,13 +1134,33 @@ two top files of the check file of the zeros counted with Littlewood's
 remainder and of their gaps: ZerosLw has the loads of Zeros and of LCrit
 and its top file, ZGaps the loads of ZerosLw and of Ordin and its top
 file. None of the four reads a file of HOL Light beyond the load of LH.
+The lines ZStrip, PShort and BaezD are further top files of the check
+files of Littlewood's bounds near the critical line, of Cramer's theorem
+and of the series of Riesz: the order of zeta in the critical strip with
+its moments, the primes in short intervals, and the numbers of Maslanka.
+ZStrip has the loads of LCrit and of Zeros and its top file, PShort the
+load of Gaps and 2 files of `Extras/`, BaezD the load of Riesz and its
+top file. The line CramMV is Cramer's mean value theorem: the load of
+Zeros and 5 files of `Extras/`. The line KumPow is the third top file of
+the check file of the Kummer fields, the fields of prime power index: the
+load of KumDeg and its top file, and no file of the foundation or of a
+proof. The line Hasse is Hasse's densities: the loads of Ideals and of
+KumPow, 6 files of `Extras/` and 11 files of HOL Light; it has the files
+of the load of Artin but for `Extras/artin_conjecture.ml` and
+`Extras/artin_density.ml`, and 3 files of `Extras/` more. The lines
+Piltz and DirDiv are the two top files of
+the check file of the divisor problems of Piltz and of Dirichlet: Piltz
+has the load of RH, 9 files of `Extras/` and 21 files of HOL Light, all of
+its `Sieve/`; DirDiv is 2 files of `Extras/` and 51 files of HOL Light,
+and no file of the foundation or of a proof.
 Of the 284 files of the foundation the
 RH family loads 265, and so do Progr, Nonres, Miller, Ideals, Lfun, Quad,
-Artin, Short, Frob, Proot, Lzeros, Littl, ChSums and LOrdin; Koch, Forms, LH,
-Mertens, Gaps, MertThm, Liouv, Zeros, Redh, MertC, Farey, Riesz, Sqfree,
-Ordin, LCrit, MertLw, ZerosLw and ZGaps the 263 of the load of RH, abc,
-H10, Conseq, Mazur, Belyi, Szpiro, PowVal and Mers 270, Beal, FLT, Catalan
-and 4-full 244, and Kummer, KumDeg, Mert3 and Gronw none. The optional file
+Artin, Short, Frob, Proot, Lzeros, Littl, ChSums, LOrdin and Hasse; Koch,
+Forms, LH, Mertens, Gaps, MertThm, Liouv, Zeros, Redh, MertC, Farey, Riesz,
+Sqfree, Ordin, LCrit, MertLw, ZerosLw, ZGaps, ZStrip, PShort, BaezD, CramMV
+and Piltz the 263 of the load of RH, abc, H10, Conseq, Mazur, Belyi,
+Szpiro, PowVal and Mers 270, Beal, FLT, Catalan and 4-full 244, and
+Kummer, KumDeg, Mert3, Gronw, KumPow and DirDiv none. The optional file
 `H10/undecidability.ml` adds 7 files to the load of H10.
 
 ## 4. The documents

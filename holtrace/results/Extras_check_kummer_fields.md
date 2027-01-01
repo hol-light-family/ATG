@@ -4,10 +4,10 @@ The tables of `python3 -I holtrace/results_table.py WORK_DIR/run/Extras_check_ku
 
 | step | cpu time | peak memory |
 | --- | --- | --- |
-| traced load (one session) | 43 min | 2.2 GiB |
+| traced load (one session) | 46 min | 2.1 GiB |
 | replay of the segments (one session) | 11 min | 1.2 GiB |
-| C checker, all 24 segments (a segment: 1 to 1 s) | 19 s | 0.4 GiB (largest segment) |
-| link check (all its processes) | 164 s | 0.2 GiB (largest process) |
+| C checker, all 24 segments (a segment: 1 to 1 s) | 20 s | 0.4 GiB (largest segment) |
+| link check (all its processes) | 162 s | 0.2 GiB (largest process) |
 
 | segment | bytes | lines | types | terms | inferences | type definitions | C checker |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -34,36 +34,36 @@ The tables of `python3 -I holtrace/results_table.py WORK_DIR/run/Extras_check_ku
 | 21 | 50,371,187 | 7,006,535 | 18,776 | 3,326,085 | 1,830,299 | 16 | verified |
 | 22 | 50,289,904 | 6,943,706 | 22,417 | 3,319,112 | 1,800,551 | 18 | verified |
 | 23 | 50,108,642 | 6,990,489 | 19,457 | 3,410,751 | 1,779,765 | 10 | verified |
-| 24 | 42,114,304 | 5,713,510 | 15,346 | 2,726,138 | 1,486,009 | 17 | verified |
-| all | 1,214,899,645 | 173,383,114 | 533,831 | 83,143,490 | 44,828,337 | 383 | 24 of 24 |
+| 24 | 43,038,423 | 5,835,204 | 15,398 | 2,779,284 | 1,520,255 | 17 | verified |
+| all | 1,215,823,764 | 173,504,808 | 533,883 | 83,196,636 | 44,862,583 | 383 | 24 of 24 |
 
 | segment | alive | named | linked | axioms | constants matched | new | types matched | new | cpu |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 8,180 | 7,879 | 0 | 3 | 263 | 0 | 19 | 0 | 16 s |
 | 2 | 5,202 | 2,610 | 2,289 | 1 | 203 | 71 | 12 | 2 | 17 s |
-| 3 | 3,946 | 2,068 | 1,567 | 2 | 223 | 64 | 10 | 1 | 18 s |
+| 3 | 3,946 | 2,068 | 1,567 | 2 | 223 | 64 | 10 | 1 | 19 s |
 | 4 | 3,559 | 1,939 | 1,300 | 2 | 225 | 73 | 10 | 0 | 18 s |
-| 5 | 3,511 | 1,487 | 1,679 | 1 | 282 | 38 | 11 | 1 | 23 s |
+| 5 | 3,511 | 1,487 | 1,679 | 1 | 282 | 38 | 11 | 1 | 24 s |
 | 6 | 3,383 | 1,220 | 1,755 | 2 | 331 | 49 | 13 | 0 | 20 s |
 | 7 | 4,026 | 1,836 | 1,762 | 1 | 344 | 49 | 16 | 1 | 20 s |
-| 8 | 4,017 | 2,374 | 1,324 | 1 | 201 | 89 | 12 | 2 | 18 s |
+| 8 | 4,017 | 2,374 | 1,324 | 1 | 201 | 89 | 12 | 2 | 19 s |
 | 9 | 4,025 | 1,777 | 1,900 | 1 | 283 | 36 | 14 | 0 | 20 s |
-| 10 | 4,760 | 2,561 | 1,755 | 1 | 336 | 65 | 21 | 0 | 103 s |
+| 10 | 4,760 | 2,561 | 1,755 | 1 | 336 | 65 | 21 | 0 | 101 s |
 | 11 | 4,992 | 2,655 | 1,950 | 1 | 304 | 44 | 19 | 0 | 21 s |
-| 12 | 4,751 | 1,744 | 2,609 | 1 | 342 | 17 | 19 | 0 | 20 s |
+| 12 | 4,751 | 1,744 | 2,609 | 1 | 342 | 17 | 19 | 0 | 22 s |
 | 13 | 4,799 | 2,001 | 2,448 | 1 | 293 | 24 | 16 | 0 | 24 s |
-| 14 | 4,631 | 1,499 | 2,728 | 1 | 357 | 10 | 18 | 0 | 24 s |
-| 15 | 4,519 | 1,387 | 2,671 | 1 | 403 | 17 | 20 | 0 | 29 s |
-| 16 | 4,164 | 1,704 | 2,067 | 1 | 336 | 24 | 16 | 0 | 26 s |
-| 17 | 4,521 | 1,939 | 2,188 | 1 | 344 | 13 | 18 | 0 | 25 s |
-| 18 | 4,860 | 1,766 | 2,692 | 1 | 367 | 2 | 16 | 0 | 24 s |
-| 19 | 6,871 | 2,432 | 3,993 | 1 | 379 | 37 | 15 | 0 | 23 s |
-| 20 | 7,559 | 3,311 | 3,527 | 1 | 640 | 40 | 20 | 0 | 21 s |
+| 14 | 4,631 | 1,499 | 2,728 | 1 | 357 | 10 | 18 | 0 | 25 s |
+| 15 | 4,519 | 1,387 | 2,671 | 1 | 403 | 17 | 20 | 0 | 30 s |
+| 16 | 4,164 | 1,704 | 2,067 | 1 | 336 | 24 | 16 | 0 | 27 s |
+| 17 | 4,521 | 1,939 | 2,188 | 1 | 344 | 13 | 18 | 0 | 24 s |
+| 18 | 4,860 | 1,766 | 2,692 | 1 | 367 | 2 | 16 | 0 | 25 s |
+| 19 | 6,871 | 2,432 | 3,993 | 1 | 379 | 37 | 15 | 0 | 24 s |
+| 20 | 7,559 | 3,311 | 3,527 | 1 | 640 | 40 | 20 | 0 | 22 s |
 | 21 | 5,404 | 1,075 | 3,860 | 1 | 423 | 13 | 16 | 0 | 25 s |
 | 22 | 4,489 | 1,074 | 2,862 | 2 | 498 | 17 | 18 | 0 | 23 s |
 | 23 | 3,410 | 750 | 2,239 | 1 | 374 | 26 | 10 | 0 | 24 s |
-| 24 | 0 | 0 | 2,123 | 0 | 398 | 5 | 17 | 0 | 19 s |
-| all | 109,579 | 49,088 | 53,288 | 29 | 8,149 | 823 | 376 | 7 | 602 s |
+| 24 | 0 | 0 | 2,146 | 0 | 398 | 5 | 17 | 0 | 20 s |
+| all | 109,579 | 49,088 | 53,311 | 29 | 8,149 | 823 | 376 | 7 | 609 s |
 
 | theorem | sha256 of the statement | sha256 with the definitions | constants | types |
 | --- | --- | --- | --- | --- |
@@ -74,15 +74,20 @@ The tables of `python3 -I holtrace/results_table.py WORK_DIR/run/Extras_check_ku
 | `KUMMER_2_COMPLEX` | `e0b3a40fac4e..` | `91d53ce9b77a..` | 167 | 15 |
 | `KUMMER_DEGREE` | `964f0f3a47aa..` | `82206a8e5453..` | 122 | 8 |
 | `KUMMER_POWER_DEGREE` | `d62a3976a915..` | `bfe071799cb1..` | 88 | 8 |
+| `KUMMER_ODD_PRIME_POWER_DEGREE` | `4fac2b99ef35..` | `abd34360eca9..` | 113 | 8 |
+| `KUMMER_ODD_PRIME_POWER_DEGREE_POW` | `8d8cdf3e9ed4..` | `d3252e9fff09..` | 113 | 8 |
+| `KUMMER_2_POWER_DEGREE` | `21bda06091ee..` | `100eafe2e6a0..` | 98 | 8 |
+| `KUMMER_4_POWER_DEGREE` | `f41ff04a9b5a..` | `5a23d2b80d8b..` | 98 | 8 |
 
-The 7 lines of the traced session; the replay has the same lines, the link check has the same lines.
+The 11 lines of the traced session; the replay has the same lines, the link check has the same
+lines.
 
 ```
-HEADLINES listed=7 same=7 different=0 missing=0 with_hypotheses=0 lines_of_the_traced_session=7
+HEADLINES listed=11 same=11 different=0 missing=0 with_hypotheses=0 lines_of_the_traced_session=11
     over_the_core=0 core_statements=0 core_different=0
 AXIOM exists f. ONE_ONE f /\ ~ONTO f
 AXIOM forall P x. P x ==> P ((@) P)
 AXIOM forall t. (\x. t x) = t
 REPLAY-DONE ok=true segments=24 axioms=3 definitions=1086 typedef_thms=52 headlines_ok=true
-    cpu=668.4 rss_kb=672520 hwm_kb=1272128
+    cpu=676.2 rss_kb=680336 hwm_kb=1268684
 ```

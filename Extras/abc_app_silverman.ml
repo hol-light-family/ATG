@@ -1,35 +1,147 @@
 (* ========================================================================= *)
-(* Silverman's theorem from the abc conjecture.                              *)
+(* Silverman's theorem from the abc conjecture: for every base a >= 2 the    *)
+(* primes p <= x with a^(p-1) not congruent to 1 modulo p^2 are at least     *)
+(* c log x.                                                                  *)
 (*                                                                           *)
-(* J. H. Silverman, Wieferich's criterion and the abc-conjecture,            *)
-(* J. Number Theory 30 (1988) 226-237: for every base a >= 2 there are       *)
-(* infinitely many primes p with a^(p-1) not congruent to 1 mod p^2          *)
-(* (non-Wieferich primes to base a), from the abc conjecture.                *)
+(*   ABC_APP_NON_WIEFERICH_COUNT                                             *)
+(*     |- !a. 2 <= a                                                         *)
+(*            ==> ?c X. &0 < c /\                                            *)
+(*                      !x. X <= x                                           *)
+(*                          ==> c * log x                                    *)
+(*                              <= &(CARD {p | prime p /\ &p <= x /\         *)
+(*                                             ~((a EXP (p - 1) == 1)        *)
+(*                                               (mod (p EXP 2)))})          *)
+(*   ABC_APP_NON_WIEFERICH                                                   *)
+(*     |- !a. 2 <= a                                                         *)
+(*            ==> INFINITE {p | prime p /\                                   *)
+(*                              ~((a EXP (p - 1) == 1) (mod (p EXP 2)))}     *)
 (*                                                                           *)
-(* Exports.                                                                  *)
-(* - ABC_APP_WIEFERICH_LIFT (without abc): if p is a Wieferich prime to      *)
-(*   base a (not dividing a) and a^n is 1 mod p, then a^n is 1 mod p^2.      *)
-(* - ABC_APP_NON_WIEFERICH: to every base a >= 2 the non-Wieferich primes    *)
-(*   are infinitely many.                                                    *)
+(* In words: a prime p with a^(p-1) = 1 (mod p^2) is called a Wieferich      *)
+(* prime to the base a (1093 and 3511 are such primes for a = 2). For every  *)
+(* a >= 2 there are c > 0 and X such that for all x >= X at least c log x    *)
+(* primes p <= x are not Wieferich primes to the base a; in particular       *)
+(* these primes are infinitely many. The statements have no hypothesis: the  *)
+(* abc conjecture is a theorem of this repository (ABC_RATIONAL_REDUCTION of *)
+(* ABC/abc_rational_deduction.ml), cited here in the form ABC_APP_COPRIME of *)
+(* ABC/abc_app_lib.ml. The constants c and X are only said to exist (X comes *)
+(* from the constant of the abc theorem), and the count is c log x and no    *)
+(* more. The primes that divide a are counted: for them a^(p-1) is 0         *)
+(* modulo p.                                                                 *)
 (*                                                                           *)
-(* Proof.  Lift: with k the order of a mod p and p - 1 = k j, x = a^k is     *)
-(* 1 + t p and x^j is 1 + j t p mod p^2 (ABC_APP_SILVERMAN_BINOMIAL_CONG),   *)
-(* so p divides j t, hence t, as j < p.  Main theorem: if the set S of the   *)
-(* non-Wieferich primes were finite with product P, then for n > 0 the       *)
-(* number (a^n - 1) P^2 is powerful (a prime dividing a^n - 1 but not P is   *)
-(* Wieferich, so its square divides a^n - 1 by the lift), hence              *)
-(* rad(a^n - 1)^2 <= P^2 (a^n - 1) (ABC_APP_SILVERMAN_RADICAL_BOUND).        *)
-(* abc with e = 1/2 on 1 + (a^n - 1) = a^n then gives a^n <= C^4 (P a)^6     *)
-(* for all n > 0 (ABC_APP_SILVERMAN_REAL_BOUND), which is false.             *)
+(* The source is J. H. Silverman, "Wieferich's criterion and the             *)
+(* abc-conjecture", Journal of Number Theory 30 (1988), 226-237.             *)
 (*                                                                           *)
-(* Internal lemmas: ABC_APP_SILVERMAN_BINOMIAL_CONG,                         *)
-(* ABC_APP_SILVERMAN_CONG_LIFT, ABC_APP_SILVERMAN_LT_EXP,                    *)
-(* ABC_APP_SILVERMAN_RADICAL_BOUND, ABC_APP_SILVERMAN_RPOW_POW (from         *)
-(* x <= k r^s with s q = p to x^q <= k^q r^p), ABC_APP_SILVERMAN_REAL_BOUND. *)
-(* The abc input is the theorem ABC_RATIONAL_REDUCTION of                    *)
-(* ABC/abc_rational_deduction.ml, which states abc_conjecture of             *)
-(* ABC/abc_basic.ml; the radical lemmas come from ABC/abc_app_lib.ml and     *)
-(* Extras/abc_app_restored.ml.                                               *)
+(* Three steps are stated for themselves; the first two use no hypothesis,   *)
+(* the third is from abc:                                                    *)
+(*                                                                           *)
+(*   ABC_APP_WIEFERICH_LIFT                                                  *)
+(*     |- !a n p. prime p /\ ~(p divides a) /\                               *)
+(*                (a EXP (p - 1) == 1) (mod (p EXP 2)) /\                    *)
+(*                (a EXP n == 1) (mod p)                                     *)
+(*                ==> (a EXP n == 1) (mod (p EXP 2))                         *)
+(*   ABC_APP_SILVERMAN_DENSITY                                               *)
+(*     |- !N. &N / &7                                                        *)
+(*            <= &(CARD {n | 1 <= n /\ n <= N /\                             *)
+(*                           sum {q | prime q /\ q divides n} (\q. inv(&q))  *)
+(*                           <= &7 / &8})                                    *)
+(*   ABC_APP_SILVERMAN_PRIMITIVE                                             *)
+(*     |- !a. 2 <= a                                                         *)
+(*            ==> ?N. !n. N <= n /\                                          *)
+(*                        sum {q | prime q /\ q divides n} (\q. inv(&q))     *)
+(*                        <= &7 / &8                                         *)
+(*                        ==> ?p. prime p /\ order p a = n /\                *)
+(*                                p divides a EXP n - 1 /\                   *)
+(*                                ~(p EXP 2 divides a EXP n - 1)             *)
+(*                                                                           *)
+(* In words: if p is a Wieferich prime to the base a and a^n is 1 modulo p,  *)
+(* then a^n is 1 modulo p^2. Write s(n) for the sum of 1/q over the primes q *)
+(* that divide n: at least one seventh of the numbers n <= N have            *)
+(* s(n) <= 7/8; and for every large n with s(n) <= 7/8 some prime p divides  *)
+(* a^n - 1 exactly once (p^2 does not divide it) and a has the order n       *)
+(* modulo p.                                                                 *)
+(*                                                                           *)
+(* In the statements:                                                        *)
+(*                                                                           *)
+(* - a, n, N, p and q are natural numbers, & embeds them in the real         *)
+(*   numbers, c, X and x are real numbers, and log is the natural logarithm. *)
+(*   The subtraction of natural numbers is cut off at 0; for a >= 2 and      *)
+(*   n >= 1 the term a EXP n - 1 is the number a^n - 1 >= 1.                 *)
+(* - order p a (Library/pocklington.ml of HOL Light) is the order of a       *)
+(*   modulo p: the number d with a^k = 1 (mod p) exactly for the multiples k *)
+(*   of d. For a prime p that does not divide a it is the least d >= 1 with  *)
+(*   p | a^d - 1.                                                            *)
+(* - abc_radical m (ABC/abc_basic.ml) is the radical of m, the product of    *)
+(*   the primes that divide m, written rad(m) below.                         *)
+(*                                                                           *)
+(* The route.                                                                *)
+(* - The lift (ABC_APP_WIEFERICH_LIFT, with ABC_APP_SILVERMAN_BINOMIAL_CONG  *)
+(*   and ABC_APP_SILVERMAN_CONG_LIFT). With k the order of a modulo p and    *)
+(*   p - 1 = k j, x = a^k is 1 + t p, and x^j is 1 + j t p modulo p^2; so p  *)
+(*   divides j t, hence t, as j < p. So a^k is 1 modulo p^2, and k divides   *)
+(*   n.                                                                      *)
+(* - The density (ABC_APP_SILVERMAN_DENSITY). The sum of s(n) over n <= N is *)
+(*   the sum over the primes q of 1/q times the number of the multiples of q *)
+(*   up to N, which is at most N/q (CARD_MULTIPLES_LE of Sieve/nt.ml of HOL  *)
+(*   Light); and the sum of 1/q^2 over q >= 2 is at most 1/4 + 1/2           *)
+(*   (SUM_INV_SQUARE_TAIL of the same file). So the sum of s(n) is at most   *)
+(*   3N/4. As 1 - (8/7) s(n) is at most 1 if s(n) <= 7/8 and at most 0       *)
+(*   otherwise, the n <= N with s(n) <= 7/8 are at least                     *)
+(*   N - (8/7)(3/4)N = N/7.                                                  *)
+(* - The primes that divide exactly once (ABC_APP_SILVERMAN_RADICAL_EXACT).  *)
+(*   For m >= 1 let u be the product of the primes p such that p divides m   *)
+(*   and p^2 does not. Then rad(m)^2 divides u m, so that rad(m)^2 <= u m.   *)
+(* - The orders (ABC_APP_SILVERMAN_ORDER_DIVISOR,                            *)
+(*   ABC_APP_SILVERMAN_PROPER_ORDERS). Let p divide a^n - 1, n >= 1, and let *)
+(*   the order d of a modulo p be different from n. Then n = d j with j > 1, *)
+(*   and for a prime q that divides j the order d divides n/q, so that p     *)
+(*   divides a^(n/q) - 1. Hence a product of distinct primes of this kind    *)
+(*   divides the product of the numbers a^(n/q) - 1 over the primes q that   *)
+(*   divide n, and is at most a^k, where k is the sum of n/q, that is,       *)
+(*   n s(n).                                                                 *)
+(* - A prime of order n (ABC_APP_SILVERMAN_PRIMITIVE). Let s(n) <= 7/8, so   *)
+(*   that 8 k <= 7 n, let m = a^n - 1 and u as above, and suppose that no    *)
+(*   prime that divides m exactly once has the order n. Then u <= a^k. The   *)
+(*   abc theorem with the exponent 18/17, for 1 + m = a^n, gives             *)
+(*   a^n < C r^(18/17) with r = rad(m a^n) <= a rad(m)                       *)
+(*   (ABC_APP_RADICAL_MUL_LE, ABC_APP_RADICAL_POW, ABC_APP_RADICAL_LE of     *)
+(*   Extras/abc_app_restored.ml), and r^2 <= a^2 u m <= a^(2 + k + n). In    *)
+(*   17th powers (ABC_APP_SILVERMAN_RPOW_POW: x <= c r^s with s q = p gives  *)
+(*   x^q <= c^q r^p): a^(17 n) <= C^17 r^18 <= C^17 a^(9 (2 + k + n)), that  *)
+(*   is, a^d <= C^17 a^18 for d = 8 n - 9 k, and n <= 8 d. As d < a^d        *)
+(*   (ABC_APP_SILVERMAN_LT_EXP), n < 8 C^17 a^18. Beyond this bound there is *)
+(*   a prime as claimed.                                                     *)
+(* - The count (ABC_APP_NON_WIEFERICH_COUNT). Let N be the bound of the last *)
+(*   step, x >= a^(14 N + 2), and M the integer part of log x / log a, so    *)
+(*   that a^M <= x. For every n with N <= n <= M and s(n) <= 7/8 take a      *)
+(*   prime p as in the last step: p <= a^n - 1 < x; p does not divide a; and *)
+(*   p is not a Wieferich prime, as else p^2 would divide a^n - 1 by the     *)
+(*   lift. The order of a modulo p is n: these n are values of the order on  *)
+(*   the primes that are counted, and so their number, at least M/7 - N by   *)
+(*   the density, is at most the count. And M/7 - N >= log x / (14 log a),   *)
+(*   as log x / log a >= 14 N + 2.                                           *)
+(* - The infinitude (ABC_APP_NON_WIEFERICH): a finite set of such primes     *)
+(*   would bound c log x for all large x.                                    *)
+(*                                                                           *)
+(* Two more lemmas treat the case of finitely many such primes with the      *)
+(* product P, which the theorem excludes: then (a^n - 1) P^2 is powerful by  *)
+(* the lift, and rad(a^n - 1)^2 <= P^2 (a^n - 1)                             *)
+(* (ABC_APP_SILVERMAN_RADICAL_BOUND, with ABC_APP_RADICAL_POWERFUL and       *)
+(* ABC_APP_RADICAL_MONO); and x <= c r^(3/2) with r^2 <= b x gives           *)
+(* x <= c^4 b^3 (ABC_APP_SILVERMAN_REAL_BOUND), so that the abc theorem with *)
+(* the exponent 3/2 would bound a^n by C^4 (P a)^6 for all n. The theorems   *)
+(* above do not use them.                                                    *)
+(*                                                                           *)
+(* The file needs the proof of the abc conjecture with the library for its   *)
+(* applications (ABC/abc_basic.ml: the radical; ABC/abc_app_lib.ml:          *)
+(* ABC_APP_COPRIME, ABC_APP_NPRODUCT_PRIMES_EXP_DIVIDES and                  *)
+(* ABC_APP_RADICAL_MONO; Extras/abc_app_restored.ml: the radical lemmas      *)
+(* named above). Of HOL Light it uses, through Tensor/lib_prelude.ml,        *)
+(* Library/pocklington.ml (the order with ORDER_DIVIDES and ORDER_EQ_0;      *)
+(* FERMAT_LITTLE_PRIME), Library/floor.ml, Library/products.ml (EXP_NSUM,    *)
+(* NPRODUCT_LE), 100/bertrand.ml (NPRODUCT_PRIMES_DIVIDES),                  *)
+(* Sieve/characters.ml (DIVIDES_NPRODUCT_ELEMENT), Sieve/nt.ml (the two      *)
+(* lemmas named in the route, FINITE_PRIME_DIVISORS, FINITE_NUM_RANGE_LE)    *)
+(* and Multivariate/transcendentals.ml (log and rpow).                       *)
 (* Priority: num.                                                            *)
 (* ========================================================================= *)
 
@@ -229,69 +341,435 @@ let ABC_APP_SILVERMAN_REAL_BOUND = prove
     ASM_SIMP_TAC[REAL_LE_RMUL_EQ; REAL_POW_LT]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Silverman's theorem from abc.                                             *)
+(* The numbers n for which the sum of 1/q over the primes q that divide n is *)
+(* at most 7/8 are at least one seventh of the numbers up to N: the sum of   *)
+(* these sums over all n <= N is at most 3N/4.                               *)
 (* ------------------------------------------------------------------------- *)
+
+let ABC_APP_SILVERMAN_DENSITY = prove
+ (`!N. &N / &7
+       <= &(CARD {n | 1 <= n /\ n <= N /\
+                      sum {q | prime q /\ q divides n} (\q. inv(&q))
+                      <= &7 / &8})`,
+  GEN_TAC THEN
+  SUBGOAL_THEN
+   `sum (1..N) (\n. sum {q | prime q /\ q divides n} (\q. inv(&q)))
+    <= &3 / &4 * &N`
+  ASSUME_TAC THENL
+   [TRANS_TAC REAL_LE_TRANS
+     `sum (1..N)
+          (\n. sum {q | q IN 2..N /\ prime q /\ q divides n}
+                   (\q. inv(&q)))` THEN
+    CONJ_TAC THENL
+     [MATCH_MP_TAC REAL_EQ_IMP_LE THEN MATCH_MP_TAC SUM_EQ_NUMSEG THEN
+      X_GEN_TAC `n:num` THEN STRIP_TAC THEN REWRITE_TAC[] THEN
+      AP_THM_TAC THEN AP_TERM_TAC THEN
+      REWRITE_TAC[EXTENSION; IN_ELIM_THM; IN_NUMSEG] THEN
+      ASM_MESON_TAC[PRIME_GE_2; DIVIDES_LE; LE_TRANS;
+                    ARITH_RULE `1 <= n ==> ~(n = 0)`];
+      ALL_TAC] THEN
+    MP_TAC(ISPECL
+     [`\n q. prime q /\ q divides n`; `\(n:num) (q:num). inv(&q)`;
+      `1..N`; `2..N`] SUM_SUM_RESTRICT) THEN
+    REWRITE_TAC[FINITE_NUMSEG] THEN DISCH_THEN SUBST1_TAC THEN
+    TRANS_TAC REAL_LE_TRANS `sum (2..N) (\q. &N * inv(&q pow 2))` THEN
+    CONJ_TAC THENL
+     [MATCH_MP_TAC SUM_LE_NUMSEG THEN X_GEN_TAC `q:num` THEN STRIP_TAC THEN
+      SIMP_TAC[SUM_CONST; FINITE_RESTRICT; FINITE_NUMSEG] THEN
+      REWRITE_TAC[REAL_POW_2; REAL_INV_MUL; REAL_MUL_ASSOC] THEN
+      MATCH_MP_TAC REAL_LE_RMUL THEN
+      REWRITE_TAC[REAL_LE_INV_EQ; REAL_POS; GSYM real_div] THEN
+      TRANS_TAC REAL_LE_TRANS `&(CARD {n | n IN 1..N /\ q divides n})` THEN
+      CONJ_TAC THENL
+       [REWRITE_TAC[REAL_OF_NUM_LE] THEN MATCH_MP_TAC CARD_SUBSET THEN
+        SIMP_TAC[FINITE_RESTRICT; FINITE_NUMSEG] THEN SET_TAC[];
+        MATCH_MP_TAC CARD_MULTIPLES_LE THEN ASM_ARITH_TAC];
+      ALL_TAC] THEN
+    REWRITE_TAC[SUM_LMUL] THEN GEN_REWRITE_TAC RAND_CONV [REAL_MUL_SYM] THEN
+    MATCH_MP_TAC REAL_LE_LMUL THEN REWRITE_TAC[REAL_POS] THEN
+    ASM_CASES_TAC `2 <= N` THENL
+     [ASM_SIMP_TAC[SUM_CLAUSES_LEFT] THEN
+      MATCH_MP_TAC(REAL_ARITH
+       `x = &1 / &4 /\ s <= inv(&2) ==> x + s <= &3 / &4`) THEN
+      CONJ_TAC THENL
+       [CONV_TAC REAL_RAT_REDUCE_CONV;
+        MATCH_MP_TAC SUM_INV_SQUARE_TAIL THEN ARITH_TAC];
+      ASM_SIMP_TAC[SUM_TRIV_NUMSEG; ARITH_RULE `~(2 <= N) ==> N < 2`] THEN
+      CONV_TAC REAL_RAT_REDUCE_CONV];
+    ALL_TAC] THEN
+  REWRITE_TAC[GSYM IN_NUMSEG; CONJ_ASSOC] THEN
+  SIMP_TAC[CARD_EQ_SUM; FINITE_RESTRICT; FINITE_NUMSEG] THEN
+  REWRITE_TAC[SUM_RESTRICT_SET] THEN
+  TRANS_TAC REAL_LE_TRANS
+   `sum (1..N)
+        (\n. &1 - &8 / &7 *
+                  sum {q | prime q /\ q divides n} (\q. inv(&q)))` THEN
+  CONJ_TAC THENL
+   [REWRITE_TAC[SUM_SUB_NUMSEG; SUM_CONST_NUMSEG; SUM_LMUL; ADD_SUB] THEN
+    ASM_REAL_ARITH_TAC;
+    MATCH_MP_TAC SUM_LE_NUMSEG THEN X_GEN_TAC `n:num` THEN STRIP_TAC THEN
+    REWRITE_TAC[] THEN
+    MATCH_MP_TAC(REAL_ARITH
+     `&0 <= t
+      ==> &1 - &8 / &7 * t <= (if t <= &7 / &8 then &1 else &0)`) THEN
+    MATCH_MP_TAC SUM_POS_LE THEN REWRITE_TAC[REAL_LE_INV_EQ; REAL_POS]]);;
+
+(* ------------------------------------------------------------------------- *)
+(* The primes that divide m exactly once: with their product u, the square   *)
+(* of the radical of m divides u m.                                          *)
+(* ------------------------------------------------------------------------- *)
+
+let ABC_APP_SILVERMAN_RADICAL_EXACT = prove
+ (`!m. ~(m = 0)
+       ==> abc_radical m EXP 2 <=
+           nproduct {p | prime p /\ p divides m /\ ~(p EXP 2 divides m)}
+                    (\p. p) * m`,
+  REPEAT STRIP_TAC THEN
+  ABBREV_TAC `s = {p | prime p /\ p divides m /\ ~(p EXP 2 divides m)}` THEN
+  SUBGOAL_THEN
+   `FINITE(s:num->bool) /\
+    !p. p IN s <=> prime p /\ p divides m /\ ~(p EXP 2 divides m)`
+  STRIP_ASSUME_TAC THENL
+   [EXPAND_TAC "s" THEN REWRITE_TAC[IN_ELIM_THM] THEN
+    MATCH_MP_TAC FINITE_SUBSET THEN
+    EXISTS_TAC `{p | prime p /\ p divides m}` THEN CONJ_TAC THENL
+     [MATCH_MP_TAC FINITE_PRIME_DIVISORS THEN FIRST_ASSUM ACCEPT_TAC;
+      SET_TAC[]];
+    ALL_TAC] THEN
+  MATCH_MP_TAC DIVIDES_LE_IMP THEN CONJ_TAC THENL
+   [REWRITE_TAC[abc_radical] THEN
+    MATCH_MP_TAC ABC_APP_NPRODUCT_PRIMES_EXP_DIVIDES THEN
+    REWRITE_TAC[FINITE_ABC_PRIME_FACTORS; IN_ABC_PRIME_FACTORS] THEN
+    X_GEN_TAC `p:num` THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
+    ASM_CASES_TAC `p EXP 2 divides m` THEN ASM_SIMP_TAC[DIVIDES_LMUL] THEN
+    REWRITE_TAC[EXP_2] THEN MATCH_MP_TAC DIVIDES_MUL2 THEN
+    ASM_REWRITE_TAC[] THEN
+    MP_TAC(ISPECL [`s:num->bool`; `p:num`; `\p:num. p`]
+      DIVIDES_NPRODUCT_ELEMENT) THEN
+    ASM_REWRITE_TAC[];
+    MATCH_MP_TAC(TAUT `~p ==> p ==> q`) THEN
+    ASM_REWRITE_TAC[MULT_EQ_0] THEN REWRITE_TAC[GSYM LT_NZ] THEN
+    MATCH_MP_TAC NPRODUCT_POS_LT THEN ASM_REWRITE_TAC[] THEN
+    MESON_TAC[PRIME_IMP_NZ; LT_NZ]]);;
+
+(* ------------------------------------------------------------------------- *)
+(* The order of a modulo a divisor p of a^n - 1: if it is not n, then p      *)
+(* divides a^(n/q) - 1 for a prime q that divides n. So a product of         *)
+(* distinct primes of this kind is at most a^k, where k is the sum of n/q    *)
+(* over the primes q that divide n.                                          *)
+(* ------------------------------------------------------------------------- *)
+
+let ABC_APP_SILVERMAN_ORDER_DIVISOR = prove
+ (`!a n p. ~(a = 0) /\ ~(n = 0) /\ p divides a EXP n - 1 /\
+           ~(order p a = n)
+           ==> p divides nproduct {q | prime q /\ q divides n}
+                                  (\q. a EXP (n DIV q) - 1)`,
+  REPEAT STRIP_TAC THEN
+  SUBGOAL_THEN `order p a divides n` MP_TAC THENL
+   [ASM_REWRITE_TAC[GSYM ORDER_DIVIDES; CONG_1_DIVIDES_EQ; EXP_EQ_0];
+    ALL_TAC] THEN
+  DISCH_THEN(X_CHOOSE_TAC `j:num` o REWRITE_RULE[divides]) THEN
+  ASM_CASES_TAC `j = 1` THENL [ASM_MESON_TAC[MULT_CLAUSES]; ALL_TAC] THEN
+  FIRST_ASSUM(MP_TAC o MATCH_MP PRIME_FACTOR) THEN
+  DISCH_THEN(X_CHOOSE_THEN `q:num` (CONJUNCTS_THEN2 ASSUME_TAC
+   (X_CHOOSE_TAC `i:num` o REWRITE_RULE[divides]))) THEN
+  SUBGOAL_THEN `q divides n /\ n DIV q = order p a * i` STRIP_ASSUME_TAC THENL
+   [SUBGOAL_THEN `n = q * order p a * i` SUBST1_TAC THENL
+     [ASM_REWRITE_TAC[] THEN REWRITE_TAC[MULT_AC]; ALL_TAC] THEN
+    ASM_SIMP_TAC[DIV_MULT; PRIME_IMP_NZ] THEN CONV_TAC NUMBER_RULE;
+    ALL_TAC] THEN
+  MATCH_MP_TAC DIVIDES_TRANS THEN EXISTS_TAC `a EXP (n DIV q) - 1` THEN
+  CONJ_TAC THENL
+   [ASM_REWRITE_TAC[] THEN MATCH_MP_TAC CONG_1_DIVIDES THEN
+    REWRITE_TAC[ORDER_DIVIDES] THEN CONV_TAC NUMBER_RULE;
+    MP_TAC(ISPECL
+     [`{q | prime q /\ q divides n}`; `q:num`; `\q. a EXP (n DIV q) - 1`]
+     DIVIDES_NPRODUCT_ELEMENT) THEN
+    ASM_SIMP_TAC[FINITE_PRIME_DIVISORS; IN_ELIM_THM]]);;
+
+let ABC_APP_SILVERMAN_PROPER_ORDERS = prove
+ (`!a n. 2 <= a /\ ~(n = 0)
+         ==> ?k. &k = &n * sum {q | prime q /\ q divides n} (\q. inv(&q)) /\
+                 !s. FINITE s /\
+                     (!p. p IN s
+                          ==> prime p /\ p divides a EXP n - 1 /\
+                              ~(order p a = n))
+                     ==> nproduct s (\p. p) <= a EXP k`,
+  REPEAT STRIP_TAC THEN
+  EXISTS_TAC `nsum {q | prime q /\ q divides n} (\q. n DIV q)` THEN
+  CONJ_TAC THENL
+   [ASM_SIMP_TAC[REAL_OF_NUM_SUM; FINITE_PRIME_DIVISORS; GSYM SUM_LMUL] THEN
+    MATCH_MP_TAC SUM_EQ THEN REWRITE_TAC[IN_ELIM_THM] THEN
+    X_GEN_TAC `q:num` THEN STRIP_TAC THEN
+    FIRST_X_ASSUM(X_CHOOSE_THEN `i:num` SUBST1_TAC o
+      REWRITE_RULE[divides]) THEN
+    ASM_SIMP_TAC[DIV_MULT; PRIME_IMP_NZ; GSYM REAL_OF_NUM_MUL] THEN
+    FIRST_ASSUM(MP_TAC o MATCH_MP PRIME_IMP_NZ) THEN
+    REWRITE_TAC[GSYM REAL_OF_NUM_EQ] THEN CONV_TAC REAL_FIELD;
+    ALL_TAC] THEN
+  X_GEN_TAC `s:num->bool` THEN STRIP_TAC THEN
+  TRANS_TAC LE_TRANS
+   `nproduct {q | prime q /\ q divides n} (\q. a EXP (n DIV q) - 1)` THEN
+  CONJ_TAC THENL
+   [MATCH_MP_TAC DIVIDES_LE_IMP THEN CONJ_TAC THENL
+     [MATCH_MP_TAC NPRODUCT_PRIMES_DIVIDES THEN ASM_REWRITE_TAC[] THEN
+      X_GEN_TAC `p:num` THEN DISCH_TAC THEN ASM_SIMP_TAC[] THEN
+      MATCH_MP_TAC ABC_APP_SILVERMAN_ORDER_DIVISOR THEN ASM_SIMP_TAC[] THEN
+      UNDISCH_TAC `2 <= a` THEN ARITH_TAC;
+      MATCH_MP_TAC(TAUT `~p ==> p ==> q`) THEN
+      REWRITE_TAC[GSYM LT_NZ] THEN MATCH_MP_TAC NPRODUCT_POS_LT THEN
+      ASM_SIMP_TAC[FINITE_PRIME_DIVISORS; IN_ELIM_THM] THEN
+      X_GEN_TAC `q:num` THEN STRIP_TAC THEN
+      MP_TAC(SPECL [`a:num`; `n DIV q`] ABC_APP_SILVERMAN_LT_EXP) THEN
+      ASM_REWRITE_TAC[] THEN
+      MATCH_MP_TAC(ARITH_RULE `~(i = 0) ==> i < x ==> 0 < x - 1`) THEN
+      FIRST_X_ASSUM(X_CHOOSE_THEN `i:num` SUBST_ALL_TAC o
+        REWRITE_RULE[divides]) THEN
+      ASM_SIMP_TAC[DIV_MULT; PRIME_IMP_NZ] THEN
+      ASM_MESON_TAC[MULT_CLAUSES]];
+    ASM_SIMP_TAC[EXP_NSUM; FINITE_PRIME_DIVISORS] THEN
+    MATCH_MP_TAC NPRODUCT_LE THEN
+    ASM_SIMP_TAC[FINITE_PRIME_DIVISORS] THEN ARITH_TAC]);;
+
+(* ------------------------------------------------------------------------- *)
+(* From abc: for all large n with the sum of 1/q over the primes q that      *)
+(* divide n at most 7/8, some prime divides a^n - 1 exactly once and a has   *)
+(* the order n modulo it.                                                    *)
+(* ------------------------------------------------------------------------- *)
+
+let ABC_APP_SILVERMAN_PRIMITIVE = prove
+ (`!a. 2 <= a
+       ==> ?N. !n. N <= n /\
+                   sum {q | prime q /\ q divides n} (\q. inv(&q)) <= &7 / &8
+                   ==> ?p. prime p /\ order p a = n /\
+                           p divides a EXP n - 1 /\
+                           ~(p EXP 2 divides a EXP n - 1)`,
+  X_GEN_TAC `a:num` THEN DISCH_TAC THEN
+  X_CHOOSE_THEN `C:real` STRIP_ASSUME_TAC
+   (CONV_RULE REAL_RAT_REDUCE_CONV (SPEC `&1 / &17` ABC_APP_COPRIME)) THEN
+  MP_TAC(SPEC `&8 * C pow 17 * &a pow 18` REAL_ARCH_SIMPLE) THEN
+  DISCH_THEN(X_CHOOSE_TAC `N:num`) THEN EXISTS_TAC `N + 1` THEN
+  X_GEN_TAC `n:num` THEN STRIP_TAC THEN
+  SUBGOAL_THEN `~(n = 0) /\ 1 < a EXP n` STRIP_ASSUME_TAC THENL
+   [MP_TAC(SPECL [`a:num`; `n:num`] ABC_APP_SILVERMAN_LT_EXP) THEN
+    ASM_REWRITE_TAC[] THEN UNDISCH_TAC `N + 1 <= n` THEN ARITH_TAC;
+    ALL_TAC] THEN
+  ABBREV_TAC `m = a EXP n - 1` THEN
+  ABBREV_TAC `s = {p | prime p /\ p divides m /\ ~(p EXP 2 divides m)}` THEN
+  MATCH_MP_TAC(TAUT `(~p ==> F) ==> p`) THEN
+  DISCH_THEN(ASSUME_TAC o REWRITE_RULE[NOT_EXISTS_THM]) THEN
+  MP_TAC(SPECL [`a:num`; `n:num`] ABC_APP_SILVERMAN_PROPER_ORDERS) THEN
+  ASM_REWRITE_TAC[] THEN
+  DISCH_THEN(X_CHOOSE_THEN `k:num` (CONJUNCTS_THEN2 ASSUME_TAC
+   (MP_TAC o SPEC `s:num->bool`))) THEN
+  ANTS_TAC THENL
+   [EXPAND_TAC "s" THEN REWRITE_TAC[IN_ELIM_THM] THEN CONJ_TAC THENL
+     [MATCH_MP_TAC FINITE_SUBSET THEN
+      EXISTS_TAC `{p | prime p /\ p divides m}` THEN CONJ_TAC THENL
+       [MATCH_MP_TAC FINITE_PRIME_DIVISORS THEN EXPAND_TAC "m" THEN
+        UNDISCH_TAC `1 < a EXP n` THEN ARITH_TAC;
+        SET_TAC[]];
+      ASM_MESON_TAC[]];
+    DISCH_TAC] THEN
+  SUBGOAL_THEN `8 * k <= 7 * n` ASSUME_TAC THENL
+   [REWRITE_TAC[GSYM REAL_OF_NUM_LE; GSYM REAL_OF_NUM_MUL] THEN
+    ASM_REWRITE_TAC[] THEN
+    MATCH_MP_TAC(REAL_ARITH
+     `n * t <= n * &7 / &8 ==> &8 * n * t <= &7 * n`) THEN
+    MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[REAL_POS];
+    ALL_TAC] THEN
+  SUBGOAL_THEN `abc_radical(1 * m * a EXP n) EXP 2 <= a EXP (2 + k + n)`
+  ASSUME_TAC THENL
+   [TRANS_TAC LE_TRANS `(abc_radical m * a) EXP 2` THEN CONJ_TAC THENL
+     [MATCH_MP_TAC EXP_MONO_LE_IMP THEN REWRITE_TAC[MULT_CLAUSES] THEN
+      TRANS_TAC LE_TRANS `abc_radical m * abc_radical(a EXP n)` THEN
+      REWRITE_TAC[ABC_APP_RADICAL_MUL_LE] THEN
+      ASM_SIMP_TAC[ABC_APP_RADICAL_POW; LE_MULT_LCANCEL] THEN DISJ2_TAC THEN
+      MATCH_MP_TAC ABC_APP_RADICAL_LE THEN
+      UNDISCH_TAC `2 <= a` THEN ARITH_TAC;
+      REWRITE_TAC[MULT_EXP; EXP_ADD] THEN
+      GEN_REWRITE_TAC LAND_CONV [MULT_SYM] THEN
+      REWRITE_TAC[LE_MULT_LCANCEL] THEN DISJ2_TAC THEN
+      TRANS_TAC LE_TRANS `nproduct s (\p. p) * m` THEN CONJ_TAC THENL
+       [EXPAND_TAC "s" THEN MATCH_MP_TAC ABC_APP_SILVERMAN_RADICAL_EXACT THEN
+        EXPAND_TAC "m" THEN UNDISCH_TAC `1 < a EXP n` THEN ARITH_TAC;
+        MATCH_MP_TAC LE_MULT2 THEN ASM_REWRITE_TAC[] THEN
+        EXPAND_TAC "m" THEN ARITH_TAC]];
+    ALL_TAC] THEN
+  FIRST_X_ASSUM(MP_TAC o SPECL [`1`; `m:num`; `a EXP n`]) THEN
+  ANTS_TAC THENL
+   [REWRITE_TAC[COPRIME_1] THEN EXPAND_TAC "m" THEN
+    UNDISCH_TAC `1 < a EXP n` THEN ARITH_TAC;
+    DISCH_TAC] THEN
+  MP_TAC(SPECL
+   [`&(a EXP n)`; `C:real`; `&(abc_radical(1 * m * a EXP n))`;
+    `&18 / &17`; `18`; `17`] ABC_APP_SILVERMAN_RPOW_POW) THEN
+  ANTS_TAC THENL
+   [REWRITE_TAC[REAL_POS] THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN
+    ASM_REAL_ARITH_TAC;
+    DISCH_TAC] THEN
+  SUBGOAL_THEN `?d. 8 * n = 9 * k + d` (X_CHOOSE_TAC `d:num`) THENL
+   [REWRITE_TAC[GSYM LE_EXISTS] THEN UNDISCH_TAC `8 * k <= 7 * n` THEN
+    ARITH_TAC;
+    ALL_TAC] THEN
+  SUBGOAL_THEN `&a pow d <= C pow 17 * &a pow 18` ASSUME_TAC THENL
+   [MATCH_MP_TAC REAL_LE_RCANCEL_IMP THEN
+    EXISTS_TAC `&a pow (9 * k + 9 * n)` THEN CONJ_TAC THENL
+     [MATCH_MP_TAC REAL_POW_LT THEN REWRITE_TAC[REAL_OF_NUM_LT] THEN
+      UNDISCH_TAC `2 <= a` THEN ARITH_TAC;
+      ALL_TAC] THEN
+    REWRITE_TAC[GSYM REAL_MUL_ASSOC; GSYM REAL_POW_ADD] THEN
+    SUBGOAL_THEN
+     `d + 9 * k + 9 * n = n * 17 /\ 18 + 9 * k + 9 * n = (2 + k + n) * 9`
+     (CONJUNCTS_THEN SUBST1_TAC)
+    THENL [UNDISCH_TAC `8 * n = 9 * k + d` THEN ARITH_TAC; ALL_TAC] THEN
+    TRANS_TAC REAL_LE_TRANS
+     `C pow 17 * &(abc_radical(1 * m * a EXP n)) pow 18` THEN
+    CONJ_TAC THENL
+     [SUBGOAL_THEN `&a pow (n * 17) = &(a EXP n) pow 17` SUBST1_TAC THENL
+       [REWRITE_TAC[GSYM REAL_OF_NUM_POW; REAL_POW_POW];
+        FIRST_ASSUM ACCEPT_TAC];
+      MATCH_MP_TAC REAL_LE_LMUL THEN CONJ_TAC THENL
+       [MATCH_MP_TAC REAL_POW_LE THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+      REWRITE_TAC[REAL_OF_NUM_POW; REAL_OF_NUM_LE] THEN
+      REWRITE_TAC[ARITH_RULE `18 = 2 * 9`; GSYM EXP_EXP] THEN
+      MATCH_MP_TAC EXP_MONO_LE_IMP THEN ASM_REWRITE_TAC[]];
+    ALL_TAC] THEN
+  MP_TAC(SPECL [`a:num`; `d:num`] ABC_APP_SILVERMAN_LT_EXP) THEN
+  ASM_REWRITE_TAC[GSYM REAL_OF_NUM_LT; GSYM REAL_OF_NUM_POW] THEN
+  SUBGOAL_THEN `&N + &1 <= &n /\ &n <= &8 * &d` MP_TAC THENL
+   [REWRITE_TAC[REAL_OF_NUM_ADD; REAL_OF_NUM_MUL; REAL_OF_NUM_LE] THEN
+    ASM_REWRITE_TAC[] THEN UNDISCH_TAC `8 * n = 9 * k + d` THEN
+    UNDISCH_TAC `8 * k <= 7 * n` THEN ARITH_TAC;
+    ASM_REAL_ARITH_TAC]);;
+
+(* ------------------------------------------------------------------------- *)
+(* Silverman's theorem from abc: the count, and the infinitude.              *)
+(* ------------------------------------------------------------------------- *)
+
+let ABC_APP_NON_WIEFERICH_COUNT = prove
+ (`!a. 2 <= a
+       ==> ?c X. &0 < c /\
+                 !x. X <= x
+                     ==> c * log x
+                         <= &(CARD {p | prime p /\ &p <= x /\
+                                        ~((a EXP (p - 1) == 1)
+                                          (mod (p EXP 2)))})`,
+  X_GEN_TAC `a:num` THEN DISCH_TAC THEN
+  FIRST_ASSUM(X_CHOOSE_TAC `N:num` o MATCH_MP ABC_APP_SILVERMAN_PRIMITIVE) THEN
+  SUBGOAL_THEN `&1 <= &a /\ &0 < &a /\ &0 < log(&a)` STRIP_ASSUME_TAC THENL
+   [REWRITE_TAC[REAL_OF_NUM_LE; REAL_OF_NUM_LT] THEN
+    REPEAT CONJ_TAC THEN TRY(MATCH_MP_TAC LOG_POS_LT) THEN
+    REWRITE_TAC[REAL_OF_NUM_LT] THEN UNDISCH_TAC `2 <= a` THEN ARITH_TAC;
+    ALL_TAC] THEN
+  MAP_EVERY EXISTS_TAC [`inv(&14 * log(&a))`; `&a pow (14 * N + 2)`] THEN
+  CONJ_TAC THENL
+   [REWRITE_TAC[REAL_LT_INV_EQ] THEN MATCH_MP_TAC REAL_LT_MUL THEN
+    ASM_REWRITE_TAC[] THEN REAL_ARITH_TAC;
+    ALL_TAC] THEN
+  X_GEN_TAC `x:real` THEN DISCH_TAC THEN
+  SUBGOAL_THEN `&0 < x` ASSUME_TAC THENL
+   [TRANS_TAC REAL_LTE_TRANS `&a pow (14 * N + 2)` THEN
+    ASM_SIMP_TAC[REAL_POW_LT];
+    ALL_TAC] THEN
+  SUBGOAL_THEN `&(14 * N + 2) <= log x / log(&a)` ASSUME_TAC THENL
+   [ASM_SIMP_TAC[REAL_LE_RDIV_EQ] THEN
+    MP_TAC(SPECL [`&a pow (14 * N + 2)`; `x:real`] LOG_MONO_LE_IMP) THEN
+    ASM_SIMP_TAC[REAL_POW_LT; LOG_POW];
+    ALL_TAC] THEN
+  MP_TAC(SPEC `log x / log(&a)` FLOOR_POS) THEN ANTS_TAC THENL
+   [TRANS_TAC REAL_LE_TRANS `&(14 * N + 2)` THEN ASM_REWRITE_TAC[REAL_POS];
+    DISCH_THEN(X_CHOOSE_TAC `M:num`)] THEN
+  MP_TAC(SPEC `log x / log(&a)` FLOOR) THEN ASM_REWRITE_TAC[] THEN
+  STRIP_TAC THEN
+  SUBGOAL_THEN `&a pow M <= x` ASSUME_TAC THENL
+   [MP_TAC(SPECL [`&a pow M`; `x:real`] LOG_MONO_LE) THEN
+    ASM_SIMP_TAC[REAL_POW_LT; LOG_POW] THEN
+    DISCH_THEN(SUBST1_TAC o SYM) THEN ASM_SIMP_TAC[GSYM REAL_LE_RDIV_EQ];
+    ALL_TAC] THEN
+  ABBREV_TAC
+   `t = {p | prime p /\ &p <= x /\
+             ~((a EXP (p - 1) == 1) (mod (p EXP 2)))}` THEN
+  SUBGOAL_THEN `FINITE(t:num->bool)` ASSUME_TAC THENL
+   [MATCH_MP_TAC FINITE_SUBSET THEN EXISTS_TAC `{d | 1 <= d /\ &d <= x}` THEN
+    REWRITE_TAC[FINITE_NUM_RANGE_LE] THEN EXPAND_TAC "t" THEN
+    REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN
+    MESON_TAC[PRIME_GE_2; ARITH_RULE `2 <= p ==> 1 <= p`];
+    ALL_TAC] THEN
+  MP_TAC(SPEC `M:num` ABC_APP_SILVERMAN_DENSITY) THEN
+  ABBREV_TAC
+   `g = {n | 1 <= n /\ n <= M /\
+             sum {q | prime q /\ q divides n} (\q. inv(&q)) <= &7 / &8}` THEN
+  DISCH_TAC THEN
+  SUBGOAL_THEN `CARD(g:num->bool) <= CARD(t:num->bool) + N` MP_TAC THENL
+   [TRANS_TAC LE_TRANS
+     `CARD(IMAGE (\p. order p a) t UNION {n | n < N})` THEN
+    CONJ_TAC THENL
+     [MATCH_MP_TAC CARD_SUBSET THEN
+      ASM_SIMP_TAC[FINITE_UNION; FINITE_IMAGE; FINITE_NUMSEG_LT] THEN
+      EXPAND_TAC "g" THEN
+      REWRITE_TAC[SUBSET; IN_UNION; IN_IMAGE; IN_ELIM_THM] THEN
+      X_GEN_TAC `n:num` THEN STRIP_TAC THEN
+      ASM_CASES_TAC `n < N` THEN ASM_REWRITE_TAC[] THEN
+      FIRST_X_ASSUM(MP_TAC o SPEC `n:num`) THEN
+      ASM_REWRITE_TAC[GSYM NOT_LT] THEN
+      MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `p:num` THEN STRIP_TAC THEN
+      ASM_REWRITE_TAC[] THEN EXPAND_TAC "t" THEN
+      ASM_REWRITE_TAC[IN_ELIM_THM] THEN CONJ_TAC THENL
+       [TRANS_TAC REAL_LE_TRANS `&a pow M` THEN ASM_REWRITE_TAC[] THEN
+        TRANS_TAC REAL_LE_TRANS `&a pow n` THEN
+        ASM_SIMP_TAC[REAL_POW_MONO] THEN
+        REWRITE_TAC[REAL_OF_NUM_POW; REAL_OF_NUM_LE] THEN
+        FIRST_X_ASSUM(MP_TAC o MATCH_MP DIVIDES_LE) THEN
+        MP_TAC(SPECL [`a:num`; `n:num`] ABC_APP_SILVERMAN_LT_EXP) THEN
+        ASM_REWRITE_TAC[] THEN UNDISCH_TAC `1 <= n` THEN ARITH_TAC;
+        DISCH_TAC THEN
+        MP_TAC(SPECL [`a:num`; `n:num`; `p:num`] ABC_APP_WIEFERICH_LIFT) THEN
+        ASM_REWRITE_TAC[NOT_IMP] THEN REPEAT CONJ_TAC THENL
+         [MP_TAC(SPECL [`p:num`; `a:num`] ORDER_EQ_0) THEN
+          ASM_SIMP_TAC[PRIME_COPRIME_EQ; ARITH_RULE `1 <= n ==> ~(n = 0)`];
+          REWRITE_TAC[ORDER_DIVIDES] THEN ASM_REWRITE_TAC[DIVIDES_REFL];
+          DISCH_THEN(MP_TAC o MATCH_MP CONG_1_DIVIDES) THEN
+          ASM_REWRITE_TAC[]]];
+      TRANS_TAC LE_TRANS
+       `CARD(IMAGE (\p. order p a) t) + CARD {n | n < N}` THEN
+      ASM_SIMP_TAC[CARD_UNION_LE; FINITE_IMAGE; FINITE_NUMSEG_LT] THEN
+      REWRITE_TAC[CARD_NUMSEG_LT; LE_ADD_RCANCEL] THEN
+      MATCH_MP_TAC CARD_IMAGE_LE THEN ASM_REWRITE_TAC[]];
+    ALL_TAC] THEN
+  SUBGOAL_THEN
+   `inv(&14 * log(&a)) * log x = (log x / log(&a)) / &14`
+  SUBST1_TAC THENL
+   [UNDISCH_TAC `&0 < log(&a)` THEN CONV_TAC REAL_FIELD; ALL_TAC] THEN
+  REWRITE_TAC[GSYM REAL_OF_NUM_LE] THEN
+  UNDISCH_TAC `&(14 * N + 2) <= log x / log(&a)` THEN
+  REWRITE_TAC[GSYM REAL_OF_NUM_ADD; GSYM REAL_OF_NUM_MUL] THEN
+  ASM_REAL_ARITH_TAC);;
 
 let ABC_APP_NON_WIEFERICH = prove
  (`!a. 2 <= a
        ==> INFINITE {p | prime p /\ ~((a EXP (p - 1) == 1) (mod (p EXP 2)))}`,
-  MP_TAC ABC_RATIONAL_REDUCTION THEN
-  REWRITE_TAC[abc_conjecture] THEN
-  DISCH_THEN(MP_TAC o SPEC `&1 / &2:real`) THEN
-  REWRITE_TAC[REAL_ARITH `&0:real < &1 / &2`] THEN
-  DISCH_THEN(X_CHOOSE_THEN `cc:real` STRIP_ASSUME_TAC) THEN
   X_GEN_TAC `a:num` THEN DISCH_TAC THEN
-  REWRITE_TAC[INFINITE] THEN DISCH_TAC THEN
+  FIRST_ASSUM(MP_TAC o MATCH_MP ABC_APP_NON_WIEFERICH_COUNT) THEN
+  REWRITE_TAC[INFINITE; LEFT_IMP_EXISTS_THM] THEN
+  MAP_EVERY X_GEN_TAC [`c:real`; `X:real`] THEN STRIP_TAC THEN
   ABBREV_TAC
-   `P = nproduct {p | prime p /\ ~((a EXP (p - 1) == 1) (mod (p EXP 2)))}
-                 (\p. p)` THEN
-  SUBGOAL_THEN
-   `!n. ~(n = 0)
-        ==> &(a EXP n):real <= cc pow 4 * (&P pow 2 * &a pow 2) pow 3`
-   ASSUME_TAC THENL
-   [X_GEN_TAC `n:num` THEN DISCH_TAC THEN
-    MP_TAC(SPECL [`a:num`; `n:num`] ABC_APP_SILVERMAN_RADICAL_BOUND) THEN
-    ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
-    SUBGOAL_THEN `1 < a EXP n` ASSUME_TAC THENL
-     [MP_TAC(SPECL [`a:num`; `n:num`] ABC_APP_SILVERMAN_LT_EXP) THEN
-      ASM_ARITH_TAC;
-      ALL_TAC] THEN
-    FIRST_X_ASSUM(MP_TAC o SPECL [`1`; `a EXP n - 1`; `a EXP n`]) THEN
-    ASM_SIMP_TAC[COPRIME_1; ARITH_RULE `1 < x ==> 0 < x - 1 /\ 0 < x /\
-                                                 1 + (x - 1) = x`;
-                 ARITH_RULE `0 < 1`] THEN
-    DISCH_TAC THEN MATCH_MP_TAC ABC_APP_SILVERMAN_REAL_BOUND THEN
-    EXISTS_TAC `&(abc_radical(1 * (a EXP n - 1) * a EXP n)):real` THEN
-    ASM_REWRITE_TAC[REAL_POS; REAL_OF_NUM_LT; REAL_LE_POW_2] THEN
-    ASM_SIMP_TAC[REAL_LE_MUL; REAL_POW_LE; REAL_POS; REAL_LT_IMP_LE;
-                 ARITH_RULE `1 < x ==> 0 < x`] THEN
-    REWRITE_TAC[REAL_OF_NUM_POW; REAL_OF_NUM_MUL; REAL_OF_NUM_LE] THEN
-    TRANS_TAC LE_TRANS `(P EXP 2 * a EXP n) * a EXP 2` THEN CONJ_TAC THENL
-     [TRANS_TAC LE_TRANS `(P EXP 2 * (a EXP n - 1)) * a EXP 2` THEN
-      CONJ_TAC THENL
-       [TRANS_TAC LE_TRANS `(abc_radical(a EXP n - 1) * a) EXP 2` THEN
-        CONJ_TAC THENL
-         [MATCH_MP_TAC EXP_MONO_LE_IMP THEN
-          REWRITE_TAC[MULT_CLAUSES] THEN
-          TRANS_TAC LE_TRANS
-            `abc_radical(a EXP n - 1) * abc_radical(a EXP n)` THEN
-          REWRITE_TAC[ABC_APP_RADICAL_MUL_LE] THEN
-          ASM_SIMP_TAC[ABC_APP_RADICAL_POW; LE_MULT_LCANCEL] THEN
-          DISJ2_TAC THEN MATCH_MP_TAC ABC_APP_RADICAL_LE THEN ASM_ARITH_TAC;
-          ASM_REWRITE_TAC[MULT_EXP; LE_MULT_RCANCEL]];
-        REWRITE_TAC[LE_MULT_RCANCEL; LE_MULT_LCANCEL] THEN ARITH_TAC];
-      ARITH_TAC];
-    ALL_TAC] THEN
-  MP_TAC(SPEC `(cc:real) pow 4 * (&P pow 2 * &a pow 2) pow 3`
-    REAL_ARCH_SIMPLE) THEN
-  DISCH_THEN(X_CHOOSE_TAC `m:num`) THEN
-  FIRST_X_ASSUM(MP_TAC o SPEC `m + 1`) THEN
-  REWRITE_TAC[ADD_EQ_0; ARITH_EQ; REAL_NOT_LE] THEN
-  FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REAL_ARITH
-   `(d:real) <= &m ==> &m < x ==> d < x`)) THEN
-  REWRITE_TAC[REAL_OF_NUM_LT] THEN
-  MP_TAC(SPECL [`a:num`; `m + 1`] ABC_APP_SILVERMAN_LT_EXP) THEN
-  ASM_ARITH_TAC);;
+   `s = {p | prime p /\ ~((a EXP (p - 1) == 1) (mod (p EXP 2)))}` THEN
+  DISCH_TAC THEN
+  FIRST_X_ASSUM(MP_TAC o SPEC
+   `max X (exp((&(CARD(s:num->bool)) + &1) / c))`) THEN
+  REWRITE_TAC[REAL_ARITH `X <= max X y`; REAL_NOT_LE] THEN
+  TRANS_TAC REAL_LET_TRANS `&(CARD(s:num->bool))` THEN CONJ_TAC THENL
+   [REWRITE_TAC[REAL_OF_NUM_LE] THEN MATCH_MP_TAC CARD_SUBSET THEN
+    ASM_REWRITE_TAC[] THEN EXPAND_TAC "s" THEN SET_TAC[];
+    TRANS_TAC REAL_LTE_TRANS
+     `c * log(exp((&(CARD(s:num->bool)) + &1) / c))` THEN
+    CONJ_TAC THENL
+     [ASM_SIMP_TAC[LOG_EXP; REAL_DIV_LMUL; REAL_LT_IMP_NZ] THEN
+      REAL_ARITH_TAC;
+      MATCH_MP_TAC REAL_LE_LMUL THEN ASM_SIMP_TAC[REAL_LT_IMP_LE] THEN
+      MATCH_MP_TAC LOG_MONO_LE_IMP THEN REWRITE_TAC[REAL_EXP_POS_LT] THEN
+      REAL_ARITH_TAC]]);;
 
 prioritize_real();;
 prioritize_num();;

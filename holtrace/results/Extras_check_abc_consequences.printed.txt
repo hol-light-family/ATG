@@ -71,6 +71,81 @@ ABC_APP_FERMAT_TYPE_CURVES =
               x pow p + y pow q = &1}
 hypotheses of the theorem: 0
 
+ABC_APP_NAGELL_LJUNGGREN =
+  |- FINITE
+   {x,y,n,q | 2 <= x /\
+              2 <= y /\
+              3 <= n /\
+              2 <= q /\
+              x EXP n - 1 = (x - 1) * y EXP q}
+hypotheses of the theorem: 0
+
+ABC_APP_CONSECUTIVE_FULL =
+  |- forall k l.
+       ~(k = 0) /\ ~(l = 0) /\ inv (&k) + inv (&l) < &1
+       ==> FINITE
+           {n | 0 < n /\
+                (forall p. prime p /\ p divides n ==> p EXP k divides n) /\
+                (forall p.
+                     prime p /\ p divides n + 1 ==> p EXP l divides n + 1)}
+hypotheses of the theorem: 0
+
+ABC_APP_CONSECUTIVE_THREEFULL =
+  |- FINITE
+   {n | 0 < n /\
+        (forall i p.
+             i <= 1 /\ prime p /\ p divides n + i ==> p EXP 3 divides n + i)}
+hypotheses of the theorem: 0
+
+ABC_APP_COCHRANE_DRESSLER =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                &0 < C /\
+                (forall a b.
+                     0 < a /\
+                     a < b /\
+                     (forall p. prime p ==> (p divides a <=> p divides b))
+                     ==> C * &a rpow (&1 / &2 - e) <= &b - &a))
+hypotheses of the theorem: 0
+
+ABC_APP_NON_WIEFERICH_COUNT =
+  |- forall a.
+       2 <= a
+       ==> (exists c X.
+                &0 < c /\
+                (forall x.
+                     X <= x
+                     ==> c * log x <=
+                         &(CARD
+                          {p | prime p /\
+                               &p <= x /\
+                               ~(a EXP (p - 1) == 1) (mod (p EXP 2))})))
+hypotheses of the theorem: 0
+
+ABC_APP_POWERFUL_POWER_MINUS_ONE =
+  |- FINITE
+   {x,n | 2 <= x /\
+          3 <= n /\
+          (forall p.
+               prime p /\ p divides x EXP n - 1
+               ==> p EXP 2 divides x EXP n - 1)}
+hypotheses of the theorem: 0
+
+ABC_APP_POWERFUL_MERSENNE =
+  |- forall a.
+       2 <= a
+       ==> FINITE
+           {n | forall p.
+                    prime p /\ p divides a EXP n - 1
+                    ==> p EXP 2 divides a EXP n - 1}
+hypotheses of the theorem: 0
+
+ABC_APP_POWERFUL_FIBONACCI =
+  |- FINITE
+   {n | forall p. prime p /\ p divides fib n ==> p EXP 2 divides fib n}
+hypotheses of the theorem: 0
+
 axioms of the session: 3
   |- exists f. ONE_ONE f /\ ~ONTO f
   |- forall P x. P x ==> P ((@) P)

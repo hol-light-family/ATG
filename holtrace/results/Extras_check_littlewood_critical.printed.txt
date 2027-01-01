@@ -52,6 +52,48 @@ LIOUVILLE_FUNCTION_LITTLEWOOD =
                sqrt x * exp (C * log x / log (log x))
 hypotheses of the theorem: 0
 
+ZETA_ORDER_CRITICAL_STRIP =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall s.
+                    &0 <= Re s /\ Re s <= &1 / &2 /\ &1 <= abs (Im s)
+                    ==> norm (riemann_zeta s) <=
+                        C * abs (Im s) rpow (&1 / &2 - Re s + e))
+hypotheses of the theorem: 0
+
+ZETA_ORDER_LITTLEWOOD =
+  |- exists C.
+       forall s.
+           &0 <= Re s /\ Re s <= &1 / &2 /\ &3 <= abs (Im s)
+           ==> norm (riemann_zeta s) <=
+               abs (Im s) rpow (&1 / &2 - Re s) *
+               exp (C * log (abs (Im s)) / log (log (abs (Im s))))
+hypotheses of the theorem: 0
+
+ZETA_MOMENTS =
+  |- forall k e.
+       &0 < e
+       ==> (exists C.
+                forall T.
+                    &1 <= T
+                    ==> real_integral (real_interval [&0,T])
+                        (\t.
+                             norm (riemann_zeta (Cx (&1 / &2) + ii * Cx t)) pow
+                             (2 * k)) <=
+                        C * T rpow (&1 + e))
+hypotheses of the theorem: 0
+
+ZETA_MOMENTS_LITTLEWOOD =
+  |- forall k.
+       exists C.
+           forall T.
+               &3 <= T
+               ==> real_integral (real_interval [&0,T])
+                   (\t. norm (riemann_zeta (Cx (&1 / &2) + ii * Cx t)) pow k) <=
+                   T * exp (C * log T / log (log T))
+hypotheses of the theorem: 0
+
 axioms of the session: 3
   |- exists f. ONE_ONE f /\ ~ONTO f
   |- forall P x. P x ==> P ((@) P)

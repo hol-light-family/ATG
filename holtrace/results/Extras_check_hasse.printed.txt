@@ -1,0 +1,57 @@
+HASSE_TWO_POWER_PLUS_ONE =
+  |- exists C.
+       forall x.
+           &2 <= x
+           ==> abs
+               (&(CARD
+                 {p | prime p /\ &p <= x /\ (exists n. p divides 2 EXP n + 1)}) -
+                &17 / &24 *
+                real_integral (real_interval [&2,x]) (\u. inv (log u))) <=
+               C * sqrt x * log x pow 2
+hypotheses of the theorem: 0
+
+HASSE_ORDER_DIVISIBLE =
+  |- forall q a.
+       prime q /\ ODD q /\ ~(exists n. a = n pow q)
+       ==> (exists C.
+                forall x.
+                    &2 <= x
+                    ==> abs
+                        (&(CARD
+                          {p | prime p /\
+                               &p <= x /\
+                               ~(&p divides a) /\
+                               (forall n.
+                                    (a pow n == &1) (mod &p) ==> q divides n)}) -
+                         &q / (&q pow 2 - &1) *
+                         real_integral (real_interval [&2,x])
+                         (\u. inv (log u))) <=
+                        C * sqrt x * log x pow 2)
+hypotheses of the theorem: 0
+
+HASSE_DENSITY_TWO =
+  |- ((\N.
+         &(CARD {p | prime p /\ p <= N /\ (exists n. p divides 2 EXP n + 1)}) /
+         &(CARD {p | prime p /\ p <= N})) --->
+    &17 / &24)
+   sequentially
+hypotheses of the theorem: 0
+
+HASSE_DENSITY_ODD =
+  |- forall q a.
+       prime q /\ ODD q /\ ~(exists n. a = n pow q)
+       ==> ((\N.
+                 &(CARD
+                  {p | prime p /\
+                       p <= N /\
+                       ~(&p divides a) /\
+                       (forall n. (a pow n == &1) (mod &p) ==> q divides n)}) /
+                 &(CARD {p | prime p /\ p <= N})) --->
+            &q / (&q pow 2 - &1))
+           sequentially
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

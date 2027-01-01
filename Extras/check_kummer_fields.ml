@@ -4,8 +4,10 @@
 (*                                                                           *)
 (*   The Kummer fields Q(zeta_k, a^(1/k)): they are Galois over Q, the       *)
 (*   degree for a = 2, the primes that split completely, the bound for the   *)
-(*   discriminant, the field inside the complex numbers, and the degree for  *)
-(*   every a and squarefree k with the theorem of Kummer theory behind it.   *)
+(*   discriminant, the field inside the complex numbers, the degree for      *)
+(*   every a and squarefree k with the theorem of Kummer theory behind it,   *)
+(*   and the degrees for k a power of a prime: of an odd prime q, for a not  *)
+(*   a q-th power and for the base a^q, and of 2, for the bases 2 and 4.     *)
 (*   From HOL Light's library alone: no other proof of this repository is    *)
 (*   loaded                                                                  *)
 (*                                                                           *)
@@ -27,6 +29,7 @@ Gc.set { (Gc.get ()) with Gc.space_overhead = 40 };;
 
 needs "Extras/kummer_discriminant.ml";;
 needs "Extras/kummer_degree.ml";;
+needs "Extras/kummer_prime_power.ml";;
 
 let print_headline_theorems l =
   List.iter (fun (name,th) ->
@@ -40,7 +43,11 @@ print_headline_theorems
   "KUMMER_DISCRIMINANT",KUMMER_DISCRIMINANT;
   "KUMMER_2_COMPLEX",KUMMER_2_COMPLEX;
   "KUMMER_DEGREE",KUMMER_DEGREE;
-  "KUMMER_POWER_DEGREE",KUMMER_POWER_DEGREE];;
+  "KUMMER_POWER_DEGREE",KUMMER_POWER_DEGREE;
+  "KUMMER_ODD_PRIME_POWER_DEGREE",KUMMER_ODD_PRIME_POWER_DEGREE;
+  "KUMMER_ODD_PRIME_POWER_DEGREE_POW",KUMMER_ODD_PRIME_POWER_DEGREE_POW;
+  "KUMMER_2_POWER_DEGREE",KUMMER_2_POWER_DEGREE;
+  "KUMMER_4_POWER_DEGREE",KUMMER_4_POWER_DEGREE];;
 
 Printf.printf "\naxioms of the session: %d\n%!" (List.length (axioms()));;
 List.iter (fun th -> Printf.printf "  %s\n%!" (string_of_thm th)) (axioms());;

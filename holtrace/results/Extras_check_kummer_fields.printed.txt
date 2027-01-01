@@ -129,6 +129,63 @@ KUMMER_POWER_DEGREE =
                 m)
 hypotheses of the theorem: 0
 
+KUMMER_ODD_PRIME_POWER_DEGREE =
+  |- forall K z t q j a.
+       number_field K /\
+       z IN ring_carrier K /\
+       ring_order K z = q EXP j /\
+       t IN ring_carrier K /\
+       ring_pow K t (q EXP j) = ring_of_int K a /\
+       subfield_generated K {z, t} = K /\
+       prime q /\
+       ODD q /\
+       ~(exists n. a = n pow q)
+       ==> extension_degree (subfield_generated K {},K) I =
+           q EXP j * phi (q EXP j)
+hypotheses of the theorem: 0
+
+KUMMER_ODD_PRIME_POWER_DEGREE_POW =
+  |- forall K z t q j a.
+       number_field K /\
+       z IN ring_carrier K /\
+       ring_order K z = q EXP j /\
+       t IN ring_carrier K /\
+       ring_pow K t (q EXP j) = ring_of_int K (a pow q) /\
+       subfield_generated K {z, t} = K /\
+       prime q /\
+       ODD q /\
+       ~(j = 0) /\
+       ~(exists n. a = n pow q)
+       ==> extension_degree (subfield_generated K {},K) I * q =
+           q EXP j * phi (q EXP j)
+hypotheses of the theorem: 0
+
+KUMMER_2_POWER_DEGREE =
+  |- forall K z t j.
+       number_field K /\
+       z IN ring_carrier K /\
+       ring_order K z = 2 EXP j /\
+       t IN ring_carrier K /\
+       ring_pow K t (2 EXP j) = ring_of_num K 2 /\
+       subfield_generated K {z, t} = K /\
+       ~(j = 0)
+       ==> extension_degree (subfield_generated K {},K) I =
+           (if j = 1 then 2 else if j = 2 then 8 else 2 EXP (2 * j - 2))
+hypotheses of the theorem: 0
+
+KUMMER_4_POWER_DEGREE =
+  |- forall K z t j.
+       number_field K /\
+       z IN ring_carrier K /\
+       ring_order K z = 2 EXP j /\
+       t IN ring_carrier K /\
+       ring_pow K t (2 EXP j) = ring_of_num K 4 /\
+       subfield_generated K {z, t} = K /\
+       ~(j = 0)
+       ==> extension_degree (subfield_generated K {},K) I =
+           (if j = 1 then 1 else if j = 2 then 4 else 2 EXP (2 * j - 3))
+hypotheses of the theorem: 0
+
 axioms of the session: 3
   |- exists f. ONE_ONE f /\ ~ONTO f
   |- forall P x. P x ==> P ((@) P)

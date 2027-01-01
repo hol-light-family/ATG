@@ -44,6 +44,12 @@
 (*   the zeros of Dirichlet L-functions in short intervals                   *)
 (*   Littlewood's bounds near the critical line, and the Mertens function    *)
 (*   the zeros counted with Littlewood's remainder, and their gaps           *)
+(*   the order of zeta in the critical strip, and its moments                *)
+(*   primes in short intervals, and the n-th prime                           *)
+(*   the numbers of Maslanka and the criterion of Baez-Duarte                *)
+(*   Cramer's mean value theorem                                             *)
+(*   Hasse's densities of the primes by the order of a number                *)
+(*   the divisor problems of Piltz and of Dirichlet                          *)
 (*                                                                           *)
 (* Start HOL Light in the root directory of this repository and say          *)
 (*                                                                           *)
@@ -157,3 +163,17 @@ needs "Extras/lfunction_zero_ordinates.ml";;
 needs "Extras/mertens_littlewood.ml";;
 
 needs "Extras/zero_gaps.ml";;
+
+needs "Extras/zeta_strip_order.ml";;
+
+needs "Extras/primes_short_intervals.ml";;
+
+needs "Extras/baez_duarte.ml";;
+
+needs "Extras/cramer_mean_value.ml";;
+
+needs "Extras/hasse_density.ml";;
+
+needs "Extras/piltz_divisor_problem.ml";;
+
+needs "Extras/dirichlet_divisor_problem.ml";;

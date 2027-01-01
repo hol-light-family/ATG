@@ -423,7 +423,154 @@ with types:
     ((subfield_generated:((A)ring->((A->bool)->(A)ring)) L:(A)ring)
     ((INSERT:(A->((A->bool)->(A->bool))) t:A) s:(A->bool))))) I:(A->A))) m:num)))))))))))))
 
-the 294 definitions under these 7 statements, as the last segment gives them:
+TOP KUMMER_ODD_PRIME_POWER_DEGREE hypotheses=0
+  sha256=4fac2b99ef358a5afa012ed894f73a09b5396bc9581d780090e913ee1e87933e
+  with its definitions: sha256=abd34360eca94bf439a84017a345ae7b2328632cf40db3be4a6680e487a59d38 (113
+    constants, 8 types)
+|- (! (\K. (! (\z. (! (\t. (! (\q. (! (\j. (! (\a. ((==> ((/\ (number_field K)) ((/\ ((IN z)
+    (ring_carrier K))) ((/\ ((= ((ring_order K) z)) ((EXP q) j))) ((/\ ((IN t) (ring_carrier K)))
+    ((/\ ((= (((ring_pow K) t) ((EXP q) j))) ((ring_of_int K) a))) ((/\ ((= ((subfield_generated K)
+    ((INSERT z) ((INSERT t) EMPTY)))) K)) ((/\ (prime q)) ((/\ (ODD q)) (~ (? (\n. ((= a) ((int_pow
+    n) q)))))))))))))) ((= ((extension_degree ((, ((subfield_generated K) EMPTY)) K)) I)) ((* ((EXP
+    q) j)) (phi ((EXP q) j)))))))))))))))))
+with types:
+|- (!:(((A)ring->bool)->bool) (\K:(A)ring. (!:((A->bool)->bool) (\z:A. (!:((A->bool)->bool) (\t:A.
+    (!:((num->bool)->bool) (\q:num. (!:((num->bool)->bool) (\j:num. (!:((int->bool)->bool) (\a:int.
+    ((==>:(bool->(bool->bool)) ((/\:(bool->(bool->bool)) (number_field:((A)ring->bool) K:(A)ring))
+    ((/\:(bool->(bool->bool)) ((IN:(A->((A->bool)->bool)) z:A) (ring_carrier:((A)ring->(A->bool))
+    K:(A)ring))) ((/\:(bool->(bool->bool)) ((=:(num->(num->bool)) ((ring_order:((A)ring->(A->num))
+    K:(A)ring) z:A)) ((EXP:(num->(num->num)) q:num) j:num))) ((/\:(bool->(bool->bool))
+    ((IN:(A->((A->bool)->bool)) t:A) (ring_carrier:((A)ring->(A->bool)) K:(A)ring)))
+    ((/\:(bool->(bool->bool)) ((=:(A->(A->bool)) (((ring_pow:((A)ring->(A->(num->A))) K:(A)ring)
+    t:A) ((EXP:(num->(num->num)) q:num) j:num))) ((ring_of_int:((A)ring->(int->A)) K:(A)ring)
+    a:int))) ((/\:(bool->(bool->bool)) ((=:((A)ring->((A)ring->bool))
+    ((subfield_generated:((A)ring->((A->bool)->(A)ring)) K:(A)ring)
+    ((INSERT:(A->((A->bool)->(A->bool))) z:A) ((INSERT:(A->((A->bool)->(A->bool))) t:A)
+    EMPTY:(A->bool))))) K:(A)ring)) ((/\:(bool->(bool->bool)) (prime:(num->bool) q:num))
+    ((/\:(bool->(bool->bool)) (ODD:(num->bool) q:num)) (~:(bool->bool) (?:((int->bool)->bool)
+    (\n:int. ((=:(int->(int->bool)) a:int) ((int_pow:(int->(num->int)) n:int) q:num))))))))))))))
+    ((=:(num->(num->bool)) ((extension_degree:(((A)ring,(A)ring)prod->((A->A)->num))
+    ((,:((A)ring->((A)ring->((A)ring,(A)ring)prod))
+    ((subfield_generated:((A)ring->((A->bool)->(A)ring)) K:(A)ring) EMPTY:(A->bool))) K:(A)ring))
+    I:(A->A))) ((*:(num->(num->num)) ((EXP:(num->(num->num)) q:num) j:num)) (phi:(num->num)
+    ((EXP:(num->(num->num)) q:num) j:num)))))))))))))))))
+
+TOP KUMMER_ODD_PRIME_POWER_DEGREE_POW hypotheses=0
+  sha256=8d8cdf3e9ed474da1909c6306a055e37ed4f1486034050e428d9cc638359eb48
+  with its definitions: sha256=d3252e9fff09fe278dd4410148bef595e66b63b0385b0eae3302e88e1d6bdaed (113
+    constants, 8 types)
+|- (! (\K. (! (\z. (! (\t. (! (\q. (! (\j. (! (\a. ((==> ((/\ (number_field K)) ((/\ ((IN z)
+    (ring_carrier K))) ((/\ ((= ((ring_order K) z)) ((EXP q) j))) ((/\ ((IN t) (ring_carrier K)))
+    ((/\ ((= (((ring_pow K) t) ((EXP q) j))) ((ring_of_int K) ((int_pow a) q)))) ((/\ ((=
+    ((subfield_generated K) ((INSERT z) ((INSERT t) EMPTY)))) K)) ((/\ (prime q)) ((/\ (ODD q)) ((/\
+    (~ ((= j) (NUMERAL _0)))) (~ (? (\n. ((= a) ((int_pow n) q))))))))))))))) ((= ((*
+    ((extension_degree ((, ((subfield_generated K) EMPTY)) K)) I)) q)) ((* ((EXP q) j)) (phi ((EXP
+    q) j)))))))))))))))))
+with types:
+|- (!:(((A)ring->bool)->bool) (\K:(A)ring. (!:((A->bool)->bool) (\z:A. (!:((A->bool)->bool) (\t:A.
+    (!:((num->bool)->bool) (\q:num. (!:((num->bool)->bool) (\j:num. (!:((int->bool)->bool) (\a:int.
+    ((==>:(bool->(bool->bool)) ((/\:(bool->(bool->bool)) (number_field:((A)ring->bool) K:(A)ring))
+    ((/\:(bool->(bool->bool)) ((IN:(A->((A->bool)->bool)) z:A) (ring_carrier:((A)ring->(A->bool))
+    K:(A)ring))) ((/\:(bool->(bool->bool)) ((=:(num->(num->bool)) ((ring_order:((A)ring->(A->num))
+    K:(A)ring) z:A)) ((EXP:(num->(num->num)) q:num) j:num))) ((/\:(bool->(bool->bool))
+    ((IN:(A->((A->bool)->bool)) t:A) (ring_carrier:((A)ring->(A->bool)) K:(A)ring)))
+    ((/\:(bool->(bool->bool)) ((=:(A->(A->bool)) (((ring_pow:((A)ring->(A->(num->A))) K:(A)ring)
+    t:A) ((EXP:(num->(num->num)) q:num) j:num))) ((ring_of_int:((A)ring->(int->A)) K:(A)ring)
+    ((int_pow:(int->(num->int)) a:int) q:num)))) ((/\:(bool->(bool->bool))
+    ((=:((A)ring->((A)ring->bool)) ((subfield_generated:((A)ring->((A->bool)->(A)ring)) K:(A)ring)
+    ((INSERT:(A->((A->bool)->(A->bool))) z:A) ((INSERT:(A->((A->bool)->(A->bool))) t:A)
+    EMPTY:(A->bool))))) K:(A)ring)) ((/\:(bool->(bool->bool)) (prime:(num->bool) q:num))
+    ((/\:(bool->(bool->bool)) (ODD:(num->bool) q:num)) ((/\:(bool->(bool->bool)) (~:(bool->bool)
+    ((=:(num->(num->bool)) j:num) (NUMERAL:(num->num) _0:num)))) (~:(bool->bool)
+    (?:((int->bool)->bool) (\n:int. ((=:(int->(int->bool)) a:int) ((int_pow:(int->(num->int)) n:int)
+    q:num))))))))))))))) ((=:(num->(num->bool)) ((*:(num->(num->num))
+    ((extension_degree:(((A)ring,(A)ring)prod->((A->A)->num))
+    ((,:((A)ring->((A)ring->((A)ring,(A)ring)prod))
+    ((subfield_generated:((A)ring->((A->bool)->(A)ring)) K:(A)ring) EMPTY:(A->bool))) K:(A)ring))
+    I:(A->A))) q:num)) ((*:(num->(num->num)) ((EXP:(num->(num->num)) q:num) j:num)) (phi:(num->num)
+    ((EXP:(num->(num->num)) q:num) j:num)))))))))))))))))
+
+TOP KUMMER_2_POWER_DEGREE hypotheses=0
+  sha256=21bda06091eeaeaa4d90c1990856fa089229edec78a0a372759f2f210ad48e81
+  with its definitions: sha256=100eafe2e6a0256518e469347fdf4df53a27316533ba920184c1c8b7c3a9ca1a (98
+    constants, 8 types)
+|- (! (\K. (! (\z. (! (\t. (! (\j. ((==> ((/\ (number_field K)) ((/\ ((IN z) (ring_carrier K))) ((/\
+    ((= ((ring_order K) z)) ((EXP (NUMERAL (BIT0 (BIT1 _0)))) j))) ((/\ ((IN t) (ring_carrier K)))
+    ((/\ ((= (((ring_pow K) t) ((EXP (NUMERAL (BIT0 (BIT1 _0)))) j))) ((ring_of_num K) (NUMERAL
+    (BIT0 (BIT1 _0)))))) ((/\ ((= ((subfield_generated K) ((INSERT z) ((INSERT t) EMPTY)))) K)) (~
+    ((= j) (NUMERAL _0)))))))))) ((= ((extension_degree ((, ((subfield_generated K) EMPTY)) K)) I))
+    (((COND ((= j) (NUMERAL (BIT1 _0)))) (NUMERAL (BIT0 (BIT1 _0)))) (((COND ((= j) (NUMERAL (BIT0
+    (BIT1 _0))))) (NUMERAL (BIT0 (BIT0 (BIT0 (BIT1 _0)))))) ((EXP (NUMERAL (BIT0 (BIT1 _0)))) ((-
+    ((* (NUMERAL (BIT0 (BIT1 _0)))) j)) (NUMERAL (BIT0 (BIT1 _0)))))))))))))))))
+with types:
+|- (!:(((A)ring->bool)->bool) (\K:(A)ring. (!:((A->bool)->bool) (\z:A. (!:((A->bool)->bool) (\t:A.
+    (!:((num->bool)->bool) (\j:num. ((==>:(bool->(bool->bool)) ((/\:(bool->(bool->bool))
+    (number_field:((A)ring->bool) K:(A)ring)) ((/\:(bool->(bool->bool)) ((IN:(A->((A->bool)->bool))
+    z:A) (ring_carrier:((A)ring->(A->bool)) K:(A)ring))) ((/\:(bool->(bool->bool))
+    ((=:(num->(num->bool)) ((ring_order:((A)ring->(A->num)) K:(A)ring) z:A)) ((EXP:(num->(num->num))
+    (NUMERAL:(num->num) (BIT0:(num->num) (BIT1:(num->num) _0:num)))) j:num)))
+    ((/\:(bool->(bool->bool)) ((IN:(A->((A->bool)->bool)) t:A) (ring_carrier:((A)ring->(A->bool))
+    K:(A)ring))) ((/\:(bool->(bool->bool)) ((=:(A->(A->bool)) (((ring_pow:((A)ring->(A->(num->A)))
+    K:(A)ring) t:A) ((EXP:(num->(num->num)) (NUMERAL:(num->num) (BIT0:(num->num) (BIT1:(num->num)
+    _0:num)))) j:num))) ((ring_of_num:((A)ring->(num->A)) K:(A)ring) (NUMERAL:(num->num)
+    (BIT0:(num->num) (BIT1:(num->num) _0:num)))))) ((/\:(bool->(bool->bool))
+    ((=:((A)ring->((A)ring->bool)) ((subfield_generated:((A)ring->((A->bool)->(A)ring)) K:(A)ring)
+    ((INSERT:(A->((A->bool)->(A->bool))) z:A) ((INSERT:(A->((A->bool)->(A->bool))) t:A)
+    EMPTY:(A->bool))))) K:(A)ring)) (~:(bool->bool) ((=:(num->(num->bool)) j:num)
+    (NUMERAL:(num->num) _0:num)))))))))) ((=:(num->(num->bool))
+    ((extension_degree:(((A)ring,(A)ring)prod->((A->A)->num))
+    ((,:((A)ring->((A)ring->((A)ring,(A)ring)prod))
+    ((subfield_generated:((A)ring->((A->bool)->(A)ring)) K:(A)ring) EMPTY:(A->bool))) K:(A)ring))
+    I:(A->A))) (((COND:(bool->(num->(num->num))) ((=:(num->(num->bool)) j:num) (NUMERAL:(num->num)
+    (BIT1:(num->num) _0:num)))) (NUMERAL:(num->num) (BIT0:(num->num) (BIT1:(num->num) _0:num))))
+    (((COND:(bool->(num->(num->num))) ((=:(num->(num->bool)) j:num) (NUMERAL:(num->num)
+    (BIT0:(num->num) (BIT1:(num->num) _0:num))))) (NUMERAL:(num->num) (BIT0:(num->num)
+    (BIT0:(num->num) (BIT0:(num->num) (BIT1:(num->num) _0:num)))))) ((EXP:(num->(num->num))
+    (NUMERAL:(num->num) (BIT0:(num->num) (BIT1:(num->num) _0:num)))) ((-:(num->(num->num))
+    ((*:(num->(num->num)) (NUMERAL:(num->num) (BIT0:(num->num) (BIT1:(num->num) _0:num)))) j:num))
+    (NUMERAL:(num->num) (BIT0:(num->num) (BIT1:(num->num) _0:num)))))))))))))))))
+
+TOP KUMMER_4_POWER_DEGREE hypotheses=0
+  sha256=f41ff04a9b5ae0e28cd0b69a36b759a4828c22f70b15f18e915a56a12f2571b2
+  with its definitions: sha256=5a23d2b80d8b3fa5ef5bd9d2f9ce49dc5da6bff7f5ada53705e4f6bf0f9e2932 (98
+    constants, 8 types)
+|- (! (\K. (! (\z. (! (\t. (! (\j. ((==> ((/\ (number_field K)) ((/\ ((IN z) (ring_carrier K))) ((/\
+    ((= ((ring_order K) z)) ((EXP (NUMERAL (BIT0 (BIT1 _0)))) j))) ((/\ ((IN t) (ring_carrier K)))
+    ((/\ ((= (((ring_pow K) t) ((EXP (NUMERAL (BIT0 (BIT1 _0)))) j))) ((ring_of_num K) (NUMERAL
+    (BIT0 (BIT0 (BIT1 _0))))))) ((/\ ((= ((subfield_generated K) ((INSERT z) ((INSERT t) EMPTY))))
+    K)) (~ ((= j) (NUMERAL _0)))))))))) ((= ((extension_degree ((, ((subfield_generated K) EMPTY))
+    K)) I)) (((COND ((= j) (NUMERAL (BIT1 _0)))) (NUMERAL (BIT1 _0))) (((COND ((= j) (NUMERAL (BIT0
+    (BIT1 _0))))) (NUMERAL (BIT0 (BIT0 (BIT1 _0))))) ((EXP (NUMERAL (BIT0 (BIT1 _0)))) ((- ((*
+    (NUMERAL (BIT0 (BIT1 _0)))) j)) (NUMERAL (BIT1 (BIT1 _0)))))))))))))))))
+with types:
+|- (!:(((A)ring->bool)->bool) (\K:(A)ring. (!:((A->bool)->bool) (\z:A. (!:((A->bool)->bool) (\t:A.
+    (!:((num->bool)->bool) (\j:num. ((==>:(bool->(bool->bool)) ((/\:(bool->(bool->bool))
+    (number_field:((A)ring->bool) K:(A)ring)) ((/\:(bool->(bool->bool)) ((IN:(A->((A->bool)->bool))
+    z:A) (ring_carrier:((A)ring->(A->bool)) K:(A)ring))) ((/\:(bool->(bool->bool))
+    ((=:(num->(num->bool)) ((ring_order:((A)ring->(A->num)) K:(A)ring) z:A)) ((EXP:(num->(num->num))
+    (NUMERAL:(num->num) (BIT0:(num->num) (BIT1:(num->num) _0:num)))) j:num)))
+    ((/\:(bool->(bool->bool)) ((IN:(A->((A->bool)->bool)) t:A) (ring_carrier:((A)ring->(A->bool))
+    K:(A)ring))) ((/\:(bool->(bool->bool)) ((=:(A->(A->bool)) (((ring_pow:((A)ring->(A->(num->A)))
+    K:(A)ring) t:A) ((EXP:(num->(num->num)) (NUMERAL:(num->num) (BIT0:(num->num) (BIT1:(num->num)
+    _0:num)))) j:num))) ((ring_of_num:((A)ring->(num->A)) K:(A)ring) (NUMERAL:(num->num)
+    (BIT0:(num->num) (BIT0:(num->num) (BIT1:(num->num) _0:num))))))) ((/\:(bool->(bool->bool))
+    ((=:((A)ring->((A)ring->bool)) ((subfield_generated:((A)ring->((A->bool)->(A)ring)) K:(A)ring)
+    ((INSERT:(A->((A->bool)->(A->bool))) z:A) ((INSERT:(A->((A->bool)->(A->bool))) t:A)
+    EMPTY:(A->bool))))) K:(A)ring)) (~:(bool->bool) ((=:(num->(num->bool)) j:num)
+    (NUMERAL:(num->num) _0:num)))))))))) ((=:(num->(num->bool))
+    ((extension_degree:(((A)ring,(A)ring)prod->((A->A)->num))
+    ((,:((A)ring->((A)ring->((A)ring,(A)ring)prod))
+    ((subfield_generated:((A)ring->((A->bool)->(A)ring)) K:(A)ring) EMPTY:(A->bool))) K:(A)ring))
+    I:(A->A))) (((COND:(bool->(num->(num->num))) ((=:(num->(num->bool)) j:num) (NUMERAL:(num->num)
+    (BIT1:(num->num) _0:num)))) (NUMERAL:(num->num) (BIT1:(num->num) _0:num)))
+    (((COND:(bool->(num->(num->num))) ((=:(num->(num->bool)) j:num) (NUMERAL:(num->num)
+    (BIT0:(num->num) (BIT1:(num->num) _0:num))))) (NUMERAL:(num->num) (BIT0:(num->num)
+    (BIT0:(num->num) (BIT1:(num->num) _0:num))))) ((EXP:(num->(num->num)) (NUMERAL:(num->num)
+    (BIT0:(num->num) (BIT1:(num->num) _0:num)))) ((-:(num->(num->num)) ((*:(num->(num->num))
+    (NUMERAL:(num->num) (BIT0:(num->num) (BIT1:(num->num) _0:num)))) j:num)) (NUMERAL:(num->num)
+    (BIT1:(num->num) (BIT1:(num->num) _0:num)))))))))))))))))
+
+the 294 definitions under these 11 statements, as the last segment gives them:
 DEFINITION !: ((= !) (\P. ((= P) (\x. T))))
 DEFINITION $: ((= $) (\x. (\i. ((dest_cart x) (finite_index i)))))
 DEFINITION *: ((= *) ((@ (\*. (! (\tag. ((/\ (! (\n. ((= (((* tag) (NUMERAL _0)) n)) (NUMERAL

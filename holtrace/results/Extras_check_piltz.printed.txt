@@ -1,0 +1,36 @@
+PILTZ_DIVISOR_PROBLEM =
+  |- forall k.
+       1 <= k
+       ==> (exists c.
+                c (k - 1) = inv (&(FACT (k - 1))) /\
+                (forall e.
+                     &0 < e
+                     ==> (exists C.
+                              forall x.
+                                  &1 <= x
+                                  ==> abs
+                                      (&(CARD
+                                        {f | (forall i.
+                                                  i IN 1..k ==> 1 <= f i) /\
+                                             (forall i.
+                                                  ~(i IN 1..k) ==> f i = 0) /\
+                                             &(nproduct (1..k) f) <= x}) -
+                                       x *
+                                       sum (0..k - 1) (\j. c j * log x pow j)) <=
+                                      C * x rpow (&1 / &2 + e))))
+hypotheses of the theorem: 0
+
+DIRICHLET_DIVISOR_PROBLEM =
+  |- exists C.
+       forall x.
+           &1 <= x
+           ==> abs
+               (sum {n | 1 <= n /\ &n <= x} (\n. &(tau n)) -
+                (x * log x + (&2 * euler_mascheroni - &1) * x)) <=
+               C * sqrt x
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

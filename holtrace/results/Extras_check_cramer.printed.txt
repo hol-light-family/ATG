@@ -1,0 +1,15 @@
+CRAMER_MEAN_VALUE =
+  |- exists C.
+       forall X.
+           &2 <= X
+           ==> (\x. (sum {n | 1 <= n /\ &n <= x} mangoldt - x) pow 2) real_integrable_on
+               real_interval [X,&2 * X] /\
+               real_integral (real_interval [X,&2 * X])
+               (\x. (sum {n | 1 <= n /\ &n <= x} mangoldt - x) pow 2) <=
+               C * X pow 2
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

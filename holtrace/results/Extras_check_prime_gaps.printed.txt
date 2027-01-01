@@ -21,6 +21,28 @@ PRIMES_BETWEEN_CUBES =
            N <= n ==> (exists p. prime p /\ n EXP 3 < p /\ p < (n + 1) EXP 3)
 hypotheses of the theorem: 0
 
+PRIMES_SHORT_INTERVAL_COUNT =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall x h.
+                    &2 <= x /\ x rpow (&1 / &2 + e) <= h /\ h <= x
+                    ==> abs
+                        (&(CARD {p | prime p /\ x < &p /\ &p <= x + h}) -
+                         h / log x) <=
+                        C * h / log x pow 2)
+hypotheses of the theorem: 0
+
+NTH_PRIME_VON_KOCH =
+  |- exists C.
+       forall n p y.
+           prime p /\
+           CARD {q | prime q /\ q <= p} = n /\
+           &2 <= y /\
+           real_integral (real_interval [&2,y]) (\u. inv (log u)) = &n
+           ==> abs (&p - y) <= C * sqrt (&p) * log (&p) pow 2
+hypotheses of the theorem: 0
+
 axioms of the session: 3
   |- exists f. ONE_ONE f /\ ~ONTO f
   |- forall P x. P x ==> P ((@) P)

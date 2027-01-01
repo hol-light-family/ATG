@@ -44,9 +44,12 @@ when every prime that divides it divides it at least four times: it takes one mo
 from the proof of Beal's conjecture and none of its searches, and ends with a search over
 43,057 numbers whose every step is checked in the logic.
 
-Four stand on the proof of abc. The first is a set of nine classical **consequences of the
-abc conjecture**, among them Pillai's conjecture and the Fermat-Catalan conjecture. The
-second has those that come by way of Belyi maps: **Roth's theorem**, and **Mordell's
+Four stand on the proof of abc. The first is a set of seventeen classical **consequences of the
+abc conjecture**, among them Pillai's conjecture and the Fermat-Catalan conjecture, that the
+equation of Nagell and Ljunggren (x^n - 1) / (x - 1) = y^q has only finitely many solutions,
+that only finitely many Fibonacci numbers are powerful, and Silverman's count of the primes
+p <= x with a^(p-1) not congruent to 1 modulo p^2: they are at least c log x.
+The second has those that come by way of Belyi maps: **Roth's theorem**, and **Mordell's
 conjecture for hyperelliptic curves** y^2 = f(x) with f of degree at least 5. The third is
 **Szpiro's conjecture** for elliptic curves over Q: the minimal discriminant is bounded by a
 power of the conductor, with the conductor defined by Ogg's formula.
@@ -63,7 +66,7 @@ no lists of solutions, since the proof of abc is not effective. One stands on th
 Hilbert's tenth problem over Q, as its corollary: **Mazur's conjecture** on the topology of
 rational points is false.
 
-Eleven stand on the proof of the Riemann hypothesis. The first is **von Koch's theorem**, the
+Thirteen stand on the proof of the Riemann hypothesis. The first is **von Koch's theorem**, the
 prime number theorem with the error term of the Riemann hypothesis:
 psi(x) = x + O(sqrt(x) log(x)^2), with the estimates for theta(x) and pi(x) that go with it,
 and with them **Mertens's theorems** on the sums of 1/p and of log(p)/p and on the product
@@ -87,7 +90,11 @@ determinant of **Redheffer's matrix**, the n by n matrix of zeros and ones that 
 i and column j exactly if j = 1 or i divides j, so that the bound is a bound for these
 determinants;
 and **Cramer's theorem** on the gaps between consecutive primes
-p < q: q - p = O(sqrt(p) log(p)). The sixth is the **Riemann-von Mangoldt formula** for the
+p < q: q - p = O(sqrt(p) log(p)).
+With Cramer's theorem comes the count of **the primes in short intervals**: for every e > 0 the
+number of the primes in (x, x + h] is h / log x + O(h / log(x)^2) for x^(1/2 + e) <= h <= x; and
+the n-th prime p differs from the real number y with Li(y) = n by O(sqrt(p) log(p)^2).
+The sixth is the **Riemann-von Mangoldt formula** for the
 number N(T) of the zeros of zeta in the critical strip with 0 < Im s <= T, counted with their
 orders: N(T) = (T / 2 pi) log(T / 2 pi) - T / 2 pi + O(log T), and the same for the zeros on the
 critical line. In the books this formula has no hypothesis, and the classical proofs need none;
@@ -107,7 +114,12 @@ series of the (-1)^(k+1) x^k / ((k-1)! zeta(2k)) over k >= 1 converges and its s
 O(x^(1/4 + e)), and the series of the (-x)^k / (k! zeta(2k+1)) converges and its sum is
 O(x^(-1/4 + e)), for every e > 0. These are consequences of the hypothesis, through the bound
 for the Mertens function. Each of the two bounds is in fact equivalent to the hypothesis: these
-are the criteria of Riesz and of Hardy and Littlewood. That direction is not proved here. The
+are the criteria of Riesz and of Hardy and Littlewood. That direction is not proved here.
+With the two series come **the numbers of Maslanka**, the sums c(k) of the
+(-1)^j binom(k,j) / zeta(2j + 2) over j = 0, ..., k: they are O(k^(-3/4 + e)) for every e > 0.
+That bound is equivalent to the hypothesis as well, by the criterion of L. Baez-Duarte; here it
+is proved from the hypothesis, and the other direction is not proved.
+The
 ninth counts **the squarefree numbers**: the number of the squarefree n <= x is
 6 x / pi^2 + O(x^(2/5 + e)), and that of the k-free numbers, which no k-th power other than 1
 divides, is x / zeta(k) + O(x^(2/(2k+1) + e)), for every e > 0. Without the hypothesis, and from
@@ -122,13 +134,32 @@ sigma >= 1/2 the absolute value of zeta(sigma + i t) is at most exp(C log |t| / 
 which is sharper than the Lindelof hypothesis; and with them, from his bound for 1 / zeta(s)
 near the line, **the Mertens function** M(x) and the sum of the Liouville function up to x are
 at most sqrt(x) exp(C log x / log log x) in absolute value for x >= 3, which is sharper than
-O(x^(1/2 + e)). The eleventh has **the zeros counted with Littlewood's remainder, and their
+O(x^(1/2 + e)).
+With these bounds come **the order of zeta in the left half of the critical strip** and **its
+moments on the critical line**: for 0 <= sigma <= 1/2 and |t| >= 1 the absolute value of
+zeta(sigma + i t) is at most C |t|^(1/2 - sigma + e), for every e > 0, and the integral
+of |zeta(1/2 + i t)|^(2k) over 0 <= t <= T is at most C T^(1 + e), for every k and every e > 0,
+which is the form of the Lindelof hypothesis of Hardy and Littlewood; each also with
+Littlewood's factor exp(C log |t| / log log |t|) in the place of |t|^e. No asymptotic formula
+for a moment is proved.
+The eleventh has **the zeros counted with Littlewood's remainder, and their
 gaps**: N(T) = (T / 2 pi) log(T / 2 pi) - T / 2 pi + O(log T / log log T), for the zeros of the
 critical strip and for those on the critical line; the zeros with an ordinate in (T, T + h],
 counted with their orders, are (h / 2 pi) log T + O(log T / log log T) for 0 <= h <= 1; there is
 a constant C such that every interval (T, T + C / log log T] with T >= C contains the ordinate
 of a zero, so that **the gaps between the zeros tend to 0**; and the order of a zero 1/2 + i t
 is at most C log t / log log t. The constants are only said to exist.
+The twelfth is **Cramer's mean value theorem**: the integral of (psi(x) - x)^2 over the interval
+from X to 2 X is at most C X^2 for X >= 2, so that psi(x) - x has the size of sqrt(x) in mean
+square, where von Koch's theorem gives sqrt(x) log(x)^2 at every point. The thirteenth is **the
+divisor problem of Piltz** with the exponent 1/2: for every k >= 1 the number of the k-tuples of
+positive integers with product at most x is x P(log x) + O(x^(1/2 + e)) for every e > 0, with a
+polynomial P of degree k - 1 and leading coefficient 1 / (k - 1)!. This is what the Lindelof
+hypothesis gives for every k; for small k better exponents are known without any hypothesis, and
+they are not proved here. With it comes **Dirichlet's theorem** on the number tau(n) of the
+divisors of n: the sum of tau(n) over the n <= x is x log x + (2 gamma - 1) x + O(sqrt(x)), with
+Euler's constant gamma. It needs no hypothesis and is proved without one, from HOL Light's
+library. In these statements too the constants are only said to exist.
 
 Eight stand on the generalized Riemann hypothesis for Dirichlet L-functions, one of the
 forms named above, and each of them is uniform in the modulus. The first is the distribution
@@ -169,7 +200,7 @@ constants in front of log log; they are not proved here. With these bounds comes
 sums of a character**: the sum of chi(n) over the n <= x is O(q^e x^(1/2 + e)) for every e > 0.
 The statements give no value for C.
 
-Three stand on the extended Riemann hypothesis for the Dedekind zeta functions. The first is
+Four stand on the extended Riemann hypothesis for the Dedekind zeta functions. The first is
 the **prime ideal theorem** with the error term of the hypothesis. For a number field of
 degree n with the discriminant d the number of the prime ideals of norm at most x is
 Li(x) + O(sqrt(x) log(|d| x^n)), with one constant for all number fields; with it come a
@@ -199,6 +230,15 @@ the Riemann hypothesis for the Dedekind zeta functions of the fields Q(zeta_k, a
 that hypothesis is a theorem here. The facts on these fields that the proof needs, their
 degrees among them, are proved from HOL Light's library alone and have a check file of their
 own.
+The fourth has **Hasse's densities**: the number of the primes p <= x that divide some number
+2^n + 1 is (17/24) Li(x) + O(sqrt(x) log(x)^2), and for an odd prime q and an integer a that is
+not a q-th power the number of the primes p <= x for which q divides the order of a modulo p is
+(q / (q^2 - 1)) Li(x) + O(sqrt(x) log(x)^2); so these primes have the densities 17/24 and
+q / (q^2 - 1) among the primes. H. Hasse proved the two densities in 1965 and 1966, and they
+need no hypothesis. What is proved here is the count with the error term that the extended
+Riemann hypothesis gives, which is a theorem here, and the densities from it; the proof without
+hypothesis is not here. With them come the degrees of the Kummer fields Q(zeta_k, a^(1/k)) for k
+a power of a prime, which use no hypothesis.
 
 Two theorems stand on none of these proofs: they need no hypothesis and use none, and they are
 proved from HOL Light's library alone. They are the theorems of **Landau** and of **Gronwall**
@@ -587,15 +627,17 @@ ABC_APP_BROCARD =
   |- FINITE {n,m | FACT n + 1 = m EXP 2}
 ```
 
-Nine classical consequences of the abc conjecture (`Extras/abc_consequences.ml`), each proved
-from the abc conjecture as a theorem (`ABC_RATIONAL_REDUCTION`,
-`ABC/abc_rational_deduction.ml`); none has the conjecture as a hypothesis. The four above are
+Seventeen classical consequences of the abc conjecture (`Extras/abc_consequences.ml`), each
+proved from the abc conjecture as a theorem (`ABC_RATIONAL_REDUCTION`,
+`ABC/abc_rational_deduction.ml`); none has the conjecture as a hypothesis. Nine of them come
+first, and eight more stand below. Of the nine, the four above are
 Pillai's conjecture: for every k > 0 the equation x^m = y^n + k has finitely many solutions with
 x, y, m, n >= 2; the Fermat-Catalan conjecture: x^p + y^q = z^r has finitely many solutions with
 coprime x, y >= 2, positive exponents and 1/p + 1/q + 1/r < 1; Silverman's theorem: to every
 base a >= 2 there are infinitely many primes p with a^(p-1) not congruent to 1 modulo p^2, the
-primes that are not Wieferich primes to the base a; and Brocard's problem: n! + 1 = m^2 has
-finitely many solutions. The other five:
+primes that are not Wieferich primes to the base a (it is a corollary now of the count
+`ABC_APP_NON_WIEFERICH_COUNT`, below); and Brocard's problem: n! + 1 = m^2 has finitely many
+solutions. The other five:
 
 - `ABC_APP_DABROWSKI`: for every a > 0 the equation n! + a = m^2 has finitely many solutions;
 - `ABC_APP_POWERFUL_TRIPLES`: only finitely many n > 0 are such that n, n + 1 and n + 2 are all
@@ -613,6 +655,124 @@ arguments are those of the literature that the heads of the files name: the surv
 and Tucker, and Silverman, Overholt, Dabrowski, Langevin, and Darmon and Granville.
 `Extras/abc_app_restored.ml` has lemmas of two files of `ABC/` that were taken out when this
 repository was cut and that these proofs use.
+
+Eight more consequences of the abc conjecture:
+
+```
+ABC_APP_NAGELL_LJUNGGREN =
+  |- FINITE
+   {x,y,n,q | 2 <= x /\
+              2 <= y /\
+              3 <= n /\
+              2 <= q /\
+              x EXP n - 1 = (x - 1) * y EXP q}
+
+ABC_APP_CONSECUTIVE_FULL =
+  |- forall k l.
+       ~(k = 0) /\ ~(l = 0) /\ inv (&k) + inv (&l) < &1
+       ==> FINITE
+           {n | 0 < n /\
+                (forall p. prime p /\ p divides n ==> p EXP k divides n) /\
+                (forall p.
+                     prime p /\ p divides n + 1 ==> p EXP l divides n + 1)}
+
+ABC_APP_CONSECUTIVE_THREEFULL =
+  |- FINITE
+   {n | 0 < n /\
+        (forall i p.
+             i <= 1 /\ prime p /\ p divides n + i ==> p EXP 3 divides n + i)}
+
+ABC_APP_COCHRANE_DRESSLER =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                &0 < C /\
+                (forall a b.
+                     0 < a /\
+                     a < b /\
+                     (forall p. prime p ==> (p divides a <=> p divides b))
+                     ==> C * &a rpow (&1 / &2 - e) <= &b - &a))
+
+ABC_APP_NON_WIEFERICH_COUNT =
+  |- forall a.
+       2 <= a
+       ==> (exists c X.
+                &0 < c /\
+                (forall x.
+                     X <= x
+                     ==> c * log x <=
+                         &(CARD
+                          {p | prime p /\
+                               &p <= x /\
+                               ~(a EXP (p - 1) == 1) (mod (p EXP 2))})))
+
+ABC_APP_POWERFUL_POWER_MINUS_ONE =
+  |- FINITE
+   {x,n | 2 <= x /\
+          3 <= n /\
+          (forall p.
+               prime p /\ p divides x EXP n - 1
+               ==> p EXP 2 divides x EXP n - 1)}
+
+ABC_APP_POWERFUL_MERSENNE =
+  |- forall a.
+       2 <= a
+       ==> FINITE
+           {n | forall p.
+                    prime p /\ p divides a EXP n - 1
+                    ==> p EXP 2 divides a EXP n - 1}
+
+ABC_APP_POWERFUL_FIBONACCI =
+  |- FINITE
+   {n | forall p. prime p /\ p divides fib n ==> p EXP 2 divides fib n}
+```
+
+These eight are printed by the same check file, behind the nine. Each is a consequence of the
+abc conjecture, which is a theorem of this repository, and none has a hypothesis.
+
+- `ABC_APP_NAGELL_LJUNGGREN` (`Extras/abc_app_nagell_ljunggren.ml`), the equation of Nagell and
+  Ljunggren: (x^n - 1) / (x - 1) = y^q has only finitely many solutions in natural numbers x >= 2,
+  y >= 2, n >= 3 and q >= 2, all four unknowns at once. The left side is 1 + x + ... + x^(n-1),
+  the number that is written with n digits 1 in the base x. Three solutions are known,
+  1 + 3 + 9 + 27 + 81 = 11^2, 1 + 7 + 49 + 343 = 20^2 and 1 + 18 + 324 = 7^3, and it is
+  conjectured that there is no other; that is not proved here, and neither is any of the theorems
+  on the equation that are known without hypothesis;
+- `ABC_APP_CONSECUTIVE_FULL` and `ABC_APP_CONSECUTIVE_THREEFULL`
+  (`Extras/abc_app_full_numbers.ml`): call a natural number k-full if p^k divides it for every
+  prime p that divides it. If 1/k + 1/l < 1, only finitely many n >= 1 have n k-full and n + 1
+  l-full; in particular only finitely many n >= 1 have n and n + 1 both 3-full. Whether two
+  consecutive 3-full numbers exist is a question of P. Erdos; the theorem does not decide it: for
+  3-full numbers only the finiteness is proved. Without abc this repository has that no two
+  consecutive numbers are both 4-full (`CONSECUTIVE_FOURFULL`, above);
+- `ABC_APP_COCHRANE_DRESSLER` (`Extras/abc_app_same_primes.ml`), the gaps between integers with
+  the same prime factors: for every e > 0 there is a constant C > 0 such that
+  b - a >= C a^(1/2 - e) for all natural numbers 0 < a < b that are divisible by the same primes
+  (T. Cochrane and R. E. Dressler, "Gaps between integers with the same prime factors",
+  Mathematics of Computation 68 (1999), 395-401). The exponent 1/2 cannot be raised; this remark
+  of the head of the file is not proved here;
+- `ABC_APP_NON_WIEFERICH_COUNT` (`Extras/abc_app_silverman.ml`), the count of J. H. Silverman
+  ("Wieferich's criterion and the abc-conjecture", Journal of Number Theory 30 (1988), 226-237):
+  for every a >= 2 there are c > 0 and X such that for all x >= X at least c log x primes p <= x
+  have a^(p-1) not congruent to 1 modulo p^2. No more than c log x is proved.
+  `ABC_APP_NON_WIEFERICH`, above, the infinitude of these primes, is its corollary now;
+- `ABC_APP_POWERFUL_POWER_MINUS_ONE`, `ABC_APP_POWERFUL_MERSENNE` and `ABC_APP_POWERFUL_FIBONACCI`
+  (`Extras/abc_app_powerful_terms.ml`), powerful terms: only finitely many of the numbers x^n - 1
+  with x >= 2 and n >= 3 are powerful, all bases and all exponents at once; for every a >= 2 only
+  finitely many of the numbers a^n - 1 are powerful; and only finitely many Fibonacci numbers are
+  powerful (P. Ribenboim and P. G. Walsh, "The ABC conjecture and the powerful part of terms in
+  binary recurring sequences", Journal of Number Theory 74 (1999), 134-147). In the first of the
+  three the exponent n = 2 is left out: by a remark of the head of the file, which is not proved
+  here, infinitely many numbers x^2 - 1 are powerful.
+
+None of the eight comes with a bound: the constants and the finite sets are only said to exist,
+and no solution is listed, since the proof of the abc conjecture is not effective. In the
+statements x, y, n, q, k, l, a, b and p are natural numbers, and the subtraction of natural
+numbers is cut off at 0: for x >= 2 the term `x EXP n - 1` is the number x^n - 1. That
+`p EXP k divides m` for every prime p that divides m says that m is k-full, and with `p EXP 2`
+that it is powerful; the numbers 0 and 1 are so for every k. `rpow` is the power with a real
+exponent and `log` the natural logarithm. `fib` is the Fibonacci sequence of HOL Light
+(`Examples/gcdrecurrence.ml`): fib 0 = 0, fib 1 = 1 and fib(n + 2) = fib(n + 1) + fib n. In the
+count of Silverman the primes that divide a are counted: for them a^(p-1) is 0 modulo p.
 
 Mazur's conjecture on the topology of rational points:
 
@@ -979,7 +1139,7 @@ the roots of f.
 
 Roth's theorem and the theorem of Faltings have classical proofs, which are not formalized here.
 What is proved here is Roth's theorem in full and Mordell's conjecture for these curves only,
-both from the abc conjecture. As for the nine consequences above, nothing comes with a bound:
+both from the abc conjecture. As for the seventeen consequences above, nothing comes with a bound:
 the constants c have no value and no rational point is listed, since the proof of the abc
 conjecture is not effective. The arguments are those of the literature that the heads of the
 files name: Bombieri and van Frankenhuijsen for Roth's theorem, Elkies for Mordell's conjecture,
@@ -1409,6 +1569,54 @@ density estimate for the zeros of zeta). Here it comes from the Riemann hypothes
 rest: it follows from the gap x < p <= x + C sqrt(x) log(x)^2 that von Koch's estimate for theta
 gives at once (`PRIME_GAP_VON_KOCH`). The statement gives no value for N.
 
+The primes in short intervals, and the n-th prime:
+
+```
+PRIMES_SHORT_INTERVAL_COUNT =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall x h.
+                    &2 <= x /\ x rpow (&1 / &2 + e) <= h /\ h <= x
+                    ==> abs
+                        (&(CARD {p | prime p /\ x < &p /\ &p <= x + h}) -
+                         h / log x) <=
+                        C * h / log x pow 2)
+
+NTH_PRIME_VON_KOCH =
+  |- exists C.
+       forall n p y.
+           prime p /\
+           CARD {q | prime q /\ q <= p} = n /\
+           &2 <= y /\
+           real_integral (real_interval [&2,y]) (\u. inv (log u)) = &n
+           ==> abs (&p - y) <= C * sqrt (&p) * log (&p) pow 2
+```
+
+The primes in short intervals (`Extras/primes_short_intervals.ml`). In the usual notation, with
+pi(x) the number of the primes up to x and Li(x) the integral of 1 / log u from 2 to x. The
+first of these two statements: for every e > 0 there is a constant C such
+that |pi(x + h) - pi(x) - h / log x| <= C h / log(x)^2 for all real x >= 2 and h with
+x^(1/2 + e) <= h <= x. So the number of the primes in (x, x + h] is
+(h / log x) (1 + O(1 / log x)): the prime number theorem in short intervals. The second: there
+is a constant C such that, if p is the n-th prime and y >= 2 is a real number with Li(y) = n,
+then |p - y| <= C sqrt(p) log(p)^2: the n-th prime is the inverse function of Li at n, up to
+that error.
+
+Both are consequences of the Riemann hypothesis: they follow from von Koch's theorem
+pi(x) = Li(x) + O(sqrt(x) log(x)) (`VON_KOCH_PI`, above). The hypothesis is a theorem of this
+repository, so the two statements have no hypothesis; the constants are only said to exist.
+Cramer's theorem, above, has a prime in every interval (x, x + C sqrt(x) log(x)] and does not
+count the primes; here they are counted, in longer intervals. This is not the theorem of
+A. Selberg on the primes in almost all short intervals, which under the hypothesis has the
+asymptotic formula in much shorter intervals for almost all x; that theorem is not proved here.
+The condition x^(1/2 + e) <= h <= x is empty for e > 1/2. HOL Light has no constant for the n-th
+prime: p is the n-th prime if p is prime and n is the number of the primes q <= p, as the
+statement says with `CARD`. There is no constant for Li either: it is written out with
+`real_integral`, as in `VON_KOCH_PI`. The statement speaks of any real y >= 2 with Li(y) = n;
+the head of the file remarks that there is one such y for every n >= 1, which the theorem does
+not need.
+
 ### Extras: Littlewood's bounds near the critical line, and the Mertens function
 
 ```
@@ -1517,6 +1725,205 @@ Liouville function is written out with `index` and `nsum`, as in `LIOUVILLE_FUNC
 x >= 3, log x > 1 and log log x > 0. No constant of this repository occurs in the six
 statements.
 
+The order of zeta in the left half of the critical strip, and its moments on the critical line:
+
+```
+ZETA_ORDER_CRITICAL_STRIP =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall s.
+                    &0 <= Re s /\ Re s <= &1 / &2 /\ &1 <= abs (Im s)
+                    ==> norm (riemann_zeta s) <=
+                        C * abs (Im s) rpow (&1 / &2 - Re s + e))
+
+ZETA_ORDER_LITTLEWOOD =
+  |- exists C.
+       forall s.
+           &0 <= Re s /\ Re s <= &1 / &2 /\ &3 <= abs (Im s)
+           ==> norm (riemann_zeta s) <=
+               abs (Im s) rpow (&1 / &2 - Re s) *
+               exp (C * log (abs (Im s)) / log (log (abs (Im s))))
+
+ZETA_MOMENTS =
+  |- forall k e.
+       &0 < e
+       ==> (exists C.
+                forall T.
+                    &1 <= T
+                    ==> real_integral (real_interval [&0,T])
+                        (\t.
+                             norm (riemann_zeta (Cx (&1 / &2) + ii * Cx t)) pow
+                             (2 * k)) <=
+                        C * T rpow (&1 + e))
+
+ZETA_MOMENTS_LITTLEWOOD =
+  |- forall k.
+       exists C.
+           forall T.
+               &3 <= T
+               ==> real_integral (real_interval [&0,T])
+                   (\t. norm (riemann_zeta (Cx (&1 / &2) + ii * Cx t)) pow k) <=
+                   T * exp (C * log T / log (log T))
+```
+
+The order of zeta in the critical strip (`Extras/zeta_strip_order.ml`). In the usual notation,
+with s = sigma + i t: for every e > 0 there is a constant C such
+that |zeta(sigma + i t)| <= C |t|^(1/2 - sigma + e) for 0 <= sigma <= 1/2 and |t| >= 1 (the
+first of these four statements); and there is a constant C such
+that |zeta(sigma + i t)| <= |t|^(1/2 - sigma) exp(C log |t| / log log |t|) for 0 <= sigma <= 1/2
+and |t| >= 3 (the second). The second is Littlewood's form of the first: the factor
+exp(C log |t| / log log |t|) of his bound on the critical line stands in the place of |t|^e and
+is smaller than every power |t|^e. The first statement is about the function mu of E. Lindelof,
+the order of zeta on the vertical lines: mu(sigma) is the lower bound of the numbers m with
+zeta(sigma + i t) = O(|t|^m). It says that mu(sigma) <= 1/2 - sigma for 0 <= sigma <= 1/2; for
+sigma >= 1/2 the Lindelof hypothesis says that mu(sigma) <= 0 (`LINDELOF_HYPOTHESIS_HALFPLANE`).
+In the books these are equalities (E. C. Titchmarsh, The theory of the Riemann zeta-function,
+chapter V for the order of zeta in the critical strip and chapter XIII for the Lindelof
+hypothesis). What is proved here is the upper half of mu(sigma) = 1/2 - sigma: the lower bounds
+for mu, which need no hypothesis, and the half-plane Re s < 0 are not proved here.
+
+The moments of zeta on the critical line (the same file). The third statement: for every natural
+number k and every e > 0 there is a constant C such that the integral of |zeta(1/2 + i t)|^(2k)
+over 0 <= t <= T is at most C T^(1 + e) for all T >= 1. This is the Lindelof hypothesis in the
+form of the mean values of G. H. Hardy and J. E. Littlewood ("The approximate functional
+equation in the theory of the zeta-function, with applications to the divisor-problems of
+Dirichlet and Piltz", Proceedings of the London Mathematical Society (2) 21 (1923), 39-74;
+Titchmarsh, chapter XIII): in the books the hypothesis is equivalent to these bounds for all k.
+Here only the direction from the bound on the critical line to the mean values is proved, which
+is an integration; that the mean values give the hypothesis back is not proved here. No
+asymptotic formula is proved for any moment, not for the second moment either, and nothing is
+said about lower bounds. The fourth statement: for every natural number k there is a constant C
+such that the integral of |zeta(1/2 + i t)|^k over 0 <= t <= T is at most
+T exp(C log T / log log T) for all T >= 3. It is stated for every exponent k, and it sharpens
+the third as the second sharpens the first.
+
+The Riemann hypothesis is a theorem of this repository, so the four statements have no
+hypothesis. They are consequences of it through the bounds for zeta in the closed half-plane
+Re s >= 1/2, `LINDELOF_HYPOTHESIS`, `LINDELOF_HYPOTHESIS_HALFPLANE`,
+`LITTLEWOOD_ZETA_CRITICAL_LINE` and `LITTLEWOOD_ZETA_HALFPLANE`: the functional equation carries
+them to the left half of the critical strip. The constants C depend on e and on k only; they are
+only said to exist. In the statements `real_integral (real_interval [&0,T]) f` is the integral
+of f over the interval from 0 to T (`Multivariate/realanalysis.ml` of HOL Light); the integrands
+are continuous functions of t, as zeta is continuous off its pole at 1, so that the integrals
+exist. The condition |t| >= 1 keeps s away from the pole of zeta, and |t| >= 3 makes log log |t|
+positive. `rpow` is the power with a real exponent, and `pow` that with a natural number as the
+exponent; in `ZETA_MOMENTS` the exponent of |zeta| is 2k, as in the books.
+
+### Extras: the divisor problems of Piltz and of Dirichlet
+
+```
+PILTZ_DIVISOR_PROBLEM =
+  |- forall k.
+       1 <= k
+       ==> (exists c.
+                c (k - 1) = inv (&(FACT (k - 1))) /\
+                (forall e.
+                     &0 < e
+                     ==> (exists C.
+                              forall x.
+                                  &1 <= x
+                                  ==> abs
+                                      (&(CARD
+                                        {f | (forall i.
+                                                  i IN 1..k ==> 1 <= f i) /\
+                                             (forall i.
+                                                  ~(i IN 1..k) ==> f i = 0) /\
+                                             &(nproduct (1..k) f) <= x}) -
+                                       x *
+                                       sum (0..k - 1) (\j. c j * log x pow j)) <=
+                                      C * x rpow (&1 / &2 + e))))
+
+DIRICHLET_DIVISOR_PROBLEM =
+  |- exists C.
+       forall x.
+           &1 <= x
+           ==> abs
+               (sum {n | 1 <= n /\ &n <= x} (\n. &(tau n)) -
+                (x * log x + (&2 * euler_mascheroni - &1) * x)) <=
+               C * sqrt x
+```
+
+The divisor problem of Piltz (`Extras/piltz_divisor_problem.ml`, on
+`Extras/dirichlet_polar_sums.ml`). For k >= 1 let D_k(x) be the number of the k-tuples of
+positive integers with product at most x. It is the sum of d_k(n) over the n <= x, where d_k(n)
+is the number of the ways to write n as a product of k factors, in order; d_2(n) is the number
+of the divisors of n. The first statement: for every k >= 1 there is a polynomial P of degree
+k - 1 with the leading coefficient 1 / (k - 1)! such that D_k(x) = x P(log x) + O(x^(1/2 + e))
+for every e > 0, for real x >= 1. The coefficients of P do not depend on e. For k = 1 the tuples
+are the positive integers up to x: their number is the integer part of x, and P = 1.
+
+The order of the error term in this sum is the divisor problem of Piltz; for k = 2 it is
+Dirichlet's divisor problem. The exponent 1/2 for every k is what the Lindelof hypothesis gives,
+and Hardy and Littlewood showed that it is equivalent to the Lindelof hypothesis (the paper of
+1923 named in the subsection above; Titchmarsh, chapters XII and XIII). Here the direction from
+the hypothesis is proved, and not the converse. The hypothesis is used in the form that zeta(s)
+is O(|t|^e) in each half-plane Re s >= 1/2 + d, for all e > 0 and d > 0: this bound of the
+Lindelof kind to the right of the critical line is a consequence of the Riemann hypothesis,
+which is a theorem of this repository (`ZH_XI_OVER_S_BOUND` of `Extras/zeta_halfplane.ml`), so
+the statement has no hypothesis. The bound on the critical line itself, `LINDELOF_HYPOTHESIS`,
+is not needed. For small k better exponents are known without any hypothesis: for k = 2 the
+exponent 1/3 of Voronoi (1903) and the improvements since. They are not proved here, so that the
+first statement at k = 2 is not the best that is known for the divisors.
+
+Dirichlet's theorem (`Extras/dirichlet_divisor_problem.ml`). Let tau(n) be the number of the
+divisors of n. The second statement: the sum of tau(n) over the n <= x is
+x log x + (2 gamma - 1) x + O(sqrt(x)) for real x >= 1, where gamma is Euler's constant. This is
+the theorem of Dirichlet (1849). It needs no hypothesis and is proved without one, by the
+hyperbola method: the file reads HOL Light's library and `Extras/kfree_numbers.ml`, a file on
+the library alone, and no proof of a hypothesis. The file has the estimate with the constant 8
+as a lemma (`DDP_DIVISOR_SUM`); the printed theorem says that a constant exists. (The load of
+`Extras/check_piltz.ml` reads the proof of the Riemann hypothesis, for the first statement.)
+
+In the statements a k-tuple is written as a function f on the natural numbers with f(i) >= 1 for
+i in 1..k that is 0 outside 1..k, and `nproduct (1..k) f` is the product of its k values; `CARD`
+is the number of the elements of a set. The polynomial is written as the sequence c of its
+coefficients: `sum (0..k - 1) (\j. c j * log x pow j)` is P(log x), and the first conjunct says
+that c(k - 1) is 1 / (k - 1)!. `tau` is the number of the divisors of HOL Light
+(`Library/multiplicative.ml`) and `euler_mascheroni` Euler's constant (`Multivariate/gamma.ml`).
+`rpow` is the power with a real exponent. The constants, and the coefficients of P below the
+leading one, are only said to exist.
+
+### Extras: Cramer's mean value theorem
+
+```
+CRAMER_MEAN_VALUE =
+  |- exists C.
+       forall X.
+           &2 <= X
+           ==> (\x. (sum {n | 1 <= n /\ &n <= x} mangoldt - x) pow 2) real_integrable_on
+               real_interval [X,&2 * X] /\
+               real_integral (real_interval [X,&2 * X])
+               (\x. (sum {n | 1 <= n /\ &n <= x} mangoldt - x) pow 2) <=
+               C * X pow 2
+```
+
+Cramer's mean value theorem (`Extras/cramer_mean_value.ml`, on `Extras/zero_pair_sums.ml`). Let
+psi(x) be Chebyshev's function, the sum of the von Mangoldt function Lambda(n) over the n <= x.
+There is a constant C such that for every X >= 2 the function (psi(x) - x)^2 is integrable over
+the interval from X to 2 X, and its integral over that interval is at most C X^2. So the mean of
+(psi(x) - x)^2 over the interval is at most C X: in mean square psi(x) - x has the size of
+sqrt(x), where von Koch's theorem (`VON_KOCH_PSI`, above) gives sqrt(x) log(x)^2 at every point.
+
+This is the mean value theorem of H. Cramer ("Ein Mittelwertsatz in der Primzahltheorie",
+Mathematische Zeitschrift 12 (1922), 147-153), a consequence of the Riemann hypothesis; see
+H. L. Montgomery and R. C. Vaughan, Multiplicative number theory I, chapter 13. The Riemann
+hypothesis is a theorem of this repository (`RH_MAIN_RIEMANN_HYPOTHESIS`), so the statement has
+no hypothesis. No value is proved for the constant C, and no asymptotic formula: the classical
+theory has more than the bound, the value of a mean of (psi(x) - x)^2 / x as a sum over the
+zeros of zeta, and no such value is proved here. Nor is this the theorem of A. Selberg on the
+primes in almost all short intervals, which is not proved here.
+
+The proof has three parts: the explicit formula of the files of von Koch's theorem for a smooth
+weight (`VK_EXPLICIT_ZEROS`), a mean value lemma for sums of powers over the zeros
+(`CM_MEAN_SQUARE`), and the sum over the pairs of the zeros (`CM_ZERO_PAIRS`), which is bounded
+by the count of the zeros in rings (`VK_LD_ZERO_RING` and `VK_LD_RING_SUM` of
+`Extras/von_koch_contour.ml`). In the statement `mangoldt` is the von Mangoldt function of HOL
+Light (`Examples/mangoldt.ml`), and the sum over the n with 1 <= n <= x is psi(x).
+`real_integrable_on` and `real_integral` are the integral of HOL Light on the real line
+(`Multivariate/realanalysis.ml`); the first conjunct says that the integral exists: psi is a
+step function.
+
 ### Extras: the series of Riesz and of Hardy and Littlewood
 
 ```
@@ -1616,6 +2023,55 @@ numbers converges and that its sum is r; `real_summable (from 1) f` says that it
 convergence of the series and the bound for its sum in one. `mobius` is the Moebius function of
 HOL Light with real values (`Library/multiplicative.ml`), and `x rpow y` is x^y for real x > 0.
 The constant C depends on e only, and the statements give no value for it.
+
+The numbers of Maslanka and the criterion of Baez-Duarte:
+
+```
+BAEZ_DUARTE_BOUND =
+  |- forall e.
+       &0 < e
+       ==> (exists C.
+                forall k.
+                    1 <= k
+                    ==> abs
+                        (sum (0..k)
+                        (\j.
+                             -- &1 pow j *
+                             &(binom (k,j)) /
+                             Re (riemann_zeta (Cx (&(2 * j + 2)))))) <=
+                        C * &k rpow (--(&3 / &4) + e))
+
+BAEZ_DUARTE_MOBIUS =
+  |- forall k.
+       ((\n. mobius n / &n pow 2 * (&1 - inv (&n pow 2)) pow k) real_sums
+        sum (0..k)
+        (\j.
+             -- &1 pow j *
+             &(binom (k,j)) / Re (riemann_zeta (Cx (&(2 * j + 2))))))
+       (from 1)
+```
+
+The numbers of Maslanka (`Extras/baez_duarte.ml`). For a natural number k let
+c(k) = 1/zeta(2) - k/zeta(4) + (k (k - 1) / 2)/zeta(6) - ... be the sum of the
+(-1)^j binom(k,j) / zeta(2j + 2) over j = 0, ..., k. The first of these two statements: for
+every e > 0 there is a constant C such that |c(k)| <= C k^(-3/4 + e) for all k >= 1. The second:
+for every k the number c(k) is the sum of the series of the (mu(n) / n^2) (1 - 1/n^2)^k over
+n >= 1, with mu the Moebius function.
+
+L. Baez-Duarte proved that the Riemann hypothesis is true if and only if c(k) = O(k^(-3/4 + e))
+for every e > 0 ("A sequential Riesz-like criterion for the Riemann hypothesis", International
+Journal of Mathematics and Mathematical Sciences 2005, 3527-3537); the c(k) are known as the
+numbers of Maslanka, after K. Maslanka. It is the criterion of Riesz for a sequence in the place
+of a function of a real variable: the kernel (1 - 1/n^2)^k stands in the place of exp(-x / n^2).
+What is proved here is the direction from the hypothesis, which is a theorem of this repository,
+to the bound; the other direction, from the bound to the Riemann hypothesis, is not proved here.
+The hypothesis enters as for the series of Riesz, through the bound for the Mertens function.
+The identity of the second statement holds for every k >= 0 and uses no hypothesis: its proof
+cites theorems of HOL Light's library and `KFREE_MOBIUS_SERIES` of `Extras/kfree_numbers.ml`. In
+the statements `binom (k,j)` is the binomial coefficient (`Library/binomial.ml` of HOL Light),
+`sum (0..k) f` is f(0) + ... + f(k), and `Re (riemann_zeta (Cx (&(2 * j + 2))))` is
+zeta(2j + 2), a real number that is at least 1. The constant C depends on e and is only said to
+exist.
 
 ### Extras: the squarefree numbers
 
@@ -3078,6 +3534,13 @@ completely in a field that is Galois over Q (`SPLIT_PRIMES_COUNT`, above), whose
 same for all fields. The statement names no field. `KUMMER_2_SPLIT_COUNT` is its case a = 2,
 h = 1, s = 2, with the main term Li(x) / (k phi(k)) and the error term C sqrt(x) log(k x); for
 k = 1 that is the prime number theorem with the error term sqrt(x) log(x).
+In `Extras/kummer_split_primes.ml` the statement `KUMMER_SPLIT_COUNT` is a case of a general
+count now, `KUMMER_SPLIT_COUNT_FIELD`, which is not printed: for every Kummer field
+K = Q(zeta_k, a^(1/k)), k >= 1 and a not 0, of the degree n, the number of the primes p <= x
+with the two congruences differs from Li(x) / n by at most C sqrt(x) log(|a| k x), with one
+constant C. For squarefree k the degree is known (`KUMMER_DEGREE`), which gives
+`KUMMER_SPLIT_COUNT`. The general count is the statement that cites `SPLIT_PRIMES_COUNT`; it
+serves Hasse's densities, in the next subsection.
 
 Its case a = 2, as it was printed before:
 
@@ -3148,8 +3611,10 @@ These are the facts on the fields that Hooley's proof takes from Kummer theory, 
 squarefree k, and the bound that it needs for the discriminant.
 
 These five theorems are proved from HOL Light's library alone. `Extras/check_kummer_fields.ml`
-loads the two files and `Extras/kummer_degree.ml`, the file of the degrees below, and no other
-file of this repository: its load has none of the proofs of the repository and no zeta function.
+loads the two files, `Extras/kummer_degree.ml`, the file of the degrees below, and
+`Extras/kummer_prime_power.ml`, the file of the fields of prime power index at the end of this
+subsection, and no other file of this repository: its load has none of the proofs of the
+repository and no zeta function.
 In the statements K is any number field with such z and t, as in the cyclotomic theorems of HOL
 Light: `ring_order K z = k` says that z has the multiplicative order k,
 `ring_pow K t k = ring_of_int K a` that t^k is the image of the integer a in K, and
@@ -3205,6 +3670,189 @@ The file stands on HOL Light's library and `Extras/kummer_fields.ml` alone, so t
 `extension_degree (subfield_generated K {},K) I` is the degree [K:Q], as in the theorems above,
 and the hypotheses on h and s say what h and s are, as in the theorems on Artin's conjecture. No
 constant is defined for the statements.
+
+The degrees of the Kummer fields whose index is a power of a prime:
+
+```
+KUMMER_ODD_PRIME_POWER_DEGREE =
+  |- forall K z t q j a.
+       number_field K /\
+       z IN ring_carrier K /\
+       ring_order K z = q EXP j /\
+       t IN ring_carrier K /\
+       ring_pow K t (q EXP j) = ring_of_int K a /\
+       subfield_generated K {z, t} = K /\
+       prime q /\
+       ODD q /\
+       ~(exists n. a = n pow q)
+       ==> extension_degree (subfield_generated K {},K) I =
+           q EXP j * phi (q EXP j)
+
+KUMMER_ODD_PRIME_POWER_DEGREE_POW =
+  |- forall K z t q j a.
+       number_field K /\
+       z IN ring_carrier K /\
+       ring_order K z = q EXP j /\
+       t IN ring_carrier K /\
+       ring_pow K t (q EXP j) = ring_of_int K (a pow q) /\
+       subfield_generated K {z, t} = K /\
+       prime q /\
+       ODD q /\
+       ~(j = 0) /\
+       ~(exists n. a = n pow q)
+       ==> extension_degree (subfield_generated K {},K) I * q =
+           q EXP j * phi (q EXP j)
+
+KUMMER_2_POWER_DEGREE =
+  |- forall K z t j.
+       number_field K /\
+       z IN ring_carrier K /\
+       ring_order K z = 2 EXP j /\
+       t IN ring_carrier K /\
+       ring_pow K t (2 EXP j) = ring_of_num K 2 /\
+       subfield_generated K {z, t} = K /\
+       ~(j = 0)
+       ==> extension_degree (subfield_generated K {},K) I =
+           (if j = 1 then 2 else if j = 2 then 8 else 2 EXP (2 * j - 2))
+
+KUMMER_4_POWER_DEGREE =
+  |- forall K z t j.
+       number_field K /\
+       z IN ring_carrier K /\
+       ring_order K z = 2 EXP j /\
+       t IN ring_carrier K /\
+       ring_pow K t (2 EXP j) = ring_of_num K 4 /\
+       subfield_generated K {z, t} = K /\
+       ~(j = 0)
+       ==> extension_degree (subfield_generated K {},K) I =
+           (if j = 1 then 1 else if j = 2 then 4 else 2 EXP (2 * j - 3))
+```
+
+The degrees for an index that is a power of a prime (`Extras/kummer_prime_power.ml`). Let q be a
+prime number, k = q^j, and let K = Q(z, t) be a number field generated by a primitive k-th root
+of unity z and a k-th root t of an integer, as above. For q odd and t^k = a, where a is not the
+q-th power of an integer, [K:Q] = k phi(k). For q odd, j >= 1 and t^k = a^q, with such an a,
+[K:Q] q = k phi(k). For q = 2 and t^k = 2 the degree is 2 for j = 1, 8 for j = 2 and 2^(2j-2)
+for j >= 3; for q = 2 and t^k = 4 it is 1 for j = 1, 4 for j = 2 and 2^(2j-3) for j >= 3. For
+the prime 2 the degrees drop from j = 3 on because the field of the 8th roots of unity has a
+square root of 2 (`CYCLOTOMIC_FIELD_SQRT_2`); below the order 8 the cyclotomic fields of 2-power
+order have none, and none of them has a fourth root of 2 (`CYCLOTOMIC_FIELD_NO_SQRT_2`,
+`CYCLOTOMIC_FIELD_NO_FOURTH_ROOT_2`). These three and the lemma `KUMMER_PRIME_POWER_ORDER`, of
+which the four degrees are cases, are stated in the head of the file and are not printed.
+
+These are the fields of Hasse's computation of the densities of the next subsection. The four
+theorems are about number fields alone: they use no hypothesis, and they are proved from HOL
+Light's library and the two files `Extras/kummer_fields.ml` and `Extras/kummer_degree.ml`, so
+that the load of `Extras/check_kummer_fields.ml` still reads no other proof of the repository.
+`KUMMER_DEGREE`, above, has the degree for squarefree k; the degree for every index k and every
+base is not proved here. Two lemmas of `Extras/kummer_degree.ml` that stood inside a proof are
+stated for themselves now, and the new file cites them too: `CYCLOTOMIC_FIELD_INVERSION_ROOTS`
+(the Galois group of the field of the k-th roots of unity has an element that commutes with all
+its elements and inverts the q-th roots of unity, for every q that divides k) and
+`KUMMER_RATIONAL_ROOT_INTEGER` (a rational number whose q-th power is an integer is an integer).
+In the statements `q EXP j` and `phi`, Euler's function, are about natural numbers, and
+`a = n pow q` is about integers; `ring_of_num K 2` and `ring_of_num K 4` are the numbers 2 and 4
+in K. In `KUMMER_ODD_PRIME_POWER_DEGREE_POW` the base is `a pow q`, and the theorem says what
+the degree times q is.
+
+### Extras: Hasse's densities of the primes by the order of a number
+
+```
+HASSE_TWO_POWER_PLUS_ONE =
+  |- exists C.
+       forall x.
+           &2 <= x
+           ==> abs
+               (&(CARD
+                 {p | prime p /\ &p <= x /\ (exists n. p divides 2 EXP n + 1)}) -
+                &17 / &24 *
+                real_integral (real_interval [&2,x]) (\u. inv (log u))) <=
+               C * sqrt x * log x pow 2
+
+HASSE_ORDER_DIVISIBLE =
+  |- forall q a.
+       prime q /\ ODD q /\ ~(exists n. a = n pow q)
+       ==> (exists C.
+                forall x.
+                    &2 <= x
+                    ==> abs
+                        (&(CARD
+                          {p | prime p /\
+                               &p <= x /\
+                               ~(&p divides a) /\
+                               (forall n.
+                                    (a pow n == &1) (mod &p) ==> q divides n)}) -
+                         &q / (&q pow 2 - &1) *
+                         real_integral (real_interval [&2,x])
+                         (\u. inv (log u))) <=
+                        C * sqrt x * log x pow 2)
+
+HASSE_DENSITY_TWO =
+  |- ((\N.
+         &(CARD {p | prime p /\ p <= N /\ (exists n. p divides 2 EXP n + 1)}) /
+         &(CARD {p | prime p /\ p <= N})) --->
+    &17 / &24)
+   sequentially
+
+HASSE_DENSITY_ODD =
+  |- forall q a.
+       prime q /\ ODD q /\ ~(exists n. a = n pow q)
+       ==> ((\N.
+                 &(CARD
+                  {p | prime p /\
+                       p <= N /\
+                       ~(&p divides a) /\
+                       (forall n. (a pow n == &1) (mod &p) ==> q divides n)}) /
+                 &(CARD {p | prime p /\ p <= N})) --->
+            &q / (&q pow 2 - &1))
+           sequentially
+```
+
+Hasse's densities (`Extras/hasse_density.ml`, on `Extras/hasse_orders.ml`,
+`Extras/kummer_prime_power.ml`, `Extras/kummer_split_primes.ml` and
+`Extras/artin_primitive_roots.ml`). Let Li(x) be the integral of 1 / log t from 2 to x. The
+first statement: the number of the primes p <= x that divide at least one of the numbers
+2^n + 1, n >= 0, is (17/24) Li(x) up to C sqrt(x) log(x)^2. These primes are the prime 2 and the
+odd primes for which the order of 2 modulo p is even. The second: let q be an odd prime and a an
+integer that is not the q-th power of an integer; the number of the primes p <= x that do not
+divide a and for which q divides the order of a modulo p is (q / (q^2 - 1)) Li(x) up to
+C sqrt(x) log(x)^2, with a constant C that depends on q and a. The third and the fourth: the
+proportion of these primes among the primes up to N tends to 17/24 and to q / (q^2 - 1).
+
+These are the densities of H. Hasse: Mathematische Annalen 162 (1965), 74-76, for the odd primes
+q, and Mathematische Annalen 166 (1966), 19-23, for the order of 2 and the primes that divide a
+number 2^n + 1. Hasse's densities themselves need no hypothesis: the sets are made of countably
+many sets of primes that split completely in number fields, each of which has a density by
+Chebotarev's theorem. What this repository proves is the count with the error term that the
+extended Riemann hypothesis gives, which is a theorem here, and the densities from it; the proof
+without hypothesis is not here. That hypothesis, for the Dedekind zeta functions of the fields
+Q(zeta_k, a^(1/k)), enters through `KUMMER_SPLIT_COUNT_FIELD` of
+`Extras/kummer_split_primes.ml`, the count of the primes that split completely in a Kummer field
+in terms of its degree; the degrees are those of the fields of prime power index, above. So the
+four statements have no hypothesis. The constants are only said to exist. Not proved here:
+Hasse's densities for the q-th powers a, which are other numbers, and for the even orders of the
+bases other than 2; and a form of the second count that is uniform in q and a.
+
+The elementary part is in `Extras/hasse_orders.ml`, which needs `Extras/hooley_sieve.ml` and HOL
+Light's library alone: for a prime p that does not divide a, with q^j the exact power of q in
+p - 1, q divides the order of a modulo p if and only if a^((p-1)/q^j) is not 1 modulo p
+(`HASSE_ORDER_POWER_RESIDUE`); a prime divides some 2^n + 1 if and only if it is 2 or the order
+of 2 modulo it is even (`HASSE_EVEN_ORDER`); and the decomposition of the primes by the exact
+power of q in p - 1 (`HASSE_ORDER_DECOMPOSITION`). The passage from a count with an error term
+to a density is one general lemma now, `ARTIN_DENSITY_LIMIT_GENERAL` of
+`Extras/artin_primitive_roots.ml`, for any set of primes; the density of Artin's conjecture is
+its case (`ARTIN_DENSITY_LIMIT`). Two files of Artin's conjecture are opened for these proofs,
+and no statement of them is changed.
+
+In the statements a is an integer: `a pow n` is the power of an integer,
+`(a pow n == &1) (mod &p)` a congruence of integers and `&p divides a` the divisibility of
+integers. The clause `forall n. (a pow n == &1) (mod &p) ==> q divides n` says that q divides
+every exponent n with a^n == 1 (mod p); for a prime p that does not divide a this says that q
+divides the order of a modulo p. `~(exists n. a = n pow q)` says that a is not the q-th power of
+an integer; it excludes 0, 1 and -1. `p divides 2 EXP n + 1` is about natural numbers, and n = 0
+is allowed. `real_integral (real_interval [&2,x]) (\u. inv (log u))` is Li(x), `CARD` the number
+of the elements of a finite set, and `(f ---> l) sequentially` the convergence of a real
+sequence.
 
 ### Extras: Dirichlet L-functions to the right of the critical line
 
@@ -3477,9 +4125,11 @@ for all moduli, all characters and all d; no value is given for it.
   (`ANT/dedekind_zeta.ml`). The statements of Beal's conjecture, of Fermat's Last Theorem and
   of Catalan's conjecture use only the arithmetic of the natural numbers, the second form of
   Catalan's conjecture also that of the integers. The abc conjecture adds the two definitions
-  shown above, and its third form `abc_quality` (`ABC/abc_conjecture.ml`). Its nine consequences in
-  `Extras/` use constants of HOL Light alone: `FINITE`, `INFINITE`, `FACT`, `prime` and `coprime`
-  of its core, `rational` (`Library/floor.ml`) and `rpow` (`Multivariate/transcendentals.ml`).
+  shown above, and its third form `abc_quality` (`ABC/abc_conjecture.ml`). Its seventeen
+  consequences in `Extras/` use constants of HOL Light alone: `FINITE`, `INFINITE`, `FACT`, `prime`
+  and `coprime` of its core, `rational` (`Library/floor.ml`) and `rpow`
+  (`Multivariate/transcendentals.ml`), and the eight that are printed last besides them `CARD` and
+  `divides` of its core, `log` and `fib` (`Examples/gcdrecurrence.ml`).
   Roth's theorem and the three theorems with it use `integer`, `FINITE` and `CARD` of the core,
   `rational` and `rpow`, and `ABC_APP_LANGEVIN` the definition `abc_radical` shown above.
   The forms for Hecke
@@ -3570,6 +4220,12 @@ for all moduli, all characters and all d; no value is given for it.
   function with his bound, on the zeros counted with his remainder and on their gaps use constants
   of HOL Light alone as well, all of them named above: `riemann_zeta`, `complex_derivative`,
   `mobius`, `index`, `sqrt`, `exp` and `log` among them.
+  The statements on the order of zeta in the critical strip and on its moments, on the primes in
+  short intervals, on the numbers of Maslanka, of Cramer's mean value theorem, on the Kummer
+  fields of prime power index, on Hasse's densities and on the divisor problems of Piltz and of
+  Dirichlet use constants of HOL Light alone as well: besides those named above, `binom`
+  (`Library/binomial.ml`), `real_integrable_on` (`Multivariate/realanalysis.ml`), `ring_of_num`
+  (`Library/ringtheory.ml`), `tau` (`Library/multiplicative.ml`) and `nproduct` of its core.
 
 ### What the check files print
 
@@ -3655,6 +4311,9 @@ HOL_CHECK=Extras/check_littlewood.ml             HOL_ML_PATH=$PWD/init.ml /path/
 HOL_CHECK=Extras/check_abc_powers.ml             HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 HOL_CHECK=Extras/check_littlewood_critical.ml    HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 HOL_CHECK=Extras/check_zero_gaps.ml              HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_cramer.ml                 HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_hasse.ml                  HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_piltz.ml                  HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 ```
 
 The link of Hilbert's tenth problem over Q to logic is not part of these loads: `make.ml`,
@@ -3681,7 +4340,7 @@ blank lines):
 | Beal's conjecture | `Beal/check.ml` | 3 | 1,050 | 546,594 | 180 | 701,262 | 10,947 | 5.0 GB |
 | Fermat's Last Theorem without the searches | `Extras/check_fermat.ml` | 1 | 902 | 493,880 | 178 | 699,611 | 3,526 | 1.4 GB |
 | Catalan's conjecture | `Extras/check_catalan.ml` | 2 | 904 | 495,367 | 232 | 741,123 | 3,886 | 1.4 GB |
-| consequences of the abc conjecture | `Extras/check_abc_consequences.ml` | 9 | 538 | 254,990 | 128 | 626,598 | 2,305 | 1.0 GB |
+| consequences of the abc conjecture | `Extras/check_abc_consequences.ml` | 17 | 542 | 256,548 | 130 | 628,204 | 2,426 | 1.1 GB |
 | Mazur's conjecture is false | `Extras/check_mazur.ml` | 2 | 896 | 452,910 | 266 | 812,682 | 4,806 | 1.4 GB |
 | von Koch's theorem and Mertens's theorems | `Extras/check_von_koch.ml` | 10 | 836 | 362,273 | 132 | 630,031 | 2,886 | 1.2 GB |
 | two classical forms of the Riemann hypothesis | `Extras/check_rh_forms.ml` | 5 | 830 | 353,942 | 128 | 626,598 | 2,845 | 1.1 GB |
@@ -3689,7 +4348,7 @@ blank lines):
 | Szpiro's conjecture | `Extras/check_szpiro.ml` | 2 | 589 | 302,720 | 191 | 713,666 | 3,106 | 1.2 GB |
 | the Lindelof hypothesis | `Extras/check_lindelof.ml` | 5 | 834 | 361,230 | 129 | 628,025 | 3,026 | 1.2 GB |
 | the Mertens function, the series of the Moebius function, the Liouville function and Redheffer's matrix | `Extras/check_mertens.ml` | 9 | 837 | 362,281 | 129 | 628,025 | 2,966 | 1.1 GB |
-| Cramer's theorem on the gaps between primes | `Extras/check_prime_gaps.ml` | 3 | 835 | 361,862 | 132 | 630,031 | 3,046 | 1.2 GB |
+| Cramer's theorem on the gaps between primes | `Extras/check_prime_gaps.ml` | 5 | 837 | 362,421 | 132 | 630,031 | 3,066 | 1.2 GB |
 | primes in arithmetic progressions | `Extras/check_primes_in_progressions.ml` | 5 | 1,207 | 591,526 | 179 | 716,800 | 4,946 | 1.5 GB |
 | the least quadratic non-residue | `Extras/check_least_nonresidue.ml` | 2 | 1,205 | 590,158 | 174 | 709,712 | 4,886 | 1.5 GB |
 | Miller's primality test | `Extras/check_miller.ml` | 4 | 1,207 | 591,143 | 176 | 711,460 | 4,926 | 1.5 GB |
@@ -3697,37 +4356,44 @@ blank lines):
 | Dirichlet L-functions to the right of the critical line | `Extras/check_lindelof_lfunctions.ml` | 8 | 1,210 | 594,425 | 172 | 708,440 | 4,906 | 1.6 GB |
 | the least prime with a given quadratic character | `Extras/check_quadratic_field_primes.ml` | 8 | 1,209 | 592,678 | 182 | 719,588 | 5,046 | 1.5 GB |
 | no two consecutive 4-full numbers | `Extras/check_consecutive_fourfull.ml` | 2 | 905 | 496,293 | 232 | 741,123 | 4,808 | 1.5 GB |
-| the Kummer fields | `Extras/check_kummer_fields.ml` | 7 | 4 | 3,270 | 96 | 515,254 | 1,145 | 1.0 GB |
-| Artin's conjecture on primitive roots | `Extras/check_artin.ml` | 10 | 1,215 | 601,127 | 189 | 724,798 | 4,206 | 1.5 GB |
+| the Kummer fields | `Extras/check_kummer_fields.ml` | 11 | 5 | 4,293 | 96 | 515,254 | 1,145 | 1.2 GB |
+| Artin's conjecture on primitive roots | `Extras/check_artin.ml` | 10 | 1,215 | 601,369 | 189 | 724,798 | 4,306 | 1.6 GB |
 | prime ideals of degree one in short intervals | `Extras/check_prime_ideals_short.ml` | 6 | 1,210 | 597,495 | 173 | 709,526 | 5,067 | 1.5 GB |
 | the least primitive root of a prime | `Extras/check_least_primitive_root.ml` | 3 | 1,206 | 591,935 | 180 | 716,635 | 4,986 | 1.5 GB |
 | the Riemann-von Mangoldt formula, the zeros in short intervals, and the n-th zero | `Extras/check_zero_counting.ml` | 7 | 837 | 364,663 | 129 | 628,025 | 3,166 | 1.2 GB |
 | the Farey fractions and the theorem of Franel and Landau | `Extras/check_franel_landau.ml` | 4 | 837 | 362,886 | 130 | 629,025 | 3,046 | 1.2 GB |
 | the zeros of Dirichlet L-functions counted | `Extras/check_lfunction_zeros.ml` | 4 | 1,211 | 596,463 | 172 | 708,440 | 5,027 | 1.6 GB |
 | Mertens's third theorem, and the extreme orders of Euler's function and of the sum of the divisors | `Extras/check_landau_gronwall.ml` | 3 | 3 | 2,399 | 53 | 389,912 | 1,005 | 0.9 GB |
-| the series of Riesz and of Hardy and Littlewood | `Extras/check_riesz.ml` | 4 | 839 | 363,731 | 129 | 628,025 | 3,106 | 1.1 GB |
+| the series of Riesz and of Hardy and Littlewood | `Extras/check_riesz.ml` | 6 | 840 | 364,200 | 129 | 628,025 | 3,066 | 1.2 GB |
 | the squarefree numbers | `Extras/check_squarefree.ml` | 5 | 837 | 362,763 | 129 | 628,025 | 3,106 | 1.2 GB |
 | Littlewood's bounds on the line 1, and the sums of a character | `Extras/check_littlewood.ml` | 6 | 1,213 | 597,085 | 172 | 708,440 | 5,027 | 1.5 GB |
 | powerful values of polynomials, and the prime factors of 2^n - 1 | `Extras/check_abc_powers.ml` | 5 | 531 | 256,872 | 153 | 680,604 | 2,886 | 1.2 GB |
-| Littlewood's bounds near the critical line, and the Mertens function | `Extras/check_littlewood_critical.ml` | 6 | 844 | 371,061 | 129 | 628,025 | 3,186 | 1.3 GB |
+| Littlewood's bounds near the critical line, and the Mertens function | `Extras/check_littlewood_critical.ml` | 10 | 847 | 374,622 | 129 | 628,025 | 3,126 | 1.3 GB |
 | the zeros counted with Littlewood's remainder, and their gaps | `Extras/check_zero_gaps.ml` | 5 | 846 | 374,598 | 129 | 628,025 | 3,206 | 1.2 GB |
-| all the proofs in one session | `check.ml` | 251 | 2,655 | 1,296,966 | 310 | 858,076 | 19,290 | 7.0 GB |
+| Cramer's mean value theorem | `Extras/check_cramer.ml` | 1 | 841 | 368,688 | 129 | 628,025 | 3,086 | 1.2 GB |
+| Hasse's densities of the primes by the order of a number | `Extras/check_hasse.ml` | 4 | 1,216 | 602,325 | 189 | 724,798 | 4,366 | 1.6 GB |
+| the divisor problems of Piltz and of Dirichlet | `Extras/check_piltz.ml` | 2 | 839 | 364,001 | 149 | 655,288 | 3,266 | 1.2 GB |
+| all the proofs in one session | `check.ml` | 278 | 2,671 | 1,307,742 | 311 | 858,306 | 19,530 | 7.0 GB |
 | the link to logic (optional; after `H10/hilbert_tenth_over_q.ml`, which the load has first) | `H10/check_undecidability.ml` | 3 | 901 | 459,852 | 267 | 813,388 | 4,786 | 1.5 GB |
-| the files of the repository (`doc/LAYOUT.md`) | | | 2,660 | 1,378,479 | | | | |
+| the files of the repository (`doc/LAYOUT.md`) | | | 2,676 | 1,389,208 | | | | |
 | of them cut down | | | 1,244 | | | | | |
 
 HOL Light is kept working back to OCaml 4.05, and the proofs load there as well (OCaml 4.05.0
-with camlp5 7.10): each of the thirty-eight loads ends with the theorems printed above and the same
+with camlp5 7.10): each of the forty-one loads ends with the theorems printed above and the same
 three axioms. They need more memory there: between 15 and 30 GB for Beal's conjecture alone and
-for all the proofs in one session, and less than 6 GB for each of the other thirty-six.
-The thirty-eight loads have also been made on OCaml 5.4.0, the OCaml of the re-check with HOLTrace
+for all the proofs in one session, and less than 6 GB for each of the other thirty-nine.
+The forty-one loads have also been made on OCaml 5.4.0, the OCaml of the re-check with HOLTrace
 (below): the same theorems and axioms, in about the same time.
 
 The load of `H10/check.ml` contains the proof of the abc conjecture, and `RH/check.ml` loads
 the Riemann hypothesis first, then the theorem for number fields and the forms of GRH.
 The load of `Extras/check_abc_consequences.ml` is that of the proof of the abc conjecture and
-12 seconds more, and the load of `Extras/check_mazur.ml` that of the proof for
+17 seconds more, and the load of `Extras/check_mazur.ml` that of the proof for
 Hilbert's tenth problem and less than a second more.
+The file of the powerful terms, `Extras/abc_app_powerful_terms.ml`, reads
+`Examples/gcdrecurrence.ml` of HOL Light for the Fibonacci sequence and hides the names `fib`,
+`pellx` and `pelly` of that file again at its end, since a file that the joint load reads later
+has a variable of the name fib; the statement is printed with `fib`.
 The load of `Extras/check_von_koch.ml` is that of `RH/riemann_hypothesis.ml` and
 74 seconds more, for four files of HOL Light's `Sieve/`, the four files of the
 proof and the three files of Mertens's theorems, and the load of `Extras/check_rh_forms.ml` that of
@@ -3741,10 +4407,12 @@ The load of `Extras/check_szpiro.ml` is that of the proof of the abc conjecture 
 Hilbert's tenth problem loads as well, 47 of them of `Elliptic/`, 63 files of HOL Light and
 nine files of `Extras/`.
 The loads of `Extras/check_lindelof.ml`, `Extras/check_mertens.ml` and `Extras/check_prime_gaps.ml`
-are that of `RH/riemann_hypothesis.ml` and 62, 63 and 81 seconds more: the first
+are that of `RH/riemann_hypothesis.ml` and 62, 63 and 82 seconds more: the first
 reads three of the four files of the proof of von Koch's theorem, HOL Light's `Sieve/perron.ml`
 and two files of its own, the second the same and five files of its own, and the third the
-whole load of von Koch's theorem and two files of its own.
+whole load of von Koch's theorem and four files of `Extras/`: two of Cramer's theorem,
+`Extras/primes_short_intervals.ml` and `Extras/log_power_bound.ml`, a lemma on HOL Light's library
+alone.
 The loads of `Extras/check_primes_in_progressions.ml`, `Extras/check_least_nonresidue.ml` and
 `Extras/check_miller.ml` contain those of `RH/riemann_hypothesis.ml` and of `RH/grh_lfun.ml`,
 which has the theorem for number fields under it, and take 145, 78 and 98 seconds more:
@@ -3762,11 +4430,11 @@ Moebius function, the second those of von Koch's theorem and of the least quadra
 The load of `Extras/check_consecutive_fourfull.ml` is that of the proof of Catalan's conjecture
 and 70 seconds more, for one file.
 The loads of `Extras/check_artin.ml` and `Extras/check_prime_ideals_short.ml` contain that of
-`Extras/least_prime_ideal.ml`, the first top file of the prime ideal theorem, and take 130 and 22
+`Extras/least_prime_ideal.ml`, the first top file of the prime ideal theorem, and take 131 and 22
 seconds more: beyond it the first reads eight files of `Extras/`, the three files of the Kummer
 fields among them, and 16 files of HOL Light, the second three files of `Extras/`.
 The load of `Extras/check_kummer_fields.ml` contains no other load and none of the proofs: it reads
-three files of `Extras/` and 96 files of HOL Light, `ANT/gauss_sum.ml` among them.
+four files of `Extras/` and 96 files of HOL Light, `ANT/gauss_sum.ml` among them.
 The load of `Extras/check_least_primitive_root.ml` contains those of `RH/riemann_hypothesis.ml` and
 of `RH/grh_lfun.ml` and takes 146 seconds more: beyond them it reads seven files of `Extras/`
 and nine files of HOL Light's `Sieve/`, among them `Sieve/linear.ml`, `Sieve/jurkat.ml` and
@@ -3782,8 +4450,8 @@ for five files of `Extras/`.
 The load of `Extras/check_landau_gronwall.ml` contains no other load and none of the proofs: it
 reads two files of `Extras/` and 53 files of HOL Light.
 The loads of `Extras/check_riesz.ml` and `Extras/check_squarefree.ml` are that of
-`RH/riemann_hypothesis.ml` and 70 and 65
-seconds more: beyond it the first reads ten files of `Extras/`, seven of which the load of
+`RH/riemann_hypothesis.ml` and 75 and 65
+seconds more: beyond it the first reads eleven files of `Extras/`, seven of which the load of
 `Extras/check_mertens.ml` reads as well, and HOL Light's `Sieve/perron.ml`, the second eight, six
 of them of that load, and the same file of HOL Light.
 The load of `Extras/check_littlewood.ml` contains those of `RH/riemann_hypothesis.ml` and of
@@ -3801,13 +4469,24 @@ and 25 files of HOL Light, 21 of them of its `Sieve/`; these files take
 524 seconds.
 The loads of `Extras/check_littlewood_critical.ml` and `Extras/check_zero_gaps.ml` contain that
 of `Extras/lindelof_hypothesis.ml`, the top file of the Lindelof hypothesis, and take
-60 and 85 seconds more: beyond
-it the first reads ten files of `Extras/` and the second twelve, and no file of HOL Light. Seven
-of these files are the same in both: the three new files of Littlewood's bounds near the
+80 and 85 seconds more: beyond
+it the first reads thirteen files of `Extras/` and the second twelve, and no file of HOL Light.
+Nine of these files are the same in both: the three files of Littlewood's bounds near the
 critical line, three files of his bounds on the line 1 (`Extras/littlewood_cesaro.ml`,
-`Extras/littlewood_line_one.ml`, `Extras/littlewood_summation.ml`) and
-`Extras/von_koch_cesaro.ml`. The second contains the load of `Extras/zero_ordinates.ml`, the
-second top file of the Riemann-von Mangoldt formula. A
+`Extras/littlewood_line_one.ml`, `Extras/littlewood_summation.ml`), `Extras/von_koch_cesaro.ml`,
+and the two files of the Riemann-von Mangoldt formula, `Extras/zero_counting.ml` and
+`Extras/gamma_argument.ml`, which the first reads for the order of zeta in the critical strip.
+The second contains the load of `Extras/zero_ordinates.ml`, the second top file of the
+Riemann-von Mangoldt formula.
+The load of `Extras/check_cramer.ml` contains that of `Extras/zero_counting.ml`, the top file of
+the Riemann-von Mangoldt formula, and takes 27 seconds more, for five
+files of `Extras/`. The load of `Extras/check_hasse.ml` contains that of
+`Extras/least_prime_ideal.ml`, as the load of `Extras/check_artin.ml` does, and takes
+144 seconds more: beyond it it reads nine files of `Extras/`, six of which
+the load of `Extras/check_artin.ml` reads as well, and the 16 files of HOL Light that that load
+reads. The load of `Extras/check_piltz.ml` is that of `RH/riemann_hypothesis.ml` and
+278 seconds more: beyond it the load reads ten files of `Extras/`, five of
+which the load of `Extras/check_mertens.ml` reads as well, and 21 files of HOL Light's `Sieve/`. A
 top file can also be loaded by itself (`needs "RH/riemann_hypothesis.ml";;`), and the
 proofs can be loaded from a running session of HOL Light that was started in the root of
 this repository, by `loadt "check.ml";;` or `loadt "RH/check.ml";;` and so on; that way
@@ -3926,10 +4605,39 @@ step of the check fail.
 kind, that of the literature. The equation or the condition at hand gives a sum a + b = c of
 natural numbers whose radical is small against c; the abc conjecture, as the theorem
 `ABC_RATIONAL_REDUCTION` or in a form without coprimality (`ABC_APP_GCD`), then bounds c, and a
-set of tuples of bounded numbers is finite. For the primes that are not Wieferich primes the
-bound contradicts the growth of the powers a^n, and for Hall's conjecture the bound is the
-statement. The constant of the bound is that of the abc conjecture, which has no value: so the
-proofs give no bounds and no lists of solutions.
+set of tuples of bounded numbers is finite. For Hall's conjecture the bound is the
+statement, and for the primes that are not Wieferich primes the bound gives the count of the
+paragraph below, of which the infinitude is a corollary. The constant of the bound is that of
+the abc conjecture, which has no value: so the proofs give no bounds and no lists of solutions.
+The nine proofs are those of the first nine consequences.
+
+**Eight more consequences of the abc conjecture** (`Extras/abc_app_nagell_ljunggren.ml`,
+`Extras/abc_app_full_numbers.ml`, `Extras/abc_app_same_primes.ml`,
+`Extras/abc_app_silverman.ml`, `Extras/abc_app_powerful_terms.ml`). The proofs are of the same
+kind; the conjecture is cited in its form for coprime numbers (`ABC_APP_COPRIME`,
+`ABC/abc_app_lib.ml`) and, for the Fibonacci numbers, in a form without coprimality
+(`ABC_APP_HALL_ABC`, `Extras/abc_app_hall.ml`). For the equation of Nagell and Ljunggren,
+1 + (x - 1) y^q = x^n; no solution has n = 3 and q = 2, and for the others the radical of the
+product is at most P = x y (x - 1) with P^9 <= (x^n)^8, so that the conjecture with the exponent
+21/20 bounds x^n. For the k-full numbers, the radical of a k-full m has rad(m)^k <= m
+(`ABC_APP_RADICAL_FULL`), so that rad(n (n + 1)) <= (n + 1)^(5/6) when 1/k + 1/l < 1, and the
+conjecture for 1 + n = n + 1 bounds n (`ABC_APP_CONSECUTIVE_RADICALS`, one bound for all k and
+l). For two numbers a < b with the same prime factors, a = u g and b = (u + w) g with g their
+greatest common divisor, every prime factor of u (u + w) divides g, so that
+rad(u w (u + w)) <= g w = b - a, and the conjecture for u + w gives b < C (b - a)^(2 + e). For
+the count of Silverman the steps are a lift (`ABC_APP_WIEFERICH_LIFT`: if p is a Wieferich prime
+to the base a and p divides a^n - 1, then p^2 divides it), a density
+(`ABC_APP_SILVERMAN_DENSITY`: at least one seventh of the n <= N have s(n) <= 7/8, where s(n) is
+the sum of 1/q over the primes q that divide n) and, from the conjecture, a prime of the order n
+(`ABC_APP_SILVERMAN_PRIMITIVE`: for every large n with s(n) <= 7/8 some prime p divides a^n - 1
+exactly once and a has the order n modulo p). Such a p is not a Wieferich prime, by the lift,
+and different n give different p, which counts at least log x / (14 log a) primes up to x; the
+infinitude is the corollary. Two older lemmas of the file, which the new route does not use,
+stay as they were. For the powerful numbers x^n - 1 the bound of `ABC_APP_CONSECUTIVE_RADICALS`
+serves, with the exponents 2 and 3. For the Fibonacci numbers, 5 fib(n)^2 + 4 or 5 fib(n)^2 - 4
+is the square of a Lucas number (`FIB_LUCAS_SQUARE`), and the conjecture with the exponent 7/6
+bounds a powerful f in 5 f^2 + 4 = m^2 or m^2 + 4 = 5 f^2 (`ABC_APP_POWERFUL_LUCAS_BOUND`); the
+three lemmas on the Fibonacci numbers use HOL Light's library alone.
 
 **Mazur's conjecture** (`Extras/mazur_conjecture.ml`). Let s be the set of the rational zeros in
 R^n of the polynomial of `H10Q_INTEGERS_POLYNOMIAL`. The first coordinate is a continuous
@@ -4256,6 +4964,78 @@ over the n <= x is the sum of the M(x / r^2) over the r >= 1 with r^2 <= x (`LVF
 `Extras/liouville_function.ml`); each term is at most (sqrt(x) / r) exp(C log x / log log x) by
 the form with y, and the sum of the 1/r is at most 1 + log x.
 
+**The order of zeta in the critical strip, and its moments** (`Extras/zeta_strip_order.ml`). Let
+Z(s) = (s - 1) zeta(s) and G(s) = (s/2) pi^(-s/2) Gamma(s/2), so that G Z is Riemann's function
+xi. In the strip 0 < Re s < 1 the functional equation is G(s) Z(s) = G(1 - s) Z(1 - s), and
+G = exp(A) with the logarithm A of the file of the Riemann-von Mangoldt formula
+(`RVM_ZETA_HYPOTHESES`), whose real part is needed here: for 0 <= x <= 1 and |t| >= 2,
+Re A(1 - x - i t) - Re A(x + i t) is (1/2 - x) log(|t| / 2 pi) up to 4 (`ZO_GAMMA_LOG_RE`, from
+Stirling's formula with a bounded error, `GARG_LGAMMA_STIRLING` of `Extras/gamma_argument.ml`;
+the terms pi |y| / 2 of the formula at the two points cancel, `ZO_ARG_PAIR`).
+So |zeta(s)| <= C |t|^(1/2 - Re s) |zeta(1 - s)| for 0 < Re s <= 1/2 and |t| >= 2
+(`ZO_ZETA_REFLECT`), and the line Re s = 0 follows by continuity (`ZO_ZETA_EDGE`): the
+functional equation is used in the open strip only. With the bound of
+`LINDELOF_HYPOTHESIS_HALFPLANE` for zeta(1 - s) this is the first statement, and with that of
+`LITTLEWOOD_ZETA_HALFPLANE` the second. The moments are an integration:
+if |zeta(1/2 + i t)| <= B on the segment, the integral of its k-th power over an interval of the
+length b is at most b B^k (`ZO_MOMENT_BOUND`), with the bound of `LINDELOF_HYPOTHESIS` for the
+exponent e / (2k + 1) and with that of `LITTLEWOOD_ZETA_CRITICAL_LINE`; for the latter the
+function log t / log log t, which is not monotone, is compared at two heights
+(`ZO_LOG_LOG_HEIGHTS`).
+
+**The divisor problem of Piltz** (`Extras/dirichlet_polar_sums.ml`,
+`Extras/piltz_divisor_problem.ml`). The Dirichlet series of d_k is zeta^k for Re s > 1
+(`PD_TUPLES_DSERIES`; d_k is the k-fold convolution of the constant 1, and d_k(n) is O(n^e),
+`PD_TUPLES_BOUND`). The file defines one constant, `pd_tuples`, the set of the k-tuples with a
+given product; it is in no printed statement. In the books the sum of the d_k(n) is reached from
+the integral of zeta(s)^k x^s / s over a vertical line, which is moved to the left across the
+pole at 1. Here the pole is taken away first: there are numbers b(0), ..., b(k - 1), with
+b(k - 1) = (-1)^(k-1) / (k - 1)!, and an entire function G such that zeta(s)^k is G(s) plus the
+sum of the b(j) times the j-th derivative of zeta at s, for all s other than 1
+(`PD_POLAR_PART`), and the j-th derivative of zeta is the Dirichlet series of the (-log n)^j
+(`PD_ZETA_DERIVATIVE_DSERIES`). So G is the Dirichlet series of a(n) = d_k(n) minus the sum of
+the b(j) (-log n)^j, and G is O((|t| + 2)^e) in every half-plane Re s >= 1/2 + d
+(`PD_POLAR_GROWTH`): this is where the hypothesis is used, through `ZH_XI_OVER_S_BOUND` and
+Cauchy's inequality for the derivatives of zeta (`PD_ZETA_DERIVATIVE_HALFPLANE`). The theorem
+for partial sums of the file of the Mertens function, whose contour meets no pole, is applied to
+what is left: a sequence that is O(n^e) for every e > 0 and whose Dirichlet series continues to
+such a function has partial sums O(x^(1/2 + e)) (`PD_PARTIAL_SUMS_GROWTH`, a general lemma with
+hypotheses on a sequence and a function; it is `MF_PARTIAL_SUMS_HALFPLANE`, which asks for a
+bounded sequence, after a twist by a small power of n and a partial summation). The main term
+comes from the sums of the powers of the logarithm: the sum of the (log n)^j over the n <= x is
+x Q(log x) + O((1 + log x)^j) with a polynomial Q of degree j and leading coefficient 1
+(`PD_LOG_POWER_SUM`).
+
+**Dirichlet's divisor problem** (`Extras/dirichlet_divisor_problem.ml`). The hyperbola method.
+The sum of tau(n) over the n <= N is the sum of the integer parts [N/d] over the d <= N
+(`DDP_TAU_SUM`), and with M = [sqrt N] it is twice the sum over the d <= M, minus M^2
+(`DDP_HYPERBOLA`): the lattice points under the hyperbola are counted by columns and by rows,
+and those of the square are in both counts. The sum of the [x/d] over the d <= M differs from x
+times the harmonic number H_M by at most M (`DDP_FLOOR_SUM`), and
+log n + gamma <= H_n <= log(n + 1) + gamma (`DDP_HARMONIC_EULER`; gamma is the limit of
+H_n - log n, `EULER_MASCHERONI` of HOL Light). Together the error is at most 2 y + 4 y + 2 y
+with y = sqrt(x) (`DDP_DIVISOR_SUM`). No hypothesis and no zeta function is used.
+
+**Cramer's mean value theorem** (`Extras/zero_pair_sums.ml`, `Extras/cramer_mean_value.ml`). The
+sum of Lambda(n) against the weight that is 1 up to x and falls linearly to 0 at x + 1 differs
+from psi(x) by at most log(x + 1) (`CM_TRAPEZOID_AVERAGE`). The explicit formula of the files of
+von Koch's theorem for that weight (`VK_EXPLICIT_ZEROS`) gives it as x + 1/2 minus a sum over
+the zeros rho of Z with |Im rho| < Th, up to an error; for X >= 2 one height Th near (2 X + 1)^4
+serves all x in the interval from X to 2 X, with an error at most C sqrt(x)
+(`CM_EXPLICIT_AVERAGE`). By the Riemann hypothesis the zeros are the points 1/2 + i g
+(`CM_ZEROS_ORDINATES`, from `VK_XI_ZERO_HALF`), and the sum over the zeros is the integral over
+the segment from x to x + 1 of U(u), the sum of the m(g) u^(1/2 + i g) / (1/2 + i g)
+(`CM_ZERO_SUM_AVERAGE`; m(g) is the order of the zero). By the inequality of Cauchy and Schwarz
+on a segment of length one (`CM_SEGMENT_SQUARE`) and an inequality for moving averages
+(`CM_MOVING_AVERAGE`, by primitives, with no theorem on double integrals) the integral of
+(psi(x) - x)^2 is reduced to the integral of |U|^2 over the interval from X to 2 X + 1. That is
+at most 4 Y^2 times the sum over the pairs of ordinates g, h of
+m(g) m(h) / (|rho| |rho'| (1 + |g - h|)) (`CM_MEAN_SQUARE`, a lemma of analysis without a zeta
+function), and the double series over the pairs of the zeros converges (`CM_ZERO_PAIRS`): the
+zeros are counted in the rings k <= |Im z| < k + 1 (`VK_LD_ZERO_RING` and `VK_LD_RING_SUM` of
+`Extras/von_koch_contour.ml`), and the double sum over the rings is bounded (`CM_PAIR_SERIES`).
+The file defines one constant, `cm_zero_sum`, the function U; it is in no printed statement.
+
 **The series of Riesz and of Hardy and Littlewood** (`Extras/riesz_series.ml`,
 `Extras/riesz_criterion.ml`). Each power series is written as a double series, with 1 / zeta(j)
 as the sum of the mu(n) / n^j (`KFREE_MOBIUS_SERIES`, `Extras/kfree_numbers.ml`, which is
@@ -4281,6 +5061,16 @@ and so are their limits. For G the term -1 of the kernel is dropped first: the s
 mu(n) / n is 0 (`MOBIUS_SERIES_AT_1_REAL`, `Extras/mobius_series.ml`; `RZ_HL_MOBIUS_SERIES`).
 The Riemann hypothesis is used for the bound of M(n) and for the sum of the mu(n) / n, and
 nowhere else.
+
+**The numbers of Maslanka** (`Extras/baez_duarte.ml`). The route is that of Riesz. By the
+binomial theorem the term (mu(n) / n^2) (1 - 1/n^2)^k is the sum over j <= k of the
+(-1)^j binom(k,j) mu(n) / n^(2j + 2), and the series of the mu(n) / n^(2j + 2) has the sum
+1 / zeta(2j + 2) (`KFREE_MOBIUS_SERIES`): this is the identity. For the bound, the kernel
+g(n) = (1/n^2) (1 - 1/n^2)^k and its steps g(n + 1) - g(n) are bounded in powers of k and n
+(`BD_KERNEL_DECAY`), and the lemma of the criterion of Riesz on sequences that decay
+(`RZ_MOBIUS_DECAY` of `Extras/riesz_criterion.ml`: summation by parts against the Mertens
+function) bounds the sums of the mu(n) g(n) by a constant times k^(-3/4 + e). The Riemann
+hypothesis is used for the bound of the Mertens function in that lemma and nowhere else.
 
 **The squarefree numbers** (`Extras/kfree_numbers.ml`, `Extras/squarefree_count.ml`). Let
 k >= 1. For n >= 1 the sum of mu(d) over the d with d^k | n is 1 if n is k-free and 0 otherwise
@@ -4322,6 +5112,17 @@ H (psi(x + H) - psi(x - H)) is at least H^2 - C (H sqrt(x) log(x) + H x^(9/20) l
 are counted, and they are few in a short interval (`PRIME_POWER_SUM_INTERVAL`):
 psi(x + H) - psi(x - H) is then at most 8 log(x)^2 (3 H / sqrt(x) + 1). For large x and H a large
 multiple of sqrt(x) log(x) the two bounds contradict each other, so the interval has a prime.
+
+**The primes in short intervals, and the n-th prime** (`Extras/primes_short_intervals.ml`). For
+2 <= a <= b the difference Li(b) - Li(a) lies between (b - a) / log b and (b - a) / log a
+(`PRIMES_SHORT_LI_INCREMENT`), and for b <= 2 a it differs from (b - a) / log a by at most
+(b - a) / log(a)^2 (`PRIMES_SHORT_LI_MAIN_TERM`). Von Koch's theorem at x and at y gives the
+number of the primes in (x, y] as Li(y) - Li(x) up to 4 |B| sqrt(x) log(x), for x <= y <= 2 x
+(`PRIMES_SHORT_COUNT_LI`), and sqrt(x) log(x) is at most a constant times h / log(x)^2 when
+h >= x^(1/2 + e) (`LOG_POW_LE_RPOW` of `Extras/log_power_bound.ml`, a lemma on HOL Light's
+library alone). For the n-th prime, if |Li(y) - Li(a)| <= d
+then |y - a| <= d (log a + 4 d / sqrt a) (`PRIMES_SHORT_LI_INVERSE`), and von Koch's theorem at
+the n-th prime gives d = |B| sqrt(p) log(p).
 
 **The Riemann-von Mangoldt formula** (`Extras/gamma_argument.ml`, `Extras/zero_counting.ml`).
 The file counts the zeros of a general function first (`RVM_COUNT_GENERAL`): of an admissible
@@ -4703,7 +5504,23 @@ degree k phi(k) is found by ramification at 2, without a criterion of irreducibi
 that split completely in a field that is Galois over Q (`SPLIT_PRIMES_COUNT`) gives the number
 of the primes p <= x with k | i(p) as d(k) Li(x) + O(sqrt(x) log(|a| k x)),
 d(k) = gcd(h,k) e(k) / (k phi(k)), with one constant for all a and all squarefree k
-(`KUMMER_SPLIT_COUNT`): this is the one place where the extended Riemann hypothesis enters.
+(`KUMMER_SPLIT_COUNT`). The count is proved first for every Kummer field, with its degree n in
+the main term Li(x) / n (`KUMMER_SPLIT_COUNT_FIELD`): that statement is the one place where the
+extended Riemann hypothesis enters, and the count for squarefree k is its case.
+
+**The Kummer fields of prime power index** (`Extras/kummer_prime_power.ml`). Let k = q^j,
+M = Q(z) the cyclotomic subfield of K and D = [K:M], so that [K:Q] = phi(k) D, and t^m lies in M
+if and only if D divides m (`KUMMER_POWER_CYCLOTOMIC`). If t^(q^i) lies in M and, for i >= 1,
+t^(q^(i-1)) does not, then D = q^i (`KUMMER_PRIME_POWER_ORDER`); the four degrees are cases of
+this. For an odd q the power t^(k/q) lies in M exactly if the base is a q-th power
+(`KUMMER_ROOT_IN_CYCLOTOMIC_ODD`): i = j for the base a, and i = j - 1 for the base a^q. For
+q = 2 three facts on the cyclotomic fields of 2-power order decide: from the order 8 on they
+have a square root of 2, as (c + c^7)^2 = 2 for an element c with c^4 = -1
+(`CYCLOTOMIC_FIELD_SQRT_2`); below the order 8 they have none (`CYCLOTOMIC_FIELD_NO_SQRT_2`);
+and none of them has a fourth root of 2 (`CYCLOTOMIC_FIELD_NO_FOURTH_ROOT_2`: the inversion of
+the Galois group, which commutes with every automorphism, would make a rational number whose
+fourth power is 4). So i = j for j <= 2 and i = j - 1 for j >= 3 with the base 2, and i = 0, 1
+and j - 2 with the base 4.
 
 **Artin's conjecture: the sieve and the density** (`Extras/hooley_sieve.ml`,
 `Extras/artin_primitive_roots.ml`, `Extras/artin_density.ml`, `Extras/artin_conjecture.ml`).
@@ -4733,6 +5550,27 @@ p = 2 m + 1, its m-th power b^(p - 1) would be 1 modulo p (`ARTIN_MINUS_ONE_FINI
 d(k) = 1 / (k phi(k)) of the sieve. `Extras/hooley_sieve.ml` and `Extras/artin_density.ml` have
 the parts that need no number field and no zeta function: like the three files on the fields,
 they stand on HOL Light's library alone.
+
+**Hasse's densities** (`Extras/hasse_orders.ml`, `Extras/hasse_density.ml`). Let q be a prime, a
+an integer and x >= 2, and for j >= 1 let S_j be the set of the primes p <= x with p == 1 (mod
+q^j) and a^((p-1)/q^j) == 1 (mod p), and T_j that with p == 1 (mod q^j) and a^((p-1)/q^(j-1)) ==
+1 (mod p). For a prime p that does not divide a, with q^j the exact power of q in p - 1, q
+divides the order of a modulo p exactly if a^((p-1)/q^j) is not 1 modulo p
+(`HASSE_ORDER_POWER_RESIDUE`); so if q^(J+1) > x the number of the p <= x, not dividing a, for
+which q divides the order is |T_1| + ... + |T_(J+1)| - |S_1| - ... - |S_J|
+(`HASSE_ORDER_DECOMPOSITION`). This part is elementary: `Extras/hasse_orders.ml` needs
+`Extras/hooley_sieve.ml` and HOL Light's library alone. S_j is the set of
+`KUMMER_SPLIT_COUNT_FIELD` for the index k = q^j and the base a, and T_j that for the same index
+and the base a^q (`HASSE_SPLIT_BASE_POW`), so that no field with two indices is needed: each is
+Li(x) / n up to C sqrt(x) log(|b| k x), with the degree n of the field and its base b. The
+degrees are those of the paragraph on the Kummer fields of prime power index. There are
+2 J + 1 <= 4 log x + 1 sets, which together give the error O(sqrt(x) log(x)^2)
+(`HASSE_COUNT_SUM`), and the coefficients of Li(x) add up to
+q / (q^2 - 1) + 1 / ((q^2 - 1) q^(2J)) for an odd q (`HASSE_COEFFICIENTS_ODD`) and to
+17/24 + (2/3) / 4^J for q = 2 and the base 2 (`HASSE_COEFFICIENTS_TWO`). For q = 2 the primes
+counted are the odd primes for which the order of 2 is even, and with the prime 2 they are the
+primes that divide some 2^n + 1 (`HASSE_TWO_POWER_PLUS_ONE_ORDER`). The densities follow by
+`ARTIN_DENSITY_LIMIT_GENERAL`, as log(n)^3 / sqrt(n) tends to 0.
 
 **Dirichlet L-functions to the right of the critical line** (`Extras/lindelof_lfunctions.ml`,
 `Extras/mobius_character_sums.ml`). The general theorems are those of the files for the zeta
@@ -4836,7 +5674,7 @@ fields: both cite its theorem, and von Koch's theorem takes from its files also 
 theorem on a rectangle and what they prove on the zeros of (s - 1) zeta(s). Roth's theorem
 and Mordell's conjecture for hyperelliptic curves stand on the proof of abc and on five files
 of `ABC/` that take the radical bound for binary forms from it; the proof for Hilbert's tenth
-problem uses these files too. They stand neither on that proof nor on the nine consequences,
+problem uses these files too. They stand neither on that proof nor on the seventeen consequences,
 of which they take only lemmas of `Extras/abc_app_restored.ml`. Szpiro's conjecture stands on
 the proof of abc in the same way, and for the curves on 47 files of `Elliptic/` that the proof
 for Hilbert's tenth problem uses too; Tate's algorithm, the minimal models and the conductor
@@ -4969,6 +5807,36 @@ for these proofs, and no statement of them is changed: `Extras/littlewood_cesaro
 `RVM_MAIN_TERM_SHORT_STEP`) of which three of its lemmas are cases, the lemma
 `RVM_ZETA_HYPOTHESES` and three lemmas that stood inside proofs, and the head of
 `Extras/zero_ordinates.ml` says where the gaps are proved now. Nothing of ERH.
+The order of zeta in the critical strip and its moments stand on the four bounds for zeta in the
+closed half-plane Re s >= 1/2 (`LINDELOF_HYPOTHESIS`, `LINDELOF_HYPOTHESIS_HALFPLANE`,
+`LITTLEWOOD_ZETA_CRITICAL_LINE`, `LITTLEWOOD_ZETA_HALFPLANE`), on the functional equation in the
+form of `RVM_ZETA_HYPOTHESES` (`Extras/zero_counting.ml`) and on Stirling's formula
+(`Extras/gamma_argument.ml`); their file names no theorem of the hypothesis itself. The primes
+in short intervals and the n-th prime stand on `VON_KOCH_PI`. The bound for the numbers of
+Maslanka stands on `RZ_MOBIUS_DECAY` of the file of the criterion of Riesz, and so on the bound
+for the Mertens function; the identity stands on HOL Light's library and
+`Extras/kfree_numbers.ml`. Cramer's mean value theorem stands on the proof of the Riemann
+hypothesis through the lemma `VK_XI_ZERO_HALF`, which is cited in three lemmas of
+`Extras/zero_pair_sums.ml` (`CM_ZEROS_ORDINATES`, `CM_ORDINATES_FINITE`, `CM_ZERO_PAIRS_SUBSET`)
+and in no other new file, and on the explicit formula and the count of the zeros in rings of the
+files of von Koch's theorem, which serve as they stand. The divisor problem of Piltz stands on
+the bound `ZH_XI_OVER_S_BOUND` of `Extras/zeta_halfplane.ml` and on the general theorem
+`MF_PARTIAL_SUMS_HALFPLANE` of `Extras/mertens_function.ml`; Dirichlet's theorem stands on HOL
+Light's library and `Extras/kfree_numbers.ml` alone. The eight further consequences of abc stand
+on the proof of abc as the nine do, through `ABC_APP_COPRIME` and `ABC_APP_HALL_ABC`. The two
+counts with their error term stand on the extended Riemann hypothesis through
+`SPLIT_PRIMES_COUNT`, which is cited in `KUMMER_SPLIT_COUNT_FIELD` and nowhere else in
+`Extras/kummer_split_primes.ml`, and the two densities of Hasse are derived from the counts; the
+degrees of the Kummer fields of prime power index and the decomposition by the order use no
+hypothesis. Five files of the earlier theorems are opened for these proofs, and no statement of
+them is changed: `Extras/abc_app_silverman.ml` proves the count first and the infinitude from
+it; `Extras/abc_consequences.ml` loads the four new files; `Extras/kummer_degree.ml` states two
+lemmas that stood inside a proof (`CYCLOTOMIC_FIELD_INVERSION_ROOTS`,
+`KUMMER_RATIONAL_ROOT_INTEGER`); `Extras/kummer_split_primes.ml` has the count for a general
+Kummer field and a field inside the complex numbers for every index (`KUMMER_SPLIT_COUNT_FIELD`,
+`KUMMER_COMPLEX_FIELD_EXISTS`), of which `KUMMER_SPLIT_COUNT` and `KUMMER_FIELD_EXISTS` are
+cases; and `Extras/artin_primitive_roots.ml` has the passage to the density as a general lemma
+(`ARTIN_DENSITY_LIMIT_GENERAL`), of which `ARTIN_DENSITY_LIMIT` is a case.
 
 **Sources.** The foundation and the proofs of the Riemann hypothesis, of the theorem for
 number fields, of abc and of Beal's conjecture were formalized in December 2026 from the
@@ -5009,7 +5877,7 @@ The proof of Fermat's Last Theorem without the searches is this repository's own
 idea of D. J. Bernstein named above. The proof of Catalan's conjecture is this repository's
 own as well; the classical theorems that it cites are in HOL Light's `Baker/`, but for Euler's
 theorem on cubes in arithmetic progression, which the proof of Beal's conjecture has.
-The nine consequences of the abc conjecture were formalized from the arguments of the
+The first nine consequences of the abc conjecture were formalized from the arguments of the
 literature that their files name (the survey of Granville and Tucker; Silverman, Overholt,
 Dabrowski, Langevin, Darmon and Granville): they are not ports of a formal proof. The proof
 on Mazur's conjecture is this repository's own; the conjecture (1992) and the observation
@@ -5123,6 +5991,22 @@ Soundararajan, 2009, for the sharper bounds for M(x), which are not proved). The
 the route leaves the books: the contour stays in the half-plane Re s > 0 and no functional
 equation is used for the explicit formula, and the integral over the line Re w = 2 is moved to
 the line Re w = 1 + eta, so that no sum over the prime powers is formed.
+The order of zeta in the critical strip and its moments, the primes in short intervals, the
+numbers of Maslanka, Cramer's mean value theorem, the eight further consequences of abc, Hasse's
+densities and the two divisor problems are proved by the routes that the heads of their files
+describe, with the literature that they name: for the order of zeta and its moments Titchmarsh,
+chapters V and XIII, and Hardy and Littlewood (1923); for the primes in short intervals and for
+Cramer's mean value theorem Montgomery and Vaughan, Multiplicative number theory I, chapter 13,
+and Cramer (1922); for the numbers of Maslanka Baez-Duarte (2005); for the consequences of abc
+Cochrane and Dressler (1999), Silverman (1988), Ribenboim and Walsh (1999) and, for the k-full
+numbers, the argument of Granville and Tucker for three consecutive powerful numbers; for
+Hasse's densities Hasse (1965, 1966); for the divisor problem of Piltz Hardy and Littlewood
+(1923) and Titchmarsh, chapters XII and XIII; and for Dirichlet's theorem Montgomery and
+Vaughan, chapter 2. They are not ports of a formal proof. The heads say where a route leaves the
+books: for the divisor problem of Piltz the pole of zeta^k is taken away by derivatives of zeta
+before the contour is moved, so that the contour meets no pole; and Hasse's densities are proved
+here from the count with the error term of the extended Riemann hypothesis, not by the theorem
+of Chebotarev, by which they need no hypothesis.
 
 The classical number theory
 under the proofs is in HOL Light's library, in `Elliptic/` and `Modular/`, and in the files
@@ -5146,7 +6030,7 @@ their statements, and its notice says what was added.
 
 ## Independent re-checking
 
-`holtrace/` re-checks thirty-six of the loads with [HOLTrace](https://holtrace.cr.yp.to/) (D. J.
+`holtrace/` re-checks thirty-nine of the loads with [HOLTrace](https://holtrace.cr.yp.to/) (D. J.
 Bernstein): `RH/check.ml`, `ABC/check.ml`, `H10/check.ml`, `H10/check_undecidability.ml`,
 `Extras/check_fermat.ml`, `Extras/check_catalan.ml`, `Extras/check_abc_consequences.ml`,
 `Extras/check_mazur.ml`, `Extras/check_von_koch.ml`, `Extras/check_rh_forms.ml`,
@@ -5159,11 +6043,12 @@ Bernstein): `RH/check.ml`, `ABC/check.ml`, `H10/check.ml`, `H10/check_undecidabi
 `Extras/check_zero_counting.ml`, `Extras/check_franel_landau.ml`,
 `Extras/check_lfunction_zeros.ml`, `Extras/check_landau_gronwall.ml`, `Extras/check_riesz.ml`,
 `Extras/check_squarefree.ml`, `Extras/check_littlewood.ml`, `Extras/check_abc_powers.ml`,
-`Extras/check_littlewood_critical.ml` and `Extras/check_zero_gaps.ml`,
-that is 248 of the 251 theorems that `check.ml` prints and the three of
+`Extras/check_littlewood_critical.ml`, `Extras/check_zero_gaps.ml`, `Extras/check_cramer.ml`,
+`Extras/check_hasse.ml` and `Extras/check_piltz.ml`,
+that is 275 of the 278 theorems that `check.ml` prints and the three of
 the link to logic. For each load one session of HOL Light loads the proof while a tracer
-records the inferences of the kernel, cut into segments: in all 2,147 segments, 117.9 GB,
-3,902,177,995 inferences, 72 h 46 min of tracing (OCaml 5.4.0). HOLTrace's C checker, which is
+records the inferences of the kernel, cut into segments: in all 2,327 segments, 127.8 GB,
+4,229,758,888 inferences, 79 h 10 min of tracing (OCaml 5.4.0). HOLTrace's C checker, which is
 independent of HOL Light, verified every segment; one fresh session of HOL Light with its
 kernel unchanged replayed the segments of each run through that kernel and restored the
 theorems without hypotheses, with the three axioms only and with the statements of the traced
@@ -5189,7 +6074,7 @@ load and no check by HOLTrace: the trace of the finite searches of that proof wo
 - `Beal/`: Beal's conjecture, with Fermat's Last Theorem as a corollary. The top file is
   `Beal/beal_conjecture.ml`.
 - `Extras/`: further results proved on the same machinery: Fermat's Last Theorem without the
-  searches, Catalan's conjecture, that no two consecutive numbers are both 4-full, nine
+  searches, Catalan's conjecture, that no two consecutive numbers are both 4-full, seventeen
   consequences of the abc conjecture (without bounds), that Mazur's conjecture on the topology of
   rational points is false, von Koch's theorem (the prime number theorem with the error term of
   the Riemann hypothesis) with Mertens's theorems, two classical forms of the Riemann hypothesis,
@@ -5225,9 +6110,14 @@ load and no check by HOLTrace: the trace of the finite searches of that proof wo
   Schinzel and Tijdeman, and the prime factors of 2^n - 1; and with the count of the zeros of
   Dirichlet L-functions their zeros in short intervals; and on the Riemann hypothesis Littlewood's
   theorems of 1924: his bounds near the critical line, with the Mertens function, and the zeros
-  counted with his remainder, with their gaps. The top files are `Extras/beal_fermat_direct.ml`,
-  `Extras/catalan_conjecture.ml`, `Extras/abc_consequences.ml`, `Extras/mazur_conjecture.ml`,
-  `Extras/von_koch.ml`, `Extras/riemann_hypothesis_forms.ml`, `Extras/abc_consequences_belyi.ml`,
+  counted with his remainder, with their gaps; and on the Riemann hypothesis the order of zeta in
+  the critical strip with its moments, the primes in short intervals, the numbers of Maslanka,
+  Cramer's mean value theorem and the divisor problem of Piltz, with Dirichlet's theorem on the
+  number of the divisors, which needs no hypothesis; and Hasse's densities, with the count and the
+  error term of the extended Riemann hypothesis and with the degrees of the Kummer fields of prime
+  power index. The top files are `Extras/beal_fermat_direct.ml`, `Extras/catalan_conjecture.ml`,
+  `Extras/abc_consequences.ml`, `Extras/mazur_conjecture.ml`, `Extras/von_koch.ml`,
+  `Extras/riemann_hypothesis_forms.ml`, `Extras/abc_consequences_belyi.ml`,
   `Extras/abc_app_szpiro.ml`, `Extras/lindelof_hypothesis.ml`, `Extras/mobius_series.ml`,
   `Extras/prime_gaps.ml`, `Extras/least_prime_in_progression.ml`, `Extras/least_nonresidue.ml`,
   `Extras/miller_test.ml`, `Extras/consecutive_fourfull.ml`, `Extras/least_prime_ideal.ml`,
@@ -5241,7 +6131,10 @@ load and no check by HOLTrace: the trace of the finite searches of that proof wo
   `Extras/zero_ordinates.ml`, `Extras/littlewood_lfunctions.ml`, `Extras/character_sums.ml`,
   `Extras/abc_app_powerful_values.ml`, `Extras/abc_app_mersenne.ml`,
   `Extras/lfunction_zero_ordinates.ml`, `Extras/littlewood_critical_line.ml`,
-  `Extras/mertens_littlewood.ml`, `Extras/zero_counting_littlewood.ml` and `Extras/zero_gaps.ml`.
+  `Extras/mertens_littlewood.ml`, `Extras/zero_counting_littlewood.ml`, `Extras/zero_gaps.ml`,
+  `Extras/zeta_strip_order.ml`, `Extras/primes_short_intervals.ml`, `Extras/baez_duarte.ml`,
+  `Extras/cramer_mean_value.ml`, `Extras/kummer_prime_power.ml`, `Extras/hasse_density.ml`,
+  `Extras/piltz_divisor_problem.ml` and `Extras/dirichlet_divisor_problem.ml`.
 - `H10/`: the integers are a Diophantine subset of the rationals. The top file is
   `H10/hilbert_tenth_over_q.ml`; `H10/undecidability.ml` is the top file of the optional link
   to logic.
@@ -5280,11 +6173,12 @@ load and no check by HOLTrace: the trace of the finite searches of that proof wo
   `Extras/check_zero_counting.ml`, `Extras/check_franel_landau.ml`,
   `Extras/check_lfunction_zeros.ml`, `Extras/check_landau_gronwall.ml`, `Extras/check_riesz.ml`,
   `Extras/check_squarefree.ml`, `Extras/check_littlewood.ml`, `Extras/check_abc_powers.ml`,
-  `Extras/check_littlewood_critical.ml` and `Extras/check_zero_gaps.ml` load one proof each, and
+  `Extras/check_littlewood_critical.ml`, `Extras/check_zero_gaps.ml`, `Extras/check_cramer.ml`,
+  `Extras/check_hasse.ml` and `Extras/check_piltz.ml` load one proof each, and
   `H10/check_undecidability.ml` the optional link to logic.
 - `doc/`: `ROUTES.md` and the six route documents; `LAYOUT.md`, the directories and the
   groups of files; `timing.tsv` and `timing_sessions.tsv`, the times of the loads.
-- `holtrace/`: the scripts that re-check thirty-six of the loads with HOLTrace, and the results of
+- `holtrace/`: the scripts that re-check thirty-nine of the loads with HOLTrace, and the results of
   our runs; see `holtrace/README.md`.
 
 ## Licence
