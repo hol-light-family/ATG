@@ -65,6 +65,38 @@ SELBERG_ALMOST_ALL_INTERVALS =
                                                     x + f x * log x pow 2)))))
 hypotheses of the theorem: 0
 
+SELBERG_LARGE_GAPS =
+  |- exists C.
+       forall x h.
+           &2 <= x /\ &0 < h
+           ==> sum
+               {p | prime p /\
+                    &p <= x /\
+                    h <= &(minimal q. prime q /\ p < q) - &p}
+               (\p. &(minimal q. prime q /\ p < q) - &p) <=
+               C * x * log x pow 2 / h
+hypotheses of the theorem: 0
+
+PRIME_GAPS_SQUARE_SUM =
+  |- exists C.
+       forall x.
+           &2 <= x
+           ==> sum {p | prime p /\ &p <= x}
+               (\p. (&(minimal q. prime q /\ p < q) - &p) pow 2) <=
+               C * x * log x pow 3
+hypotheses of the theorem: 0
+
+LEGENDRE_ALMOST_ALL =
+  |- exists C.
+       forall N.
+           1 <= N
+           ==> &(CARD
+                {n | 1 <= n /\
+                     n <= N /\
+                     ~(exists p. prime p /\ n EXP 2 < p /\ p < (n + 1) EXP 2)}) <=
+               C * log (&N) pow 3
+hypotheses of the theorem: 0
+
 axioms of the session: 3
   |- exists f. ONE_ONE f /\ ~ONTO f
   |- forall P x. P x ==> P ((@) P)

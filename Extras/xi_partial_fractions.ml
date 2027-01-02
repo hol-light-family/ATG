@@ -141,9 +141,10 @@
 (* m(g) / (s - rho) over the ordinates g with |g| <= T.                      *)
 (*                                                                           *)
 (* The symmetry. xi'(1 - s) = -xi'(s), by the chain rule from                *)
-(* xi(1 - s) = xi(s) (XI_DERIV_REFLECT). The point 1/2 - i g is the complex  *)
-(* conjugate of 1/2 + i g, so that g and -g are ordinates together, with the *)
-(* same order (XI_ORDINATES_SYMMETRIC); a sum over the ordinates g with      *)
+(* xi(1 - s) = xi(s) (XI_DERIV_REFLECT of Extras/zeta_at_zero.ml, a file on  *)
+(* HOL Light's library alone). The point 1/2 - i g is the complex conjugate  *)
+(* of 1/2 + i g, so that g and -g are ordinates together, with the same      *)
+(* order (XI_ORDINATES_SYMMETRIC); a sum over the ordinates g with           *)
 (* |g| <= T does not change if g is replaced by -g in the summand            *)
 (* (XI_SUM_REFLECT), and F_T(1 - s) = -F_T(s) (XI_FT_REFLECT).               *)
 (*                                                                           *)
@@ -192,7 +193,6 @@
 (* k >= 1. The case k = 0 is XI_PARTIAL_FRACTIONS.                           *)
 (*                                                                           *)
 (* Lemmas:                                                                   *)
-(*   XI_DERIV_REFLECT            xi'(1 - s) = -xi'(s)                        *)
 (*   XI_FT_REFLECT               the sum of the m(g) / (s - rho) over the    *)
 (*                               ordinates g with |g| <= T is odd about 1/2  *)
 (*   XI_REMAINDER_DERIVATIVES    the derivatives of a holomorphic function   *)
@@ -209,15 +209,16 @@
 (* Needs: Extras/xi_local_formula.ml (XI_LOCAL_REMAINDER),                   *)
 (* Extras/zero_pair_sums.ml (CM_ORDINATES_FINITE, CM_LINE_POINT),            *)
 (* Extras/zero_counting.ml (RVM_ORDER_DERIVATIVE),                           *)
-(* Extras/riemann_hypothesis_forms.ml (RH_XI_EQ_0) and RH/rh_primes_zeta.ml  *)
-(* (RH_PRIMES_ZETA_ORDER_CNJ). Of HOL Light, all in that load:               *)
-(* Multivariate/zeta_functional_equation.ml (riemann_xi with                 *)
+(* Extras/riemann_hypothesis_forms.ml (RH_XI_EQ_0), RH/rh_primes_zeta.ml     *)
+(* (RH_PRIMES_ZETA_ORDER_CNJ) and the file on HOL Light's library alone      *)
+(* Extras/zeta_at_zero.ml (XI_DERIV_REFLECT). Of HOL Light, all in that      *)
+(* load: Multivariate/zeta_functional_equation.ml (riemann_xi with           *)
 (* HOLOMORPHIC_ON_RIEMANN_XI and RIEMANN_XI_REFLECT), Multivariate/zeta.ml   *)
 (* (CNJ_RIEMANN_ZETA), Multivariate/cauchy.ml (CAUCHY_INEQUALITY,            *)
 (* HIGHER_COMPLEX_DERIVATIVE_ADD,                                            *)
 (* HIGHER_COMPLEX_DERIVATIVE_TRANSFORM_WITHIN_OPEN), Multivariate/canal.ml   *)
 (* (higher_complex_derivative, COMPLEX_DIFFERENTIABLE_BOUND,                 *)
-(* COMPLEX_DIFF_CHAIN_AT, HAS_COMPLEX_DERIVATIVE_TRANSFORM_WITHIN_OPEN,      *)
+(* HAS_COMPLEX_DERIVATIVE_TRANSFORM_WITHIN_OPEN,                             *)
 (* HAS_COMPLEX_DERIVATIVE_VSUM, HOLOMORPHIC_ON_VSUM, HOLOMORPHIC_TRANSFORM,  *)
 (* LIM_NULL_COMPARISON_COMPLEX), Multivariate/transcendentals.ml             *)
 (* (LIM_LOG_OVER_X, CX_LOG, LOG_POS), Multivariate/topology.ml               *)
@@ -247,34 +248,11 @@ type_invention_error := false;;
 needs "Multivariate/canal.ml";;
 type_invention_error := false;;
 needs "Multivariate/transcendentals.ml";;
+type_invention_error := false;;
+needs "Extras/zeta_at_zero.ml";;
 prioritize_num();;
 prioritize_complex();;
 type_invention_error := true;;
-
-(* ------------------------------------------------------------------------- *)
-(* The derivative of xi at the reflected point: xi'(1 - s) = -xi'(s). The    *)
-(* function s |-> xi(1 - s) is xi itself (RIEMANN_XI_REFLECT), and by the    *)
-(* chain rule its derivative at s is -xi'(1 - s).                            *)
-(* ------------------------------------------------------------------------- *)
-
-let XI_DERIV_REFLECT = prove
- (`!s. complex_derivative riemann_xi (Cx(&1) - s) =
-       --complex_derivative riemann_xi s`,
-  GEN_TAC THEN
-  MP_TAC(ISPECL
-   [`\s:complex. Cx(&1) - s`; `riemann_xi`; `--Cx(&1)`;
-    `complex_derivative riemann_xi (Cx(&1) - s)`; `s:complex`]
-   COMPLEX_DIFF_CHAIN_AT) THEN
-  REWRITE_TAC[] THEN ANTS_TAC THENL
-   [CONJ_TAC THENL
-     [COMPLEX_DIFF_TAC THEN CONV_TAC COMPLEX_RING;
-      REWRITE_TAC[HAS_COMPLEX_DERIVATIVE_DIFFERENTIABLE] THEN
-      MATCH_MP_TAC HOLOMORPHIC_ON_IMP_DIFFERENTIABLE_AT THEN
-      EXISTS_TAC `(:complex)` THEN
-      REWRITE_TAC[HOLOMORPHIC_ON_RIEMANN_XI; OPEN_UNIV; IN_UNIV]];
-    REWRITE_TAC[o_DEF; RIEMANN_XI_REFLECT; ETA_AX] THEN
-    DISCH_THEN(SUBST1_TAC o MATCH_MP HAS_COMPLEX_DERIVATIVE_DERIVATIVE) THEN
-    CONV_TAC COMPLEX_RING]);;
 
 (* ------------------------------------------------------------------------- *)
 (* The ordinates and the orders are symmetric. The point 1/2 - i g is the    *)

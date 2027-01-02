@@ -262,7 +262,132 @@ with types:
     (Cx:(real->(real,(1)tybit0)cart) (real_of_num:(num->real) (NUMERAL:(num->num) (BIT1:(num->num)
     _0:num))))))))))
 
-the 184 definitions under these 5 statements, as the last segment gives them:
+TOP ZETA_ZEROS_INVERSE_SUM hypotheses=0
+  sha256=130a79443a55e4cb35c355c18150a1c9d38bdd67b13b9a74af1431510adb8838
+  with its definitions: sha256=d6f09ab4f8ada0bc849dafc32b0b8111846d19d934cae08ae262e2374d4ea425 (168
+    constants, 14 types)
+|- (((--> (\T. ((vsum (GSPEC (\GEN%PVAR%0. (? (\g. (((SETSPEC GEN%PVAR%0) ((/\ ((real_le (real_abs
+    g)) T)) ((= (riemann_zeta ((vector_add (Cx ((real_div (real_of_num (NUMERAL (BIT1 _0))))
+    (real_of_num (NUMERAL (BIT0 (BIT1 _0))))))) ((complex_mul ii) (Cx g))))) (Cx (real_of_num
+    (NUMERAL _0)))))) g)))))) (\g. ((complex_div (Cx (real_of_num (minimal (\k. (~ ((=
+    (((higher_complex_derivative k) riemann_zeta) ((vector_add (Cx ((real_div (real_of_num (NUMERAL
+    (BIT1 _0)))) (real_of_num (NUMERAL (BIT0 (BIT1 _0))))))) ((complex_mul ii) (Cx g))))) (Cx
+    (real_of_num (NUMERAL _0)))))))))) ((vector_add (Cx ((real_div (real_of_num (NUMERAL (BIT1
+    _0)))) (real_of_num (NUMERAL (BIT0 (BIT1 _0))))))) ((complex_mul ii) (Cx g)))))))) (Cx
+    ((real_add (real_of_num (NUMERAL (BIT1 _0)))) ((real_sub ((real_div euler_mascheroni)
+    (real_of_num (NUMERAL (BIT0 (BIT1 _0)))))) ((real_div (log ((real_mul (real_of_num (NUMERAL
+    (BIT0 (BIT0 (BIT1 _0)))))) pi))) (real_of_num (NUMERAL (BIT0 (BIT1 _0))))))))) at_posinfinity)
+with types:
+|- (((-->:((real->(real,(1)tybit0)cart)->((real,(1)tybit0)cart->((real)net->bool))) (\T:real.
+    ((vsum:((real->bool)->((real->(real,(1)tybit0)cart)->(real,(1)tybit0)cart))
+    (GSPEC:((real->bool)->(real->bool)) (\GEN%PVAR%0:real. (?:((real->bool)->bool) (\g:real.
+    (((SETSPEC:(real->(bool->(real->bool))) GEN%PVAR%0:real) ((/\:(bool->(bool->bool))
+    ((real_le:(real->(real->bool)) (real_abs:(real->real) g:real)) T:real))
+    ((=:((real,(1)tybit0)cart->((real,(1)tybit0)cart->bool))
+    (riemann_zeta:((real,(1)tybit0)cart->(real,(1)tybit0)cart)
+    ((vector_add:((real,(1)tybit0)cart->((real,(1)tybit0)cart->(real,(1)tybit0)cart))
+    (Cx:(real->(real,(1)tybit0)cart) ((real_div:(real->(real->real)) (real_of_num:(num->real)
+    (NUMERAL:(num->num) (BIT1:(num->num) _0:num)))) (real_of_num:(num->real) (NUMERAL:(num->num)
+    (BIT0:(num->num) (BIT1:(num->num) _0:num)))))))
+    ((complex_mul:((real,(1)tybit0)cart->((real,(1)tybit0)cart->(real,(1)tybit0)cart))
+    ii:(real,(1)tybit0)cart) (Cx:(real->(real,(1)tybit0)cart) g:real)))))
+    (Cx:(real->(real,(1)tybit0)cart) (real_of_num:(num->real) (NUMERAL:(num->num) _0:num))))))
+    g:real)))))) (\g:real.
+    ((complex_div:((real,(1)tybit0)cart->((real,(1)tybit0)cart->(real,(1)tybit0)cart))
+    (Cx:(real->(real,(1)tybit0)cart) (real_of_num:(num->real) (minimal:((num->bool)->num) (\k:num.
+    (~:(bool->bool) ((=:((real,(1)tybit0)cart->((real,(1)tybit0)cart->bool)) (((higher_complex_deriv
+    ative:(num->(((real,(1)tybit0)cart->(real,(1)tybit0)cart)->((real,(1)tybit0)cart->(real,(1)tybit
+    0)cart))) k:num) riemann_zeta:((real,(1)tybit0)cart->(real,(1)tybit0)cart))
+    ((vector_add:((real,(1)tybit0)cart->((real,(1)tybit0)cart->(real,(1)tybit0)cart))
+    (Cx:(real->(real,(1)tybit0)cart) ((real_div:(real->(real->real)) (real_of_num:(num->real)
+    (NUMERAL:(num->num) (BIT1:(num->num) _0:num)))) (real_of_num:(num->real) (NUMERAL:(num->num)
+    (BIT0:(num->num) (BIT1:(num->num) _0:num)))))))
+    ((complex_mul:((real,(1)tybit0)cart->((real,(1)tybit0)cart->(real,(1)tybit0)cart))
+    ii:(real,(1)tybit0)cart) (Cx:(real->(real,(1)tybit0)cart) g:real)))))
+    (Cx:(real->(real,(1)tybit0)cart) (real_of_num:(num->real) (NUMERAL:(num->num) _0:num))))))))))
+    ((vector_add:((real,(1)tybit0)cart->((real,(1)tybit0)cart->(real,(1)tybit0)cart))
+    (Cx:(real->(real,(1)tybit0)cart) ((real_div:(real->(real->real)) (real_of_num:(num->real)
+    (NUMERAL:(num->num) (BIT1:(num->num) _0:num)))) (real_of_num:(num->real) (NUMERAL:(num->num)
+    (BIT0:(num->num) (BIT1:(num->num) _0:num)))))))
+    ((complex_mul:((real,(1)tybit0)cart->((real,(1)tybit0)cart->(real,(1)tybit0)cart))
+    ii:(real,(1)tybit0)cart) (Cx:(real->(real,(1)tybit0)cart) g:real))))))))
+    (Cx:(real->(real,(1)tybit0)cart) ((real_add:(real->(real->real)) (real_of_num:(num->real)
+    (NUMERAL:(num->num) (BIT1:(num->num) _0:num)))) ((real_sub:(real->(real->real))
+    ((real_div:(real->(real->real)) euler_mascheroni:real) (real_of_num:(num->real)
+    (NUMERAL:(num->num) (BIT0:(num->num) (BIT1:(num->num) _0:num))))))
+    ((real_div:(real->(real->real)) (log:(real->real) ((real_mul:(real->(real->real))
+    (real_of_num:(num->real) (NUMERAL:(num->num) (BIT0:(num->num) (BIT0:(num->num) (BIT1:(num->num)
+    _0:num)))))) pi:real))) (real_of_num:(num->real) (NUMERAL:(num->num) (BIT0:(num->num)
+    (BIT1:(num->num) _0:num))))))))) at_posinfinity:(real)net)
+
+TOP LI_NUMBER_ONE hypotheses=0
+  sha256=c25ed7f6a444919ccf954ae4a7088b96b5aeee25c2f7d77d0f907c6bce4565d0
+  with its definitions: sha256=7f306fc70b4f22cb680739040a286ae0253d8b5ddc385ea04c5cb0cb334e248d (168
+    constants, 14 types)
+|- ((= (((higher_complex_derivative (NUMERAL (BIT1 _0))) (\s. ((complex_mul ((complex_pow s) ((-
+    (NUMERAL (BIT1 _0))) (NUMERAL (BIT1 _0))))) (clog (riemann_xi s))))) (Cx (real_of_num (NUMERAL
+    (BIT1 _0)))))) (Cx ((real_add (real_of_num (NUMERAL (BIT1 _0)))) ((real_sub ((real_div
+    euler_mascheroni) (real_of_num (NUMERAL (BIT0 (BIT1 _0)))))) ((real_div (log ((real_mul
+    (real_of_num (NUMERAL (BIT0 (BIT0 (BIT1 _0)))))) pi))) (real_of_num (NUMERAL (BIT0 (BIT1
+    _0)))))))))
+with types:
+|- ((=:((real,(1)tybit0)cart->((real,(1)tybit0)cart->bool)) (((higher_complex_derivative:(num->(((re
+    al,(1)tybit0)cart->(real,(1)tybit0)cart)->((real,(1)tybit0)cart->(real,(1)tybit0)cart)))
+    (NUMERAL:(num->num) (BIT1:(num->num) _0:num))) (\s:(real,(1)tybit0)cart.
+    ((complex_mul:((real,(1)tybit0)cart->((real,(1)tybit0)cart->(real,(1)tybit0)cart))
+    ((complex_pow:((real,(1)tybit0)cart->(num->(real,(1)tybit0)cart)) s:(real,(1)tybit0)cart)
+    ((-:(num->(num->num)) (NUMERAL:(num->num) (BIT1:(num->num) _0:num))) (NUMERAL:(num->num)
+    (BIT1:(num->num) _0:num))))) (clog:((real,(1)tybit0)cart->(real,(1)tybit0)cart)
+    (riemann_xi:((real,(1)tybit0)cart->(real,(1)tybit0)cart) s:(real,(1)tybit0)cart)))))
+    (Cx:(real->(real,(1)tybit0)cart) (real_of_num:(num->real) (NUMERAL:(num->num) (BIT1:(num->num)
+    _0:num)))))) (Cx:(real->(real,(1)tybit0)cart) ((real_add:(real->(real->real))
+    (real_of_num:(num->real) (NUMERAL:(num->num) (BIT1:(num->num) _0:num))))
+    ((real_sub:(real->(real->real)) ((real_div:(real->(real->real)) euler_mascheroni:real)
+    (real_of_num:(num->real) (NUMERAL:(num->num) (BIT0:(num->num) (BIT1:(num->num) _0:num))))))
+    ((real_div:(real->(real->real)) (log:(real->real) ((real_mul:(real->(real->real))
+    (real_of_num:(num->real) (NUMERAL:(num->num) (BIT0:(num->num) (BIT0:(num->num) (BIT1:(num->num)
+    _0:num)))))) pi:real))) (real_of_num:(num->real) (NUMERAL:(num->num) (BIT0:(num->num)
+    (BIT1:(num->num) _0:num)))))))))
+
+TOP ZETA_NO_ZERO_LOW hypotheses=0
+  sha256=8ec4b96e8b6b038a27dfaac451f7c4bf95efd62cc7e569e27f970e3e4a111fd2
+  with its definitions: sha256=b978d662e9704cff22e14ae0e27753b96189a83c5a77963a0ab179cf1c08a8ed (142
+    constants, 13 types)
+|- (! (\s. ((==> ((/\ ((real_lt (real_of_num (NUMERAL _0))) (Re s))) ((/\ ((real_lt (Re s))
+    (real_of_num (NUMERAL (BIT1 _0))))) ((real_le (real_abs (Im s))) (real_of_num (NUMERAL (BIT0
+    (BIT1 (BIT1 _0))))))))) (~ ((= (riemann_zeta s)) (Cx (real_of_num (NUMERAL _0))))))))
+with types:
+|- (!:(((real,(1)tybit0)cart->bool)->bool) (\s:(real,(1)tybit0)cart. ((==>:(bool->(bool->bool))
+    ((/\:(bool->(bool->bool)) ((real_lt:(real->(real->bool)) (real_of_num:(num->real)
+    (NUMERAL:(num->num) _0:num))) (Re:((real,(1)tybit0)cart->real) s:(real,(1)tybit0)cart)))
+    ((/\:(bool->(bool->bool)) ((real_lt:(real->(real->bool)) (Re:((real,(1)tybit0)cart->real)
+    s:(real,(1)tybit0)cart)) (real_of_num:(num->real) (NUMERAL:(num->num) (BIT1:(num->num)
+    _0:num))))) ((real_le:(real->(real->bool)) (real_abs:(real->real)
+    (Im:((real,(1)tybit0)cart->real) s:(real,(1)tybit0)cart))) (real_of_num:(num->real)
+    (NUMERAL:(num->num) (BIT0:(num->num) (BIT1:(num->num) (BIT1:(num->num) _0:num)))))))))
+    (~:(bool->bool) ((=:((real,(1)tybit0)cart->((real,(1)tybit0)cart->bool))
+    (riemann_zeta:((real,(1)tybit0)cart->(real,(1)tybit0)cart) s:(real,(1)tybit0)cart))
+    (Cx:(real->(real,(1)tybit0)cart) (real_of_num:(num->real) (NUMERAL:(num->num) _0:num))))))))
+
+TOP ZETA_DERIV_0 hypotheses=0
+  sha256=2c7d3b8301f2e6819776e60aab203aed02218b60a6a2557382e0a84bc5fe5ebb
+  with its definitions: sha256=771bbf4c508e76dabc3e8254afbf7fcdeea940030fa683061f088c2e4dd475ee (158
+    constants, 14 types)
+|- ((= ((complex_derivative riemann_zeta) (Cx (real_of_num (NUMERAL _0))))) (vector_neg (Cx
+    ((real_div (log ((real_mul (real_of_num (NUMERAL (BIT0 (BIT1 _0))))) pi))) (real_of_num (NUMERAL
+    (BIT0 (BIT1 _0))))))))
+with types:
+|- ((=:((real,(1)tybit0)cart->((real,(1)tybit0)cart->bool)) ((complex_derivative:(((real,(1)tybit0)c
+    art->(real,(1)tybit0)cart)->((real,(1)tybit0)cart->(real,(1)tybit0)cart))
+    riemann_zeta:((real,(1)tybit0)cart->(real,(1)tybit0)cart)) (Cx:(real->(real,(1)tybit0)cart)
+    (real_of_num:(num->real) (NUMERAL:(num->num) _0:num)))))
+    (vector_neg:((real,(1)tybit0)cart->(real,(1)tybit0)cart) (Cx:(real->(real,(1)tybit0)cart)
+    ((real_div:(real->(real->real)) (log:(real->real) ((real_mul:(real->(real->real))
+    (real_of_num:(num->real) (NUMERAL:(num->num) (BIT0:(num->num) (BIT1:(num->num) _0:num)))))
+    pi:real))) (real_of_num:(num->real) (NUMERAL:(num->num) (BIT0:(num->num) (BIT1:(num->num)
+    _0:num))))))))
+
+the 184 definitions under these 9 statements, as the last segment gives them:
 DEFINITION !: ((= !) (\P. ((= P) (\x. T))))
 DEFINITION $: ((= $) (\x. (\i. ((dest_cart x) (finite_index i)))))
 DEFINITION %: ((= %) (\c. (\x. (lambda (\i. ((real_mul c) (($ x) i)))))))

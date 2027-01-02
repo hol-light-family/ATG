@@ -1,8 +1,9 @@
 (* ========================================================================= *)
 (* Load the consequences of the abc conjecture for the powerful and the      *)
-(* squarefree values of polynomials and for the prime factors of 2^n - 1,    *)
-(* on top of its proof, and print the theorems, the number of hypotheses of  *)
-(* each, and the axioms that the session holds:                              *)
+(* squarefree values of polynomials, for the prime factors of 2^n - 1 and    *)
+(* for the squarefree numbers in short intervals, on top of its proof, and   *)
+(* print the theorems, the number of hypotheses of each, and the axioms      *)
+(* that the session holds:                                                   *)
 (*                                                                           *)
 (*   for a polynomial f with rational coefficients and at least three        *)
 (*   simple roots, only finitely many integers x have a powerful value       *)
@@ -26,7 +27,10 @@
 (*   a square q^2 with q^4 > n^3 divides f(n) have the density 0, for f      *)
 (*   with rational coefficients, and this is the step that uses the abc      *)
 (*   conjecture; and for the polynomials of degree at most 2 the first       *)
-(*   statement without the abc conjecture                                    *)
+(*   statement without the abc conjecture;                                   *)
+(*                                                                           *)
+(*   for every e > 0 and all large x there is a squarefree number n with     *)
+(*   x < n <= x + x^e                                                        *)
 (*                                                                           *)
 (* Start HOL Light in the root directory of this repository and say          *)
 (*                                                                           *)
@@ -47,6 +51,7 @@ Gc.set { (Gc.get ()) with Gc.space_overhead = 40 };;
 needs "Extras/abc_app_powerful_values.ml";;
 needs "Extras/abc_app_mersenne.ml";;
 needs "Extras/abc_app_squarefree_values.ml";;
+needs "Extras/abc_app_squarefree_gaps.ml";;
 
 let print_headline_theorems l =
   List.iter (fun (name,th) ->
@@ -63,7 +68,8 @@ print_headline_theorems
   "ABC_APP_SQUAREFREE_VALUES_INFINITE",ABC_APP_SQUAREFREE_VALUES_INFINITE;
   "SQUAREFREE_VALUES_SMALL_PRIMES",SQUAREFREE_VALUES_SMALL_PRIMES;
   "ABC_APP_SQUAREFREE_LARGE_SQUARES",ABC_APP_SQUAREFREE_LARGE_SQUARES;
-  "SQUAREFREE_VALUES_QUADRATIC",SQUAREFREE_VALUES_QUADRATIC];;
+  "SQUAREFREE_VALUES_QUADRATIC",SQUAREFREE_VALUES_QUADRATIC;
+  "ABC_APP_SQUAREFREE_SHORT_INTERVAL",ABC_APP_SQUAREFREE_SHORT_INTERVAL];;
 
 Printf.printf "\naxioms of the session: %d\n%!" (List.length (axioms()));;
 List.iter (fun th -> Printf.printf "  %s\n%!" (string_of_thm th)) (axioms());;

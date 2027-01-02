@@ -9,6 +9,47 @@ CRAMER_MEAN_VALUE =
                C * X pow 2
 hypotheses of the theorem: 0
 
+CRAMER_MEAN_VALUE_LIMIT =
+  |- exists A.
+       &0 < A /\
+       ((\T.
+             sum
+             {g | abs g <= T /\
+                  riemann_zeta (Cx (&1 / &2) + ii * Cx g) = Cx (&0)}
+             (\g.
+                  &(minimal k.
+                        ~(higher_complex_derivative k riemann_zeta
+                          (Cx (&1 / &2) + ii * Cx g) =
+                          Cx (&0))) pow
+                  2 /
+                  norm (Cx (&1 / &2) + ii * Cx g) pow 2)) --->
+        A)
+       at_posinfinity /\
+       (forall X.
+            &1 <= X
+            ==> (\x. ((sum {n | 1 <= n /\ &n <= x} mangoldt - x) / x) pow 2) real_integrable_on
+                real_interval [&1,X]) /\
+       ((\X.
+             real_integral (real_interval [&1,X])
+             (\x. ((sum {n | 1 <= n /\ &n <= x} mangoldt - x) / x) pow 2) /
+             log X) --->
+        A)
+       at_posinfinity
+hypotheses of the theorem: 0
+
+SCHMIDT_PSI_OSCILLATION =
+  |- exists c.
+       &0 < c /\
+       (forall X.
+            exists x.
+                X <= x /\
+                c * sqrt x <= sum {n | 1 <= n /\ &n <= x} mangoldt - x) /\
+       (forall X.
+            exists x.
+                X <= x /\
+                sum {n | 1 <= n /\ &n <= x} mangoldt - x <= --(c * sqrt x))
+hypotheses of the theorem: 0
+
 axioms of the session: 3
   |- exists f. ONE_ONE f /\ ~ONTO f
   |- forall P x. P x ==> P ((@) P)

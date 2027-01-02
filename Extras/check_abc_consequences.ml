@@ -3,7 +3,7 @@
 (* print the theorems, the number of hypotheses of each, and the axioms that *)
 (* the session holds:                                                        *)
 (*                                                                           *)
-(*   seventeen classical consequences of the abc conjecture                  *)
+(*   twenty classical consequences of the abc conjecture                     *)
 (*                                                                           *)
 (* Start HOL Light in the root directory of this repository and say          *)
 (*                                                                           *)
@@ -45,7 +45,10 @@ print_headline_theorems
   "ABC_APP_NON_WIEFERICH_COUNT",ABC_APP_NON_WIEFERICH_COUNT;
   "ABC_APP_POWERFUL_POWER_MINUS_ONE",ABC_APP_POWERFUL_POWER_MINUS_ONE;
   "ABC_APP_POWERFUL_MERSENNE",ABC_APP_POWERFUL_MERSENNE;
-  "ABC_APP_POWERFUL_FIBONACCI",ABC_APP_POWERFUL_FIBONACCI];;
+  "ABC_APP_POWERFUL_FIBONACCI",ABC_APP_POWERFUL_FIBONACCI;
+  "ABC_APP_NON_WALL_SUN_SUN_COUNT",ABC_APP_NON_WALL_SUN_SUN_COUNT;
+  "ABC_APP_NON_WALL_SUN_SUN",ABC_APP_NON_WALL_SUN_SUN;
+  "ABC_APP_NON_WIEFERICH_PROGRESSION",ABC_APP_NON_WIEFERICH_PROGRESSION];;
 
 Printf.printf "\naxioms of the session: %d\n%!" (List.length (axioms()));;
 List.iter (fun th -> Printf.printf "  %s\n%!" (string_of_thm th)) (axioms());;

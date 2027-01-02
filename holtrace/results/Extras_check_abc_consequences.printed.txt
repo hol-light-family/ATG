@@ -146,6 +146,37 @@ ABC_APP_POWERFUL_FIBONACCI =
    {n | forall p. prime p /\ p divides fib n ==> p EXP 2 divides fib n}
 hypotheses of the theorem: 0
 
+ABC_APP_NON_WALL_SUN_SUN_COUNT =
+  |- exists c X.
+       &0 < c /\
+       (forall x.
+            X <= x
+            ==> c * log x <=
+                &(CARD
+                 {p | prime p /\
+                      &p <= x /\
+                      ~(p EXP 2 divides fib (p - 1) * fib (p + 1))}))
+hypotheses of the theorem: 0
+
+ABC_APP_NON_WALL_SUN_SUN =
+  |- INFINITE {p | prime p /\ ~(p EXP 2 divides fib (p - 1) * fib (p + 1))}
+hypotheses of the theorem: 0
+
+ABC_APP_NON_WIEFERICH_PROGRESSION =
+  |- forall a k.
+       2 <= a /\ 1 <= k
+       ==> (exists c X.
+                &0 < c /\
+                (forall x.
+                     X <= x
+                     ==> c * log x <=
+                         &(CARD
+                          {p | prime p /\
+                               &p <= x /\
+                               (p == 1) (mod k) /\
+                               ~(a EXP (p - 1) == 1) (mod (p EXP 2))})))
+hypotheses of the theorem: 0
+
 axioms of the session: 3
   |- exists f. ONE_ONE f /\ ~ONTO f
   |- forall P x. P x ==> P ((@) P)

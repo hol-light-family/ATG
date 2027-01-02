@@ -590,7 +590,24 @@ with types:
     ((EXP:(num->(num->num)) p:num) (NUMERAL:(num->num) (BIT0:(num->num) (BIT1:(num->num) _0:num)))))
     m:num))))))))))))))))))))
 
-the 165 definitions under these 10 statements, as the last segment gives them:
+TOP ABC_APP_SQUAREFREE_SHORT_INTERVAL hypotheses=0
+  sha256=5c1caffd06765af1dc5ffa69336464f28c528dd7114403eb5eb7647b4171d936
+  with its definitions: sha256=69fe7ba8251e29254ced8e5aba166af61038957c4aeaf64e03f0c2c91d4bd131 (137
+    constants, 14 types)
+|- (! (\e. ((==> ((real_lt (real_of_num (NUMERAL _0))) e)) (? (\X. (! (\x. ((==> ((real_le X) x)) (?
+    (\n. ((/\ (squarefree n)) ((/\ ((real_lt x) (real_of_num n))) ((real_le (real_of_num n))
+    ((real_add x) ((rpow x) e)))))))))))))))
+with types:
+|- (!:((real->bool)->bool) (\e:real. ((==>:(bool->(bool->bool)) ((real_lt:(real->(real->bool))
+    (real_of_num:(num->real) (NUMERAL:(num->num) _0:num))) e:real)) (?:((real->bool)->bool)
+    (\X:real. (!:((real->bool)->bool) (\x:real. ((==>:(bool->(bool->bool))
+    ((real_le:(real->(real->bool)) X:real) x:real)) (?:((num->bool)->bool) (\n:num.
+    ((/\:(bool->(bool->bool)) (squarefree:(num->bool) n:num)) ((/\:(bool->(bool->bool))
+    ((real_lt:(real->(real->bool)) x:real) (real_of_num:(num->real) n:num)))
+    ((real_le:(real->(real->bool)) (real_of_num:(num->real) n:num)) ((real_add:(real->(real->real))
+    x:real) ((rpow:(real->(real->real)) x:real) e:real)))))))))))))))
+
+the 165 definitions under these 11 statements, as the last segment gives them:
 DEFINITION !: ((= !) (\P. ((= P) (\x. T))))
 DEFINITION $: ((= $) (\x. (\i. ((dest_cart x) (finite_index i)))))
 DEFINITION *: ((= *) ((@ (\*. (! (\tag. ((/\ (! (\n. ((= (((* tag) (NUMERAL _0)) n)) (NUMERAL

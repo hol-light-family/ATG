@@ -11,7 +11,7 @@ checked.
 ## 1. What is proved
 
 Each theorem has no hypothesis; each load ends with the three axioms of HOL
-Light. (`check.ml` prints the theorems of the first forty-seven items with
+Light. (`check.ml` prints the theorems of the first forty-eight items with
 the number of their hypotheses, and the axioms.)
 
 - The Riemann hypothesis. `RH_MAIN_RIEMANN_HYPOTHESIS`
@@ -71,9 +71,9 @@ the number of their hypotheses, and the axioms.)
   (n + 1 < 2^63) and none of its searches, and a search over 43,057 numbers
   whose every step is checked in the logic. The question whether three
   pairwise coprime 4-full numbers can add up is not settled.
-- Consequences of the abc conjecture. Seventeen classical ones, each from the
+- Consequences of the abc conjecture. Twenty classical ones, each from the
   theorem `ABC_RATIONAL_REDUCTION` (`Extras/abc_consequences.ml` loads their
-  eleven files), among them `ABC_APP_PILLAI` (for every k > 0 the equation
+  thirteen files), among them `ABC_APP_PILLAI` (for every k > 0 the equation
   x^m = y^n + k has finitely many solutions with x, y, m, n >= 2),
   `ABC_APP_FERMAT_CATALAN` (x^p + y^q = z^r has finitely many solutions with
   coprime x, y >= 2, positive exponents and 1/p + 1/q + 1/r < 1) and
@@ -90,9 +90,19 @@ the number of their hypotheses, and the axioms.)
   corollary now), and `ABC_APP_POWERFUL_POWER_MINUS_ONE`,
   `ABC_APP_POWERFUL_MERSENNE` and `ABC_APP_POWERFUL_FIBONACCI` (finitely many
   powerful numbers x^n - 1 with x >= 2 and n >= 3, finitely many powerful
-  a^n - 1 for each a >= 2, finitely many powerful Fibonacci numbers). None has
-  a bound or a list of solutions: the proof of abc is not effective. The head
-  of the file lists the seventeen with their sources in the literature.
+  a^n - 1 for each a >= 2, finitely many powerful Fibonacci numbers).
+  Three more came after them: `ABC_APP_NON_WALL_SUN_SUN_COUNT` and
+  `ABC_APP_NON_WALL_SUN_SUN` (`Extras/abc_app_wall_sun_sun.ml`: at least
+  c log x primes p <= x are not Wall-Sun-Sun primes, that is, p^2 does not
+  divide F(p - 1) F(p + 1) for the Fibonacci numbers F(n); so there are
+  infinitely many such primes) and `ABC_APP_NON_WIEFERICH_PROGRESSION`
+  (`Extras/abc_app_wieferich_progressions.ml`: for a >= 2 and k >= 1 at least
+  c log x primes p <= x with p = 1 modulo k have a^(p-1) not 1 modulo p^2).
+  Their proofs are Silverman's argument, whose steps
+  `Extras/abc_app_silverman.ml` states in a general form now
+  (`ABC_APP_SILVERMAN_EXACT_PART`, `ABC_APP_SILVERMAN_COUNT`; lemmas here).
+  None has a bound or a list of solutions: the proof of abc is not effective.
+  The head of the file lists the twenty with their sources in the literature.
 - Mazur's conjecture on the topology of rational points is false.
   `MAZUR_CONJECTURE_FALSE` (`Extras/mazur_conjecture.ml`): there are n and
   a polynomial in n variables with integer coefficients such that the
@@ -155,8 +165,23 @@ the number of their hypotheses, and the axioms.)
   `Extras/mertens_third.ml`, for Mertens's third theorem along a sequence that
   tends to infinity (`MERTENS_THIRD_ALONG`), and no other file of this
   repository. They are the theorems behind the criteria of Nicolas (1983) and
-  of Robin (1984) for the Riemann hypothesis; these criteria need explicit
-  constants in every error term, and they are not proved here.
+  of Robin (1984) for the Riemann hypothesis. Nicolas's inequality for all
+  large products of the first primes is the next item; for every product, and
+  for Robin's inequality, explicit constants are needed in every error term,
+  and those are not proved here.
+- Nicolas's inequality. `NICOLAS_INEQUALITY` and `NICOLAS_PRIMORIAL`
+  (`Extras/nicolas_criterion.ml`): for all large x, exp(gamma) log theta(x) is
+  less than the product of the 1 / (1 - 1/p) over the primes p <= x, where
+  theta(x) is the sum of log p over these primes; and for all large n,
+  N / phi(N) > exp(gamma) log log N for the product N of the primes up to n.
+  This is the inequality of the criterion of Nicolas (1983), which is an
+  equivalence with the Riemann hypothesis. The direction from the hypothesis
+  is proved, and for all large x and n only: no bound for "large" is given,
+  and the small ones are not covered. The converse and Robin's inequality are
+  not proved. From the Riemann hypothesis, through `EXPLICIT_FORMULA_CUT`,
+  `VON_KOCH_THETA`, `RH_MERTENS_SECOND` and the sum of the 1 / |rho|^2 over
+  the zeros (`ZIS_PARTIAL_SUMS_BOUND`, a lemma of
+  `Extras/zeta_zeros_inverse_squares.ml`): 4 (2 + gamma - log(4 pi)) < 2.
 - Roth's theorem, and Mordell's conjecture for hyperelliptic curves:
   consequences of the abc conjecture by way of Belyi maps
   (`Extras/abc_consequences_belyi.ml` loads their three files).
@@ -228,6 +253,14 @@ the number of their hypotheses, and the axioms.)
   the first statement for the degrees up to 2. For the degrees up to 3 the
   theorem is known without abc (Estermann, 1931; Ricci, 1933; Erdos, 1953;
   Hooley, 1967); of that only the degrees up to 2 are proved here.
+  `ABC_APP_SQUAREFREE_SHORT_INTERVAL` (`Extras/abc_app_squarefree_gaps.ml`),
+  which the same check file prints: for every e > 0 and all large x there is a
+  squarefree number n with x < n <= x + x^e. From abc, through the bound of
+  Langevin for the product of k consecutive numbers
+  (`ABC_APP_SQUARE_FACTORS_CONSECUTIVE`, a lemma here). For e > 1/2 the
+  statement follows without any conjecture from the count of the squarefree
+  numbers, and for e > 2/5 from the count under the Riemann hypothesis; these
+  deductions are not made. What abc adds is the small exponents.
 - The theorem of Mason and Stothers, and Fermat for polynomials.
   `MASON_STOTHERS` (`Extras/mason_stothers.ml`): if A + B = C for polynomials
   with complex coefficients of the degrees l, m and n, not all three constant,
@@ -362,8 +395,24 @@ the number of their hypotheses, and the axioms.)
   of von Koch's theorem for a smooth weight, a mean value lemma for sums over
   the zeros and the sum over the pairs of the zeros (`CM_MEAN_SQUARE`,
   `CM_ZERO_PAIRS`, `Extras/zero_pair_sums.ml`; lemmas here). No value of the
-  constant and no asymptotic formula is proved; Selberg's theorem on the
-  primes in almost all short intervals is the next item.
+  constant C is proved.
+  `CRAMER_MEAN_VALUE_LIMIT` (`Extras/cramer_mean_limit.ml`, on
+  `Extras/zero_log_mean.ml`) and `SCHMIDT_PSI_OSCILLATION`
+  (`Extras/schmidt_oscillation.ml`), which the same check file prints. The
+  first: there is A > 0 such that the sums of the m^2 / |rho|^2 over the zeros
+  rho = 1/2 + i g of zeta with |g| <= T, m being the order, tend to A, and
+  1 / log X times the integral of ((psi(x) - x) / x)^2 over [1, X] tends to
+  the same A: Cramer's theorem with its constant. A is 2 + gamma - log(4 pi),
+  the number of `ZETA_ZEROS_INVERSE_SQUARES`, if all the zeros are simple,
+  which is not known and not claimed. The second: there is c > 0 such that
+  psi(x) - x >= c sqrt x for arbitrarily large x and psi(x) - x <= -c sqrt x
+  for arbitrarily large x (Schmidt, 1903, in the case that the hypothesis
+  holds). Both from the Riemann hypothesis, through `EXPLICIT_FORMULA_CUT`,
+  `VON_KOCH_PSI` and the sum over the pairs of the zeros (`CM_ZERO_PAIRS`; the
+  lemmas of `Extras/zero_log_mean.ml`). Littlewood's theorem of 1914, with the
+  factor log log log x, and the changes of sign of pi(x) - li(x) are not
+  proved. Selberg's theorem on the primes in almost all short intervals is the
+  next item.
 - Selberg's theorem on primes in almost all short intervals.
   `SELBERG_MEAN_SQUARE` (`Extras/selberg_mean_square.ml`): there is C such
   that for X >= 2 and log(X)^2 <= h <= X the integral of
@@ -383,8 +432,17 @@ the number of their hypotheses, and the axioms.)
   by its range. From the Riemann hypothesis (Selberg, 1943; see Saffari and
   Vaughan, 1977), through `EXPLICIT_FORMULA_CUT`, the mean value lemma
   `CM_MEAN_SQUARE` and two sums over the pairs of the zeros (`ZLH_LOW_PAIRS`,
-  `ZLH_HIGH_PAIRS`, `Extras/zero_pairs_low_high.ml`; lemmas here). Selberg's
-  bound for the sum of the squares of the gaps between primes is not proved.
+  `ZLH_HIGH_PAIRS`, `Extras/zero_pairs_low_high.ml`; lemmas here).
+  `SELBERG_LARGE_GAPS`, `PRIME_GAPS_SQUARE_SUM` and `LEGENDRE_ALMOST_ALL`
+  (`Extras/prime_gaps_squares.ml`), which the same check file prints: with p'
+  the least prime above p, the gaps p' - p >= h that begin at the primes
+  p <= x add up to at most C x log(x)^2 / h; the squares of the gaps that
+  begin at the primes p <= x add up to at most C x log(x)^3; and at most
+  C log(N)^3 of the n <= N have no prime between n^2 and (n + 1)^2. From
+  `SELBERG_PRIME_FREE_MEASURE` alone. Selberg's own theorem is for the sum of
+  the (p' - p)^2 / p, which is O(log(x)^3); what is proved here is the sum
+  without the weight, which is a little weaker. Legendre's conjecture is not
+  proved: only that the exceptions are few.
 - The series of Riesz and of Hardy and Littlewood. `RIESZ_SERIES_BOUND`
   (`Extras/riesz_criterion.ml`): for every e > 0 there is C such that for real
   x >= 1 the series of the (-1)^(k+1) x^k / ((k-1)! zeta(2k)) over k >= 1
@@ -427,6 +485,16 @@ the number of their hypotheses, and the axioms.)
   is an equivalence; here the direction from the hypothesis is proved, and the
   converse is not. Not proved either: the theorem of Bombieri and Lagarias
   (1999), the size of lambda_n, that lambda_n > 0, anything for L-functions.
+  `ZETA_ZEROS_INVERSE_SUM` (`Extras/zeta_zeros_inverse_squares.ml`) and
+  `LI_NUMBER_ONE` (`Extras/li_criterion.ml`), which the same check file
+  prints: the sums of the m / rho over the same zeros tend to
+  1 + gamma/2 - log(4 pi)/2, and that number is lambda_1. `ZETA_NO_ZERO_LOW`
+  (`Extras/zeta_zeros_inverse_squares.ml`): zeta has no zero s with
+  0 < Re s < 1 and |Im s| <= 6; this is only what the sum of the 1 / |rho|^2
+  gives, and the height of the first zero, near 14.13, is not proved.
+  `ZETA_DERIV_0` (`Extras/zeta_at_zero.ml`): zeta'(0) = -log(2 pi) / 2,
+  without hypothesis and from HOL Light's library alone, as are the values of
+  xi'/xi at 0 and at 1 (`XI_LOGDERIV_AT_1`, `XI_LOGDERIV_AT_0`; lemmas here).
 - The squarefree numbers. `SQUAREFREE_COUNT` (`Extras/squarefree_count.ml`):
   for every e > 0 there is C such that the number of the squarefree n <= x
   differs from 6 x / pi^2 by at most C x^(2/5 + e), for real x >= 1.
@@ -883,7 +951,7 @@ below:
   the theorem `ABC_RATIONAL_REDUCTION` through the radical bound for binary
   forms, `ABC_APP_LANGEVIN_FORM` (`ABC/abc_app_langevin.ml`), which rests on
   Belyi's theorem for polynomials (`ABC/abc_app_belyi.ml`); these are files
-  that H10 uses as well. Of the seventeen consequences only the lemmas of
+  that H10 uses as well. Of the twenty consequences only the lemmas of
   `Extras/abc_app_restored.ml`.
 - Szpiro's conjecture from abc: the theorem `ABC_RATIONAL_REDUCTION` in the
   form `ABC_APP_GCD` (`Extras/abc_app_restored.ml`). For the curves it takes
@@ -1049,6 +1117,28 @@ below:
   files of the sieve by the squares of the primes stand on HOL Light's library
   alone, and the bound for the digamma function on that library and
   `Extras/gamma_argument.ml`.
+- The theorems of the items on Cramer's mean value theorem with its constant
+  and Schmidt's theorem, on the gaps between primes, on the values of xi and
+  zeta and on Nicolas's inequality from RH: the first two through
+  `EXPLICIT_FORMULA_CUT`, `VON_KOCH_PSI` and the sum over the pairs of the
+  zeros `CM_ZERO_PAIRS`, with the lemmas of `Extras/zero_log_mean.ml`; the
+  gaps through `SELBERG_PRIME_FREE_MEASURE` alone; the sum of the 1/rho
+  through `XI_PARTIAL_FRACTIONS`, and the statement on the zeros up to the
+  height 6 through it and through `RH_XI_ZEROS`; Nicolas's inequality through
+  `EXPLICIT_FORMULA_CUT`, `VON_KOCH_THETA`, `RH_MERTENS_SECOND` and
+  `ZIS_PARTIAL_SUMS_BOUND`. The value of zeta'(0) and the values of xi'/xi at
+  0 and at 1 stand on HOL Light's library alone (`Extras/zeta_at_zero.ml`, on
+  `Extras/digamma_values.ml` and `Extras/von_koch_disc.ml`). Two lemmas of the
+  state before are in that file now: `XI_LOGDERIV_AT_1`, which was a lemma of
+  `Extras/zeta_zeros_inverse_squares.ml` under another name, and
+  `XI_DERIV_REFLECT`, which was in `Extras/xi_partial_fractions.ml`; no check
+  file prints them. The primes that are not Wall-Sun-Sun primes and the
+  non-Wieferich primes in arithmetic progressions from abc through the general
+  steps of Silverman's count (`ABC_APP_SILVERMAN_EXACT_PART`, in which
+  `ABC_APP_COPRIME` is cited now, and `ABC_APP_SILVERMAN_COUNT`) and through
+  `ABC_APP_POWERFUL_LUCAS_RADICAL`, in which `ABC_APP_HALL_ABC` is cited now;
+  the squarefree numbers in short intervals from abc through
+  `ABC_APP_LANGEVIN`, cited in `ABC_APP_SQUARE_FACTORS_CONSECUTIVE`.
 - Primes in arithmetic progressions, the least non-residue and Miller's test
   from the GRH forms and from RH: `ERH_GRH_DIRICHLET_L_ZEROS`
   (`RH/grh_lfun.ml`), cited once, for the characters that are not principal;
@@ -1131,7 +1221,7 @@ library of HOL Light (its core, which is loaded before, is not counted).
     Beal    Beal/beal_conjecture.ml                1,229  1,049        180
     FLT     Extras/beal_fermat_direct.ml           1,079    901        178
     Catalan Extras/catalan_conjecture.ml           1,135    903        232
-    Conseq  Extras/abc_consequences.ml               671    541        130
+    Conseq  Extras/abc_consequences.ml               673    543        130
     Mazur   Extras/mazur_conjecture.ml             1,161    895        266
     Koch    Extras/von_koch.ml                       964    832        132
     Forms   Extras/riemann_hypothesis_forms.ml       957    829        128
@@ -1189,10 +1279,16 @@ library of HOL Light (its core, which is loaded before, is not counted).
     LZGaps  Extras/lfunction_zero_gaps.ml          1,391  1,219        172
     SelMS   Extras/selberg_mean_square.ml            982    853        129
     Selberg Extras/primes_almost_all_intervals.ml    990    858        132
-    LiCrit  Extras/li_criterion.ml                   972    843        129
-    Hadam   Extras/xi_hadamard_product.ml            972    843        129
-    ZInvSq  Extras/zeta_zeros_inverse_squares.ml     982    853        129
+    LiCrit  Extras/li_criterion.ml                   974    845        129
+    Hadam   Extras/xi_hadamard_product.ml            974    845        129
+    ZInvSq  Extras/zeta_zeros_inverse_squares.ml     974    845        129
     SqfVal  Extras/abc_app_squarefree_values.ml      689    532        157
+    GapSq   Extras/prime_gaps_squares.ml             991    859        132
+    Zeta0   Extras/zeta_at_zero.ml                    44      3         41
+    CramLim Extras/cramer_mean_limit.ml              988    859        129
+    Schmidt Extras/schmidt_oscillation.ml            989    860        129
+    Nicolas Extras/nicolas_criterion.ml              998    861        137
+    SqfGap  Extras/abc_app_squarefree_gaps.ml        690    533        157
 
 The load of ERH contains 939 of the 956 files of the load of RH and adds
 406; the load of H10 contains that of abc. The line FLT is Fermat's Last
@@ -1200,7 +1296,7 @@ Theorem without the searches: its top file and 1,078 of the 1,229 files of
 the load of Beal. The line Catalan is Catalan's conjecture: the load of
 FLT, its top file, one more file of `Beal/` and 54 files of HOL Light, 51
 of them of its `Baker/`. The line Conseq is the consequences of the abc
-conjecture: the load of abc, one more file of `ABC/`, 13 files of
+conjecture: the load of abc, one more file of `ABC/`, 15 files of
 `Extras/` and 2 files of HOL Light. The line Mazur is the statement on
 Mazur's conjecture: the
 load of H10 and its top file. The line Koch is von Koch's theorem: the
@@ -1209,7 +1305,7 @@ load of RH, 4 files of `Extras/` and 4 files of HOL Light, all of its
 hypothesis: the load of RH and its top file. The line Belyi is Roth's
 theorem and Mordell's conjecture for hyperelliptic curves: the load of
 abc, 5 more files of `ABC/`, 5 files of `Extras/` and 4 files of HOL
-Light; it has none of the eleven files of the seventeen consequences. The
+Light; it has none of the thirteen files of the twenty consequences. The
 line Szpiro is Szpiro's conjecture: the load of abc, 52 files of the
 repository that the load of H10 has as well (47 of them of `Elliptic/`),
 9 files of `Extras/` and 63 files of HOL Light. The line LH is the
@@ -1331,27 +1427,40 @@ its top file, LZGaps the loads of LOrdin and of ZGaps and its top file.
 The lines SelMS and Selberg are the two top files of the check file of
 Selberg's theorem: SelMS has the loads of ExplF and of CramMV and 2 files
 of `Extras/`, Selberg the loads of SelMS and of PShort and its top file.
-The lines LiCrit, Hadam and ZInvSq are the three top files of the check
-file of the zeros of xi: LiCrit and Hadam have the loads of Forms and of
-Zeros and 7 files of `Extras/` each, ZInvSq the loads of Forms and of
-ZStrip and 9 files of `Extras/`, among them `Extras/digamma_values.ml`,
-which reads HOL Light's library alone. None of these nine lines of the
-Riemann hypothesis and of its generalized form reads a file of HOL Light
-beyond the loads that it contains. The line SqfVal is the third top file
+The lines LiCrit, Hadam and ZInvSq are the first three top files of the
+check file of the zeros of xi: each has the loads of Forms and of Zeros
+and 9 files of `Extras/`, among them `Extras/zeta_at_zero.ml` and
+`Extras/digamma_values.ml`, which read HOL Light's library alone. None of
+these nine lines of the Riemann hypothesis and of its generalized form
+reads a file of HOL Light beyond the loads that it contains. The line
+SqfVal is the third top file of the check file of the powerful values of
+polynomials, the squarefree values: the load of PowVal, 3 files of
+`Extras/` and 25 files of HOL Light, 22 of them of its `Sieve/`; two of
+the three files, `Extras/prime_square_sieve.ml` and
+`Extras/squarefree_values_sieve.ml`, read HOL Light's library alone.
+The line GapSq is the third top file of the check file of Selberg's
+theorem, the gaps between primes: the load of Selberg and its top file.
+The line Zeta0 is the fourth top file of the check file of the zeros of
+xi, the values of zeta' at 0 and of xi'/xi at 0 and at 1: 3 files of
+`Extras/` and 41 files of HOL Light, and no file of the foundation or of
+a proof. The lines CramLim and Schmidt are the second and the third top
+file of the check file of Cramer's mean value theorem: CramLim has the
+loads of ExplF, of CramMV and of Ordin and 7 files of `Extras/`, Schmidt
+the load of CramLim and its top file. The line Nicolas is Nicolas's
+inequality: the loads of MertC, of ExplF and of ZInvSq, its top file and
+5 files of HOL Light's `Sieve/`. The line SqfGap is the fourth top file
 of the check file of the powerful values of polynomials, the squarefree
-values: the load of PowVal, 3 files of `Extras/` and 25 files of HOL
-Light, 22 of them of its `Sieve/`; two of the three files,
-`Extras/prime_square_sieve.ml` and `Extras/squarefree_values_sieve.ml`,
-read HOL Light's library alone.
+numbers in short intervals: the load of SqfVal and its top file.
 Of the 284 files of the foundation the
 RH family loads 265, and so do Progr, Nonres, Miller, Ideals, Lfun, Quad,
 Artin, Short, Frob, Proot, Lzeros, Littl, ChSums, LOrdin, Hasse, LCritL and
 LZGaps; Koch, Forms, LH, Mertens, Gaps, MertThm, Liouv, Zeros, Redh, MertC,
 Farey, Riesz, Sqfree, Ordin, LCrit, MertLw, ZerosLw, ZGaps, ZStrip, PShort,
-BaezD, CramMV, Piltz, Landau, ExplF, SelMS, Selberg, LiCrit, Hadam and
-ZInvSq the 263 of the load of RH, abc, H10, Conseq, Mazur, Belyi, Szpiro,
-PowVal, Mers and SqfVal 270, Beal, FLT, Catalan and 4-full 244, and
-Kummer, KumDeg, Mert3, Gronw, KumPow, DirDiv and Mason none. The optional file
+BaezD, CramMV, Piltz, Landau, ExplF, SelMS, Selberg, LiCrit, Hadam, ZInvSq,
+GapSq, CramLim, Schmidt and Nicolas the 263 of the load of RH, abc, H10,
+Conseq, Mazur, Belyi, Szpiro, PowVal, Mers, SqfVal and SqfGap 270, Beal,
+FLT, Catalan and 4-full 244, and Kummer, KumDeg, Mert3, Gronw, KumPow,
+DirDiv, Mason and Zeta0 none. The optional file
 `H10/undecidability.ml` adds 7 files to the load of H10.
 
 ## 4. The documents

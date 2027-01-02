@@ -64,13 +64,30 @@
 (* - ABC_APP_POWERFUL_FIBONACCI (Extras/abc_app_powerful_terms.ml): only     *)
 (*   finitely many Fibonacci numbers are powerful. P. Ribenboim and          *)
 (*   P. G. Walsh, Journal of Number Theory 74 (1999), 134-147.               *)
-(* ABC_APP_WIEFERICH_LIFT and ABC_APP_SILVERMAN_DENSITY                      *)
-(* (Extras/abc_app_silverman.ml), ABC_APP_INV_SUM_41_42                      *)
-(* (Extras/abc_app_fermat_catalan.ml), ABC_APP_RADICAL_FULL                  *)
-(* (Extras/abc_app_full_numbers.ml) and FIB_LUCAS_IDENTITY                   *)
-(* (Extras/abc_app_powerful_terms.ml) hold without the abc theorem.          *)
+(* - ABC_APP_NON_WALL_SUN_SUN_COUNT (Extras/abc_app_wall_sun_sun.ml): there  *)
+(*   is c > 0 such that, for all large x, at least c log x primes p <= x     *)
+(*   are not Wall-Sun-Sun primes: p^2 does not divide F(p-1) F(p+1), where   *)
+(*   F(n) is the n-th Fibonacci number. The primes are named after           *)
+(*   D. D. Wall, American Mathematical Monthly 67 (1960), 525-532, and       *)
+(*   Z.-H. Sun and Z.-W. Sun (1992).                                         *)
+(* - ABC_APP_NON_WALL_SUN_SUN (Extras/abc_app_wall_sun_sun.ml): infinitely   *)
+(*   many primes are not Wall-Sun-Sun primes.                                *)
+(* - ABC_APP_NON_WIEFERICH_PROGRESSION                                       *)
+(*   (Extras/abc_app_wieferich_progressions.ml): for every a >= 2 and        *)
+(*   k >= 1 there is c > 0 such that, for all large x, at least c log x      *)
+(*   primes p <= x with p = 1 modulo k have a^(p-1) not congruent to 1       *)
+(*   modulo p^2. H. Graves and M. R. Murty, Journal of Number Theory 133     *)
+(*   (2013), 1809-1813, have c log x / log log x.                            *)
+(* ABC_APP_WIEFERICH_LIFT, ABC_APP_SILVERMAN_DENSITY and                     *)
+(* ABC_APP_SILVERMAN_COUNT (Extras/abc_app_silverman.ml),                    *)
+(* ABC_APP_INV_SUM_41_42 (Extras/abc_app_fermat_catalan.ml),                 *)
+(* ABC_APP_RADICAL_FULL (Extras/abc_app_full_numbers.ml), FIB_LUCAS_IDENTITY *)
+(* (Extras/abc_app_powerful_terms.ml), FIB_RANK_LIFT and                     *)
+(* ABC_APP_NON_WSS_PRIME (Extras/abc_app_wall_sun_sun.ml) and                *)
+(* ABC_APP_WIEFERICH_COFACTOR (Extras/abc_app_wieferich_progressions.ml)     *)
+(* hold without the abc theorem.                                             *)
 (* This file binds no name: it loads the proof of the abc conjecture         *)
-(* (ABC/abc_conjecture.ml) and the eleven files named above.                 *)
+(* (ABC/abc_conjecture.ml) and the thirteen files named above.               *)
 (* ========================================================================= *)
 
 type_invention_error := false;;
@@ -86,6 +103,8 @@ needs "Extras/abc_app_nagell_ljunggren.ml";;
 needs "Extras/abc_app_full_numbers.ml";;
 needs "Extras/abc_app_same_primes.ml";;
 needs "Extras/abc_app_powerful_terms.ml";;
+needs "Extras/abc_app_wall_sun_sun.ml";;
+needs "Extras/abc_app_wieferich_progressions.ml";;
 type_invention_error := true;;
 
 prioritize_real();;

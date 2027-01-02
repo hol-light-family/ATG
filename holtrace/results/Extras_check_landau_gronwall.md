@@ -4,10 +4,10 @@ The tables of `python3 -I holtrace/results_table.py WORK_DIR/run/Extras_check_la
 
 | step | cpu time | peak memory |
 | --- | --- | --- |
-| traced load (one session) | 36 min | 2.0 GiB |
+| traced load (one session) | 37 min | 2.0 GiB |
 | replay of the segments (one session) | 10 min | 1.3 GiB |
 | C checker, all 24 segments (a segment: 0 to 1 s) | 19 s | 0.4 GiB (largest segment) |
-| link check (all its processes) | 161 s | 0.2 GiB (largest process) |
+| link check (all its processes) | 162 s | 0.2 GiB (largest process) |
 
 | segment | bytes | lines | types | terms | inferences | type definitions | C checker |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -40,30 +40,30 @@ The tables of `python3 -I holtrace/results_table.py WORK_DIR/run/Extras_check_la
 | segment | alive | named | linked | axioms | constants matched | new | types matched | new | cpu |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 8,180 | 7,879 | 0 | 3 | 263 | 0 | 19 | 0 | 16 s |
-| 2 | 4,054 | 2,398 | 1,344 | 1 | 207 | 76 | 12 | 2 | 17 s |
+| 2 | 4,054 | 2,398 | 1,344 | 1 | 207 | 76 | 12 | 2 | 18 s |
 | 3 | 4,132 | 2,070 | 1,742 | 2 | 244 | 46 | 13 | 1 | 18 s |
-| 4 | 3,528 | 2,095 | 1,145 | 1 | 172 | 87 | 12 | 2 | 16 s |
+| 4 | 3,528 | 2,095 | 1,145 | 1 | 172 | 87 | 12 | 2 | 17 s |
 | 5 | 4,086 | 1,898 | 1,864 | 1 | 261 | 36 | 13 | 0 | 20 s |
-| 6 | 4,579 | 2,420 | 1,709 | 1 | 323 | 84 | 20 | 1 | 20 s |
+| 6 | 4,579 | 2,420 | 1,709 | 1 | 323 | 84 | 20 | 1 | 21 s |
 | 7 | 4,773 | 2,653 | 1,747 | 1 | 283 | 51 | 19 | 0 | 95 s |
-| 8 | 4,765 | 1,889 | 2,492 | 1 | 334 | 13 | 18 | 0 | 20 s |
+| 8 | 4,765 | 1,889 | 2,492 | 1 | 334 | 13 | 18 | 0 | 21 s |
 | 9 | 4,832 | 2,121 | 2,352 | 1 | 309 | 19 | 15 | 0 | 22 s |
 | 10 | 4,492 | 1,443 | 2,666 | 1 | 331 | 15 | 18 | 0 | 25 s |
-| 11 | 4,508 | 1,428 | 2,686 | 1 | 340 | 17 | 18 | 0 | 27 s |
+| 11 | 4,508 | 1,428 | 2,686 | 1 | 340 | 17 | 18 | 0 | 26 s |
 | 12 | 4,766 | 1,661 | 2,668 | 1 | 386 | 16 | 17 | 0 | 28 s |
-| 13 | 3,813 | 1,855 | 1,642 | 1 | 261 | 24 | 15 | 0 | 24 s |
+| 13 | 3,813 | 1,855 | 1,642 | 1 | 261 | 24 | 15 | 0 | 25 s |
 | 14 | 4,943 | 1,776 | 2,737 | 1 | 384 | 9 | 18 | 0 | 23 s |
-| 15 | 5,624 | 2,574 | 2,615 | 1 | 376 | 28 | 15 | 0 | 23 s |
-| 16 | 7,973 | 2,936 | 4,374 | 1 | 583 | 40 | 20 | 0 | 22 s |
-| 17 | 5,538 | 1,648 | 3,334 | 1 | 498 | 19 | 19 | 0 | 26 s |
-| 18 | 5,403 | 946 | 4,051 | 2 | 367 | 5 | 16 | 0 | 25 s |
-| 19 | 5,642 | 1,114 | 4,121 | 1 | 342 | 34 | 15 | 0 | 22 s |
-| 20 | 4,016 | 446 | 3,298 | 1 | 206 | 37 | 14 | 0 | 26 s |
+| 15 | 5,624 | 2,574 | 2,615 | 1 | 376 | 28 | 15 | 0 | 22 s |
+| 16 | 7,973 | 2,936 | 4,374 | 1 | 583 | 40 | 20 | 0 | 21 s |
+| 17 | 5,538 | 1,648 | 3,334 | 1 | 498 | 19 | 19 | 0 | 25 s |
+| 18 | 5,403 | 946 | 4,051 | 2 | 367 | 5 | 16 | 0 | 26 s |
+| 19 | 5,642 | 1,114 | 4,121 | 1 | 342 | 34 | 15 | 0 | 23 s |
+| 20 | 4,016 | 446 | 3,298 | 1 | 206 | 37 | 14 | 0 | 27 s |
 | 21 | 2,193 | 2 | 2,034 | 0 | 131 | 0 | 13 | 0 | 22 s |
-| 22 | 2,185 | 1 | 2,027 | 0 | 131 | 0 | 13 | 0 | 25 s |
+| 22 | 2,185 | 1 | 2,027 | 0 | 131 | 0 | 13 | 0 | 24 s |
 | 23 | 3,650 | 313 | 3,034 | 1 | 256 | 16 | 15 | 0 | 20 s |
 | 24 | 0 | 0 | 450 | 0 | 167 | 0 | 15 | 0 | 0 s |
-| all | 107,675 | 43,566 | 56,132 | 25 | 7,155 | 672 | 382 | 6 | 583 s |
+| all | 107,675 | 43,566 | 56,132 | 25 | 7,155 | 672 | 382 | 6 | 585 s |
 
 | theorem | sha256 of the statement | sha256 with the definitions | constants | types |
 | --- | --- | --- | --- | --- |
@@ -79,6 +79,6 @@ HEADLINES listed=3 same=3 different=0 missing=0 with_hypotheses=0 lines_of_the_t
 AXIOM exists f. ONE_ONE f /\ ~ONTO f
 AXIOM forall P x. P x ==> P ((@) P)
 AXIOM forall t. (\x. t x) = t
-REPLAY-DONE ok=true segments=24 axioms=3 definitions=935 typedef_thms=50 headlines_ok=true cpu=646.4
-    rss_kb=324056 hwm_kb=1354564
+REPLAY-DONE ok=true segments=24 axioms=3 definitions=935 typedef_thms=50 headlines_ok=true cpu=651.1
+    rss_kb=331804 hwm_kb=1344740
 ```

@@ -1,7 +1,8 @@
 (* ========================================================================= *)
 (* Li's criterion for the Riemann hypothesis, in the direction from the      *)
 (* hypothesis: the numbers lambda_n of Li are sums over the zeros of the     *)
-(* Riemann zeta function, and none of them is negative.                      *)
+(* Riemann zeta function, and none of them is negative; and the value        *)
+(* 1 + gamma/2 - log(4 pi)/2 of lambda_1, where gamma is Euler's constant.   *)
 (*                                                                           *)
 (*   LI_NUMBERS_ZEROS                                                        *)
 (*     |- !n. 1 <= n                                                         *)
@@ -26,6 +27,10 @@
 (*            ==> &0 <= Re(higher_complex_derivative n                       *)
 (*                          (\s. s pow (n - 1) * clog(riemann_xi s))         *)
 (*                          (Cx(&1)))                                        *)
+(*   LI_NUMBER_ONE                                                           *)
+(*     |- higher_complex_derivative 1                                        *)
+(*          (\s. s pow (1 - 1) * clog(riemann_xi s)) (Cx(&1)) =              *)
+(*        Cx(&1 + euler_mascheroni / &2 - log(&4 * pi) / &2)                 *)
 (*                                                                           *)
 (* In the usual notation. Let xi be Riemann's function,                      *)
 (*   xi(s) = (1/2) s (s - 1) pi^(-s/2) Gamma(s/2) zeta(s),                   *)
@@ -43,7 +48,14 @@
 (*   lambda_n >= 0   for n = 1, 2, ...                                       *)
 (* It is stated for the derivative itself, which is (n - 1)! lambda_n, and   *)
 (* for its real part: the number is real, as xi is real on the real axis,    *)
-(* but the statements do not say so.                                         *)
+(* but the statements do not say so. The third statement is the value of     *)
+(* the first number:                                                         *)
+(*   lambda_1 = xi'(1)/xi(1) = 1 + gamma/2 - log(4 pi)/2 = 0.0230957...,     *)
+(* with Euler's constant gamma = 0.5772...; the decimals are remarks, and no *)
+(* numerical value is proved. By the first statement this number is the sum  *)
+(* of the m(g) / rho over the ordinates g, which                             *)
+(* Extras/zeta_zeros_inverse_squares.ml has beside the sum of the            *)
+(* m(g) / |rho|^2, twice the number.                                         *)
 (*                                                                           *)
 (* The symmetric cut |g| <= T matters. The term of a zero rho is n / rho up  *)
 (* to higher powers of 1 / rho, the series of the 1 / |rho| diverges, and    *)
@@ -77,14 +89,17 @@
 (* zeros of xi in such a disc are the zeros 1/2 + i g up to a height because *)
 (* they lie on the line. And the sign: for rho = 1/2 + i g,                  *)
 (* |1 - 1/rho| = |rho - 1| / |rho| = 1, so that every term 1 - (1 - 1/rho)^n *)
-(* has a real part that is not negative.                                     *)
+(* has a real part that is not negative. The value of lambda_1 does not      *)
+(* depend on the hypothesis: it is the value of xi'/xi at 1, which           *)
+(* Extras/zeta_at_zero.ml proves on HOL Light's library alone.               *)
 (*                                                                           *)
 (* Not proved here: the converse, that lambda_n >= 0 for all n >= 1 implies  *)
 (* the Riemann hypothesis, which is what makes the statement a criterion     *)
 (* (the hypothesis is a theorem here, so the converse cannot be stated as a  *)
 (* theorem with content); the theorem of Bombieri and Lagarias; the size of  *)
-(* lambda_n as n grows; that lambda_n > 0; and the numbers of Li for other   *)
-(* zeta functions and for L-functions.                                       *)
+(* lambda_n as n grows; that lambda_n > 0; the values of the lambda_n for    *)
+(* n >= 2; and the numbers of Li for other zeta functions and for            *)
+(* L-functions.                                                              *)
 (*                                                                           *)
 (* In the statements:                                                        *)
 (*                                                                           *)
@@ -167,6 +182,10 @@
 (* (CLOSED_HALFSPACE_RE_GE, LIM_IN_CLOSED_SET); the limit is the derivative  *)
 (* of the statement divided by (n - 1)! > 0.                                 *)
 (*                                                                           *)
+(* The first number. For n = 1 the function is L itself, and its derivative  *)
+(* at 1, the centre of the disc of LI_LOG_NEAR_1, is F(1) = xi'(1) / xi(1),  *)
+(* the number of XI_LOGDERIV_AT_1 of Extras/zeta_at_zero.ml.                 *)
+(*                                                                           *)
 (* Lemmas:                                                                   *)
 (*   LI_LOG_NEAR_1          clog(riemann_xi s) is holomorphic on a disc      *)
 (*                          about 1, where xi is not 0, with the derivative  *)
@@ -183,18 +202,20 @@
 (*                          the sums of the m(g) / (1 - rho)^j, 1 <= j <= n  *)
 (*                                                                           *)
 (* Needs: Extras/xi_partial_fractions.ml (XI_LOGDERIV_DERIVATIVES,           *)
-(* XI_ORDINATES_SYMMETRIC, XI_SUM_REFLECT) and Extras/zero_pair_sums.ml      *)
-(* (CM_ORDINATES_FINITE). Of HOL Light, all in that load:                    *)
-(* Multivariate/zeta_functional_equation.ml (riemann_xi with                 *)
+(* XI_ORDINATES_SYMMETRIC, XI_SUM_REFLECT), Extras/zero_pair_sums.ml         *)
+(* (CM_ORDINATES_FINITE) and the file on HOL Light's library alone           *)
+(* Extras/zeta_at_zero.ml (XI_LOGDERIV_AT_1). Of HOL Light, all in that      *)
+(* load: Multivariate/zeta_functional_equation.ml (riemann_xi with           *)
 (* HOLOMORPHIC_ON_RIEMANN_XI and RIEMANN_XI_1), Multivariate/cauchy.ml       *)
 (* (HIGHER_COMPLEX_DERIVATIVE_MUL_AT,                                        *)
 (* HIGHER_COMPLEX_DERIVATIVE_TRANSFORM_WITHIN_OPEN,                          *)
 (* higher_complex_derivative_alt, HOLOMORPHIC_COMPLEX_DERIVATIVE),           *)
 (* Multivariate/complex_ring.ml (COMPLEX_BINOMIAL_THEOREM),                  *)
 (* Multivariate/transcendentals.ml (clog with HAS_COMPLEX_DERIVATIVE_CLOG),  *)
-(* Multivariate/canal.ml (higher_complex_derivative; analytic_on with        *)
-(* ANALYTIC_AT_BALL and ANALYTIC_ON_POW; COMPLEX_DIFF_CHAIN_AT,              *)
-(* HOLOMORPHIC_ON_DIV, LIM_COMPLEX_LMUL, CLOSED_HALFSPACE_RE_GE),            *)
+(* Multivariate/canal.ml (higher_complex_derivative with                     *)
+(* HIGHER_COMPLEX_DERIVATIVE_1; analytic_on with ANALYTIC_AT_BALL and        *)
+(* ANALYTIC_ON_POW; COMPLEX_DIFF_CHAIN_AT, HOLOMORPHIC_ON_DIV,               *)
+(* LIM_COMPLEX_LMUL, CLOSED_HALFSPACE_RE_GE),                                *)
 (* Multivariate/complex_algebra.ml (RE_VSUM, VSUM_COMPLEX_LMUL,              *)
 (* COMPLEX_NORM_GE_RE_IM, COMPLEX_POW_NEG), Multivariate/topology.ml         *)
 (* (at_posinfinity with LIM_VSUM, LIM_IN_CLOSED_SET and                      *)
@@ -218,6 +239,8 @@ type_invention_error := false;;
 needs "Multivariate/transcendentals.ml";;
 type_invention_error := false;;
 needs "Multivariate/canal.ml";;
+type_invention_error := false;;
+needs "Extras/zeta_at_zero.ml";;
 prioritize_num();;
 prioritize_complex();;
 type_invention_error := true;;
@@ -550,6 +573,22 @@ let LI_CRITERION = prove
   SIMP_TAC[RE_VSUM; CM_ORDINATES_FINITE] THEN MATCH_MP_TAC SUM_POS_LE THEN
   REWRITE_TAC[CM_ORDINATES_FINITE; RE_MUL_CX] THEN REPEAT STRIP_TAC THEN
   MATCH_MP_TAC REAL_LE_MUL THEN REWRITE_TAC[REAL_POS; LI_TERM_POS]);;
+
+(* ------------------------------------------------------------------------- *)
+(* The first of Li's numbers. For n = 1 the power s^(n - 1) is 1, and the    *)
+(* first derivative of clog(riemann_xi s) at 1 is xi'(1) / xi(1), as 1 is    *)
+(* the centre of the disc of LI_LOG_NEAR_1. Its value is XI_LOGDERIV_AT_1 of *)
+(* Extras/zeta_at_zero.ml.                                                   *)
+(* ------------------------------------------------------------------------- *)
+
+let LI_NUMBER_ONE = prove
+ (`higher_complex_derivative 1 (\s. s pow (1 - 1) * clog(riemann_xi s))
+     (Cx(&1)) =
+   Cx(&1 + euler_mascheroni / &2 - log(&4 * pi) / &2)`,
+  X_CHOOSE_THEN `d:real` STRIP_ASSUME_TAC LI_LOG_NEAR_1 THEN
+  CONV_TAC NUM_REDUCE_CONV THEN
+  REWRITE_TAC[HIGHER_COMPLEX_DERIVATIVE_1; complex_pow; COMPLEX_MUL_LID] THEN
+  ASM_SIMP_TAC[CENTRE_IN_BALL; XI_LOGDERIV_AT_1]);;
 
 prioritize_real();;
 prioritize_num();;

@@ -57,6 +57,10 @@
 (*   Selberg's theorem on primes in almost all short intervals               *)
 (*   the zeros of xi: partial fractions, Hadamard's product, Li's criterion  *)
 (*   squarefree values of polynomials                                        *)
+(*   the gaps between primes after Selberg's theorem                         *)
+(*   the limit in Cramer's mean value theorem, and Schmidt's theorem         *)
+(*   Nicolas's inequality for the products of the first primes               *)
+(*   squarefree numbers in short intervals                                   *)
 (*                                                                           *)
 (* Start HOL Light in the root directory of this repository and say          *)
 (*                                                                           *)
@@ -204,3 +208,11 @@ needs "Extras/xi_hadamard_product.ml";;
 needs "Extras/zeta_zeros_inverse_squares.ml";;
 
 needs "Extras/abc_app_squarefree_values.ml";;
+
+needs "Extras/prime_gaps_squares.ml";;
+
+needs "Extras/schmidt_oscillation.ml";;
+
+needs "Extras/nicolas_criterion.ml";;
+
+needs "Extras/abc_app_squarefree_gaps.ml";;

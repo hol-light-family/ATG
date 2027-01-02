@@ -1156,7 +1156,7 @@ stand in the literature of that problem. The load of
 These six files are not ports of Lean modules: they derive the classical
 consequences of the conjecture that the height bound needs, and their
 theorems have no antecedent. No other consequence of the conjecture is
-derived in the files of `ABC/`; seventeen classical ones are derived in
+derived in the files of `ABC/`; twenty classical ones are derived in
 `Extras/` (`Extras/abc_consequences.ml`), and with the radical bound of
 these files Roth's theorem and Mordell's conjecture for hyperelliptic
 curves (`Extras/abc_consequences_belyi.ml`), and Szpiro's conjecture

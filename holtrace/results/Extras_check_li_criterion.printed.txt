@@ -78,6 +78,37 @@ LI_CRITERION =
            (Cx (&1)))
 hypotheses of the theorem: 0
 
+ZETA_ZEROS_INVERSE_SUM =
+  |- ((\T.
+         vsum
+         {g | abs g <= T /\ riemann_zeta (Cx (&1 / &2) + ii * Cx g) = Cx (&0)}
+         (\g.
+              Cx
+              (&(minimal k.
+                     ~(higher_complex_derivative k riemann_zeta
+                       (Cx (&1 / &2) + ii * Cx g) =
+                       Cx (&0)))) /
+              (Cx (&1 / &2) + ii * Cx g))) -->
+    Cx (&1 + euler_mascheroni / &2 - log (&4 * pi) / &2))
+   at_posinfinity
+hypotheses of the theorem: 0
+
+LI_NUMBER_ONE =
+  |- higher_complex_derivative 1 (\s. s pow (1 - 1) * clog (riemann_xi s))
+   (Cx (&1)) =
+   Cx (&1 + euler_mascheroni / &2 - log (&4 * pi) / &2)
+hypotheses of the theorem: 0
+
+ZETA_NO_ZERO_LOW =
+  |- forall s.
+       &0 < Re s /\ Re s < &1 /\ abs (Im s) <= &6
+       ==> ~(riemann_zeta s = Cx (&0))
+hypotheses of the theorem: 0
+
+ZETA_DERIV_0 =
+  |- complex_derivative riemann_zeta (Cx (&0)) = --Cx (log (&2 * pi) / &2)
+hypotheses of the theorem: 0
+
 axioms of the session: 3
   |- exists f. ONE_ONE f /\ ~ONTO f
   |- forall P x. P x ==> P ((@) P)

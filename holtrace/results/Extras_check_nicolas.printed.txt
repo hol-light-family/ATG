@@ -1,0 +1,23 @@
+NICOLAS_INEQUALITY =
+  |- exists X.
+       forall x.
+           X <= x
+           ==> exp euler_mascheroni *
+               log (sum {p | prime p /\ &p <= x} (\p. log (&p))) <
+               product {p | prime p /\ &p <= x} (\p. inv (&1 - inv (&p)))
+hypotheses of the theorem: 0
+
+NICOLAS_PRIMORIAL =
+  |- exists n0.
+       forall n.
+           n0 <= n
+           ==> exp euler_mascheroni *
+               log (log (&(nproduct {p | prime p /\ p <= n} (\p. p)))) <
+               &(nproduct {p | prime p /\ p <= n} (\p. p)) /
+               &(phi (nproduct {p | prime p /\ p <= n} (\p. p)))
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

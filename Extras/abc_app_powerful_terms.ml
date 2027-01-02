@@ -82,21 +82,21 @@
 (* - The growth (FIB_LOWER_BOUND). n <= fib n + 1, as the sequence           *)
 (*   increases from n = 2 on (FIB_INCREASES_LT of                            *)
 (*   Examples/gcdrecurrence.ml).                                             *)
-(* - The bound (ABC_APP_POWERFUL_LUCAS_BOUND). Let f >= 1 be powerful, and   *)
-(*   5 f^2 + 4 = m^2 or m^2 + 4 = 5 f^2. Then m >= 1 and m^2 <= 9 f^2. The   *)
-(*   abc conjecture in the form ABC_APP_HALL_ABC (no coprimality; the        *)
-(*   summand 4 enters as a factor), with the exponent 7/6, gives for the     *)
-(*   larger side c of either equation                                        *)
-(*     f^2 <= c < K (20 rad(f) m)^(7/6),                                     *)
+(* - The radical (ABC_APP_POWERFUL_LUCAS_RADICAL). Let f >= 1, and let       *)
+(*   5 f^2 + 4 = m^2 or m^2 + 4 = 5 f^2. Then m >= 1 and m <= 3 f. The abc   *)
+(*   conjecture in the form ABC_APP_HALL_ABC (no coprimality; the summand 4  *)
+(*   enters as a factor) gives, for every e > 0 and the larger side c of     *)
+(*   either equation,                                                        *)
+(*     f^2 <= c < K (20 rad(f) m)^(1 + e) <= K (60 rad(f) f)^(1 + e),        *)
 (*   as the primes that divide 5 f^2 divide 5 rad(f)                         *)
 (*   (ABC_APP_PRIME_DIVIDES_RADICAL of ABC/abc_app_lib.ml) and those that    *)
-(*   divide m^2 divide m. Now rad(f)^2 <= f (ABC_APP_RADICAL_POWERFUL), so   *)
-(*     (20 rad(f) m)^2 <= 400 f 9 f^2 = 3600 f^3,                            *)
-(*   and 20 rad(f) m <= (3600 f^3)^(1/2) (ABC_APP_FC_ROOT of                 *)
-(*   Extras/abc_app_fermat_catalan.ml). Hence                                *)
-(*     f^2 < K 3600^(7/12) (f^2)^(7/8),                                      *)
-(*   and f <= f^2 <= (K 3600^(7/12))^8 (ABC_APP_BOUND of                     *)
-(*   Extras/abc_app_restored.ml).                                            *)
+(*   divide m^2 divide m. Hence f^(1 - e) < K 60^(1 + e) rad(f)^(1 + e).     *)
+(*   (Extras/abc_app_wall_sun_sun.ml uses this lemma with e = 1/50.)         *)
+(* - The bound (ABC_APP_POWERFUL_LUCAS_BOUND). Let f be powerful as well.    *)
+(*   Then rad(f)^2 <= f (ABC_APP_RADICAL_POWERFUL), and the last step with   *)
+(*   e = 1/6 gives, in logarithms,                                           *)
+(*     (5/6) log f < log K + (7/6) log rad(f) <= log K + (7/12) log f,       *)
+(*   so that log f < 4 log K.                                                *)
 (* - The Fibonacci numbers (ABC_APP_POWERFUL_FIBONACCI). If fib n is         *)
 (*   powerful, then fib n is at most the bound B of the last step, and       *)
 (*   n <= fib n + 1 <= B + 1.                                                *)
@@ -107,16 +107,17 @@
 (* The file needs the proof of the abc conjecture with the library for its   *)
 (* applications (ABC/abc_basic.ml: ABC_RADICAL_POS; ABC/abc_app_lib.ml:      *)
 (* ABC_APP_PRIME_DIVIDES_RADICAL; Extras/abc_app_restored.ml: the three      *)
-(* radical lemmas above, ABC_APP_FINITE_BOX2 and ABC_APP_BOUND;              *)
-(* Extras/abc_app_fermat_catalan.ml: ABC_APP_FC_ROOT, ABC_APP_FC_LE_EXP,     *)
+(* radical lemmas above and ABC_APP_FINITE_BOX2;                             *)
+(* Extras/abc_app_fermat_catalan.ml: ABC_APP_FC_LE_EXP,                      *)
 (* ABC_APP_FC_EXP_BOUND; Extras/abc_app_hall.ml: ABC_APP_HALL_ABC;           *)
 (* Extras/abc_app_full_numbers.ml: ABC_APP_CONSECUTIVE_RADICALS), and of     *)
 (* HOL Light Library/prime.ml (PRIME_DIVPROD_EQ, PRIME_DIVEXP,               *)
-(* PRIME_DIVEXP_EQ), Multivariate/transcendentals.ml (the powers x rpow t    *)
-(* of real numbers) and Examples/gcdrecurrence.ml (fib with FIB_EQ_0,        *)
-(* FIB_INCREASES_LE, FIB_INCREASES_LT). Priority: num. At its end the file   *)
-(* hides the names fib, pellx and pelly of Examples/gcdrecurrence.ml again;  *)
-(* after its needs lines it makes fib visible, for a second reading.         *)
+(* PRIME_DIVEXP_EQ), Multivariate/transcendentals.ml (log and the powers     *)
+(* x rpow t of real numbers) and Examples/gcdrecurrence.ml (fib with         *)
+(* FIB_EQ_0, FIB_INCREASES_LE, FIB_INCREASES_LT). Priority: num. At its end  *)
+(* the file hides the names fib, pellx and pelly of                          *)
+(* Examples/gcdrecurrence.ml again; after its needs lines it makes fib       *)
+(* visible, for a second reading.                                            *)
 (* ========================================================================= *)
 
 type_invention_error := false;;
@@ -252,88 +253,107 @@ let FIB_LOWER_BOUND = prove
 (* Powerful Fibonacci numbers.                                               *)
 (* ------------------------------------------------------------------------- *)
 
+(* Let f >= 1 and 5 f^2 + 4 or 5 f^2 - 4 be a square m^2. Then               *)
+(* f^(1 - e) < K rad(f)^(1 + e), for every e > 0: the abc conjecture         *)
+(* without coprimality for the equation, where the primes of 5 f^2 divide    *)
+(* 5 rad(f), those of m^2 divide m, and m <= 3 f, gives                      *)
+(* f^2 < K (60 rad(f) f)^(1 + e).                                            *)
+
+let ABC_APP_POWERFUL_LUCAS_RADICAL = prove
+ (`!e. &0 < e
+       ==> ?K. &0 < K /\
+               !f m. ~(f = 0) /\
+                     (5 * f EXP 2 + 4 = m EXP 2 \/ m EXP 2 + 4 = 5 * f EXP 2)
+                     ==> &f rpow (&1 - e)
+                         < K * &(abc_radical f) rpow (&1 + e)`,
+  X_GEN_TAC `e:real` THEN DISCH_TAC THEN
+  FIRST_ASSUM(X_CHOOSE_THEN `K:real` STRIP_ASSUME_TAC o
+    MATCH_MP ABC_APP_HALL_ABC) THEN
+  EXISTS_TAC `K * &60 rpow (&1 + e)` THEN
+  ASM_SIMP_TAC[REAL_LT_MUL; RPOW_POS_LT; REAL_OF_NUM_LT; ARITH] THEN
+  MAP_EVERY X_GEN_TAC [`f:num`; `m:num`] THEN
+  DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
+  ABBREV_TAC `r = abc_radical f` THEN
+  SUBGOAL_THEN `~(r = 0) /\ ~(f EXP 2 = 0)` STRIP_ASSUME_TAC THENL
+   [EXPAND_TAC "r" THEN
+    ASM_REWRITE_TAC[EXP_EQ_0; REWRITE_RULE[LT_NZ] ABC_RADICAL_POS];
+    ALL_TAC] THEN
+  SUBGOAL_THEN
+   `(!p. prime p /\ p divides 5 * f EXP 2 ==> p divides 5 * r) /\
+    (!p. prime p /\ p divides m EXP 2 ==> p divides m)`
+  STRIP_ASSUME_TAC THENL
+   [CONJ_TAC THENL [ALL_TAC; MESON_TAC[PRIME_DIVEXP]] THEN
+    EXPAND_TAC "r" THEN X_GEN_TAC `p:num` THEN ASM_CASES_TAC `prime p` THEN
+    ASM_SIMP_TAC[PRIME_DIVPROD_EQ; PRIME_DIVEXP_EQ; ARITH_EQ;
+                 ABC_APP_PRIME_DIVIDES_RADICAL];
+    DISCH_TAC] THEN
+  SUBGOAL_THEN `~(m = 0) /\ m <= 3 * f` STRIP_ASSUME_TAC THENL
+   [SUBGOAL_THEN `~(m EXP 2 = 0) /\ m EXP 2 <= (3 * f) EXP 2` MP_TAC THENL
+     [REWRITE_TAC[MULT_EXP] THEN CONV_TAC NUM_REDUCE_CONV THEN
+      ASM_ARITH_TAC;
+      REWRITE_TAC[EXP_EQ_0; EXP_MONO_LE; ARITH_EQ]];
+    ALL_TAC] THEN
+  SUBGOAL_THEN `&(f EXP 2) < K * &(60 * r * f) rpow (&1 + e)` MP_TAC THENL
+   [FIRST_X_ASSUM(DISJ_CASES_TAC o check (is_disj o concl)) THENL
+     [FIRST_X_ASSUM(MP_TAC o SPECL
+       [`5 * f EXP 2`; `4`; `m EXP 2`; `5 * r`; `m:num`]);
+      FIRST_X_ASSUM(MP_TAC o SPECL
+       [`m EXP 2`; `4`; `5 * f EXP 2`; `m:num`; `5 * r`])] THEN
+    ASM_REWRITE_TAC[LT_NZ; MULT_EQ_0; EXP_EQ_0; ARITH_EQ] THEN
+    MATCH_MP_TAC(REAL_ARITH
+     `(a:real) <= c /\ x <= y ==> c < x ==> a < y`) THEN
+    (CONJ_TAC THENL
+      [REWRITE_TAC[REAL_OF_NUM_LE] THEN ASM_ARITH_TAC; ALL_TAC]) THEN
+    MATCH_MP_TAC REAL_LE_LMUL THEN ASM_SIMP_TAC[REAL_LT_IMP_LE] THEN
+    MATCH_MP_TAC RPOW_LE2 THEN REWRITE_TAC[REAL_POS; REAL_OF_NUM_LE] THEN
+    (CONJ_TAC THENL [ALL_TAC; ASM_REAL_ARITH_TAC]) THEN
+    REWRITE_TAC[ARITH_RULE
+     `(5 * r) * 4 * m = (20 * r) * m /\ m * 4 * 5 * r = (20 * r) * m /\
+      60 * r * f = (20 * r) * 3 * f`] THEN
+    ASM_REWRITE_TAC[LE_MULT_LCANCEL];
+    ALL_TAC] THEN
+  SUBGOAL_THEN `&0 < &f rpow (&1 + e)` ASSUME_TAC THENL
+   [ASM_SIMP_TAC[RPOW_POS_LT; REAL_OF_NUM_LT; LT_NZ]; ALL_TAC] THEN
+  SUBGOAL_THEN `&(f EXP 2) = &f rpow (&1 - e) * &f rpow (&1 + e)`
+  SUBST1_TAC THENL
+   [ASM_SIMP_TAC[GSYM RPOW_ADD; REAL_OF_NUM_LT; LT_NZ] THEN
+    REWRITE_TAC[REAL_ARITH `(&1 - e) + (&1 + e) = &2`; RPOW_POW;
+                REAL_OF_NUM_POW];
+    ALL_TAC] THEN
+  REWRITE_TAC[GSYM REAL_OF_NUM_MUL; RPOW_MUL; REAL_MUL_ASSOC] THEN
+  ASM_SIMP_TAC[REAL_LT_RMUL_EQ]);;
+
 (* A powerful number f such that 5 f^2 + 4 or 5 f^2 - 4 is a square m^2 is   *)
-(* bounded: the abc conjecture without coprimality, with the exponent 7/6,   *)
-(* and (20 rad(f) m)^2 <= 3600 f^3 for f >= 1.                               *)
+(* bounded: rad(f)^2 <= f, and the lemma above with e = 1/6 gives            *)
+(* log f < 4 log K.                                                          *)
 
 let ABC_APP_POWERFUL_LUCAS_BOUND = prove
  (`?B. !f m. (!p. prime p /\ p divides f ==> p EXP 2 divides f) /\
              (5 * f EXP 2 + 4 = m EXP 2 \/ m EXP 2 + 4 = 5 * f EXP 2)
              ==> f <= B`,
   X_CHOOSE_THEN `K:real` STRIP_ASSUME_TAC
-   (CONV_RULE REAL_RAT_REDUCE_CONV (SPEC `&1 / &6` ABC_APP_HALL_ABC)) THEN
-  MP_TAC(SPEC `(K * &3600 rpow (&7 / &12)) rpow inv(&1 - &7 / &8)`
-    REAL_ARCH_SIMPLE) THEN
+   (CONV_RULE REAL_RAT_REDUCE_CONV
+     (SPEC `&1 / &6` ABC_APP_POWERFUL_LUCAS_RADICAL)) THEN
+  MP_TAC(SPEC `exp(&4 * log K)` REAL_ARCH_SIMPLE) THEN
   MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `B:num` THEN DISCH_TAC THEN
   MAP_EVERY X_GEN_TAC [`f:num`; `m:num`] THEN
   ASM_CASES_TAC `f = 0` THEN ASM_REWRITE_TAC[LE_0] THEN
-  DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
-  SUBGOAL_THEN `~(f EXP 2 = 0)` ASSUME_TAC THENL
-   [ASM_REWRITE_TAC[EXP_EQ_0]; ALL_TAC] THEN
-  ASM_CASES_TAC `m = 0` THENL
-   [ASM_REWRITE_TAC[] THEN CONV_TAC NUM_REDUCE_CONV THEN ASM_ARITH_TAC;
-    DISCH_TAC] THEN
-  SUBGOAL_THEN `m EXP 2 <= 9 * f EXP 2` ASSUME_TAC THENL
-   [ASM_ARITH_TAC; ALL_TAC] THEN
-  SUBGOAL_THEN
-   `(!p. prime p /\ p divides 5 * f EXP 2 ==> p divides 5 * abc_radical f) /\
-    (!p. prime p /\ p divides m EXP 2 ==> p divides m)`
-  STRIP_ASSUME_TAC THENL
-   [CONJ_TAC THENL [ALL_TAC; MESON_TAC[PRIME_DIVEXP]] THEN
-    X_GEN_TAC `p:num` THEN ASM_CASES_TAC `prime p` THEN
-    ASM_SIMP_TAC[PRIME_DIVPROD_EQ; PRIME_DIVEXP_EQ; ARITH_EQ;
-                 ABC_APP_PRIME_DIVIDES_RADICAL];
+  DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC ASSUME_TAC) THEN
+  FIRST_X_ASSUM(MP_TAC o SPECL [`f:num`; `m:num`]) THEN
+  ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
+  SUBGOAL_THEN `~(abc_radical f = 0)` ASSUME_TAC THENL
+   [REWRITE_TAC[REWRITE_RULE[LT_NZ] ABC_RADICAL_POS]; ALL_TAC] THEN
+  SUBGOAL_THEN `log(&(abc_radical f EXP 2)) <= log(&f)` MP_TAC THENL
+   [MATCH_MP_TAC LOG_MONO_LE_IMP THEN
+    ASM_SIMP_TAC[REAL_OF_NUM_LE; REAL_OF_NUM_LT; LT_NZ; EXP_EQ_0;
+                 ABC_APP_RADICAL_POWERFUL];
     ALL_TAC] THEN
-  SUBGOAL_THEN
-   `?c. f EXP 2 <= c /\
-        &c < K * &(20 * abc_radical f * m) rpow (&7 / &6)`
-  STRIP_ASSUME_TAC THENL
-   [FIRST_X_ASSUM(DISJ_CASES_TAC o check (is_disj o concl)) THENL
-     [EXISTS_TAC `m EXP 2` THEN CONJ_TAC THENL [ASM_ARITH_TAC; ALL_TAC] THEN
-      FIRST_X_ASSUM(MP_TAC o SPECL
-       [`5 * f EXP 2`; `4`; `m EXP 2`; `5 * abc_radical f`; `m:num`]);
-      EXISTS_TAC `5 * f EXP 2` THEN CONJ_TAC THENL [ARITH_TAC; ALL_TAC] THEN
-      FIRST_X_ASSUM(MP_TAC o SPECL
-       [`m EXP 2`; `4`; `5 * f EXP 2`; `m:num`; `5 * abc_radical f`])] THEN
-    ASM_REWRITE_TAC[LT_NZ; MULT_EQ_0; EXP_EQ_0; ARITH_EQ;
-                    REWRITE_RULE[LT_NZ] ABC_RADICAL_POS;
-                    ARITH_RULE `(5 * r) * 4 * m = 20 * r * m /\
-                                m * 4 * 5 * r = 20 * r * m`];
-    ALL_TAC] THEN
-  SUBGOAL_THEN `(20 * abc_radical f * m) EXP 2 <= 3600 * f EXP 3`
-  ASSUME_TAC THENL
-   [TRANS_TAC LE_TRANS `400 * f * 9 * f EXP 2` THEN CONJ_TAC THENL
-     [REWRITE_TAC[MULT_EXP] THEN CONV_TAC NUM_REDUCE_CONV THEN
-      REWRITE_TAC[LE_MULT_LCANCEL; ARITH_EQ] THEN
-      MATCH_MP_TAC LE_MULT2 THEN ASM_SIMP_TAC[ABC_APP_RADICAL_POWERFUL];
-      MATCH_MP_TAC EQ_IMP_LE THEN CONV_TAC NUM_RING];
-    ALL_TAC] THEN
-  SUBGOAL_THEN
-   `&(f EXP 2) <= (K * &3600 rpow (&7 / &12)) rpow inv(&1 - &7 / &8)`
-  MP_TAC THENL
-   [ALL_TAC;
-    DISCH_TAC THEN TRANS_TAC LE_TRANS `f EXP 2` THEN
-    ASM_SIMP_TAC[ABC_APP_FC_LE_EXP; ARITH_EQ] THEN
-    REWRITE_TAC[GSYM REAL_OF_NUM_LE] THEN ASM_REAL_ARITH_TAC] THEN
-  MATCH_MP_TAC ABC_APP_BOUND THEN
-  ASM_SIMP_TAC[REAL_OF_NUM_LT; LT_NZ; REAL_LT_MUL; RPOW_POS_LT; ARITH_EQ] THEN
-  CONJ_TAC THENL [CONV_TAC REAL_RAT_REDUCE_CONV; ALL_TAC] THEN
-  TRANS_TAC REAL_LE_TRANS `&c` THEN ASM_REWRITE_TAC[REAL_OF_NUM_LE] THEN
-  MATCH_MP_TAC REAL_LT_IMP_LE THEN
-  FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REAL_ARITH
-   `(x:real) < y ==> y <= z ==> x < z`)) THEN
-  REWRITE_TAC[GSYM REAL_MUL_ASSOC] THEN ASM_SIMP_TAC[REAL_LE_LMUL_EQ] THEN
-  TRANS_TAC REAL_LE_TRANS
-   `(&(3600 * f EXP 3) rpow inv(&2)) rpow (&7 / &6)` THEN
-  CONJ_TAC THENL
-   [MATCH_MP_TAC RPOW_LE2 THEN REWRITE_TAC[REAL_POS] THEN CONJ_TAC THENL
-     [MATCH_MP_TAC ABC_APP_FC_ROOT THEN ASM_REWRITE_TAC[ARITH_EQ];
-      CONV_TAC REAL_RAT_REDUCE_CONV];
-    MATCH_MP_TAC REAL_EQ_IMP_LE THEN SIMP_TAC[RPOW_RPOW; REAL_POS] THEN
-    REWRITE_TAC[GSYM REAL_OF_NUM_MUL; GSYM REAL_OF_NUM_POW; RPOW_MUL;
-                GSYM RPOW_POW] THEN
-    SIMP_TAC[RPOW_RPOW; REAL_POS] THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN
-    REWRITE_TAC[]]);;
+  MP_TAC(SPECL [`&f rpow (&5 / &6)`; `K * &(abc_radical f) rpow (&7 / &6)`]
+    LOG_MONO_LT_IMP) THEN
+  MP_TAC(SPECL [`&f`; `exp(&4 * log K)`] LOG_MONO_LT) THEN
+  ASM_SIMP_TAC[GSYM REAL_OF_NUM_POW; LOG_MUL; LOG_POW; LOG_RPOW; LOG_EXP;
+               RPOW_POS_LT; REAL_EXP_POS_LT; REAL_OF_NUM_LT; LT_NZ] THEN
+  REWRITE_TAC[GSYM REAL_OF_NUM_LE] THEN ASM_REAL_ARITH_TAC);;
 
 (* Only finitely many Fibonacci numbers are powerful.                        *)
 

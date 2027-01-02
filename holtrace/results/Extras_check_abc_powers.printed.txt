@@ -221,6 +221,16 @@ SQUAREFREE_VALUES_QUADRATIC =
                                ~(p EXP 2 divides m)))))
 hypotheses of the theorem: 0
 
+ABC_APP_SQUAREFREE_SHORT_INTERVAL =
+  |- forall e.
+       &0 < e
+       ==> (exists X.
+                forall x.
+                    X <= x
+                    ==> (exists n.
+                             squarefree n /\ x < &n /\ &n <= x + x rpow e))
+hypotheses of the theorem: 0
+
 axioms of the session: 3
   |- exists f. ONE_ONE f /\ ~ONTO f
   |- forall P x. P x ==> P ((@) P)

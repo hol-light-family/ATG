@@ -1,7 +1,8 @@
 (* ========================================================================= *)
 (* The sum of 1/|rho|^2 over the zeros rho of the zeta function is           *)
-(* 2 + gamma - log(4 pi), where gamma is Euler's constant; and the value     *)
-(* 1 + gamma/2 - log(4 pi)/2 of xi'/xi at 1, for Riemann's function xi.      *)
+(* 2 + gamma - log(4 pi), where gamma is Euler's constant; the sum of the    *)
+(* 1/rho is half of that number; and the zeta function has no zero s with    *)
+(* 0 < Re s < 1 and |Im s| <= 6.                                             *)
 (*                                                                           *)
 (*   ZETA_ZEROS_INVERSE_SQUARES                                              *)
 (*     |- ((\T. sum {g | abs g <= T /\                                       *)
@@ -11,9 +12,18 @@
 (*                               (Cx(&1 / &2) + ii * Cx g) = Cx(&0))) /      *)
 (*                       norm(Cx(&1 / &2) + ii * Cx g) pow 2))               *)
 (*         ---> &2 + euler_mascheroni - log(&4 * pi)) at_posinfinity         *)
-(*   ZIS_XI_LOGDERIV_AT_1                                                    *)
-(*     |- complex_derivative riemann_xi (Cx(&1)) / riemann_xi(Cx(&1)) =      *)
-(*        Cx(&1 + euler_mascheroni / &2 - log(&4 * pi) / &2)                 *)
+(*   ZETA_ZEROS_INVERSE_SUM                                                  *)
+(*     |- ((\T. vsum {g | abs g <= T /\                                      *)
+(*                        riemann_zeta(Cx(&1 / &2) + ii * Cx g) = Cx(&0)}    *)
+(*                   (\g. Cx(&(minimal k.                                    *)
+(*                               ~(higher_complex_derivative k riemann_zeta  *)
+(*                                   (Cx(&1 / &2) + ii * Cx g) = Cx(&0)))) / *)
+(*                        (Cx(&1 / &2) + ii * Cx g)))                        *)
+(*         --> Cx(&1 + euler_mascheroni / &2 - log(&4 * pi) / &2))           *)
+(*        at_posinfinity                                                     *)
+(*   ZETA_NO_ZERO_LOW                                                        *)
+(*     |- !s. &0 < Re s /\ Re s < &1 /\ abs(Im s) <= &6                      *)
+(*            ==> ~(riemann_zeta s = Cx(&0))                                 *)
 (*                                                                           *)
 (* In the usual notation: let g run through the real numbers with            *)
 (* zeta(1/2 + i g) = 0, let rho = 1/2 + i g, let m(g) be the order of that   *)
@@ -21,206 +31,166 @@
 (* infinity, the sum of m(g) / |rho|^2 over the g with |g| <= T tends to     *)
 (*   2 + gamma - log(4 pi) = 0.0461914...:                                   *)
 (* this is the sum of 1/|rho|^2 over all the zeros, each taken as often as   *)
-(* its order says. And for Riemann's function xi                             *)
-(*   xi'(1)/xi(1) = 1 + gamma/2 - log(4 pi)/2 = 0.0230957...,                *)
-(* the first of Li's numbers (see Extras/li_criterion.ml). The decimals are  *)
-(* remarks: no numerical value is proved. The first statement is the second  *)
-(* with the partial fractions of xi'/xi: the sums of the m(g) / (s - rho)    *)
-(* over |g| <= T tend to xi'(s)/xi(s) (XI_PARTIAL_FRACTIONS of               *)
+(* its order says. The sum of m(g) / rho over the same g tends to half of    *)
+(* that number,                                                              *)
+(*   1 + gamma/2 - log(4 pi)/2 = 0.0230957...:                               *)
+(* this is the sum of the 1/rho in the order in which rho and its conjugate  *)
+(* are taken together (the series of the 1/|rho| diverges). The number is    *)
+(* xi'(1)/xi(1) for Riemann's function xi (XI_LOGDERIV_AT_1 of               *)
+(* Extras/zeta_at_zero.ml) and the first of Li's numbers (LI_NUMBER_ONE of   *)
+(* Extras/li_criterion.ml). The decimals are remarks: no numerical value of  *)
+(* the sums is proved. The first statement is the value of xi'/xi at 1 with  *)
+(* the partial fractions of xi'/xi: the sums of the m(g) / (s - rho) over    *)
+(* |g| <= T tend to xi'(s)/xi(s) (XI_PARTIAL_FRACTIONS of                    *)
 (* Extras/xi_partial_fractions.ml), and at s = 1 the real part of            *)
-(* m / (1 - rho) is (m/2) / |rho|^2. In the partial fractions the symmetric  *)
-(* cut |g| <= T matters; here the terms are positive, and the limit is the   *)
-(* sum in any order.                                                         *)
+(* m / (1 - rho) is (m/2) / |rho|^2. The second is the same at s = 0, where  *)
+(* xi'/xi has the negative of its value at 1. In the partial fractions the   *)
+(* symmetric cut |g| <= T matters, and so it does in the second statement;   *)
+(* in the first the terms are positive, and the limit is the sum in any      *)
+(* order.                                                                    *)
 (*                                                                           *)
-(* The statements have no hypothesis. The first is a consequence of the      *)
-(* Riemann hypothesis, which is a theorem of this repository                 *)
-(* (RH/riemann_hypothesis.ml), and the hypothesis enters twice: the partial  *)
-(* fractions of xi'/xi are a sum over the zeros on the line, which by the    *)
-(* hypothesis are all the zeros of xi, and 1 - rho is the conjugate of rho   *)
-(* when Re rho = 1/2, so that rho (1 - rho) = |rho|^2. Classically, and      *)
-(* without hypothesis, the sum of 1/(rho (1 - rho)) over the zeros of the    *)
-(* critical strip is 2 + gamma - log(4 pi): this follows from the product    *)
-(* of J. Hadamard (1893) for xi and the value B = -gamma/2 - 1 + log(4 pi)/2 *)
-(* of its constant, which is -xi'(1)/xi(1); see H. Davenport,                *)
-(* Multiplicative number theory. What is proved here is the form of that     *)
-(* statement for the zeros on the line. The value of xi'(1)/xi(1) does not   *)
-(* depend on the hypothesis; its proof here cites lemmas of files that read  *)
-(* the proof of the hypothesis. If the zeros are simple, the sum is also     *)
-(* the value that the classical theory gives for a mean of                   *)
-(* (psi(x) - x)^2 / x in the theorem of H. Cramer                            *)
-(* (Extras/cramer_mean_value.ml has the bound; that value is proved neither  *)
-(* there nor here). NOT proved here: the statement for the zeros of the      *)
-(* strip without the hypothesis, the other sums over the zeros (the sums of  *)
-(* 1/rho^k for k >= 2), anything for L-functions. In the statements:         *)
+(* The third statement is what the first gives for the lowest zero: a zero   *)
+(* rho = 1/2 + i g comes with its conjugate, so that                         *)
+(*   2 / (1/4 + g^2) <= 2 + gamma - log(4 pi),                               *)
+(* which with the decimal value of that number makes |g| > 6.5. Proved is    *)
+(* the bound 6, with 43/17 <= log(4 pi) (ZIS_LOG_4PI) from the rational      *)
+(* bounds for e, pi and gamma of HOL Light. The first zero of zeta is near   *)
+(* 1/2 + 14.13 i: the bound is only what the sum of the 1/|rho|^2 gives,     *)
+(* and no value of zeta is computed.                                         *)
+(*                                                                           *)
+(* The statements have no hypothesis. They are consequences of the Riemann   *)
+(* hypothesis, which is a theorem of this repository                         *)
+(* (RH/riemann_hypothesis.ml), and the hypothesis enters in three places:    *)
+(* the partial fractions of xi'/xi are a sum over the zeros on the line,     *)
+(* which by the hypothesis are all the zeros of xi; 1 - rho is the conjugate *)
+(* of rho when Re rho = 1/2, so that rho (1 - rho) = |rho|^2; and in the     *)
+(* third statement a zero of the critical strip is one of the points         *)
+(* 1/2 + i g. Classically, and without hypothesis, the sum of                *)
+(* 1/(rho (1 - rho)) over the zeros of the critical strip is                 *)
+(* 2 + gamma - log(4 pi), and the sum of the 1/rho, a zero and its conjugate *)
+(* taken together, is half of it: this follows from the product of           *)
+(* J. Hadamard (1893) for xi and the value B = -gamma/2 - 1 + log(4 pi)/2 of *)
+(* its constant, which is xi'(0)/xi(0) = -xi'(1)/xi(1); see H. Davenport,    *)
+(* Multiplicative number theory. What is proved here is the form of these    *)
+(* statements for the zeros on the line. The values of xi'/xi at 1 and at 0  *)
+(* do not depend on the hypothesis: Extras/zeta_at_zero.ml proves them on    *)
+(* HOL Light's library alone. In the mean value theorem of H. Cramer for     *)
+(* psi(x) - x, Extras/cramer_mean_value.ml has the bound and                 *)
+(* Extras/cramer_mean_limit.ml the limit: 1 / log X times the integral of    *)
+(* ((psi(x) - x) / x)^2 over [1, X] tends to the sum of the m^2 / |rho|^2    *)
+(* over the zeros. That sum is the number of this file,                      *)
+(* 2 + gamma - log(4 pi), if all the zeros are simple, which is not known.   *)
+(* NOT proved here: the statements for the zeros of the strip without the    *)
+(* hypothesis, the other sums over the zeros (the sums of 1/rho^k for        *)
+(* k >= 2), the height of the first zero or a bound for it beyond 6,         *)
+(* anything for L-functions. In the statements:                              *)
 (*                                                                           *)
 (* - riemann_zeta is the zeta function of Multivariate/zeta.ml of HOL Light  *)
 (*   and riemann_xi the function xi of                                       *)
 (*   Multivariate/zeta_functional_equation.ml: xi is entire,                 *)
 (*   xi(s) = (s (s - 1)/2) pi^(-s/2) Gamma(s/2) zeta(s) for Re s > 0,        *)
-(*   s /= 1, and xi(1) = 1/2 (RIEMANN_XI_1). riemann_zeta is used on the     *)
-(*   critical line only.                                                     *)
+(*   s /= 1, and xi(0) = xi(1) = 1/2 (RIEMANN_XI_0, RIEMANN_XI_1). In the    *)
+(*   first two statements riemann_zeta is used on the critical line only.    *)
 (* - minimal k. ~(higher_complex_derivative k riemann_zeta z = Cx(&0)) is    *)
 (*   the order m of the zero z of zeta: the least k whose k-th derivative    *)
 (*   does not vanish at z. & embeds the natural numbers in the real numbers. *)
 (* - The set of the g with abs g <= T is finite (CM_ORDINATES_FINITE of      *)
-(*   Extras/zero_pair_sums.ml), sum is the sum over a finite set, and        *)
-(*   (f ---> l) at_posinfinity says that the real function f tends to l at   *)
-(*   infinity.                                                               *)
+(*   Extras/zero_pair_sums.ml); sum is the sum of real numbers and vsum the  *)
+(*   sum of complex numbers over a finite set; (f ---> l) at_posinfinity     *)
+(*   says that the real function f tends to l at infinity, and               *)
+(*   (f --> l) at_posinfinity the same for a complex function.               *)
 (* - euler_mascheroni is Euler's constant of Multivariate/gamma.ml, log the  *)
 (*   natural logarithm, norm the absolute value of a complex number, Cx      *)
 (*   embeds the real numbers in the complex numbers, ii is the imaginary     *)
-(*   unit, and complex_derivative f z is the derivative of f at z.           *)
+(*   unit, and Re and Im are the real and the imaginary part.                *)
 (*                                                                           *)
 (* The route.                                                                *)
-(* (a) Z(s) = (s - 1) zeta(s), continued by Z(1) = 1, is the entire function *)
-(*     rh_zeta_continuation of RH/rh_rational.ml:                            *)
-(*     Z(s) = (s - 1) h(s) + 1 with h(s) = zeta(s) - 1/(s - 1). The function *)
-(*     h is entire (HOLOMORPHIC_ON_RIEMANN_ZETA_MINUS_POLE of the library)   *)
-(*     and h(1) = gamma (RIEMANN_ZETA_1: the library gives riemann_zeta the  *)
-(*     value gamma at its pole, and inv(Cx(&0)) = Cx(&0)). So the difference *)
-(*     quotient (Z(s) - Z(1)) / (s - 1) = h(s) tends to gamma at 1:          *)
-(*     Z'(1) = gamma (ZIS_CONTINUATION_DERIV_1).                             *)
-(* (b) xi = exp(A) Z in the half-plane Re s > 0, where                       *)
-(*     A(s) = log(s/2) - (s/2) log pi + log Gamma(s/2) is rvm_gamma_log of   *)
-(*     Extras/zero_counting.ml (RVM_XI_FACTOR, RVM_GAMMA_LOG_EXP). So        *)
-(*     xi'/xi(1) = A'(1) + Z'(1)/Z(1) (VK_LOG_DERIVATIVE_MUL of              *)
-(*     Extras/von_koch_disc.ml), and                                         *)
-(*     A'(1) = 1 - log(pi)/2 + psi(1/2)/2 with the digamma function          *)
-(*     psi = Gamma'/Gamma (LF_GAMMA_LOG_DERIV of                             *)
-(*     Extras/zeta_logderiv_reflection.ml), psi(1/2) = -gamma - 2 log 2      *)
-(*     (DIGAMMA_HALF of Extras/digamma_values.ml). With                      *)
-(*     log(4 pi) = 2 log 2 + log pi:                                         *)
-(*     xi'/xi(1) = 1 + gamma/2 - log(4 pi)/2 (ZIS_XI_LOGDERIV_AT_1).         *)
-(* (c) XI_PARTIAL_FRACTIONS at s = 1, where xi(1) = 1/2 is not 0: the sums   *)
+(* (a) xi'/xi(1) = 1 + gamma/2 - log(4 pi)/2, and xi'/xi(0) is the negative  *)
+(*     of it: XI_LOGDERIV_AT_1 and XI_LOGDERIV_AT_0 of                       *)
+(*     Extras/zeta_at_zero.ml.                                               *)
+(* (b) XI_PARTIAL_FRACTIONS at s = 1, where xi(1) = 1/2 is not 0: the sums   *)
 (*     of m(g) / (1 - rho) over |g| <= T tend to xi'/xi(1). Their real       *)
 (*     parts tend to its real part; and 1 - rho is the conjugate of rho, so  *)
 (*     1/(1 - rho) = rho / |rho|^2 has the real part (1/2) / |rho|^2. Twice  *)
-(*     the real parts are the sums of the theorem.                           *)
+(*     the real parts are the sums of the first theorem.                     *)
+(* (c) XI_PARTIAL_FRACTIONS at s = 0, where xi(0) = 1/2: the sums of the     *)
+(*     m(g) / (0 - rho) tend to xi'/xi(0), and their negatives are the sums  *)
+(*     of the second theorem.                                                *)
+(* (d) The sums of the first theorem have terms >= 0, so they grow with T    *)
+(*     and none exceeds their limit (ZIS_PARTIAL_SUMS_BOUND). If g /= 0 is   *)
+(*     an ordinate, so is -g, with the same order (XI_ORDINATES_SYMMETRIC of *)
+(*     Extras/xi_partial_fractions.ml) and |1/2 - i g| = |1/2 + i g|; both   *)
+(*     terms are in the sum for T = |g|:                                     *)
+(*     2 m(g) / |rho|^2 <= 2 + gamma - log(4 pi) (ZIS_ZERO_PAIR_BOUND).      *)
+(* (e) The numbers: e^43 <= (27183/10000)^43 <= (4 * 314159/100000)^17       *)
+(*     <= (4 pi)^17 (E_APPROX_32 and PI_APPROX_32 of HOL Light), so that     *)
+(*     43/17 <= log(4 pi) (ZIS_LOG_4PI); with gamma < 0.5773                 *)
+(*     (EULER_MASCHERONI_APPROX_32), 2 + gamma - log(4 pi) < 8/145, and      *)
+(*     8/145 = 2 / (1/4 + 36).                                               *)
+(* (f) A zero s of zeta with 0 < Re s < 1 is a zero of xi and has            *)
+(*     Re s = 1/2 (RH_XI_EQ_0 and RH_XI_ZEROS of                             *)
+(*     Extras/riemann_hypothesis_forms.ml): s = 1/2 + i g with g = Im s.     *)
+(*     Here g is not 0, as zeta has no zero on the real segment (0,1)        *)
+(*     (RH_RIEMANN_ZETA_REAL_NE_ZERO of RH/rh_zeta_riemann_real.ml), and the *)
+(*     order m(g) is at least 1 (RVM_ORDER_DERIVATIVE of                     *)
+(*     Extras/zero_counting.ml, RH_PRIMES_ZETA_ORDER of                      *)
+(*     RH/rh_primes_zeta.ml). By (d), 2 / (1/4 + g^2) <= 2 m(g) / |rho|^2    *)
+(*     is below 2 / (1/4 + 36), so that |g| > 6 (ZETA_NO_ZERO_LOW).          *)
 (*                                                                           *)
-(* Lemma:                                                                    *)
-(*   ZIS_CONTINUATION_DERIV_1  the derivative of (s - 1) zeta(s) at 1 is     *)
-(*                             Euler's constant                              *)
+(* Lemmas:                                                                   *)
+(*   ZIS_PARTIAL_SUMS_BOUND  no sum of the m(g) / |rho|^2 over the ordinates *)
+(*                           g with |g| <= T exceeds 2 + gamma - log(4 pi)   *)
+(*   ZIS_ZERO_PAIR_BOUND     2 m(g) / |rho|^2 <= 2 + gamma - log(4 pi) for   *)
+(*                           an ordinate g other than 0                      *)
+(*   ZIS_LOG_4PI             43/17 <= log(4 pi)                              *)
 (*                                                                           *)
-(* Needs: Extras/xi_partial_fractions.ml (XI_PARTIAL_FRACTIONS),             *)
-(* Extras/zeta_logderiv_reflection.ml (LF_GAMMA_LOG_DERIV),                  *)
-(* Extras/zero_pair_sums.ml (CM_ORDINATES_FINITE), Extras/zero_counting.ml   *)
-(* (rvm_gamma_log, RVM_XI_FACTOR, RVM_GAMMA_LOG_EXP,                         *)
-(* RVM_GAMMA_LOG_HOLOMORPHIC), RH/rh_primes_zeta.ml                          *)
-(* (RH_PRIMES_ZETA_XI_HOLOMORPHIC), RH/rh_rational.ml                        *)
-(* (rh_zeta_continuation); of HOL Light Multivariate/zeta.ml                 *)
-(* (HOLOMORPHIC_ON_RIEMANN_ZETA_MINUS_POLE, RIEMANN_ZETA_1),                 *)
-(* Multivariate/zeta_functional_equation.ml (RIEMANN_XI_1) and               *)
-(* Multivariate/cauchy.ml; and the two files on HOL Light's library alone    *)
-(* Extras/von_koch_disc.ml (VK_LOG_DERIVATIVE_MUL) and                       *)
-(* Extras/digamma_values.ml (DIGAMMA_HALF). Of the files that these read,    *)
-(* the proofs cite Multivariate/realanalysis.ml (REALLIM_RE, REALLIM_LMUL),  *)
-(* Multivariate/canal.ml (HAS_COMPLEX_DERIVATIVE_AT, COMPLEX_DIFF_CHAIN_AT,  *)
-(* HOLOMORPHIC_ON_IMP_DIFFERENTIABLE_AT), Multivariate/complex_algebra.ml    *)
-(* (COMPLEX_INV_CNJ, RE_VSUM) and Multivariate/transcendentals.ml (LOG_MUL,  *)
-(* LOG_POW).                                                                 *)
-(* Priority: complex.                                                        *)
+(* Needs: Extras/xi_partial_fractions.ml (XI_PARTIAL_FRACTIONS,              *)
+(* XI_ORDINATES_SYMMETRIC), Extras/zero_pair_sums.ml (CM_ORDINATES_FINITE,   *)
+(* CM_LINE_POINT), Extras/zero_counting.ml (RVM_ORDER_DERIVATIVE),           *)
+(* Extras/riemann_hypothesis_forms.ml (RH_XI_EQ_0, RH_XI_ZEROS),             *)
+(* RH/rh_primes_zeta.ml (RH_PRIMES_ZETA_ORDER, RH_PRIMES_ZETA_XI_ZERO),      *)
+(* RH/rh_zeta_riemann_real.ml (RH_RIEMANN_ZETA_REAL_NE_ZERO); of HOL Light   *)
+(* Multivariate/zeta_functional_equation.ml (RIEMANN_XI_0, RIEMANN_XI_1),    *)
+(* Multivariate/gamma.ml (EULER_MASCHERONI_APPROX_32),                       *)
+(* Multivariate/realanalysis.ml (REALLIM_RE, REALLIM_LMUL, REALLIM_LBOUND)   *)
+(* and Multivariate/transcendentals.ml (E_APPROX_32, PI_APPROX_32,           *)
+(* LOG_MONO_LE_IMP, LOG_EXP); and the file on HOL Light's library alone      *)
+(* Extras/zeta_at_zero.ml (XI_LOGDERIV_AT_1, XI_LOGDERIV_AT_0). Of the files *)
+(* that these read, the proofs cite Multivariate/complex_algebra.ml          *)
+(* (COMPLEX_INV_CNJ, COMPLEX_SQNORM, RE_VSUM), Multivariate/topology.ml      *)
+(* (LIM_NEG, EVENTUALLY_AT_POSINFINITY) and the core (SUM_SUBSET_SIMPLE,     *)
+(* REAL_LE_SQUARE_ABS, REAL_POW_LE2_REV).                                    *)
+(* Priority: real.                                                           *)
 (* ========================================================================= *)
 
 type_invention_error := false;;
 needs "Extras/xi_partial_fractions.ml";;
 type_invention_error := false;;
-needs "Extras/zeta_logderiv_reflection.ml";;
-type_invention_error := false;;
 needs "Extras/zero_pair_sums.ml";;
 type_invention_error := false;;
 needs "Extras/zero_counting.ml";;
 type_invention_error := false;;
+needs "Extras/riemann_hypothesis_forms.ml";;
+type_invention_error := false;;
 needs "RH/rh_primes_zeta.ml";;
 type_invention_error := false;;
-needs "RH/rh_rational.ml";;
-type_invention_error := false;;
-needs "Multivariate/cauchy.ml";;
-type_invention_error := false;;
-needs "Multivariate/zeta.ml";;
+needs "RH/rh_zeta_riemann_real.ml";;
 type_invention_error := false;;
 needs "Multivariate/zeta_functional_equation.ml";;
 type_invention_error := false;;
-needs "Extras/von_koch_disc.ml";;
+needs "Multivariate/gamma.ml";;
 type_invention_error := false;;
-needs "Extras/digamma_values.ml";;
+needs "Multivariate/realanalysis.ml";;
+type_invention_error := false;;
+needs "Multivariate/transcendentals.ml";;
+type_invention_error := false;;
+needs "Extras/zeta_at_zero.ml";;
 prioritize_num();;
-prioritize_complex();;
+prioritize_real();;
 type_invention_error := true;;
 
 (* ------------------------------------------------------------------------- *)
-(* The derivative of Z(s) = (s - 1) zeta(s) at 1: step (a). For s other      *)
-(* than 1 (and than 0, a point that LIM_TRANSFORM_AWAY_AT asks for) the      *)
-(* difference quotient of Z at 1 is h(s) = zeta(s) - 1/(s - 1), which is     *)
-(* continuous at 1 with the value riemann_zeta(Cx(&1)) - inv(Cx(&0)).        *)
-(* ------------------------------------------------------------------------- *)
-
-let ZIS_CONTINUATION_DERIV_1 = prove
- (`complex_derivative rh_zeta_continuation (Cx(&1)) = Cx euler_mascheroni`,
-  MATCH_MP_TAC HAS_COMPLEX_DERIVATIVE_DERIVATIVE THEN
-  REWRITE_TAC[HAS_COMPLEX_DERIVATIVE_AT] THEN
-  MATCH_MP_TAC LIM_TRANSFORM_AWAY_AT THEN
-  MAP_EVERY EXISTS_TAC
-   [`\s. riemann_zeta s - inv(s - Cx(&1))`; `Cx(&0)`] THEN
-  REWRITE_TAC[rh_zeta_continuation; CX_INJ; COMPLEX_SUB_REFL;
-              COMPLEX_MUL_LZERO; COMPLEX_ADD_LID] THEN
-  CONJ_TAC THENL [CONV_TAC REAL_RAT_REDUCE_CONV; ALL_TAC] THEN
-  CONJ_TAC THENL [CONV_TAC COMPLEX_FIELD; ALL_TAC] THEN
-  MP_TAC(ISPECL [`\s. riemann_zeta s - inv(s - Cx(&1))`; `(:complex)`]
-    CONTINUOUS_ON_EQ_CONTINUOUS_AT) THEN
-  SIMP_TAC[OPEN_UNIV; IN_UNIV; HOLOMORPHIC_ON_IMP_CONTINUOUS_ON;
-           HOLOMORPHIC_ON_RIEMANN_ZETA_MINUS_POLE] THEN
-  DISCH_THEN(MP_TAC o SPEC `Cx(&1)`) THEN
-  REWRITE_TAC[CONTINUOUS_AT; RIEMANN_ZETA_1; COMPLEX_SUB_REFL;
-              COMPLEX_INV_0; COMPLEX_SUB_RZERO]);;
-
-(* ------------------------------------------------------------------------- *)
-(* xi'/xi at 1: step (b). VK_LOG_DERIVATIVE_MUL with f = xi, b = exp(A),     *)
-(* g = Z on the open half-plane Re s > 0; b has the derivative b A' by the   *)
-(* chain rule, Z(1) = 1, and then the values of Z'(1), A'(1) and psi(1/2).   *)
-(* ------------------------------------------------------------------------- *)
-
-let ZIS_XI_LOGDERIV_AT_1 = prove
- (`complex_derivative riemann_xi (Cx(&1)) / riemann_xi(Cx(&1)) =
-   Cx(&1 + euler_mascheroni / &2 - log(&4 * pi) / &2)`,
-  MP_TAC(ISPECL
-   [`riemann_xi`; `\s. cexp(rvm_gamma_log s)`; `rh_zeta_continuation`;
-    `{s | Re s > &0}`; `complex_derivative rvm_gamma_log (Cx(&1))`;
-    `Cx(&1)`] VK_LOG_DERIVATIVE_MUL) THEN
-  REWRITE_TAC[OPEN_HALFSPACE_RE_GT; IN_ELIM_THM; real_gt; CEXP_NZ; RE_CX;
-              REAL_LT_01] THEN
-  ANTS_TAC THENL
-   [REPEAT CONJ_TAC THENL
-     [SIMP_TAC[RVM_XI_FACTOR; RVM_GAMMA_LOG_EXP; COMPLEX_MUL_ASSOC];
-      MP_TAC(ISPECL
-       [`rvm_gamma_log`; `cexp`; `complex_derivative rvm_gamma_log (Cx(&1))`;
-        `cexp(rvm_gamma_log(Cx(&1)))`; `Cx(&1)`] COMPLEX_DIFF_CHAIN_AT) THEN
-      REWRITE_TAC[o_DEF; HAS_COMPLEX_DERIVATIVE_CEXP;
-                  HAS_COMPLEX_DERIVATIVE_DIFFERENTIABLE] THEN
-      DISCH_THEN MATCH_MP_TAC THEN
-      MATCH_MP_TAC HOLOMORPHIC_ON_IMP_DIFFERENTIABLE_AT THEN
-      EXISTS_TAC `{s | Re s > &0}` THEN
-      REWRITE_TAC[RVM_GAMMA_LOG_HOLOMORPHIC; OPEN_HALFSPACE_RE_GT;
-                  IN_ELIM_THM; real_gt; RE_CX; REAL_LT_01];
-      MATCH_MP_TAC HOLOMORPHIC_ON_IMP_DIFFERENTIABLE_AT THEN
-      EXISTS_TAC `(:complex)` THEN
-      REWRITE_TAC[RH_PRIMES_ZETA_XI_HOLOMORPHIC; OPEN_UNIV; IN_UNIV];
-      REWRITE_TAC[rh_zeta_continuation; COMPLEX_SUB_REFL; COMPLEX_MUL_LZERO;
-                  COMPLEX_ADD_LID; CX_INJ] THEN
-      CONV_TAC REAL_RAT_REDUCE_CONV];
-    DISCH_THEN(SUBST1_TAC o CONJUNCT2)] THEN
-  REWRITE_TAC[ZIS_CONTINUATION_DERIV_1; rh_zeta_continuation;
-              COMPLEX_SUB_REFL; COMPLEX_MUL_LZERO; COMPLEX_ADD_LID;
-              COMPLEX_DIV_1] THEN
-  SIMP_TAC[LF_GAMMA_LOG_DERIV; RE_CX; REAL_LT_01] THEN
-  REWRITE_TAC[GSYM CX_DIV; DIGAMMA_HALF] THEN
-  SUBGOAL_THEN `log(&4 * pi) = &2 * log(&2) + log pi` SUBST1_TAC THENL
-   [SUBST1_TAC(REAL_ARITH `&4 = &2 pow 2`) THEN
-    SIMP_TAC[LOG_MUL; LOG_POW; PI_POS; REAL_POW_LT; REAL_ARITH `&0 < &2`];
-    REWRITE_TAC[CX_ADD; CX_SUB; CX_DIV; CX_MUL; COMPLEX_INV_1] THEN
-    CONV_TAC COMPLEX_FIELD]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The sum of 1/|rho|^2: step (c). REALLIM_RE and REALLIM_LMUL turn the      *)
+(* The sum of 1/|rho|^2: step (b). REALLIM_RE and REALLIM_LMUL turn the      *)
 (* limit of XI_PARTIAL_FRACTIONS at s = 1 into the limit of twice the real   *)
 (* parts, RE_VSUM takes the real part into the finite sum, and for every     *)
 (* real g and m                                                              *)
@@ -237,7 +207,7 @@ let ZETA_ZEROS_INVERSE_SQUARES = prove
                   norm(Cx(&1 / &2) + ii * Cx g) pow 2))
     ---> &2 + euler_mascheroni - log(&4 * pi)) at_posinfinity`,
   MP_TAC(SPEC `Cx(&1)` XI_PARTIAL_FRACTIONS) THEN
-  REWRITE_TAC[ZIS_XI_LOGDERIV_AT_1; RIEMANN_XI_1; CX_INJ] THEN
+  REWRITE_TAC[XI_LOGDERIV_AT_1; RIEMANN_XI_1; CX_INJ] THEN
   CONV_TAC REAL_RAT_REDUCE_CONV THEN REWRITE_TAC[] THEN
   DISCH_THEN(MP_TAC o SPEC `&2:real` o MATCH_MP REALLIM_LMUL o
     MATCH_MP REALLIM_RE) THEN
@@ -257,6 +227,179 @@ let ZETA_ZEROS_INVERSE_SQUARES = prove
     REWRITE_TAC[CNJ_CNJ; COMPLEX_NORM_CNJ; GSYM CX_POW; complex_div;
                 GSYM CX_INV; RE_MUL_CX; RE_ADD; RE_CX; RE_MUL_II; IM_CX] THEN
     REWRITE_TAC[real_div] THEN REAL_ARITH_TAC]);;
+
+(* ------------------------------------------------------------------------- *)
+(* The sum of the 1/rho: step (c). The limit of XI_PARTIAL_FRACTIONS at      *)
+(* s = 0 with the value of xi'/xi(0), both sides negated (LIM_NEG), and      *)
+(* -(m / (0 - rho)) = m / rho term by term.                                  *)
+(* ------------------------------------------------------------------------- *)
+
+let ZETA_ZEROS_INVERSE_SUM = prove
+ (`((\T. vsum {g | abs g <= T /\
+                   riemann_zeta(Cx(&1 / &2) + ii * Cx g) = Cx(&0)}
+              (\g. Cx(&(minimal k.
+                          ~(higher_complex_derivative k riemann_zeta
+                              (Cx(&1 / &2) + ii * Cx g) = Cx(&0)))) /
+                   (Cx(&1 / &2) + ii * Cx g)))
+    --> Cx(&1 + euler_mascheroni / &2 - log(&4 * pi) / &2))
+   at_posinfinity`,
+  MP_TAC(SPEC `Cx(&0)` XI_PARTIAL_FRACTIONS) THEN
+  REWRITE_TAC[XI_LOGDERIV_AT_0; RIEMANN_XI_0; CX_INJ] THEN
+  CONV_TAC REAL_RAT_REDUCE_CONV THEN REWRITE_TAC[] THEN
+  DISCH_THEN(MP_TAC o MATCH_MP LIM_NEG) THEN
+  REWRITE_TAC[COMPLEX_NEG_NEG; GSYM VSUM_NEG] THEN
+  MATCH_MP_TAC EQ_IMP THEN AP_THM_TAC THEN AP_THM_TAC THEN AP_TERM_TAC THEN
+  REWRITE_TAC[FUN_EQ_THM] THEN X_GEN_TAC `t:real` THEN
+  MATCH_MP_TAC VSUM_EQ THEN X_GEN_TAC `g:real` THEN
+  DISCH_THEN(K ALL_TAC) THEN
+  REWRITE_TAC[COMPLEX_SUB_LZERO; complex_div; COMPLEX_INV_NEG] THEN
+  CONV_TAC COMPLEX_RING);;
+
+(* ------------------------------------------------------------------------- *)
+(* The partial sums and the pairs: step (d). For u >= t the set of the       *)
+(* ordinates up to t is part of the set up to u, and the terms are >= 0      *)
+(* (SUM_SUBSET_SIMPLE): the sum up to t is a lower bound of the later sums,  *)
+(* hence of their limit (REALLIM_LBOUND). For an ordinate a /= 0 the set     *)
+(* {a,-a} is part of the ordinates up to |a|, and its two terms are equal    *)
+(* (XI_ORDINATES_SYMMETRIC; COMPLEX_SQNORM for the absolute values).         *)
+(* ------------------------------------------------------------------------- *)
+
+let ZIS_PARTIAL_SUMS_BOUND = prove
+ (`!T. sum {g | abs g <= T /\
+                riemann_zeta(Cx(&1 / &2) + ii * Cx g) = Cx(&0)}
+           (\g. &(minimal k.
+                    ~(higher_complex_derivative k riemann_zeta
+                        (Cx(&1 / &2) + ii * Cx g) = Cx(&0))) /
+                norm(Cx(&1 / &2) + ii * Cx g) pow 2)
+       <= &2 + euler_mascheroni - log(&4 * pi)`,
+  X_GEN_TAC `t:real` THEN
+  MATCH_MP_TAC(ISPEC `at_posinfinity` REALLIM_LBOUND) THEN
+  EXISTS_TAC
+   `\T. sum {g | abs g <= T /\
+                 riemann_zeta(Cx(&1 / &2) + ii * Cx g) = Cx(&0)}
+            (\g. &(minimal k.
+                     ~(higher_complex_derivative k riemann_zeta
+                         (Cx(&1 / &2) + ii * Cx g) = Cx(&0))) /
+                 norm(Cx(&1 / &2) + ii * Cx g) pow 2)` THEN
+  REWRITE_TAC[ZETA_ZEROS_INVERSE_SQUARES; TRIVIAL_LIMIT_AT_POSINFINITY;
+              EVENTUALLY_AT_POSINFINITY] THEN
+  EXISTS_TAC `t:real` THEN X_GEN_TAC `u:real` THEN REWRITE_TAC[real_ge] THEN
+  DISCH_TAC THEN MATCH_MP_TAC SUM_SUBSET_SIMPLE THEN
+  SIMP_TAC[CM_ORDINATES_FINITE; SUBSET; IN_ELIM_THM; REAL_LE_DIV; REAL_POS;
+           REAL_LE_POW_2] THEN
+  ASM_MESON_TAC[REAL_LE_TRANS]);;
+
+let ZIS_ZERO_PAIR_BOUND = prove
+ (`!g. ~(g = &0) /\ riemann_zeta(Cx(&1 / &2) + ii * Cx g) = Cx(&0)
+       ==> &2 * &(minimal k.
+                    ~(higher_complex_derivative k riemann_zeta
+                        (Cx(&1 / &2) + ii * Cx g) = Cx(&0))) /
+           norm(Cx(&1 / &2) + ii * Cx g) pow 2
+           <= &2 + euler_mascheroni - log(&4 * pi)`,
+  X_GEN_TAC `a:real` THEN STRIP_TAC THEN
+  MP_TAC(SPEC `abs a` ZIS_PARTIAL_SUMS_BOUND) THEN
+  MATCH_MP_TAC(REAL_ARITH `x <= s ==> s <= b ==> x <= b`) THEN
+  MP_TAC(ISPECL
+   [`{a:real,--a}`;
+    `{g | abs g <= abs a /\ riemann_zeta(Cx(&1 / &2) + ii * Cx g) = Cx(&0)}`;
+    `\g. &(minimal k.
+             ~(higher_complex_derivative k riemann_zeta
+                 (Cx(&1 / &2) + ii * Cx g) = Cx(&0))) /
+         norm(Cx(&1 / &2) + ii * Cx g) pow 2`]
+   SUM_SUBSET_SIMPLE) THEN
+  ASM_SIMP_TAC[CM_ORDINATES_FINITE; INSERT_SUBSET; EMPTY_SUBSET; IN_ELIM_THM;
+               REAL_ABS_NEG; XI_ORDINATES_SYMMETRIC; REAL_LE_REFL;
+               REAL_LE_DIV; REAL_POS; REAL_LE_POW_2] THEN
+  MATCH_MP_TAC(REAL_ARITH `x = y ==> y <= s ==> x <= s`) THEN
+  SIMP_TAC[SUM_CLAUSES; FINITE_INSERT; FINITE_EMPTY; IN_SING;
+           NOT_IN_EMPTY] THEN
+  ASM_REWRITE_TAC[REAL_ARITH `a = --a <=> a = &0`; XI_ORDINATES_SYMMETRIC;
+                  COMPLEX_SQNORM; RE_ADD; IM_ADD; RE_CX; IM_CX; RE_MUL_II;
+                  IM_MUL_II; REAL_ADD_LID; REAL_POW_NEG; ARITH] THEN
+  REAL_ARITH_TAC);;
+
+(* ------------------------------------------------------------------------- *)
+(* The numbers: step (e). exp(43/17) <= 4 pi is compared in the 17th powers, *)
+(* exp(43/17)^17 = exp(1)^43, with exp(1) <= 27183/10000 and                 *)
+(* 314159/100000 <= pi, and the two powers of rational numbers are compared  *)
+(* by computation.                                                           *)
+(* ------------------------------------------------------------------------- *)
+
+let ZIS_LOG_4PI = prove
+ (`&43 / &17 <= log(&4 * pi)`,
+  SUBGOAL_THEN `exp(&43 / &17) <= &4 * pi` MP_TAC THENL
+   [ALL_TAC;
+    DISCH_THEN(MP_TAC o MATCH_MP
+     (REWRITE_RULE[IMP_CONJ_ALT] LOG_MONO_LE_IMP)) THEN
+    REWRITE_TAC[REAL_EXP_POS_LT; LOG_EXP]] THEN
+  MATCH_MP_TAC REAL_POW_LE2_REV THEN EXISTS_TAC `17` THEN
+  REWRITE_TAC[ARITH_EQ; GSYM REAL_EXP_N] THEN
+  CONJ_TAC THENL [MP_TAC PI_APPROX_32 THEN REAL_ARITH_TAC; ALL_TAC] THEN
+  SUBGOAL_THEN `exp(&17 * &43 / &17) = exp(&1) pow 43` SUBST1_TAC THENL
+   [REWRITE_TAC[GSYM REAL_EXP_N] THEN AP_TERM_TAC THEN REAL_ARITH_TAC;
+    ALL_TAC] THEN
+  TRANS_TAC REAL_LE_TRANS `(&27183 / &10000) pow 43` THEN CONJ_TAC THENL
+   [MATCH_MP_TAC REAL_POW_LE2 THEN REWRITE_TAC[REAL_EXP_POS_LE] THEN
+    MP_TAC E_APPROX_32 THEN REAL_ARITH_TAC;
+    ALL_TAC] THEN
+  TRANS_TAC REAL_LE_TRANS `(&4 * &314159 / &100000) pow 17` THEN
+  CONJ_TAC THENL
+   [CONV_TAC REAL_RAT_REDUCE_CONV;
+    MATCH_MP_TAC REAL_POW_LE2 THEN MP_TAC PI_APPROX_32 THEN
+    REAL_ARITH_TAC]);;
+
+(* ------------------------------------------------------------------------- *)
+(* No zero up to the height 6: step (f). A zero s of the strip is            *)
+(* 1/2 + i g with g = Im s (RH_XI_EQ_0, RH_XI_ZEROS); g = 0 is excluded by   *)
+(* RH_RIEMANN_ZETA_REAL_NE_ZERO at the point 1/2. For g /= 0 the pair of g   *)
+(* and -g: 2 m / |rho|^2 <= 2 + gamma - log(4 pi) < 8/145, while m >= 1 (the *)
+(* order of Z(s) = (s - 1) zeta(s) at a point other than 1 is the least k of *)
+(* the statement, RVM_ORDER_DERIVATIVE, and it is 0 only where Z is not 0,   *)
+(* RH_PRIMES_ZETA_ORDER) and |rho|^2 = 1/4 + g^2 <= 145/4 (COMPLEX_SQNORM,   *)
+(* REAL_LE_SQUARE_ABS), so that 4/145 <= m / |rho|^2.                        *)
+(* ------------------------------------------------------------------------- *)
+
+let ZETA_NO_ZERO_LOW = prove
+ (`!s. &0 < Re s /\ Re s < &1 /\ abs(Im s) <= &6
+       ==> ~(riemann_zeta s = Cx(&0))`,
+  GEN_TAC THEN STRIP_TAC THEN DISCH_TAC THEN
+  MP_TAC(SPEC `s:complex` RH_XI_ZEROS) THEN ASM_REWRITE_TAC[RH_XI_EQ_0] THEN
+  DISCH_TAC THEN ABBREV_TAC `g = Im s` THEN
+  SUBGOAL_THEN `s = Cx(&1 / &2) + ii * Cx g` SUBST_ALL_TAC THENL
+   [REWRITE_TAC[COMPLEX_EQ; RE_ADD; IM_ADD; RE_CX; IM_CX; RE_MUL_II;
+                IM_MUL_II] THEN
+    ASM_REAL_ARITH_TAC;
+    ALL_TAC] THEN
+  ASM_CASES_TAC `g = &0` THENL
+   [MP_TAC(SPEC `&1 / &2` RH_RIEMANN_ZETA_REAL_NE_ZERO) THEN
+    UNDISCH_TAC `riemann_zeta(Cx(&1 / &2) + ii * Cx g) = Cx(&0)` THEN
+    ASM_REWRITE_TAC[COMPLEX_MUL_RZERO; COMPLEX_ADD_RID] THEN
+    DISCH_THEN SUBST1_TAC THEN CONV_TAC REAL_RAT_REDUCE_CONV;
+    ALL_TAC] THEN
+  MP_TAC(SPEC `g:real` ZIS_ZERO_PAIR_BOUND) THEN ASM_REWRITE_TAC[] THEN
+  MATCH_MP_TAC(REAL_ARITH
+   `b < &8 / &145 /\ &4 / &145 <= x ==> ~(&2 * x <= b)`) THEN
+  CONJ_TAC THENL
+   [MP_TAC ZIS_LOG_4PI THEN MP_TAC EULER_MASCHERONI_APPROX_32 THEN
+    REAL_ARITH_TAC;
+    ALL_TAC] THEN
+  SUBGOAL_THEN
+   `&1 <= &(minimal k. ~(higher_complex_derivative k riemann_zeta
+                           (Cx(&1 / &2) + ii * Cx g) = Cx(&0)))`
+  MP_TAC THENL
+   [REWRITE_TAC[REAL_OF_NUM_LE; ARITH_RULE `1 <= m <=> ~(m = 0)`] THEN
+    SIMP_TAC[GSYM RVM_ORDER_DERIVATIVE; CM_LINE_POINT] THEN
+    MP_TAC(SPEC `Cx(&1 / &2) + ii * Cx g` RH_PRIMES_ZETA_ORDER) THEN
+    ASM_SIMP_TAC[RH_PRIMES_ZETA_XI_ZERO; CM_LINE_POINT] THEN MESON_TAC[];
+    ALL_TAC] THEN
+  MP_TAC(SPECL [`g:real`; `&6`] REAL_LE_SQUARE_ABS) THEN
+  ASM_REWRITE_TAC[REAL_ABS_NUM] THEN
+  REWRITE_TAC[COMPLEX_SQNORM; RE_ADD; IM_ADD; RE_CX; IM_CX; RE_MUL_II;
+              IM_MUL_II; REAL_ADD_LID; REAL_NEG_0; REAL_ADD_RID] THEN
+  MP_TAC(SPEC `g:real` REAL_LE_POW_2) THEN
+  SIMP_TAC[REAL_LE_RDIV_EQ; REAL_ARITH
+   `&0 <= x ==> &0 < (&1 / &2) pow 2 + x`] THEN
+  REAL_ARITH_TAC);;
 
 prioritize_real();;
 prioritize_num();;
