@@ -1,0 +1,76 @@
+LANDAU_FORMULA =
+  |- forall x.
+       &1 < x
+       ==> (exists C.
+                forall T.
+                    &2 <= T
+                    ==> norm
+                        (vsum
+                         {t | &0 < t /\
+                              t <= T /\
+                              riemann_zeta (Cx (&1 / &2) + ii * Cx t) =
+                              Cx (&0)}
+                         (\t.
+                              Cx
+                              (&(minimal k.
+                                     ~(higher_complex_derivative k
+                                       riemann_zeta
+                                       (Cx (&1 / &2) + ii * Cx t) =
+                                       Cx (&0)))) *
+                              Cx x cpow (Cx (&1 / &2) + ii * Cx t)) +
+                         Cx (T / (&2 * pi) * sum {n | &n = x} mangoldt)) <=
+                        C * log T)
+hypotheses of the theorem: 0
+
+LANDAU_FORMULA_ORDINATES =
+  |- forall x.
+       &1 < x
+       ==> (exists C.
+                forall T.
+                    &2 <= T
+                    ==> norm
+                        (vsum
+                         {t | &0 < t /\
+                              t <= T /\
+                              riemann_zeta (Cx (&1 / &2) + ii * Cx t) =
+                              Cx (&0)}
+                         (\t.
+                              Cx
+                              (&(minimal k.
+                                     ~(higher_complex_derivative k
+                                       riemann_zeta
+                                       (Cx (&1 / &2) + ii * Cx t) =
+                                       Cx (&0)))) *
+                              cexp (ii * Cx (t * log x))) +
+                         Cx
+                         (T / (&2 * pi) * sum {n | &n = x} mangoldt / sqrt x)) <=
+                        C * log T)
+hypotheses of the theorem: 0
+
+LANDAU_FORMULA_COS =
+  |- forall x.
+       &1 < x
+       ==> (exists C.
+                forall T.
+                    &2 <= T
+                    ==> abs
+                        (sum
+                         {t | &0 < t /\
+                              t <= T /\
+                              riemann_zeta (Cx (&1 / &2) + ii * Cx t) =
+                              Cx (&0)}
+                         (\t.
+                              &(minimal k.
+                                    ~(higher_complex_derivative k
+                                      riemann_zeta
+                                      (Cx (&1 / &2) + ii * Cx t) =
+                                      Cx (&0))) *
+                              cos (t * log x)) +
+                         T / (&2 * pi) * sum {n | &n = x} mangoldt / sqrt x) <=
+                        C * log T)
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

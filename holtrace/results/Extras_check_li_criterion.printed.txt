@@ -1,0 +1,84 @@
+XI_PARTIAL_FRACTIONS =
+  |- forall s.
+       ~(riemann_xi s = Cx (&0))
+       ==> ((\T.
+                 vsum
+                 {g | abs g <= T /\
+                      riemann_zeta (Cx (&1 / &2) + ii * Cx g) = Cx (&0)}
+                 (\g.
+                      Cx
+                      (&(minimal k.
+                             ~(higher_complex_derivative k riemann_zeta
+                               (Cx (&1 / &2) + ii * Cx g) =
+                               Cx (&0)))) /
+                      (s - (Cx (&1 / &2) + ii * Cx g)))) -->
+            complex_derivative riemann_xi s / riemann_xi s)
+           at_posinfinity
+hypotheses of the theorem: 0
+
+XI_HADAMARD_PRODUCT =
+  |- forall s.
+       ((\T.
+             cproduct
+             {g | abs g <= T /\
+                  riemann_zeta (Cx (&1 / &2) + ii * Cx g) = Cx (&0)}
+             (\g.
+                  (Cx (&1) - s / (Cx (&1 / &2) + ii * Cx g)) pow
+                  (minimal k.
+                       ~(higher_complex_derivative k riemann_zeta
+                         (Cx (&1 / &2) + ii * Cx g) =
+                         Cx (&0))))) -->
+        Cx (&2) * riemann_xi s)
+       at_posinfinity
+hypotheses of the theorem: 0
+
+ZETA_ZEROS_INVERSE_SQUARES =
+  |- ((\T.
+         sum
+         {g | abs g <= T /\ riemann_zeta (Cx (&1 / &2) + ii * Cx g) = Cx (&0)}
+         (\g.
+              &(minimal k.
+                    ~(higher_complex_derivative k riemann_zeta
+                      (Cx (&1 / &2) + ii * Cx g) =
+                      Cx (&0))) /
+              norm (Cx (&1 / &2) + ii * Cx g) pow 2)) --->
+    &2 + euler_mascheroni - log (&4 * pi))
+   at_posinfinity
+hypotheses of the theorem: 0
+
+LI_NUMBERS_ZEROS =
+  |- forall n.
+       1 <= n
+       ==> ((\T.
+                 vsum
+                 {g | abs g <= T /\
+                      riemann_zeta (Cx (&1 / &2) + ii * Cx g) = Cx (&0)}
+                 (\g.
+                      Cx
+                      (&(minimal k.
+                             ~(higher_complex_derivative k riemann_zeta
+                               (Cx (&1 / &2) + ii * Cx g) =
+                               Cx (&0)))) *
+                      (Cx (&1) -
+                       (Cx (&1) - inv (Cx (&1 / &2) + ii * Cx g)) pow n))) -->
+            higher_complex_derivative n
+            (\s. s pow (n - 1) * clog (riemann_xi s))
+            (Cx (&1)) /
+            Cx (&(FACT (n - 1))))
+           at_posinfinity
+hypotheses of the theorem: 0
+
+LI_CRITERION =
+  |- forall n.
+       1 <= n
+       ==> &0 <=
+           Re
+           (higher_complex_derivative n
+            (\s. s pow (n - 1) * clog (riemann_xi s))
+           (Cx (&1)))
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

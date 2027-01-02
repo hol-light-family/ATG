@@ -61,12 +61,19 @@ least twice; and y^2 z^3 = f(x) has a solution in integers y and z other than 0 
 finitely many integers x, which is the conjecture of Schinzel and Tijdeman as they state it: the
 other roots of f may have any multiplicity. And for every e > 0 and all large n the number
 2^n - 1 has a prime factor of at least n^(2 - e).
+With them comes Granville's theorem on **the squarefree values of polynomials**: for a
+polynomial f with integer coefficients and without multiple root the proportion of the n <= N
+for which f(n) is squarefree tends to the product over the primes p of 1 - w(p) / p^2, where
+w(p) is the number of the residues r modulo p^2 with p^2 dividing f(r); the limit is positive if
+and only if no square of a prime divides all the values, and then f takes infinitely many
+squarefree values. No rate is proved for the convergence. For the polynomials of degree at most
+2 the same statement is proved without the abc conjecture, from HOL Light's library alone.
 They give no bounds and
 no lists of solutions, since the proof of abc is not effective. One stands on the theorem on
 Hilbert's tenth problem over Q, as its corollary: **Mazur's conjecture** on the topology of
 rational points is false.
 
-Thirteen stand on the proof of the Riemann hypothesis. The first is **von Koch's theorem**, the
+Seventeen stand on the proof of the Riemann hypothesis. The first is **von Koch's theorem**, the
 prime number theorem with the error term of the Riemann hypothesis:
 psi(x) = x + O(sqrt(x) log(x)^2), with the estimates for theta(x) and pi(x) that go with it,
 and with them **Mertens's theorems** on the sums of 1/p and of log(p)/p and on the product
@@ -160,8 +167,36 @@ they are not proved here. With it comes **Dirichlet's theorem** on the number ta
 divisors of n: the sum of tau(n) over the n <= x is x log x + (2 gamma - 1) x + O(sqrt(x)), with
 Euler's constant gamma. It needs no hypothesis and is proved without one, from HOL Light's
 library. In these statements too the constants are only said to exist.
+The fourteenth is **Landau's formula**: for a fixed real x > 1 the sum of x^rho over the zeros
+rho of zeta with 0 < Im rho <= T, counted with their orders,
+is -(T / 2 pi) Lambda(x) + O(log T), where Lambda(x) is the von Mangoldt function at x if x is a
+natural number and 0 otherwise; the constant depends on x. The fifteenth is **the explicit
+formula of von Mangoldt with a sharp cut**: for x >= 2 and T >= 2, psi(x) is x minus the real
+part of the sum of x^rho / rho over the zeros rho with |Im rho| <= T, counted with their orders,
+up to C (x / T + 1) log(x T)^2, with one constant for all x and T. This is the error term that
+is proved; the books have a smaller one. In the books the two formulas have no hypothesis and
+are about the zeros of the critical strip; what is proved here is their form for the zeros on
+the critical line, which by the Riemann hypothesis are all the zeros. The sixteenth is
+**Selberg's theorem on primes in almost all short intervals**: for X >= 2 and log(X)^2 <= h <= X
+the integral of (psi(x + h) - psi(x) - h)^2 over the interval from X to 2 X is at most
+C h X log(2 X / h)^2 (the literature has this bound for all 1 <= h <= X; here it is proved for
+h >= log(X)^2); the x in that interval for which (x, x + h] contains no prime form a set of
+measure at most C X log(X)^2 / h, for 0 < h <= X; and if f(x) tends to infinity with x, then for
+every e > 0 and all large X every x in the interval from X to 2 X outside a set of measure at
+most e X has a prime in (x, x + f(x) log(x)^2]. The seventeenth has **the zeros of Riemann's
+function xi**, which by the hypothesis are the points rho = 1/2 + i g with zeta(rho) = 0: for
+every s that is no zero, xi'(s) / xi(s) is the limit, as T grows, of the sums of the
+m / (s - rho) over the zeros with |g| <= T, m being the order of the zero (**the partial
+fractions**); the products of the (1 - s/rho)^m over the same zeros tend to 2 xi(s)
+(**Hadamard's product**); the sum of the m / |rho|^2 over all the zeros is
+2 + gamma - log(4 pi), with Euler's constant gamma; and for n >= 1 the number lambda_n of Li,
+which is 1 / (n - 1)! times the n-th derivative of s^(n-1) log xi(s) at s = 1, is the limit of
+the sums of the m (1 - (1 - 1/rho)^n) over the zeros with |g| <= T, and it is not negative. That
+lambda_n >= 0 for all n >= 1 is equivalent to the Riemann hypothesis: this is **Li's
+criterion**, and here the direction from the hypothesis is proved; the converse is not. In these
+statements too the constants are only said to exist.
 
-Eight stand on the generalized Riemann hypothesis for Dirichlet L-functions, one of the
+Nine stand on the generalized Riemann hypothesis for Dirichlet L-functions, one of the
 forms named above, and each of them is uniform in the modulus. The first is the distribution
 of the **primes in arithmetic progressions** with the error term of the hypothesis,
 psi(x; q, a) = x/phi(q) + O(sqrt(x) log(q x)^2) with one constant for all moduli q, and the
@@ -199,6 +234,18 @@ O(log log |t|) for |t| >= 3, and zeta'/zeta(s) is so for Re s >= 1. Littlewood's
 constants in front of log log; they are not proved here. With these bounds comes one for **the
 sums of a character**: the sum of chi(n) over the n <= x is O(q^e x^(1/2 + e)) for every e > 0.
 The statements give no value for C.
+The ninth has **Littlewood's theorems for Dirichlet L-functions**, his theorems of 1924 for the
+zeta function in the form for L(s, chi), with one constant for all moduli, characters and
+heights. For a character chi modulo q that is not principal, with y = q (|t| + 2): the absolute
+value of L(sigma + i t, chi) lies between exp(-C log y / log log y) and
+exp(C log y / log log y), and L'/L(sigma + i t, chi) is at most C log y in absolute value, for
+sigma >= 1/2 + 2 / log log y; and |L(sigma + i t, chi)| is at most exp(C log y / log log y) on
+the critical line and in the half-plane sigma >= 1/2. For a primitive character chi modulo
+q > 1: N(T, chi) = (T / pi) log(q T / (2 pi e)) + O(log(q T) / log log(q T)), for the zeros of
+the critical strip and for those on the critical line; the zeros 1/2 + i t with T
+< |t| <= T + h, counted with their orders, are (h / pi) log(q T) + O(log(q T) / log log(q T))
+for 0 <= h <= 1; and for every T >= C some zero has T < |t| <= T + C / log log(q T). The order
+of a zero 1/2 + i t of L(s, chi) is at most C log y / log log y.
 
 Four stand on the extended Riemann hypothesis for the Dedekind zeta functions. The first is
 the **prime ideal theorem** with the error term of the hypothesis. For a number field of
@@ -240,8 +287,8 @@ Riemann hypothesis gives, which is a theorem here, and the densities from it; th
 hypothesis is not here. With them come the degrees of the Kummer fields Q(zeta_k, a^(1/k)) for k
 a power of a prime, which use no hypothesis.
 
-Two theorems stand on none of these proofs: they need no hypothesis and use none, and they are
-proved from HOL Light's library alone. They are the theorems of **Landau** and of **Gronwall**
+Four theorems stand on none of these proofs: they need no hypothesis and use none, and they are
+proved from HOL Light's library alone. Two are the theorems of **Landau** and of **Gronwall**
 on the extreme orders of Euler's function phi and of the sum of the divisors sigma: the lower
 limit of phi(n) log log n / n is exp(-gamma) (E. Landau, 1903), and the upper limit of
 sigma(n) / (n log log n) is exp(gamma) (T. H. Gronwall, 1913), with Euler's constant gamma. They
@@ -250,6 +297,14 @@ because they are the theorems behind two criteria for the Riemann hypothesis: th
 J.-L. Nicolas (1983), for phi at the products of the first primes, and that of G. Robin (1984),
 sigma(n) < exp(gamma) n log log n for all n > 5040. The criteria themselves are not proved here:
 they need explicit constants in every error term.
+The other two are **the theorem of Mason and Stothers**, which is the abc conjecture for
+polynomials and is a theorem: if A + B = C for polynomials with complex coefficients, not all
+three constant, and A and B have no common zero, then each of the three degrees is less than the
+number of the distinct zeros of A B C; and its best known corollary, **Fermat's last theorem for
+polynomials**: for k >= 3 there are no such polynomials X, Y and Z with X^k + Y^k = Z^k. They
+stand beside the consequences of the abc conjecture as their classical analogue: they do not
+follow from that conjecture, they say nothing about integers, and no theorem of this repository
+is used in their proof.
 
 Every theorem named below has no hypothesis, and each proof assumes nothing beyond the three
 axioms of HOL Light (`ETA_AX`, `SELECT_AX`, `INFINITY_AX`): no axiom is added and no theorem
@@ -1333,9 +1388,9 @@ n^(2 - e).
 As for the other consequences of the abc conjecture, nothing comes with a bound: the proof of
 abc is not effective, so that "finitely many" and "all large n" come without bounds. The
 theorems give no bound for the integers x and no value for N. The abc conjecture enters the
-first two statements and the last two through the bound of Langevin for the radical of the
-values of a polynomial (`ABC_APP_LANGEVIN`, above), in the proof of the first statement, and
-nowhere else, and the third in the form `ABC_APP_COPRIME` (`ABC/abc_app_lib.ml`).
+first two of these five statements and the last two through the bound of Langevin for the radical
+of the values of a polynomial (`ABC_APP_LANGEVIN`, above), in the proof of the first statement,
+and nowhere else, and the third in the form `ABC_APP_COPRIME` (`ABC/abc_app_lib.ml`).
 
 In the statements the polynomial is the sum of the `a i` times x^i for i from 0 to `d`, as in
 the statements on Roth's theorem above. In the first two statements the coefficients are real
@@ -1351,6 +1406,285 @@ m, n, p and N are natural numbers. The powerful numbers are written out,
 the equation has only finitely many solutions y, z, as |y| and |z| are at most |f(x)|.
 `2 EXP n - 1` is the number 2^n - 1, and `x rpow t` is the power of a real number x > 0 with a
 real exponent.
+
+The squarefree values of polynomials:
+
+```
+ABC_APP_SQUAREFREE_VALUES =
+  |- forall a d.
+       (forall i. integer (a i)) /\
+       ~(exists z.
+             vsum (0..d) (\i. Cx (a i) * z pow i) = Cx (&0) /\
+             vsum (1..d) (\i. Cx (&i * a i) * z pow (i - 1)) = Cx (&0))
+       ==> (exists c.
+                ((\z.
+                      product {p | prime p /\ p <= z}
+                      (\p.
+                           &1 -
+                           &(CARD
+                            {r | r < p EXP 2 /\
+                                 (exists m.
+                                      &m =
+                                      abs (sum (0..d) (\i. a i * &r pow i)) /\
+                                      p EXP 2 divides m)}) /
+                           &p pow 2)) --->
+                 c)
+                sequentially /\
+                ((\N.
+                      &(CARD
+                       {n | n IN 1..N /\
+                            (exists m.
+                                 &m = abs (sum (0..d) (\i. a i * &n pow i)) /\
+                                 squarefree m)}) /
+                      &N) --->
+                 c)
+                sequentially /\
+                (&0 < c <=>
+                 (forall p.
+                      prime p
+                      ==> (exists n m.
+                               &m = abs (sum (0..d) (\i. a i * &n pow i)) /\
+                               ~(p EXP 2 divides m)))))
+
+ABC_APP_SQUAREFREE_VALUES_INFINITE =
+  |- forall a d.
+       (forall i. integer (a i)) /\
+       ~(exists z.
+             vsum (0..d) (\i. Cx (a i) * z pow i) = Cx (&0) /\
+             vsum (1..d) (\i. Cx (&i * a i) * z pow (i - 1)) = Cx (&0)) /\
+       (forall p.
+            prime p
+            ==> (exists n m.
+                     &m = abs (sum (0..d) (\i. a i * &n pow i)) /\
+                     ~(p EXP 2 divides m)))
+       ==> INFINITE
+           {n | exists m.
+                    &m = abs (sum (0..d) (\i. a i * &n pow i)) /\
+                    squarefree m}
+
+SQUAREFREE_VALUES_SMALL_PRIMES =
+  |- forall a d.
+       (forall i. integer (a i)) /\
+       ~(exists z.
+             vsum (0..d) (\i. Cx (a i) * z pow i) = Cx (&0) /\
+             vsum (1..d) (\i. Cx (&i * a i) * z pow (i - 1)) = Cx (&0))
+       ==> (exists c.
+                ((\z.
+                      product {p | prime p /\ p <= z}
+                      (\p.
+                           &1 -
+                           &(CARD
+                            {r | r < p EXP 2 /\
+                                 (exists m.
+                                      &m =
+                                      abs (sum (0..d) (\i. a i * &r pow i)) /\
+                                      p EXP 2 divides m)}) /
+                           &p pow 2)) --->
+                 c)
+                sequentially /\
+                ((\N.
+                      &(CARD
+                       {n | n IN 1..N /\
+                            (forall p.
+                                 prime p /\ p EXP 4 <= n EXP 3
+                                 ==> ~(exists m.
+                                           &m =
+                                           abs
+                                           (sum (0..d) (\i. a i * &n pow i)) /\
+                                           p EXP 2 divides m))}) /
+                      &N) --->
+                 c)
+                sequentially /\
+                (&0 < c <=>
+                 (forall p.
+                      prime p
+                      ==> (exists n m.
+                               &m = abs (sum (0..d) (\i. a i * &n pow i)) /\
+                               ~(p EXP 2 divides m)))))
+
+ABC_APP_SQUAREFREE_LARGE_SQUARES =
+  |- forall a d.
+       (forall i. rational (a i)) /\
+       ~(exists z.
+             vsum (0..d) (\i. Cx (a i) * z pow i) = Cx (&0) /\
+             vsum (1..d) (\i. Cx (&i * a i) * z pow (i - 1)) = Cx (&0))
+       ==> ((\N.
+                 &(CARD
+                  {n | n IN 1..N /\
+                       (exists q m.
+                            n EXP 3 < q EXP 4 /\
+                            &m = abs (sum (0..d) (\i. a i * &n pow i)) /\
+                            q EXP 2 divides m)}) /
+                 &N) --->
+            &0)
+           sequentially
+
+SQUAREFREE_VALUES_QUADRATIC =
+  |- forall a d.
+       d <= 2 /\
+       (forall i. integer (a i)) /\
+       ~(exists z.
+             vsum (0..d) (\i. Cx (a i) * z pow i) = Cx (&0) /\
+             vsum (1..d) (\i. Cx (&i * a i) * z pow (i - 1)) = Cx (&0))
+       ==> (exists c.
+                ((\z.
+                      product {p | prime p /\ p <= z}
+                      (\p.
+                           &1 -
+                           &(CARD
+                            {r | r < p EXP 2 /\
+                                 (exists m.
+                                      &m =
+                                      abs (sum (0..d) (\i. a i * &r pow i)) /\
+                                      p EXP 2 divides m)}) /
+                           &p pow 2)) --->
+                 c)
+                sequentially /\
+                ((\N.
+                      &(CARD
+                       {n | n IN 1..N /\
+                            (exists m.
+                                 &m = abs (sum (0..d) (\i. a i * &n pow i)) /\
+                                 squarefree m)}) /
+                      &N) --->
+                 c)
+                sequentially /\
+                (&0 < c <=>
+                 (forall p.
+                      prime p
+                      ==> (exists n m.
+                               &m = abs (sum (0..d) (\i. a i * &n pow i)) /\
+                               ~(p EXP 2 divides m)))))
+```
+
+The squarefree values of polynomials (`Extras/abc_app_squarefree_values.ml`, on
+`Extras/squarefree_values_sieve.ml` and `Extras/prime_square_sieve.ml`). These five statements
+are printed by the same check file, behind the five above. In the usual notation: let
+f(x) = a_0 + a_1 x + ... + a_d x^d be a polynomial with integer coefficients and without
+multiple root, and for a prime p let w(p) be the number of the residues r modulo p^2 for which
+p^2 divides f(r). The first of the five: the products of the 1 - w(p) / p^2 over the primes
+p <= z have a limit c as z grows, the value of the infinite product over the primes; the
+proportion of the n in 1, ..., N for which f(n) is squarefree tends to c as N grows; and c > 0
+if and only if no square of a prime divides all the values f(n). The second: if no square of a
+prime divides all the values, then f(n) is squarefree for infinitely many natural numbers n.
+Nothing else is asked of f: it need not be irreducible or primitive, `d` only bounds its degree,
+and a constant other than 0 is admitted. If the square of a prime divides all the values, then
+c = 0 and no value is squarefree.
+
+This is a theorem of A. Granville ("ABC allows us to count squarefrees", International
+Mathematics Research Notices 1998, no. 19, 991-1009), a consequence of the abc conjecture, which
+is a theorem of this repository. In that paper the theorem is stated for f(n) / B' with a fixed
+divisor B'; here it is stated for f(n) itself, with the limit 0 when the square of a prime
+divides all the values. No rate is proved for the convergence: the proof of abc is not
+effective, and it is used for a family of polynomials that grows as the error shrinks.
+
+The two steps of the proof are printed. The third of the five is the first with the n for which
+no p^2 with a prime p <= n^(3/4) divides f(n) in the place of the n for which f(n) is
+squarefree: this is a sieve by the squares of the primes (`PRIME_SQUARE_SIEVE`,
+`SQUAREFREE_VALUES_SIEVE`). Its proof cites no theorem that depends on the abc conjecture, but
+its file reads the proof of abc, for the algebra of polynomials of the earlier files: Bezout's
+identity u f + v f' = 1 for a polynomial without multiple root is taken from
+`ABC_APP_POWERFUL_BEZOUT` and `ABC_APP_LANGEVIN_SQUAREFREE`. The fourth,
+`ABC_APP_SQUAREFREE_LARGE_SQUARES`, is the step that uses abc: for a polynomial f with rational
+coefficients and without multiple root, the n for which a square q^2 with q^4 > n^3 divides f(n)
+have the density 0, for every natural number q, prime or not; the zeros of f are among these n.
+The abc conjecture enters it through the bound of Langevin (`ABC_APP_LANGEVIN`, above), for the
+polynomials f(x) f(x + s), in the lemma `ABC_APP_SQUAREFREE_PAIR_BOUND` and nowhere else.
+
+Without the abc conjecture, and from HOL Light's library alone: the fifth of the five
+(`SQUAREFREE_VALUES_QUADRATIC`, `Extras/squarefree_values_sieve.ml`) is the first for the
+polynomials of degree at most 2. For the degrees up to 3 the theorem is known without the abc
+conjecture: T. Estermann, "Einige Saetze ueber quadratfreie Zahlen", Mathematische Annalen 105
+(1931), 653-662; G. Ricci, "Ricerche aritmetiche sui polinomi", Rendiconti del Circolo
+Matematico di Palermo 57 (1933), 433-475; P. Erdos, "Arithmetical properties of polynomials",
+Journal of the London Mathematical Society 28 (1953), 416-425; C. Hooley, "On the power free
+values of polynomials", Mathematika 14 (1967), 21-26. Of that only the degrees up to 2 are
+proved here, with a proof that is not said to be that of these papers, and without a rate. The
+two files of the sieve read no proof of this repository; for the degree at most 2 the large
+primes are counted with the prime number theorem of HOL Light's library (`PNT`, `100/pnt.ml`).
+
+In these statements the coefficients are real numbers that are integers (`integer`), in the
+fourth rational numbers (`rational`), and that f has no multiple root is said by its complex
+zeros, as above. `exists m. &m = abs (...) /\ p EXP 2 divides m` says that p^2 divides f(n): m
+is the natural number |f(n)|, which is 0 at a zero of f, and every p^2 divides 0. With
+`squarefree m` in the place of the divisibility it says that f(n) is squarefree (`squarefree` of
+HOL Light's `Library/pocklington.ml`, for which 0 is not squarefree): so the sign of f(n) does
+not matter, and a zero of f is not a squarefree value. The set with `CARD` and `r < p EXP 2` is
+the set of the residues that w(p) counts, `product` is the product of real numbers over a finite
+set, and `(s ---> c) sequentially` says that the sequence s tends to c: the infinite product is
+written as the limit of the products over the primes p <= z. `p EXP 4 <= n EXP 3` says
+p <= n^(3/4), and `n EXP 3 < q EXP 4` says q > n^(3/4), in natural numbers.
+
+### Extras: the theorem of Mason and Stothers, and Fermat for polynomials
+
+```
+MASON_STOTHERS =
+  |- forall a b c l m n.
+       ~(a l = Cx (&0)) /\
+       ~(b m = Cx (&0)) /\
+       ~(c n = Cx (&0)) /\
+       ~(l = 0 /\ m = 0 /\ n = 0) /\
+       (forall z.
+            vsum (0..l) (\i. a i * z pow i) + vsum (0..m) (\i. b i * z pow i) =
+            vsum (0..n) (\i. c i * z pow i)) /\
+       ~(exists z.
+             vsum (0..l) (\i. a i * z pow i) = Cx (&0) /\
+             vsum (0..m) (\i. b i * z pow i) = Cx (&0))
+       ==> MAX l (MAX m n) <
+           CARD
+           {z | vsum (0..l) (\i. a i * z pow i) *
+                vsum (0..m) (\i. b i * z pow i) *
+                vsum (0..n) (\i. c i * z pow i) =
+                Cx (&0)}
+
+POLYNOMIAL_FERMAT =
+  |- forall x y z l m n k.
+       3 <= k /\
+       ~(x l = Cx (&0)) /\
+       ~(y m = Cx (&0)) /\
+       ~(z n = Cx (&0)) /\
+       ~(l = 0 /\ m = 0 /\ n = 0) /\
+       ~(exists w.
+             vsum (0..l) (\i. x i * w pow i) = Cx (&0) /\
+             vsum (0..m) (\i. y i * w pow i) = Cx (&0))
+       ==> ~(forall w.
+                 vsum (0..l) (\i. x i * w pow i) pow k +
+                 vsum (0..m) (\i. y i * w pow i) pow k =
+                 vsum (0..n) (\i. z i * w pow i) pow k)
+```
+
+The theorem of Mason and Stothers (`Extras/mason_stothers.ml`). In the usual notation: let A, B
+and C be polynomials with complex coefficients, of the degrees l, m and n, such that A + B = C,
+that A and B have no common zero, and that not all three are constant. Then each of l, m and n
+is less than the number of the distinct complex zeros of the product A B C, which is the degree
+of the radical of A B C. This is the theorem of Mason and Stothers, the abc conjecture for
+polynomials, which is a theorem: W. W. Stothers, "Polynomial identities and Hauptmoduln", The
+Quarterly Journal of Mathematics 32 (1981), 349-370; R. C. Mason, Diophantine equations over
+function fields, Cambridge University Press, 1984. The second statement is its best known
+corollary, Fermat's last theorem for polynomials: for k >= 3 there are no polynomials X, Y and Z
+with complex coefficients, not all three constant, X and Y without a common zero, such that
+X^k + Y^k = Z^k.
+
+No hypothesis is used, and no theorem of this repository: the file needs HOL Light's library
+alone, and the load of its check file has two files of the repository, the file and the check
+file, and none of the proofs. The two theorems stand beside the consequences of the abc
+conjecture as their classical analogue. They are not consequences of it: the abc conjecture is
+about natural numbers (`ABC_RATIONAL_REDUCTION`, above), and these theorems say nothing about
+integers. The proof is the one with the Wronskian A B' - A' B: N. Snyder, "An alternate proof of
+Mason's theorem", Elemente der Mathematik 55 (2000), 93-94. The classical theorems hold over
+every field of characteristic 0; here they are proved for the complex numbers only.
+
+In the statements a polynomial is given by a sequence of complex numbers and a natural number:
+`vsum(0..l) (\i. a i * z pow i)` is the value a_0 + a_1 z + ... + a_l z^l at the complex number
+z, as in the theorems of HOL Light on polynomial functions. `~(a l = Cx(&0))` says that the
+degree is l exactly, so that none of the three is the zero polynomial;
+`~(l = 0 /\ m = 0 /\ n = 0)` says that not all three are constant; and the hypothesis on the
+common zeros says that A and B are coprime, as the complex numbers are algebraically closed.
+`CARD` is the number of the elements of the set of the zeros of A B C, which is finite, and
+`MAX` the larger of two natural numbers. The head of the file remarks that neither hypothesis
+can be left out (1 + 1 = 2; z^3 + z^3 = 2 z^3), that the inequality cannot be improved
+(1 + (z^n - 1) = z^n), and that the exponent 2 must be excluded in the second statement
+((z^2 - 1)^2 + (2 z)^2 = (z^2 + 1)^2); these remarks are not proved there.
 
 ### Extras: the Lindelof hypothesis, the Mertens and the Liouville function, and Cramer's theorem
 
@@ -1611,7 +1945,8 @@ repository, so the two statements have no hypothesis; the constants are only sai
 Cramer's theorem, above, has a prime in every interval (x, x + C sqrt(x) log(x)] and does not
 count the primes; here they are counted, in longer intervals. This is not the theorem of
 A. Selberg on the primes in almost all short intervals, which under the hypothesis has the
-asymptotic formula in much shorter intervals for almost all x; that theorem is not proved here.
+asymptotic formula in much shorter intervals for almost all x; that theorem is in the subsection
+of Selberg's theorem, below (`SELBERG_SHORT_INTERVAL_COUNT`).
 The condition x^(1/2 + e) <= h <= x is empty for e > 1/2. HOL Light has no constant for the n-th
 prime: p is the n-th prime if p is prime and n is the number of the primes q <= p, as the
 statement says with `CARD`. There is no constant for Li either: it is written out with
@@ -1702,8 +2037,9 @@ of the size of 1/d for sigma >= 1/2 + d, and here one constant serves down to
 sigma = 1/2 + 2 / log log |t|. For Re s >= 1 the sharper bound O(log log |t|) for zeta'/zeta(s)
 is `LITTLEWOOD_ZETA_LOGDERIV`, below. What the classical theorems have beyond these statements
 is not proved here: the exponent 2 - 2 sigma of log |t| in the bounds for zeta'/zeta and for
-log zeta inside the strip, values of the constants, and the same bounds for Dirichlet
-L-functions.
+log zeta inside the strip, and values of the constants. The same bounds for Dirichlet L-functions
+are in the subsection of Littlewood's bounds and counts for Dirichlet L-functions, below
+(`GRH_LITTLEWOOD_NEAR_LINE` and the three statements behind it).
 
 The Mertens function and the Liouville function (`Extras/mertens_littlewood.ml`). Let M(x) be
 the Mertens function, the sum of the Moebius function mu(n) over the n <= x, and let
@@ -1914,7 +2250,7 @@ hypothesis is a theorem of this repository (`RH_MAIN_RIEMANN_HYPOTHESIS`), so th
 no hypothesis. No value is proved for the constant C, and no asymptotic formula: the classical
 theory has more than the bound, the value of a mean of (psi(x) - x)^2 / x as a sum over the
 zeros of zeta, and no such value is proved here. Nor is this the theorem of A. Selberg on the
-primes in almost all short intervals, which is not proved here.
+primes in almost all short intervals, which is in the next subsection.
 
 The proof has three parts: the explicit formula of the files of von Koch's theorem for a smooth
 weight (`VK_EXPLICIT_ZEROS`), a mean value lemma for sums of powers over the zeros
@@ -1925,6 +2261,131 @@ Light (`Examples/mangoldt.ml`), and the sum over the n with 1 <= n <= x is psi(x
 `real_integrable_on` and `real_integral` are the integral of HOL Light on the real line
 (`Multivariate/realanalysis.ml`); the first conjunct says that the integral exists: psi is a
 step function.
+
+### Extras: Selberg's theorem on primes in almost all short intervals
+
+```
+SELBERG_MEAN_SQUARE =
+  |- exists C.
+       forall X h.
+           &2 <= X /\ log X pow 2 <= h /\ h <= X
+           ==> (\x. (sum {n | x < &n /\ &n <= x + h} mangoldt - h) pow 2) real_integrable_on
+               real_interval [X,&2 * X] /\
+               real_integral (real_interval [X,&2 * X])
+               (\x. (sum {n | x < &n /\ &n <= x + h} mangoldt - h) pow 2) <=
+               C * h * X * log (&2 * X / h) pow 2
+
+SELBERG_PRIME_FREE_MEASURE =
+  |- exists C.
+       forall X h.
+           &2 <= X /\ &0 < h /\ h <= X
+           ==> real_measurable
+               {x | X <= x /\
+                    x <= &2 * X /\
+                    ~(exists p. prime p /\ x < &p /\ &p <= x + h)} /\
+               real_measure
+               {x | X <= x /\
+                    x <= &2 * X /\
+                    ~(exists p. prime p /\ x < &p /\ &p <= x + h)} <=
+               C * X * log X pow 2 / h
+
+SELBERG_SHORT_INTERVAL_COUNT =
+  |- exists C.
+       forall X h e.
+           &2 <= X /\ &0 < h /\ h <= sqrt X /\ &0 < e /\ e <= &1
+           ==> real_measurable
+               {x | X <= x /\
+                    x <= &2 * X /\
+                    e * h <
+                    abs
+                    (&(CARD {p | prime p /\ x < &p /\ &p <= x + h}) * log x -
+                     h)} /\
+               real_measure
+               {x | X <= x /\
+                    x <= &2 * X /\
+                    e * h <
+                    abs
+                    (&(CARD {p | prime p /\ x < &p /\ &p <= x + h}) * log x -
+                     h)} <=
+               C * X * log X pow 2 / (e pow 2 * h)
+
+SELBERG_ALMOST_ALL_INTERVALS =
+  |- forall f.
+       (forall B. exists x0. forall x. x0 <= x ==> B <= f x)
+       ==> (forall e.
+                &0 < e
+                ==> (exists X0.
+                         forall X.
+                             X0 <= X
+                             ==> (exists E.
+                                      real_measurable E /\
+                                      real_measure E <= e * X /\
+                                      (forall x.
+                                           X <= x /\ x <= &2 * X /\ ~(x IN E)
+                                           ==> (exists p.
+                                                    prime p /\
+                                                    x < &p /\
+                                                    &p <=
+                                                    x + f x * log x pow 2)))))
+```
+
+Selberg's mean square for the primes in short intervals (`Extras/selberg_mean_square.ml`, on
+`Extras/zero_pairs_low_high.ml`, the two files of Cramer's mean value theorem and
+`Extras/explicit_formula.ml`). Let psi be Chebyshev's function, so that psi(x + h) - psi(x) is
+the sum of the von Mangoldt function Lambda(n) over the n with x < n <= x + h. The first
+statement: there is a constant C such that for every X >= 2 and every h with log(X)^2 <= h <= X
+the function (psi(x + h) - psi(x) - h)^2 of x is integrable over the interval from X to 2 X, and
+its integral over that interval is at most C h X log(2 X / h)^2. So in mean square the primes in
+(x, x + h] have the expected weight h up to sqrt(h) log(2 X / h), where von Koch's theorem gives
+sqrt(x) log(x)^2 at every point; for h = X the bound has the size X^2 of Cramer's mean value
+theorem, above.
+
+The range. The literature has this bound for all 1 <= h <= X. Here it is proved for
+h >= log(X)^2, and for smaller h only a weaker bound, C X log(X)^4: for all 0 <= h <= X the file
+proves C X (h log(2 X / h)^2 + log(X)^4) (`SMS_MEAN_SQUARE_ALL`, a lemma that no check file
+prints). The cause is the error term of the explicit formula with the cut
+(`EXPLICIT_FORMULA_CUT`, below), C (x / T + 1) log(x T)^2: however large the height T is taken,
+it is at least C log(x T)^2 at each point, where the remainder of the classical formula falls to
+O(log x); and an error E at each point costs X E^2 in the mean square over the interval from X
+to 2 X.
+
+Primes in almost all short intervals (`Extras/primes_almost_all_intervals.ml`). The second
+statement: for X >= 2 and 0 < h <= X the set of the x in the interval from X to 2 X for which
+(x, x + h] contains no prime is measurable, and its measure is at most C X log(X)^2 / h. The
+third: for 0 < h <= sqrt X and 0 < e <= 1 the set of the x in that interval for which the number
+of the primes in (x, x + h], times log x, differs from h by more than e h is measurable, and its
+measure is at most C X log(X)^2 / (e^2 h). The interval has the measure X. So if h / log(X)^2 is
+large, all x of the interval but a small part have a prime in (x, x + h]; and if
+e^2 h / log(X)^2 is large, all but a small part have (h / log x) (1 + O(e)) primes there. The
+fourth says the first of these in the words in which it is quoted: if f(x) tends to infinity
+with x, then for every e > 0 and all large X the x in the interval from X to 2 X for which (x,
+x + f(x) log(x)^2] contains no prime lie in a set of measure at most e X. Almost all intervals
+(x, x + f(x) log(x)^2] contain a prime. The three are proved from the first statement by the
+inequality of Chebyshev, and they lose nothing by its range: when h is at most a multiple of
+log(X)^2 their bounds are at least X, the measure of the interval, and say nothing.
+
+These are the theorems of A. Selberg (1943) on the primes in almost all short intervals,
+consequences of the Riemann hypothesis, which is a theorem of this repository: so the four
+statements have no hypothesis. For the mean square see B. Saffari and R. C. Vaughan, "On the
+fractional parts of x/n and related sequences. II", Annales de l'Institut Fourier 27 (1977), no.
+2, 1-30, and Montgomery and Vaughan, chapter 13. The constants are only said to exist. Not
+proved here: Selberg's bound for the sum of the squares of the gaps between consecutive primes,
+and the number of the primes in intervals whose length varies with x: here h is the same for all
+x of the interval, and the fourth statement has the existence of a prime only. For
+h >= x^(1/2 + e) the number of the primes in (x, x + h] is known for every x
+(`PRIMES_SHORT_INTERVAL_COUNT`, above).
+
+In the statements `real_integrable_on` and `real_integral` are the integral of HOL Light on the
+real line and `real_measurable` and `real_measure` its Lebesgue measure
+(`Multivariate/realanalysis.ml`); the first conjunct of each of the first three statements says
+that the integral exists or that the set is measurable. That the interval (x, x + h] contains a
+prime is written as in `CRAMER_PRIME_GAP`, and the number of the primes in it with `CARD`, as in
+`PRIMES_SHORT_INTERVAL_COUNT`. The hypothesis on f says that f(x) tends to infinity with x: for
+every B there is an x0 with f(x) >= B for all x >= x0. Nothing else is asked of f, and the set
+of the x without a prime need not be measurable: the statement says that it lies in a measurable
+set E of measure at most e X. The Riemann hypothesis enters through the explicit formula and
+through two sums over the pairs of the zeros (`ZLH_LOW_PAIRS`, `ZLH_HIGH_PAIRS`,
+`Extras/zero_pairs_low_high.ml`; lemmas here).
 
 ### Extras: the series of Riesz and of Hardy and Littlewood
 
@@ -2074,6 +2535,164 @@ the statements `binom (k,j)` is the binomial coefficient (`Library/binomial.ml` 
 `sum (0..k) f` is f(0) + ... + f(k), and `Re (riemann_zeta (Cx (&(2 * j + 2))))` is
 zeta(2j + 2), a real number that is at least 1. The constant C depends on e and is only said to
 exist.
+
+### Extras: the zeros of xi: partial fractions, Hadamard's product, Li's criterion
+
+```
+XI_PARTIAL_FRACTIONS =
+  |- forall s.
+       ~(riemann_xi s = Cx (&0))
+       ==> ((\T.
+                 vsum
+                 {g | abs g <= T /\
+                      riemann_zeta (Cx (&1 / &2) + ii * Cx g) = Cx (&0)}
+                 (\g.
+                      Cx
+                      (&(minimal k.
+                             ~(higher_complex_derivative k riemann_zeta
+                               (Cx (&1 / &2) + ii * Cx g) =
+                               Cx (&0)))) /
+                      (s - (Cx (&1 / &2) + ii * Cx g)))) -->
+            complex_derivative riemann_xi s / riemann_xi s)
+           at_posinfinity
+
+XI_HADAMARD_PRODUCT =
+  |- forall s.
+       ((\T.
+             cproduct
+             {g | abs g <= T /\
+                  riemann_zeta (Cx (&1 / &2) + ii * Cx g) = Cx (&0)}
+             (\g.
+                  (Cx (&1) - s / (Cx (&1 / &2) + ii * Cx g)) pow
+                  (minimal k.
+                       ~(higher_complex_derivative k riemann_zeta
+                         (Cx (&1 / &2) + ii * Cx g) =
+                         Cx (&0))))) -->
+        Cx (&2) * riemann_xi s)
+       at_posinfinity
+
+ZETA_ZEROS_INVERSE_SQUARES =
+  |- ((\T.
+         sum
+         {g | abs g <= T /\ riemann_zeta (Cx (&1 / &2) + ii * Cx g) = Cx (&0)}
+         (\g.
+              &(minimal k.
+                    ~(higher_complex_derivative k riemann_zeta
+                      (Cx (&1 / &2) + ii * Cx g) =
+                      Cx (&0))) /
+              norm (Cx (&1 / &2) + ii * Cx g) pow 2)) --->
+    &2 + euler_mascheroni - log (&4 * pi))
+   at_posinfinity
+
+LI_NUMBERS_ZEROS =
+  |- forall n.
+       1 <= n
+       ==> ((\T.
+                 vsum
+                 {g | abs g <= T /\
+                      riemann_zeta (Cx (&1 / &2) + ii * Cx g) = Cx (&0)}
+                 (\g.
+                      Cx
+                      (&(minimal k.
+                             ~(higher_complex_derivative k riemann_zeta
+                               (Cx (&1 / &2) + ii * Cx g) =
+                               Cx (&0)))) *
+                      (Cx (&1) -
+                       (Cx (&1) - inv (Cx (&1 / &2) + ii * Cx g)) pow n))) -->
+            higher_complex_derivative n
+            (\s. s pow (n - 1) * clog (riemann_xi s))
+            (Cx (&1)) /
+            Cx (&(FACT (n - 1))))
+           at_posinfinity
+
+LI_CRITERION =
+  |- forall n.
+       1 <= n
+       ==> &0 <=
+           Re
+           (higher_complex_derivative n
+            (\s. s pow (n - 1) * clog (riemann_xi s))
+           (Cx (&1)))
+```
+
+The partial fractions of xi'/xi (`Extras/xi_partial_fractions.ml`, on
+`Extras/xi_local_formula.ml`). xi is Riemann's entire function
+xi(s) = (1/2) s (s - 1) pi^(-s/2) Gamma(s/2) zeta(s), `riemann_xi` of HOL Light's library, with
+xi(1 - s) = xi(s) and xi(0) = xi(1) = 1/2. Its zeros are the zeros of zeta in the critical
+strip, which by the Riemann hypothesis are the points rho = 1/2 + i g for the ordinates g, the
+real numbers with zeta(1/2 + i g) = 0; m(g) is the order of the zero. The first statement: for
+every s that is no zero of xi, the sums of the m(g) / (s - rho) over the ordinates g
+with |g| <= T tend to xi'(s) / xi(s) as T tends to infinity. The sums are cut at the height T on
+both sides of the real axis, and that matters: the terms of g and of -g together are
+m(g) (2 s - 1) / ((s - 1/2)^2 + g^2), and it is in this sense that the sum over all the zeros
+converges. It does not converge absolutely, as the series of the m(g) / |rho| diverges.
+
+Hadamard's product (`Extras/xi_hadamard_product.ml`). The second statement: for every complex
+number s the products of the (1 - s/rho)^m(g) over the ordinates g with |g| <= T tend to 2 xi(s)
+as T tends to infinity. As xi(0) = 1/2, this is xi(s) = xi(0) times the product of the 1 - s/rho
+over the zeros, in the sense of that limit. Here too the symmetric cut matters: it takes the
+zeros 1/2 + i g and 1/2 - i g together, and the product of these factors alone does not converge
+absolutely. In the books the product is over all the zeros of the critical strip, with factors
+exp(s/rho) that make it converge absolutely.
+
+The sum of the inverse squares (`Extras/zeta_zeros_inverse_squares.ml`, with
+`Extras/digamma_values.ml`). The third statement: the sums of the m(g) / |rho|^2 over the
+ordinates g with |g| <= T tend to 2 + gamma - log(4 pi) as T tends to infinity, with Euler's
+constant gamma: this is the sum of 1 / |rho|^2 over all the zeros, each taken as often as its
+order says. Its terms are positive, so that here the limit is the sum in any order. It is the
+first statement at s = 1, with the value xi'(1) / xi(1) = 1 + gamma/2 - log(4 pi)/2
+(`ZIS_XI_LOGDERIV_AT_1`, a lemma here), for which `Extras/digamma_values.ml` has the derivative
+of log Gamma at 1 and at 1/2 (`DIGAMMA_ONE`, `DIGAMMA_HALF`); that file is proved from HOL
+Light's library alone. No numerical value of the sum is proved.
+
+Li's criterion (`Extras/li_criterion.ml`). For n = 1, 2, ... the n-th number of Li is lambda_n,
+1 / (n - 1)! times the n-th derivative of s^(n-1) log xi(s) at s = 1. The fourth statement: for
+n >= 1 the sums of the m(g) (1 - (1 - 1/rho)^n) over the ordinates g with |g| <= T tend to
+lambda_n as T tends to infinity; here too the symmetric cut matters. The fifth: lambda_n >= 0
+for every n >= 1. It is stated for the derivative itself, which is (n - 1)! lambda_n, and for
+its real part: the number is real, but the statements do not say so. Li's criterion is an
+equivalence: the Riemann hypothesis is true if and only if lambda_n >= 0 for every n >= 1
+(X.-J. Li, "The positivity of a sequence of numbers and the Riemann hypothesis", Journal of
+Number Theory 65 (1997), 325-333). Here the direction from the hypothesis is proved. The
+converse, which is what makes the statement a criterion, is not proved: the hypothesis is a
+theorem here, so that the converse could not be stated as a theorem with content. The condition
+n >= 1 is needed: for n = 0 the function is log xi(s), with the value log(1/2) < 0 at 1, and the
+sums are 0.
+
+The partial fractions and the product are classical, and in the books they have no hypothesis
+and are about the zeros of the critical strip: the product is that of J. Hadamard (1893), and
+for the partial fractions of the logarithmic derivative see the paper of H. von Mangoldt of 1895
+that is named with the explicit formula, below. For Li's numbers see also J. B. Keiper, "Power
+series expansions of Riemann's xi function", Mathematics of Computation 58 (1992), and
+E. Bombieri and J. C. Lagarias, "Complements to Li's criterion for the Riemann hypothesis",
+Journal of Number Theory 77 (1999), 274-287. What is proved here is the form of these formulas
+for the zeros on the critical line, which by the Riemann hypothesis, a theorem of this
+repository, are all the zeros: so the five statements have no hypothesis. The heads of the files
+say where the hypothesis enters: in the local formula (`XI_LOCAL_REMAINDER`,
+`Extras/xi_local_formula.ml`), where the zeros of xi in the closed disc of radius
+sqrt(T^2 + 1/4) about the point 1 are the points 1/2 + i g with |g| <= T, so that the discs
+about 1 cut the zeros at a height, the same on both sides of the real axis; in the product, in
+the form that the two open half-planes beside the critical line contain no zero of xi
+(`RH_XI_ZEROS`, `Extras/riemann_hypothesis_forms.ml`); in the sum of the inverse squares, where
+1 - rho is the conjugate of rho; and in the sign of Li's numbers, where |1 - 1/rho| = 1 for rho
+on the line. Not proved here: the converse of Li's criterion; the theorem of Bombieri and
+Lagarias; the size of lambda_n as n grows; that lambda_n > 0; the formulas for the zeros of the
+strip without the hypothesis, and the product with the factors exp(s/rho); and anything for
+L-functions.
+
+In the statements `riemann_xi` is the function xi of HOL Light
+(`Multivariate/zeta_functional_equation.ml`) and `riemann_zeta` its zeta function, which occurs
+at the points of the critical line only. The set of the ordinates g with |g| <= T is finite
+(`CM_ORDINATES_FINITE`); `vsum` and `sum` are sums over it and `cproduct` is the product of
+complex numbers over a finite set. `(f --> l) at_posinfinity` says that f(T) tends to l as the
+real number T tends to infinity, and `--->` is the same for a real function. The order m(g) is
+written out with `minimal` and `higher_complex_derivative`. `clog` is the principal logarithm:
+as xi(1) = 1/2, the function `clog(riemann_xi s)` of s is holomorphic on a disc about 1, and
+lambda_n does not depend on the branch of the logarithm. `s pow (n - 1)` has the subtraction of
+natural numbers, `FACT(n - 1)` is (n - 1)!, and `euler_mascheroni` is Euler's constant
+(`Multivariate/gamma.ml`). The file of Hadamard's product defines one constant,
+`xi_hadamard_partial`, the product over the ordinates up to a height; it is in no printed
+statement.
 
 ### Extras: the squarefree numbers
 
@@ -2472,7 +3091,8 @@ remainder of the count. The bound is a theorem of J. E. Littlewood of 1924 under
 hypothesis (the paper named in the subsection of his bounds near the critical line, above;
 Titchmarsh, chapter XIV). The Riemann hypothesis is a theorem of this repository, so the
 statements have no hypothesis. The constant C is only said to exist. The mean S_1(T) of S(T) is
-not treated, and no count with this remainder is proved for Dirichlet L-functions. The condition
+not treated. The count with this remainder for Dirichlet L-functions is
+`GRH_LFUNCTION_ZERO_COUNT_LITTLEWOOD`, below. The condition
 T >= 3 makes log log T positive.
 
 The file proves the formula first for a general function (`RVM_COUNT_LITTLEWOOD_GENERAL`; it is
@@ -2501,9 +3121,10 @@ The three statements are classical consequences of the formula with Littlewood's
 about the zeros on the critical line, which by the Riemann hypothesis are all the zeros of zeta
 in the critical strip, and they use the hypothesis: they are derived from
 `RIEMANN_VON_MANGOLDT_LITTLEWOOD_LINE`. Without the hypothesis Littlewood proved that the gaps
-tend to 0, with log log log T in the place of log log T; that theorem is not proved here, and
-neither are the three statements for the zeros of Dirichlet L-functions. The constants are only
-said to exist.
+tend to 0, with log log log T in the place of log log T; that theorem is not proved here. The
+three statements for the zeros of Dirichlet L-functions are `GRH_LFUNCTION_ZEROS_SHORT_INTERVAL`,
+`GRH_LFUNCTION_ZERO_GAP_LITTLEWOOD` and `GRH_LFUNCTION_ZERO_ORDER_LITTLEWOOD`, below. The constants
+are only said to exist.
 
 The statements are written as those of the subsection above: in the first three the summand at a
 zero is its order, by `minimal` and the derivatives, and the sets are finite
@@ -2511,6 +3132,177 @@ zero is its order, by `minimal` and the derivatives, and the sets are finite
 In the fifth statement the order is written out in the same way; where zeta(1/2 + i t) is not 0
 it is 0. `log` is the natural logarithm; in the fourth statement the conjunct `&3 <= C` says
 that log log T is positive for all T >= C. No constant is defined for the statements.
+
+### Extras: Landau's formula for the zeros of the zeta function
+
+```
+LANDAU_FORMULA =
+  |- forall x.
+       &1 < x
+       ==> (exists C.
+                forall T.
+                    &2 <= T
+                    ==> norm
+                        (vsum
+                         {t | &0 < t /\
+                              t <= T /\
+                              riemann_zeta (Cx (&1 / &2) + ii * Cx t) =
+                              Cx (&0)}
+                         (\t.
+                              Cx
+                              (&(minimal k.
+                                     ~(higher_complex_derivative k
+                                       riemann_zeta
+                                       (Cx (&1 / &2) + ii * Cx t) =
+                                       Cx (&0)))) *
+                              Cx x cpow (Cx (&1 / &2) + ii * Cx t)) +
+                         Cx (T / (&2 * pi) * sum {n | &n = x} mangoldt)) <=
+                        C * log T)
+
+LANDAU_FORMULA_ORDINATES =
+  |- forall x.
+       &1 < x
+       ==> (exists C.
+                forall T.
+                    &2 <= T
+                    ==> norm
+                        (vsum
+                         {t | &0 < t /\
+                              t <= T /\
+                              riemann_zeta (Cx (&1 / &2) + ii * Cx t) =
+                              Cx (&0)}
+                         (\t.
+                              Cx
+                              (&(minimal k.
+                                     ~(higher_complex_derivative k
+                                       riemann_zeta
+                                       (Cx (&1 / &2) + ii * Cx t) =
+                                       Cx (&0)))) *
+                              cexp (ii * Cx (t * log x))) +
+                         Cx
+                         (T / (&2 * pi) * sum {n | &n = x} mangoldt / sqrt x)) <=
+                        C * log T)
+
+LANDAU_FORMULA_COS =
+  |- forall x.
+       &1 < x
+       ==> (exists C.
+                forall T.
+                    &2 <= T
+                    ==> abs
+                        (sum
+                         {t | &0 < t /\
+                              t <= T /\
+                              riemann_zeta (Cx (&1 / &2) + ii * Cx t) =
+                              Cx (&0)}
+                         (\t.
+                              &(minimal k.
+                                    ~(higher_complex_derivative k
+                                      riemann_zeta
+                                      (Cx (&1 / &2) + ii * Cx t) =
+                                      Cx (&0))) *
+                              cos (t * log x)) +
+                         T / (&2 * pi) * sum {n | &n = x} mangoldt / sqrt x) <=
+                        C * log T)
+```
+
+Landau's formula (`Extras/landau_formula.ml`, on `Extras/landau_contour.ml` and
+`Extras/zeta_logderiv_reflection.ml`). In the usual notation: call a real number g an ordinate
+if zeta(1/2 + i g) = 0, and let m(g) be the order of that zero. Let x > 1 be a real number, and
+let Lambda(x) be log p if x is a power p^k, k >= 1, of a prime p, and 0 otherwise, also for an x
+that is no natural number. The first statement: there is a constant C, which depends on x, such
+that for every T >= 2 the sum of the m(g) x^(1/2 + i g) over the ordinates g with 0 < g <= T
+differs from -(T / 2 pi) Lambda(x) by at most C log T. The second is the first divided by
+sqrt x: the sum of the m(g) x^(i g) differs from -(T / 2 pi) Lambda(x) / sqrt x by at most
+C log T. The third is the real part of the second, with cos(g log x) in the place of x^(i g). So
+the sum of x^(i g) over the ordinates up to T is of the size of T exactly when x is a power of a
+prime, and it is O(log T) for every other x.
+
+This is the formula of E. Landau ("Ueber die Nullstellen der Zetafunktion", Mathematische
+Annalen 71 (1912), 548-564). Landau's formula needs no hypothesis: in the books the sum is over
+all the zeros rho of the critical strip with 0 < Im rho <= T. What is proved here is its form
+for the zeros on the critical line, which by the Riemann hypothesis, a theorem of this
+repository (`RH_MAIN_RIEMANN_HYPOTHESIS`), are all the zeros of the strip: so the three
+statements have no hypothesis, and their proof uses the Riemann hypothesis. The constant C
+depends on x, as the quantifiers of the statements say: no uniformity in x is proved, and a form
+of the formula that is uniform in x is not proved here. Nothing is proved for 0 < x < 1 either.
+The constant is only said to exist.
+
+In the statements the order m(g) is written out with `minimal` and `higher_complex_derivative`,
+as in `RIEMANN_VON_MANGOLDT_LINE`: it is the least k such that the k-th derivative of zeta at
+1/2 + i g is not 0. The set of the ordinates in (0, T] is finite (`ZETA_ZERO_ORDINATES_FINITE`),
+so that `vsum` and `sum` are finite sums of complex and of real numbers. `mangoldt` is the von
+Mangoldt function of HOL Light (`Examples/mangoldt.ml`), and `sum {n | &n = x} mangoldt` is
+Lambda(x): the set of the natural numbers n equal to the real number x is the one number x, or
+it is empty. `Cx x cpow s` is the power x^s, and `cexp(ii * Cx(t * log x))` is x^(i t). The file
+of the formula defines one constant, `lf_ordinate_sum`, the sum of the m(t) x^(1/2 + i t) over
+the ordinates t of an interval; it serves the proofs and is in no printed statement.
+
+### Extras: the explicit formula of von Mangoldt with a sharp cut
+
+```
+EXPLICIT_FORMULA_CUT =
+  |- exists C.
+       forall x T.
+           &2 <= x /\ &2 <= T
+           ==> abs
+               (sum {n | 1 <= n /\ &n <= x} mangoldt - x +
+                Re
+                (vsum
+                 {t | abs t <= T /\
+                      riemann_zeta (Cx (&1 / &2) + ii * Cx t) = Cx (&0)}
+                (\t.
+                     Cx
+                     (&(minimal k.
+                            ~(higher_complex_derivative k riemann_zeta
+                              (Cx (&1 / &2) + ii * Cx t) =
+                              Cx (&0)))) *
+                     Cx x cpow (Cx (&1 / &2) + ii * Cx t) /
+                     (Cx (&1 / &2) + ii * Cx t)))) <=
+               C * (x / T + &1) * log (x * T) pow 2
+```
+
+The explicit formula with the sum over the zeros cut at a height (`Extras/explicit_formula.ml`,
+on `Extras/perron_sharp_kernel.ml` and `Extras/zeta_logderiv_reflection.ml`). Let psi(x) be
+Chebyshev's function, the sum of the von Mangoldt function Lambda(n) over the n <= x, and let
+the ordinates g and the orders m(g) be as in the subsection above. There is a constant C such
+that for all real x >= 2 and T >= 2 the number psi(x) - x plus the real part of the sum of the
+m(g) x^(1/2 + i g) / (1/2 + i g) over the ordinates g with |g| <= T is at most
+C (x / T + 1) log(x T)^2 in absolute value. So psi(x) is x minus the sum of the x^rho / rho over
+the zeros rho up to the height T, on both sides of the real axis, up to that error, and one
+constant serves all x and T.
+
+This is the explicit formula of Riemann and von Mangoldt with the sum over the zeros cut at the
+height T (H. von Mangoldt, "Zu Riemanns Abhandlung 'Ueber die Anzahl der Primzahlen unter einer
+gegebenen Groesse'", Journal fuer die reine und angewandte Mathematik 114 (1895), 255-305; see
+H. Davenport, Multiplicative number theory, chapter 17). The books prove it without hypothesis,
+for the zeros of zeta in the critical strip. What is proved here is its form for the zeros on
+the critical line, which by the Riemann hypothesis, a theorem of this repository, are all the
+zeros: the statement has no hypothesis, and its proof uses the Riemann hypothesis. The error
+term is the one that is proved, C (x / T + 1) log(x T)^2. The books have more than is stated
+here: the terms -log(2 pi) - log(1 - x^(-2)) / 2 of the formula, the value of psi halved at the
+powers of the primes, and a remainder with a smaller second term, log x in the place of
+log(x T)^2. Here these terms are inside the bound, and the remainder of the books is not proved.
+The constant C is only said to exist. Before this state the repository had the explicit formula
+for a smooth weight only, in the files of von Koch's theorem (`VK_EXPLICIT_ZEROS`).
+
+The formula starts from Perron's formula with a sharp cut (`Extras/perron_sharp_kernel.ml`),
+which is proved from HOL Light's library alone and uses no hypothesis: for c > 0 and T >= 2 c
+the integral of y^s / s over the segment from c - i T to c + i T is 2 pi i for y >= 1 and 0 for
+0 < y <= 1, up to 8 y^c / max(1, T |log y|) (`PERRON_SHARP_KERNEL_GE1`,
+`PERRON_SHARP_KERNEL_LE1`); a Dirichlet series is integrated term by term against this kernel
+(`PERRON_SHARP_SERIES`); and for a sequence bounded by the von Mangoldt function the error is at
+most C (x^c / ((c - 1) T) + x log(x)^2 / T + log x) (`PERRON_SHARP_MANGOLDT`). HOL Light's
+`Sieve/perron.ml` has the formula for the kernel y^s / (s (s + 1)), which gives the sums with
+the weight 1 - n/x; the sharp cut, the weight 1 for n <= x and 0 for n > x, needs the kernel
+y^s / s. These are lemmas here: no check file prints them.
+
+In the statement the sum of `mangoldt` over the n with 1 <= n <= x is psi(x). The sum over the
+zeros is over the real numbers t with |t| <= T and zeta(1/2 + i t) = 0, which are finitely many
+(`CM_ORDINATES_FINITE`), and the order of a zero is written out as in Landau's formula. The
+statement has the real part `Re` of the sum: the zeros come in conjugate pairs, so that the sum
+is a real number, but that is not proved here. The file defines one constant, `ef_integrand`,
+the integrand of the contour integration; it is in no printed statement.
 
 ### Extras: the zeros of Dirichlet L-functions counted
 
@@ -2654,6 +3446,193 @@ The two statements are written as those above: the summand of the first is the o
 1/2 + i t, by `minimal` and the derivatives, and its set is finite
 (`GRH_LFUNCTION_ZERO_ORDINATES_FINITE`), so that the sum is a sum over the ordinates. `log` is
 the natural logarithm. No constant is defined in this file either.
+
+### Extras: Littlewood's bounds and counts for Dirichlet L-functions
+
+```
+GRH_LITTLEWOOD_NEAR_LINE =
+  |- exists C.
+       forall q c s.
+           dirichlet_character q c /\
+           ~(c = chi_0 q) /\
+           &1 / &2 + &2 / log (log (&q * (abs (Im s) + &2))) <= Re s
+           ==> exp
+               (--(C *
+                   log (&q * (abs (Im s) + &2)) /
+                   log (log (&q * (abs (Im s) + &2))))) <=
+               norm (dirichlet_lfunction q c s) /\
+               norm (dirichlet_lfunction q c s) <=
+               exp
+               (C *
+                log (&q * (abs (Im s) + &2)) /
+                log (log (&q * (abs (Im s) + &2))))
+
+GRH_LITTLEWOOD_LOGDERIV_NEAR_LINE =
+  |- exists C.
+       forall q c s.
+           dirichlet_character q c /\
+           ~(c = chi_0 q) /\
+           &1 / &2 + &2 / log (log (&q * (abs (Im s) + &2))) <= Re s
+           ==> norm
+               (complex_derivative (dirichlet_lfunction q c) s /
+                dirichlet_lfunction q c s) <=
+               C * log (&q * (abs (Im s) + &2))
+
+GRH_LITTLEWOOD_CRITICAL_LINE =
+  |- exists C.
+       forall q c t.
+           dirichlet_character q c /\ ~(c = chi_0 q)
+           ==> norm (dirichlet_lfunction q c (Cx (&1 / &2) + ii * Cx t)) <=
+               exp
+               (C * log (&q * (abs t + &2)) / log (log (&q * (abs t + &2))))
+
+GRH_LITTLEWOOD_HALFPLANE =
+  |- exists C.
+       forall q c s.
+           dirichlet_character q c /\ ~(c = chi_0 q) /\ &1 / &2 <= Re s
+           ==> norm (dirichlet_lfunction q c s) <=
+               exp
+               (C *
+                log (&q * (abs (Im s) + &2)) /
+                log (log (&q * (abs (Im s) + &2))))
+
+GRH_LFUNCTION_ZERO_COUNT_LITTLEWOOD =
+  |- exists C.
+       forall q c T.
+           primitive_character q c /\ ~(c = chi_0 q) /\ &2 <= T
+           ==> abs
+               (sum
+                {z | dirichlet_lfunction q c z = Cx (&0) /\
+                     &0 < Re z /\
+                     Re z < &1 /\
+                     abs (Im z) <= T}
+                (\z.
+                     &(minimal k.
+                           ~(higher_complex_derivative k
+                             (dirichlet_lfunction q c)
+                             z =
+                             Cx (&0)))) -
+                T / pi * log (&q * T / (&2 * pi * exp (&1)))) <=
+               C * log (&q * T) / log (log (&q * T))
+
+GRH_LFUNCTION_ZERO_LINE_LITTLEWOOD =
+  |- exists C.
+       forall q c T.
+           primitive_character q c /\ ~(c = chi_0 q) /\ &2 <= T
+           ==> abs
+               (sum
+                {t | abs t <= T /\
+                     dirichlet_lfunction q c (Cx (&1 / &2) + ii * Cx t) =
+                     Cx (&0)}
+                (\t.
+                     &(minimal k.
+                           ~(higher_complex_derivative k
+                             (dirichlet_lfunction q c)
+                             (Cx (&1 / &2) + ii * Cx t) =
+                             Cx (&0)))) -
+                T / pi * log (&q * T / (&2 * pi * exp (&1)))) <=
+               C * log (&q * T) / log (log (&q * T))
+
+GRH_LFUNCTION_ZEROS_SHORT_INTERVAL =
+  |- exists C.
+       forall q c T h.
+           primitive_character q c /\
+           ~(c = chi_0 q) /\
+           &2 <= T /\
+           &0 <= h /\
+           h <= &1
+           ==> abs
+               (sum
+                {t | T < abs t /\
+                     abs t <= T + h /\
+                     dirichlet_lfunction q c (Cx (&1 / &2) + ii * Cx t) =
+                     Cx (&0)}
+                (\t.
+                     &(minimal k.
+                           ~(higher_complex_derivative k
+                             (dirichlet_lfunction q c)
+                             (Cx (&1 / &2) + ii * Cx t) =
+                             Cx (&0)))) -
+                h / pi * log (&q * T)) <=
+               C * log (&q * T) / log (log (&q * T))
+
+GRH_LFUNCTION_ZERO_GAP_LITTLEWOOD =
+  |- exists C.
+       forall q c T.
+           primitive_character q c /\ ~(c = chi_0 q) /\ C <= T
+           ==> (exists t.
+                    T < abs t /\
+                    abs t <= T + C / log (log (&q * T)) /\
+                    dirichlet_lfunction q c (Cx (&1 / &2) + ii * Cx t) =
+                    Cx (&0))
+
+GRH_LFUNCTION_ZERO_ORDER_LITTLEWOOD =
+  |- exists C.
+       forall q c t.
+           dirichlet_character q c /\ ~(c = chi_0 q)
+           ==> &(minimal k.
+                     ~(higher_complex_derivative k (dirichlet_lfunction q c)
+                       (Cx (&1 / &2) + ii * Cx t) =
+                       Cx (&0))) <=
+               C * log (&q * (abs t + &2)) / log (log (&q * (abs t + &2)))
+```
+
+Littlewood's bounds for Dirichlet L-functions near and on the critical line
+(`Extras/littlewood_critical_lfunctions.ml`). In the usual notation, for a Dirichlet character
+chi modulo q that is not principal, s = sigma + i t with t real, and y = q (|t| + 2). The first
+two statements: there is a constant C such that for all sigma >= 1/2 + 2 / log log y the
+absolute value of L(s, chi) lies between exp(-C log y / log log y) and exp(C log y / log log y),
+and |L'(s, chi) / L(s, chi)| <= C log y. The third and the fourth: there is a constant C such
+that |L(s, chi)| <= exp(C log y / log log y) on the critical line and for all sigma >= 1/2. One
+constant serves all moduli, all characters and all heights, and it is only said to exist. The
+character need not be primitive: the bounds have q, not the conductor; and they hold for all
+real t, the small ones included, as L(s, chi) has no pole. The first statement says that
+log |L(s, chi)| is O(log y / log log y) there, without a logarithm of L(s, chi) in the
+statement, and its lower bound says in particular that L(s, chi) has no zero there.
+
+The zeros of Dirichlet L-functions after Littlewood (`Extras/lfunction_zero_gaps.ml`). Let chi
+be a primitive character modulo q > 1. The fifth and the sixth statement: the number N(T, chi)
+of the zeros of L(s, chi) in the critical strip with |Im z| <= T, counted with their orders,
+differs from (T / pi) log(q T / (2 pi e)) by at most C log(q T) / log log(q T) for T >= 2, and
+the same holds for the zeros 1/2 + i t on the critical line with |t| <= T. The seventh: the
+zeros 1/2 + i t with T < |t| <= T + h, counted with their orders, differ from (h / pi) log(q T)
+by at most C log(q T) / log log(q T), for T >= 2 and 0 <= h <= 1. The eighth: for every T >= C
+there is a zero 1/2 + i t with T < |t| <= T + C / log log(q T); one constant C serves as the
+threshold and in the length. The ninth, for every character chi modulo q other than the
+principal one, primitive or not: the order of L(s, chi) at 1/2 + i t is at most
+C log(q (|t| + 2)) / log log(q (|t| + 2)), for every real t. The constants are the same for all
+moduli, all characters and all heights. The zeros are taken on both sides of the real axis, as
+`GRH_LFUNCTION_ZERO_COUNT_LINE` counts them: the eighth statement gives a zero with t in (T,
+T + h] or in [-T - h, -T), h = C / log log(q T), and does not say in which of the two.
+
+For the zeta function these are the theorems of J. E. Littlewood of 1924 under the Riemann
+hypothesis (the paper named in the subsection of his bounds near the critical line, above) and
+their classical consequences: `LITTLEWOOD_ZETA_NEAR_LINE`, `LITTLEWOOD_ZETA_LOGDERIV_NEAR_LINE`,
+`LITTLEWOOD_ZETA_CRITICAL_LINE`, `LITTLEWOOD_ZETA_HALFPLANE`, `RIEMANN_VON_MANGOLDT_LITTLEWOOD`,
+`RIEMANN_VON_MANGOLDT_LITTLEWOOD_LINE`, `ZETA_ZEROS_SHORT_INTERVAL`, `ZETA_ZERO_GAP_LITTLEWOOD`
+and `ZETA_ZERO_ORDER_LITTLEWOOD`, above. The forms for L(s, chi), with the modulus in the
+bounds, are the classical extension: see H. L. Montgomery and R. C. Vaughan, Multiplicative
+number theory I, chapter 13. The nine statements are consequences of the generalized Riemann
+hypothesis for Dirichlet L-functions, which is a theorem of this repository
+(`ERH_GRH_DIRICHLET_L_ZEROS`, `RH/grh_lfun.ml`): so they have no hypothesis. The remainder
+O(log(q T)), which the classical proofs give without a hypothesis, is that of
+`GRH_LFUNCTION_ZERO_COUNT`, above. What the classical theorems have beyond these statements is
+not proved here: the exponent 2 - 2 sigma of log y in the bounds for L'/L and for log L inside
+the strip, values of the constants, and anything on the mean S_1 of the remainder of the count.
+
+In the statements `dirichlet_character q c` says that c is a Dirichlet character modulo q,
+`primitive_character q c` that it is a primitive one, `chi_0 q` is the principal character, and
+`dirichlet_lfunction q c` is the L-function of c on the whole plane, which is entire for a
+character other than the principal one; for a primitive character `~(c = chi_0 q)` says q > 1.
+The modulus and the height enter the first four statements through the product y = q (|t| + 2)
+only. A character other than the principal one exists only for q >= 3, so that y >= 6 and
+log log y is positive. The condition on Re s of the first two statements reaches into the
+critical strip only when log log y > 4; for smaller y it asks for Re s > 1. In the counts
+q T >= 4, so that log log(q T) is positive. The order is written out with `minimal` and the
+derivatives, as for zeta: the least k such that the k-th derivative of L(s, chi) at the point is
+not 0, which at a zero is its order. The third and the fourth statement sharpen `GRH_LINDELOF`
+and `GRH_LINDELOF_HALFPLANE`, below, and the second sharpens `GRH_LFUNCTION_LOGDERIV_BOUND` in
+the range near the line. No constant is defined in the two files.
 
 ### Extras: the Farey fractions and the theorem of Franel and Landau
 
@@ -4228,6 +5207,13 @@ for all moduli, all characters and all d; no value is given for it.
   Dirichlet use constants of HOL Light alone as well: besides those named above, `binom`
   (`Library/binomial.ml`), `real_integrable_on` (`Multivariate/realanalysis.ml`), `ring_of_num`
   (`Library/ringtheory.ml`), `tau` (`Library/multiplicative.ml`) and `nproduct` of its core.
+  The statements on Landau's formula, on the explicit formula with a sharp cut, on the theorem of
+  Mason and Stothers, on Littlewood's theorems for Dirichlet L-functions, on Selberg's theorem, on
+  the zeros of xi with Li's criterion and on the squarefree values of polynomials use constants of
+  HOL Light alone as well: besides those named above (`riemann_xi`, `cexp`, `squarefree`,
+  `product` and `sequentially` among them), `real_measurable` and `real_measure`
+  (`Multivariate/realanalysis.ml`), `cproduct` (`Multivariate/complex_algebra.ml`), `clog`
+  (`Multivariate/transcendentals.ml`), and `MAX` of its core.
 
 ### What the check files print
 
@@ -4316,6 +5302,12 @@ HOL_CHECK=Extras/check_zero_gaps.ml              HOL_ML_PATH=$PWD/init.ml /path/
 HOL_CHECK=Extras/check_cramer.ml                 HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 HOL_CHECK=Extras/check_hasse.ml                  HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 HOL_CHECK=Extras/check_piltz.ml                  HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_landau.ml                 HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_explicit_formula.ml       HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_mason_stothers.ml         HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_littlewood_lfunctions.ml  HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_selberg.ml                HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
+HOL_CHECK=Extras/check_li_criterion.ml           HOL_ML_PATH=$PWD/init.ml /path/to/hol-light/hol.sh
 ```
 
 The link of Hilbert's tenth problem over Q to logic is not part of these loads: `make.ml`,
@@ -4364,27 +5356,33 @@ blank lines):
 | the least primitive root of a prime | `Extras/check_least_primitive_root.ml` | 3 | 1,206 | 591,935 | 180 | 716,635 | 4,986 | 1.5 GB |
 | the Riemann-von Mangoldt formula, the zeros in short intervals, and the n-th zero | `Extras/check_zero_counting.ml` | 7 | 837 | 364,663 | 129 | 628,025 | 3,166 | 1.2 GB |
 | the Farey fractions and the theorem of Franel and Landau | `Extras/check_franel_landau.ml` | 4 | 837 | 362,886 | 130 | 629,025 | 3,046 | 1.2 GB |
-| the zeros of Dirichlet L-functions counted | `Extras/check_lfunction_zeros.ml` | 4 | 1,211 | 596,463 | 172 | 708,440 | 5,027 | 1.6 GB |
+| the zeros of Dirichlet L-functions counted | `Extras/check_lfunction_zeros.ml` | 4 | 1,211 | 596,594 | 172 | 708,440 | 4,987 | 1.5 GB |
 | Mertens's third theorem, and the extreme orders of Euler's function and of the sum of the divisors | `Extras/check_landau_gronwall.ml` | 3 | 3 | 2,399 | 53 | 389,912 | 1,005 | 0.9 GB |
 | the series of Riesz and of Hardy and Littlewood | `Extras/check_riesz.ml` | 6 | 840 | 364,200 | 129 | 628,025 | 3,066 | 1.2 GB |
 | the squarefree numbers | `Extras/check_squarefree.ml` | 5 | 837 | 362,763 | 129 | 628,025 | 3,106 | 1.2 GB |
 | Littlewood's bounds on the line 1, and the sums of a character | `Extras/check_littlewood.ml` | 6 | 1,213 | 597,085 | 172 | 708,440 | 5,027 | 1.5 GB |
-| powerful values of polynomials, and the prime factors of 2^n - 1 | `Extras/check_abc_powers.ml` | 5 | 531 | 256,872 | 153 | 680,604 | 2,886 | 1.2 GB |
-| Littlewood's bounds near the critical line, and the Mertens function | `Extras/check_littlewood_critical.ml` | 10 | 847 | 374,622 | 129 | 628,025 | 3,126 | 1.3 GB |
-| the zeros counted with Littlewood's remainder, and their gaps | `Extras/check_zero_gaps.ml` | 5 | 846 | 374,598 | 129 | 628,025 | 3,206 | 1.2 GB |
-| Cramer's mean value theorem | `Extras/check_cramer.ml` | 1 | 841 | 368,688 | 129 | 628,025 | 3,086 | 1.2 GB |
+| powerful values of polynomials, and the prime factors of 2^n - 1 | `Extras/check_abc_powers.ml` | 10 | 534 | 259,996 | 157 | 686,176 | 3,006 | 1.2 GB |
+| Littlewood's bounds near the critical line, and the Mertens function | `Extras/check_littlewood_critical.ml` | 10 | 847 | 374,622 | 129 | 628,025 | 3,127 | 1.2 GB |
+| the zeros counted with Littlewood's remainder, and their gaps | `Extras/check_zero_gaps.ml` | 5 | 846 | 374,669 | 129 | 628,025 | 3,146 | 1.2 GB |
+| Cramer's mean value theorem | `Extras/check_cramer.ml` | 1 | 841 | 369,154 | 129 | 628,025 | 3,086 | 1.2 GB |
 | Hasse's densities of the primes by the order of a number | `Extras/check_hasse.ml` | 4 | 1,216 | 602,325 | 189 | 724,798 | 4,366 | 1.6 GB |
 | the divisor problems of Piltz and of Dirichlet | `Extras/check_piltz.ml` | 2 | 839 | 364,001 | 149 | 655,288 | 3,266 | 1.2 GB |
-| all the proofs in one session | `check.ml` | 278 | 2,671 | 1,307,742 | 311 | 858,306 | 19,530 | 7.0 GB |
+| Landau's formula for the zeros of the zeta function | `Extras/check_landau.ml` | 3 | 852 | 380,400 | 129 | 628,025 | 3,127 | 1.2 GB |
+| the explicit formula of von Mangoldt with a sharp cut | `Extras/check_explicit_formula.ml` | 1 | 851 | 379,967 | 129 | 628,025 | 3,187 | 1.2 GB |
+| the theorem of Mason and Stothers, and Fermat for polynomials | `Extras/check_mason_stothers.ml` | 2 | 2 | 986 | 31 | 352,324 | 786 | 0.9 GB |
+| Littlewood's bounds and counts for Dirichlet L-functions | `Extras/check_littlewood_lfunctions.ml` | 9 | 1,223 | 607,868 | 172 | 708,440 | 5,047 | 1.5 GB |
+| Selberg's theorem on primes in almost all short intervals | `Extras/check_selberg.ml` | 4 | 859 | 387,058 | 132 | 630,031 | 3,227 | 1.2 GB |
+| the zeros of xi: partial fractions, Hadamard's product, Li's criterion | `Extras/check_li_criterion.ml` | 5 | 856 | 381,027 | 129 | 628,025 | 3,167 | 1.2 GB |
+| all the proofs in one session | `check.ml` | 307 | 2,692 | 1,327,179 | 312 | 860,437 | 20,351 | 7.0 GB |
 | the link to logic (optional; after `H10/hilbert_tenth_over_q.ml`, which the load has first) | `H10/check_undecidability.ml` | 3 | 901 | 459,852 | 267 | 813,388 | 4,786 | 1.5 GB |
-| the files of the repository (`doc/LAYOUT.md`) | | | 2,676 | 1,389,208 | | | | |
+| the files of the repository (`doc/LAYOUT.md`) | | | 2,697 | 1,408,589 | | | | |
 | of them cut down | | | 1,244 | | | | | |
 
 HOL Light is kept working back to OCaml 4.05, and the proofs load there as well (OCaml 4.05.0
-with camlp5 7.10): each of the forty-one loads ends with the theorems printed above and the same
+with camlp5 7.10): each of the forty-seven loads ends with the theorems printed above and the same
 three axioms. They need more memory there: between 15 and 30 GB for Beal's conjecture alone and
-for all the proofs in one session, and less than 6 GB for each of the other thirty-nine.
-The forty-one loads have also been made on OCaml 5.4.0, the OCaml of the re-check with HOLTrace
+for all the proofs in one session, and less than 6 GB for each of the other forty-five.
+The forty-seven loads have also been made on OCaml 5.4.0, the OCaml of the re-check with HOLTrace
 (below): the same theorems and axioms, in about the same time.
 
 The load of `H10/check.ml` contains the proof of the abc conjecture, and `RH/check.ml` loads
@@ -4409,7 +5407,7 @@ The load of `Extras/check_szpiro.ml` is that of the proof of the abc conjecture 
 Hilbert's tenth problem loads as well, 47 of them of `Elliptic/`, 63 files of HOL Light and
 nine files of `Extras/`.
 The loads of `Extras/check_lindelof.ml`, `Extras/check_mertens.ml` and `Extras/check_prime_gaps.ml`
-are that of `RH/riemann_hypothesis.ml` and 62, 63 and 82 seconds more: the first
+are that of `RH/riemann_hypothesis.ml` and 62, 63 and 84 seconds more: the first
 reads three of the four files of the proof of von Koch's theorem, HOL Light's `Sieve/perron.ml`
 and two files of its own, the second the same and five files of its own, and the third the
 whole load of von Koch's theorem and four files of `Extras/`: two of Cramer's theorem,
@@ -4447,7 +5445,7 @@ The load of `Extras/check_franel_landau.ml` is that of `RH/riemann_hypothesis.ml
 74 seconds more: beyond it the load reads eight files of `Extras/`, five of which the load of
 `Extras/check_mertens.ml` reads as well, and two files of HOL Light's `Sieve/`.
 The load of `Extras/check_lfunction_zeros.ml` contains those of `Extras/zero_counting.ml`, the top
-file of the Riemann-von Mangoldt formula, and of `RH/grh_lfun.ml` and takes 24 seconds more,
+file of the Riemann-von Mangoldt formula, and of `RH/grh_lfun.ml` and takes 25 seconds more,
 for five files of `Extras/`.
 The load of `Extras/check_landau_gronwall.ml` contains no other load and none of the proofs: it
 reads two files of `Extras/` and 53 files of HOL Light.
@@ -4461,17 +5459,19 @@ The load of `Extras/check_littlewood.ml` contains those of `RH/riemann_hypothesi
 files of `Extras/`, nine of which the load of `Extras/check_lindelof_lfunctions.ml` reads as well,
 and HOL Light's `Sieve/perron.ml`.
 The load of `Extras/check_abc_powers.ml` does not contain that of the proof of the abc conjecture,
-as the loads of the other consequences of abc do: its two files reach the conjecture through
+as the loads of the other consequences of abc do: its three files reach the conjecture through
 `ABC/abc_app_lib.ml`, which needs `ABC/abc_rational_deduction.ml`, the file of the theorem
 `ABC_RATIONAL_REDUCTION`, and not the top file `ABC/abc_conjecture.ml`. It contains the load of
 `ABC/abc_rational_deduction.ml`, which has 521 of the 527 files of the repository in the load of
 `ABC/abc_conjecture.ml`: not that top file and five files below it. Beyond them it reads five
-files of `ABC/` that the proof for Hilbert's tenth problem loads as well, four files of `Extras/`
-and 25 files of HOL Light, 21 of them of its `Sieve/`; these files take
-524 seconds.
+files of `ABC/` that the proof for Hilbert's tenth problem loads as well, seven files of `Extras/`
+and 29 files of HOL Light, 22 of them of its `Sieve/`; these files take
+586 seconds. Two of the seven, `Extras/prime_square_sieve.ml` and
+`Extras/squarefree_values_sieve.ml`, the files of the sieve for the squarefree values, read no
+other file of this repository.
 The loads of `Extras/check_littlewood_critical.ml` and `Extras/check_zero_gaps.ml` contain that
 of `Extras/lindelof_hypothesis.ml`, the top file of the Lindelof hypothesis, and take
-80 and 85 seconds more: beyond
+80 and 84 seconds more: beyond
 it the first reads thirteen files of `Extras/` and the second twelve, and no file of HOL Light.
 Nine of these files are the same in both: the three files of Littlewood's bounds near the
 critical line, three files of his bounds on the line 1 (`Extras/littlewood_cesaro.ml`,
@@ -4481,14 +5481,33 @@ and the two files of the Riemann-von Mangoldt formula, `Extras/zero_counting.ml`
 The second contains the load of `Extras/zero_ordinates.ml`, the second top file of the
 Riemann-von Mangoldt formula.
 The load of `Extras/check_cramer.ml` contains that of `Extras/zero_counting.ml`, the top file of
-the Riemann-von Mangoldt formula, and takes 27 seconds more, for five
+the Riemann-von Mangoldt formula, and takes 30 seconds more, for five
 files of `Extras/`. The load of `Extras/check_hasse.ml` contains that of
 `Extras/least_prime_ideal.ml`, as the load of `Extras/check_artin.ml` does, and takes
 144 seconds more: beyond it it reads nine files of `Extras/`, six of which
 the load of `Extras/check_artin.ml` reads as well, and the 16 files of HOL Light that that load
 reads. The load of `Extras/check_piltz.ml` is that of `RH/riemann_hypothesis.ml` and
 278 seconds more: beyond it the load reads ten files of `Extras/`, five of
-which the load of `Extras/check_mertens.ml` reads as well, and 21 files of HOL Light's `Sieve/`. A
+which the load of `Extras/check_mertens.ml` reads as well, and 21 files of HOL Light's `Sieve/`.
+The loads of `Extras/check_landau.ml`, `Extras/check_explicit_formula.ml` and
+`Extras/check_li_criterion.ml` contain that of `Extras/zeta_strip_order.ml`, the third top file
+of the check file of Littlewood's bounds near the critical line, and take
+45, 45 and
+43 seconds more: beyond it the first reads eight files of
+`Extras/`, the second seven and the third twelve, and none of them a file of HOL Light. Five of
+these files are the same in all three: `Extras/zero_pair_sums.ml`,
+`Extras/zeta_logderiv_reflection.ml`, `Extras/digamma_bound.ml`, `Extras/von_koch_smooth.ml` and
+`Extras/log_power_bound.ml`. The load of `Extras/check_selberg.ml` contains that of
+`Extras/explicit_formula.ml`, the top file of the explicit formula, and takes
+53 seconds more: beyond it it reads eight files of `Extras/`, among
+them `Extras/cramer_mean_value.ml` and the three files of Cramer's theorem and of the primes in
+short intervals, and three files of HOL Light's `Sieve/`. The load of
+`Extras/check_littlewood_lfunctions.ml` contains those of `RH/riemann_hypothesis.ml` and of
+`RH/grh_lfun.ml` and takes 184 seconds more: beyond them
+it reads 24 files of `Extras/`, 17 of which the load of `Extras/check_zero_gaps.ml` reads as
+well and twelve that of `Extras/check_littlewood.ml`, and HOL Light's `Sieve/perron.ml`. The
+load of `Extras/check_mason_stothers.ml` contains no other load and none of the proofs: it reads
+one file of `Extras/` and 31 files of HOL Light. A
 top file can also be loaded by itself (`needs "RH/riemann_hypothesis.ml";;`), and the
 proofs can be loaded from a running session of HOL Light that was started in the root of
 this repository, by `loadt "check.ml";;` or `loadt "RH/check.ml";;` and so on; that way
@@ -4829,6 +5848,57 @@ If every prime factor of 2^n - 1 were below y, the logarithm of the radical woul
 K n^(1 - e/4), which is false for all large n. The exponent 2 rests on the divisor bound: with
 tau(n) <= 2 sqrt(n) in its place the same argument gives the exponent 1 - e only.
 
+**The squarefree values of polynomials** (`Extras/prime_square_sieve.ml`,
+`Extras/squarefree_values_sieve.ml`, `Extras/abc_app_squarefree_values.ml`). The sieve
+(`PRIME_SQUARE_SIEVE`): for every prime p let S(p) be a set of natural numbers with the period
+p^2 that contains w(p) of the residues modulo p^2, with w(p) <= B from some prime on. By the
+Chinese remainder theorem the n that lie in no S(p) with p <= z are periodic, and their number
+up to N differs from N P(z) by at most the period, P(z) being the product of the 1 - w(p) / p^2
+over the primes p <= z. The n <= N that lie in some S(p) with z < p and p^4 <= N^3 are at most
+B (N/z + Y(N)) in number, where Y(N), the number of the primes p with p^4 <= N^3, is o(N) by a
+count that needs no prime number theory. The products P(z) do not increase and tend to a limit
+c, which is positive exactly if no S(p) is the set of all natural numbers. For a polynomial f
+with integer coefficients the set of the n with p^2 dividing f(n) has the period p^2, and if
+u f + v f' = k at the integers, with a natural number k >= 1, then w(p) <= d for every prime p
+that does not divide k: a root modulo p^2 is determined by its residue modulo p
+(`INT_POLY_ROOTS_MOD_SQUARE`, from Taylor's formula to the second order and Lagrange's theorem).
+This is `SQUAREFREE_VALUES_SIEVE`. A number is squarefree exactly if no p^2 with a prime
+p <= n^(3/4) divides it and no q^2 with a prime q > n^(3/4) does; so if the n of the second kind
+have the density 0, the squarefree values have the density c (`SQUAREFREE_VALUES_DENSITY`). For
+the degree at most 2 the number k comes from the discriminant, and a prime q with q^2 dividing
+f(n) is at most K N, so that these n are at most a constant times the number of the primes up to
+K N, which is o(N) by the prime number theorem (`SQUAREFREE_VALUES_QUADRATIC`). For every degree
+the abc conjecture gives the density 0 of the second kind (`ABC_APP_SQUAREFREE_LARGE_SQUARES`).
+If q1^2 divides f(n) and q2^2 divides f(n + s), with q1^4 > n^3 and q2^4 > n^3, then the value m
+of the polynomial K f(x) f(x + s) at n, which has no multiple root when f(z) and f(z + s) have
+no common root, has rad(m) q1 q2 <= m <= A n^k, and the bound of Langevin,
+rad(m) >= C n^(k - 5/4), gives n < (A/C)^4 (`ABC_APP_SQUAREFREE_PAIR_BOUND`). So beyond a bound
+no two elements of the set differ by j M with j = 1, ..., J, for a number M above twice the
+absolute values of the roots of f, and such a set has at most N/J + n1 + M elements up to N
+(`THIN_SET_COUNT`). The constants of Langevin for the J polynomials need not be uniform: J is
+fixed before N grows, and this is why no rate comes out. Bezout's identity u f + v f' = 1 with
+polynomial functions of rational coefficients (`ABC_APP_SQUAREFREE_BEZOUT_RATPOLY`) stands where
+the discriminant of f would.
+
+**The theorem of Mason and Stothers** (`Extras/mason_stothers.ml`). Polynomial functions are
+entire functions, and the order of a zero is `zero_order` of HOL Light; for a polynomial
+function of degree n the orders of its zeros add up to n (`NSUM_ZERO_ORDER_COMPLEX_POLYFUN`).
+For two functions f and g let W = f g' - f' g. At a zero of f of order k that is no zero of g, W
+has the order k - 1 (`MASON_STOTHERS_WRONSKIAN_ORDER`). An entire function f, not identically 0,
+with |z| |f(z)| <= B |z|^n for large |z| is a polynomial function of an exact degree less than n
+(`POLYNOMIAL_LIOUVILLE_DEGREE`, from Liouville's theorem), so that the orders of its zeros add
+up to less than n. For entire functions f and g without a common zero, W is also the Wronskian
+of f + g with g and of f with f + g (`MASON_STOTHERS_WRONSKIAN_SUM`); at a zero of the product
+f g (f + g) exactly one of the three vanishes, so that the orders of W at the N zeros add up to
+the sum of the orders of the three functions less N, and they add up to less than d
+if |z| |W(z)| <= B |z|^d for large |z| (`MASON_STOTHERS_ENTIRE`). For polynomials A, B and
+C = A + B of the degrees l, m and n the three forms of W give the exponents l + m, l + n and
+n + m (`POLYNOMIAL_WRONSKIAN_BOUND`), and so l + m + n < l + m + N and the two other
+inequalities: each of n, m and l is less than N. For Fermat's last theorem: the k-th power of a
+polynomial function of degree n is one of degree k n (`POLYNOMIAL_POW_DEGREE`), so that
+X^k + Y^k = Z^k gives k l, k m and k n < N <= l + m + n, and with k >= 3 the sum of the three is
+3 (l + m + n) <= k (l + m + n) < 3 N <= 3 (l + m + n).
+
 **The Lindelof hypothesis** (`Extras/lindelof_hypothesis.ml`). To the right of the critical line
 (`Extras/zeta_halfplane.ml`) the route is that of Titchmarsh, section 14.2. It is taken once,
 for a function g that is holomorphic and without a zero in the half-plane Re s > 1/2, at most
@@ -5025,18 +6095,48 @@ von Koch's theorem for that weight (`VK_EXPLICIT_ZEROS`) gives it as x + 1/2 min
 the zeros rho of Z with |Im rho| < Th, up to an error; for X >= 2 one height Th near (2 X + 1)^4
 serves all x in the interval from X to 2 X, with an error at most C sqrt(x)
 (`CM_EXPLICIT_AVERAGE`). By the Riemann hypothesis the zeros are the points 1/2 + i g
-(`CM_ZEROS_ORDINATES`, from `VK_XI_ZERO_HALF`), and the sum over the zeros is the integral over
-the segment from x to x + 1 of U(u), the sum of the m(g) u^(1/2 + i g) / (1/2 + i g)
-(`CM_ZERO_SUM_AVERAGE`; m(g) is the order of the zero). By the inequality of Cauchy and Schwarz
-on a segment of length one (`CM_SEGMENT_SQUARE`) and an inequality for moving averages
-(`CM_MOVING_AVERAGE`, by primitives, with no theorem on double integrals) the integral of
-(psi(x) - x)^2 is reduced to the integral of |U|^2 over the interval from X to 2 X + 1. That is
-at most 4 Y^2 times the sum over the pairs of ordinates g, h of
-m(g) m(h) / (|rho| |rho'| (1 + |g - h|)) (`CM_MEAN_SQUARE`, a lemma of analysis without a zeta
-function), and the double series over the pairs of the zeros converges (`CM_ZERO_PAIRS`): the
-zeros are counted in the rings k <= |Im z| < k + 1 (`VK_LD_ZERO_RING` and `VK_LD_RING_SUM` of
-`Extras/von_koch_contour.ml`), and the double sum over the rings is bounded (`CM_PAIR_SERIES`).
-The file defines one constant, `cm_zero_sum`, the function U; it is in no printed statement.
+(`CM_ZEROS_ORDINATES`, from `VK_XI_ZERO_HALF`), so that a sum over them is a sum over the
+ordinates (`CM_ZERO_SUM_ORDINATES`), and the sum over the zeros is the integral over the segment
+from x to x + 1 of U(u), the sum of the m(g) u^(1/2 + i g) / (1/2 + i g) (`CM_ZERO_SUM_AVERAGE`;
+m(g) is the order of the zero). By the inequality of Cauchy and Schwarz (`CM_SEGMENT_SQUARE`,
+for any interval, here for a segment of length one) and an inequality for moving averages
+(`CM_MOVING_AVERAGE`, for a window of any length, here of length one; by primitives, with no
+theorem on double integrals) the integral of (psi(x) - x)^2 is reduced to the integral of |U|^2
+over the interval from X to 2 X + 1. That is at most 24 Y^2 times the sum over the pairs of
+ordinates g, h of m(g) m(h) / (|rho| |rho'| (1 + |g - h|)^2) (`CM_MEAN_SQUARE`, a lemma of
+analysis without a zeta function; the second power of 1 + |g - h| comes from an average over the
+scale, and it is what Selberg's mean square needs). Each term is at most the term with the first
+power, and the double series of these over the pairs of the zeros converges (`CM_ZERO_PAIRS`):
+the zeros are counted in the rings k <= |Im z| < k + 1 (`VK_LD_ZERO_RING` and `VK_LD_RING_SUM`
+of `Extras/von_koch_contour.ml`), and the double sum over the rings is bounded
+(`CM_PAIR_SERIES`). The file defines one constant, `cm_zero_sum`, the function U; it is in no
+printed statement.
+
+**Selberg's theorem on primes in almost all short intervals** (`Extras/zero_pairs_low_high.ml`,
+`Extras/selberg_mean_square.ml`, `Extras/primes_almost_all_intervals.ml`). Let X >= 2 and
+0 < h <= X. The explicit formula with the cut at the points x + h and x, with the height 3 X,
+gives psi(x + h) - psi(x) - h as minus the real part of the sum of the
+m(g) ((x + h)^rho - x^rho) / rho over the ordinates |g| <= 3 X, up to C log(X)^2
+(`SMS_EXPLICIT_DIFFERENCE`). The ordinates are split at the height X/h. For the low ones the sum
+is the integral over the interval from x to x + h of the sum of the m(g) v^(rho - 1), and by the
+inequality of Cauchy and Schwarz (`CM_SEGMENT_SQUARE`), the inequality for moving averages
+(`CM_MOVING_AVERAGE`) and the mean value lemma `CM_MEAN_SQUARE` its mean square is at most a
+constant times h^2 times the sum over the pairs of the low ordinates of
+m(g) m(k) / (1 + |g - k|)^2, which is at most C (X/h + 1) log(X/h + 2)^2 (`ZLH_LOW_PAIRS`). For
+the high ones the sum is H(x + h) - H(x) with H(y) the sum of the (m(g) / rho) y^rho, and the
+mean value lemma gives a constant times X^2 times the sum over the pairs of the high ordinates
+of m(g) m(k) / (|rho| |rho'| (1 + |g - k|)^2), which is at most C log(X/h + 2)^2 / (X/h + 1)
+(`ZLH_HIGH_PAIRS`). Both parts are at most C h X log(2 X / h)^2, and the error of the explicit
+formula costs X log(X)^4 (`SMS_MEAN_SQUARE_ALL`), which is at most 16384 h X log(2 X / h)^2 for
+h >= log(X)^2. With the first power of 1 + |g - k| in the mean value lemma a logarithm would be
+lost here. The two sums over the pairs are counted in the rings k <= |Im z| < k + 1
+(`VK_LD_ZERO_RING`, `CM_RING_PAIRS`). The theorems on almost all intervals follow by the
+inequality of Chebyshev for the measure (`SAI_MARKOV`): with D the number of the primes in (x,
+x + h] and P = psi(x + h) - psi(x), D log x <= P <= D log(x + h) + Q, where Q, the weight of the
+proper powers of primes in the interval, is at most 18 log(X)^2 (h / sqrt X + 1)
+(`SAI_PSI_COUNT`, `SAI_POWERS_BOUND`); the sets are measurable (`SAI_PRIME_FREE_MEASURABLE`,
+`SAI_COUNT_LEVEL_MEASURABLE`); and when h is at most a multiple of log(X)^2 the bounds are at
+least X (`SAI_INTERVAL_BOUND`).
 
 **The series of Riesz and of Hardy and Littlewood** (`Extras/riesz_series.ml`,
 `Extras/riesz_criterion.ml`). Each power series is written as a double series, with 1 / zeta(j)
@@ -5073,6 +6173,39 @@ g(n) = (1/n^2) (1 - 1/n^2)^k and its steps g(n + 1) - g(n) are bounded in powers
 (`RZ_MOBIUS_DECAY` of `Extras/riesz_criterion.ml`: summation by parts against the Mertens
 function) bounds the sums of the mu(n) g(n) by a constant times k^(-3/4 + e). The Riemann
 hypothesis is used for the bound of the Mertens function in that lemma and nowhere else.
+
+**The zeros of xi: the partial fractions, Hadamard's product, Li's criterion**
+(`Extras/xi_local_formula.ml`, `Extras/xi_partial_fractions.ml`,
+`Extras/xi_hadamard_product.ml`, `Extras/digamma_values.ml`,
+`Extras/zeta_zeros_inverse_squares.ml`, `Extras/li_criterion.ml`). The local formula: for every
+T >= 2 there is a function e, holomorphic on the open disc of radius T about the point 1 and at
+most B log T in absolute value on the closed disc of radius T/2, such that xi'/xi is the sum of
+the m(g) / (z - rho) over the ordinates |g| <= T plus e, at the points of the open disc that are
+no zeros (`XI_LOCAL_REMAINDER`). It is the local formula for the logarithmic derivative of an
+entire function of the files of von Koch's theorem (`LOG_DERIVATIVE_LOCAL_DISC`) with its
+remainder as one holomorphic function (`XI_LOG_DERIVATIVE_REMAINDER`, by removable
+singularities), for xi, which has order at most 1 (`XI_GROWTH`). As xi'/xi and the sums are odd
+about the point 1/2, the remainder at s is (e(s) - e(1 - s)) / 2, and Cauchy's inequality on the
+disc gains the factor 1/T: the difference is at most C |2 s - 1| log T / T
+(`XI_PARTIAL_FRACTIONS_RATE`), which gives the limit and, by Cauchy's inequality again, the
+limits for the derivatives of every order (`XI_LOGDERIV_DERIVATIVES`). The product: at a point
+that is no zero of xi the product P(T, .) over the ordinates up to T has the logarithmic
+derivative F(T, .), the sum of the partial fractions; by the rate, P(T, b) / xi(b) is
+exp(w) P(T, a) / xi(a) with w tending to 0, along a segment without zeros (`XI_HADAMARD_STEP`),
+and the theorem spreads from 0, where P = 1 = 2 xi(0), to the two half-planes beside the
+critical line and through a point of the line that is no zero. The sum of the inverse squares is
+the partial fractions at s = 1, where the real part of m / (1 - rho) is (m/2) / |rho|^2, with
+xi'/xi(1) = A'(1) + Z'(1) / Z(1): Z'(1) is Euler's constant (`ZIS_CONTINUATION_DERIV_1`), and
+A'(1) = 1 - log(pi)/2 + psi(1/2)/2 with the digamma function psi, for which
+psi(1/2) = -gamma - 2 log 2 (`DIGAMMA_HALF`, from the functional equations of the gamma function
+and the convexity of its logarithm). Li's numbers: by Leibniz's rule the n-th derivative of
+s^(n-1) log xi(s) at 1 is (n - 1)! times the sum over j = 1, ..., n of
+binom(n,j) L^(j)(1) / (j - 1)!, with L = log xi (`LI_LEIBNIZ`); the derivatives of L at 1 are
+the limits of the sums of the m(g) / (1 - rho)^j (`XI_LOGDERIV_DERIVATIVES` at s = 1), and the
+binomial theorem puts them together (`LI_BINOMIAL`, `LI_ZERO_SUMS`; the set of the ordinates
+goes into itself under g -> -g: `XI_ORDINATES_SYMMETRIC`). For rho on the line |1 - 1/rho| = 1,
+so that every term 1 - (1 - 1/rho)^n has a real part that is not negative (`LI_TERM_POS`), and
+so has the limit.
 
 **The squarefree numbers** (`Extras/kfree_numbers.ml`, `Extras/squarefree_count.ml`). Let
 k >= 1. For n >= 1 the sum of mu(d) over the d with d^k | n is 1 if n is k-free and 0 otherwise
@@ -5221,13 +6354,71 @@ phi(b) <= 2 phi(a) (`ZETA_ZERO_LOG_LOG_COMPARE`), and the sum of the orders over
 in (a, b] is N(b) - N(a) (`ZETA_ZERO_COUNT_WINDOW` of `Extras/zero_ordinates.ml`). As
 x log x - x lies above its tangents (`ZETA_ZERO_MAIN_TERM_STEP` of the same file), with
 B = 3 |A| the difference N(b) - N(a) lies between ((b - a) / 2 pi) (log a - log 2 pi) - B phi(a)
-and ((b - a) / 2 pi) log a + B phi(a) (`ZETA_ZERO_WINDOW_BOUNDS`). The short interval is the
+and ((b - a) / 2 pi) log a + B phi(a) (`ZETA_ZERO_WINDOW_BOUNDS`). This step is made for a main
+term with two parameters, (T / p) log(Q T / 2 pi) - T / p, of which zeta is the case p = 2 pi,
+Q = 1 (`ZETA_ZERO_WINDOW_GENERAL`), so that it serves Dirichlet L-functions too. The short
+interval is the
 window from T to T + h: C = B + 1 serves. The gap: with C = 16 B + 64, T >= C and
 h = C / log log T, the lower bound gives N(T + h) - N(T) >= 4 phi(T) > 0 (with
 `ZETA_ZERO_GAP_LOG_BOUNDS`), while a sum over an empty set of ordinates is 0. The order: the
 order of a zero is one term of the sum over a window, and no term is negative
 (`ZETA_ZERO_COUNT_TERM`); for t <= 10 the window is (0, t], and for t > 10 it is (t - 1 / log t,
 t], which gives at most 1 / (2 pi) + 2 B phi(t), so that C = |A| + 2 B + 1 serves.
+
+**Landau's formula** (`Extras/landau_contour.ml`, `Extras/zeta_logderiv_reflection.ml`,
+`Extras/digamma_bound.ml`, `Extras/landau_formula.ml`). Write Z(s) = (s - 1) zeta(s), and A for
+the logarithm of the factor (s/2) pi^(-s/2) Gamma(s/2) of the functional equation
+(`rvm_gamma_log`). For 2 <= c < d such that Z has no zero on the segments from 9/20 + i c and
+from 9/20 + i d to the line Re s = 2, the residue theorem on the box [9/20, 2] x [c, d] with the
+kernel x^s (`LF_BOX_RESIDUES`, the residue theorem of the files of von Koch's theorem moved up)
+gives 2 pi i times the sum of the m(g) x^(1/2 + i g) over the ordinates in (c, d] as the
+integral of Z'/Z(s) x^s over the boundary of the box (`LF_BOX_FORMULA`). The lower and the upper
+side are O(log d) (`LF_HORIZONTAL`, from the local formula `VK_LOCAL`). On the right side
+Z'/Z(s) = 1/(s - 1) - D(s) with the Dirichlet series D of Lambda, and the integral of D(s) y^s
+from 2 + i c to 2 + i d is i (d - c) Lambda(y) + O(1) for every y > 0 (`LF_RIGHT_SIDE`, by a
+primitive; no Perron formula is used): for y = x this is the main term (`LF_RIGHT_SIDE_ZETA`).
+The left side, on the line Re s = 9/20, is where the work is: the trivial bound is d log d. By
+the functional equation in the form of the logarithmic derivative,
+Z'/Z(s) = -Z'/Z(1 - s) - A'(1 - s) - A'(s) for 0 < Re s < 1/2 (`LF_LOGDERIV_REFLECT`), the first
+term is moved by Cauchy's theorem to the line Re w = 2, where x^(1 - w) = x (1/x)^w and the
+right side for y = 1/x has no main term, as no natural number equals 1/x (`LF_LEFT_REFLECTED`);
+and the two terms of the gamma factor are log(t / 2 pi) + O(1/t) (`LF_GAMMA_FACTOR_DERIV`, from
+the bound `LF_DIGAMMA` for the digamma function off the real axis, Stirling's formula with a
+remainder that is small far from the real axis), whose integral against x^s is O(log d) by one
+partial integration (`LF_GAMMA_SIDE`). Then the heights: a height c in [2, 3] is fixed, for
+T >= 2 there is a height d in [T + 2, T + 3] without a zero on its segment
+(`VK_XI_LD_GOOD_HEIGHT`), and the ordinates in (T, d] are O(log T) with their orders
+(`LF_ORDINATES_SHORT`, from `ZETA_ZEROS_UNIT_INTERVAL`). The Riemann hypothesis enters in the
+residue theorem and in the horizontal sides, which are lemmas for functions whose zeros lie on
+the line, in the functional equation for Z'/Z, in the reflected left side, and in the passage
+from the zeros of Z to the ordinates (`CM_ZERO_SUM_ORDINATES`).
+
+**The explicit formula with a sharp cut** (`Extras/perron_sharp_kernel.ml`,
+`Extras/explicit_formula.ml`). Perron's formula with the kernel y^s / s
+(`PERRON_SHARP_KERNEL_GE1`, `PERRON_SHARP_KERNEL_LE1`): the segment from c - i T to c + i T is
+closed to a triangle, with the corner c - T for y >= 1, around which Cauchy's integral formula
+gives 2 pi i, and with the corner c + T for y <= 1, where the integral around it is 0; on the
+slanting sides the integrand decays exponentially (`PERRON_SHARP_SIDE`). A Dirichlet series is
+integrated term by term (`PERRON_SHARP_TERMWISE`), and for coefficients bounded by Lambda(n) the
+terms with n near x are summed with the harmonic sum and the others with Chebyshev's bound
+(`PERRON_SHARP_MANGOLDT`). For the formula let x >= 2, c = 1 + 1/(2 log x) and a = 1/(8 log x),
+and let Th >= 4 be a height such that Z has no zero on the segment from 9/20 + i Th to 2 + i Th.
+The integral of G(s) = (1/(s - 1) - Z'/Z(s)) x^s / s (`ef_integrand`) from c - i Th to c + i Th
+is 2 pi i psi(x) up to C (x log(x)^2 / Th + log x) (`EF_RIGHT_SIDE`). The residue theorem
+`VK_LD_RESIDUES` for the rectangle [9/20, 2] x [-Th, Th] has the pole 1 with the residue x and
+the zeros rho with the residues -m(rho) x^rho / rho; its right side is moved to the line
+Re s = c and its left side to the line Re s = a, as G is holomorphic in the half-plane Re s > 1
+and in the strip 0 < Re s < 1/2 (`EF_CONTOUR`): on the line Re s = 9/20 the left side would cost
+x^(9/20) log(Th)^2, on the line Re s = a it costs log x + log(Th)^2 (`EF_LEFT_SIDE`). To the
+left of the critical line |Z'/Z(s)| <= C log(|Im s| + 2) for 0 < Re s <= 9/20
+(`EF_LOGDERIV_STRIP`), by the functional equation for the logarithmic derivative
+(`LF_LOGDERIV_REFLECT`, `LF_GAMMA_FACTOR_DERIV`) and the bound `LH_LD_BOUND` to the right of the
+line. The formula at such a height (`EF_CUT_HEIGHT`) gives the theorem for every T >= 2, with a
+height Th between T + 2 and T + 3 (`VK_XI_LD_GOOD_HEIGHT`): the zeros with T < |Im rho| < Th lie
+in four rings, in each of which the sum of the m(rho) / |rho| is at most C log(k + 3) / (k + 1)
+(`VK_LD_ZERO_RING`, `VK_LD_RING_SUM`). The Riemann hypothesis is used in the residue theorem,
+for the strip 0 < Re s < 1/2 without zeros, in `LH_LD_BOUND`, for the size sqrt x of x^rho, and
+in the passage from the zeros of Z to the ordinates (`CM_ZERO_SUM_ORDINATES`).
 
 **The zeros of Dirichlet L-functions counted** (`Extras/lfunction_zero_counting.ml`). The
 general theorem of the file of the Riemann-von Mangoldt formula (`RVM_COUNT_GENERAL`) is used
@@ -5247,11 +6438,14 @@ logarithm lgamma of the gamma function, is holomorphic in the half-plane Re s > 
 exp(A) = G there (`LZC_GAMMA_LOG_EXP`, `LZC_GAMMA_LOG_HOLOMORPHIC`). Stirling's formula
 (`GARG_IM_LGAMMA`) gives Im A(x + i t) = (t/2) log(q |t| / (2 pi)) - t/2 + O(1) for 0 < x <= 1
 and |t| >= 2, with one constant for all q, a, x and t (`LZC_GAMMA_FACTOR_IM`). So Q = q, and B
-is an absolute constant. The general theorem gives the formula for the zeros of L(s, chi) with
+is an absolute constant; the hypotheses of the general theorem are one lemma
+(`LZC_LFUNCTION_HYPOTHESES`), which serves the count with Littlewood's remainder as well. The
+general theorem gives the formula for the zeros of L(s, chi) with
 Re z > 0 and |Im z| <= T with an error of at most C (log(11 q) + 3 log T + log q + B + 1), which
 is at most (6 + 2 B) |C| log(q T) (`LZC_COUNT_ORDER`). The zeros of the count are the zeros of
 the strip (`LZC_ZERO_STRIP`), their orders are written by derivatives (`RVM_ORDER_ENTIRE`), and
-the main term with the number e (`LZC_MAIN_TERM`). The generalized Riemann hypothesis enters in
+the main term with the number e (`LZC_MAIN_TERM`); the sums of the two statements are the sum of
+the count (`LZC_STRIP_SUM`, `LZC_LINE_SUM`). The generalized Riemann hypothesis enters in
 the count, as the hypothesis of the general theorem on the zeros of the two functions, in the
 passage to the zeros of the strip, in the second statement, and in the finiteness of the sets
 and the upper bound for every character that is not principal (`LZC_ZEROS_FINITE`,
@@ -5276,6 +6470,31 @@ bounds for logarithms of the file of the zeros of zeta (`ZETA_ZERO_GAP_LOG_BOUND
 N(T + C, chi) - N(T, chi) >= 8 log(q T) > 0, while a sum over an empty set of ordinates is 0.
 The generalized Riemann hypothesis enters through `GRH_LFUNCTION_ZERO_COUNT_LINE` and, for the
 finiteness of the sets, through `LZC_ZEROS_FINITE`.
+
+**Littlewood's theorems for Dirichlet L-functions** (`Extras/littlewood_critical_lfunctions.ml`,
+`Extras/lfunction_zero_gaps.ml`). The four bounds are cases of the three general lemmas of the
+file of Littlewood's bounds near the critical line (`LWC_LOGDERIV_NEAR_LINE`,
+`LWC_MODULUS_NEAR_LINE`, `LWC_CRITICAL_LINE_GENERAL`), which are for an admissible function
+whose zeros in the half-plane Re s > 0 lie on the line Re s = 1/2 and whose logarithmic
+derivative is a Dirichlet series with coefficients bounded by Lambda(n). The L-function of a
+character chi modulo q other than the principal one is such a function with m = 2 and K = 11 q
+(`GRH_LFUNCTION_ADMISSIBLE`, `GCS_LFUNCTION_HYPOTHESES`), and the lemmas are uniform in K: this
+is the uniformity in q. They are used with L = 3 log(12 (y + 2)) + 2, the number that the file
+for zeta takes at the height y (`LCL_HEIGHT`, `LWC_ZETA_HEIGHT`, `LWC_ZETA_EXP`), and with 1/4
+<= |L(s, chi)| <= 7/4 for Re s >= 2 (`LFL_LFUNCTION_RIGHT`). The count: the general theorem
+`RVM_COUNT_LITTLEWOOD_GENERAL` applies to f = L(s, chi) and g = L(s, conjugate chi) with m = 2,
+K = 11 q and Q = q (`LZC_LFUNCTION_HYPOTHESES`), and its error is at most a constant times
+log(q T) / log log(q T); the sums of the statements are those of the count (`LZC_STRIP_SUM`,
+`LZC_LINE_SUM`). The short interval and the gap are real analysis on two values of the count
+(`LZG_WINDOW_BOUNDS`, the case p = pi and Q = q of `ZETA_ZERO_WINDOW_GENERAL`): with a constant
+C = 8 B + 64 and h = C / log log(q T) the window from T to T + h has at least
+8 log(q T) / log log(q T) zeros with their orders, which is more than 0. The order of a zero is
+local (`LZG_ORDER_GENERAL`): the count does not give it for the zeros near the real axis. The
+local formula `LWC_LOCAL_NEAR_LINE` at the point s1 = 1/2 + d + i t, d = 2 / log L, bounds the
+sum of the Re(1 / (s1 - rho)) over the zeros near by C L; every term is at least 0, and a zero
+at 1/2 + i t gives 1/d as often as its order says. The generalized Riemann hypothesis enters as
+the condition of the general lemmas on the zeros: for L(s, chi) it is `GRH_LFUNCTION_ZERO_HALF`
+(from `ERH_GRH_DIRICHLET_L_ZEROS`).
 
 **The Farey fractions and the theorem of Franel and Landau** (`Extras/farey_sums.ml`,
 `Extras/sawtooth_integral.ml`, `Extras/franel_landau.ml`). No coprime pairs, no lowest terms and
@@ -5819,8 +7038,8 @@ Maslanka stands on `RZ_MOBIUS_DECAY` of the file of the criterion of Riesz, and 
 for the Mertens function; the identity stands on HOL Light's library and
 `Extras/kfree_numbers.ml`. Cramer's mean value theorem stands on the proof of the Riemann
 hypothesis through the lemma `VK_XI_ZERO_HALF`, which is cited in three lemmas of
-`Extras/zero_pair_sums.ml` (`CM_ZEROS_ORDINATES`, `CM_ORDINATES_FINITE`, `CM_ZERO_PAIRS_SUBSET`)
-and in no other new file, and on the explicit formula and the count of the zeros in rings of the
+`Extras/zero_pair_sums.ml` (`CM_ZEROS_ORDINATES`, `CM_ORDINATES_FINITE`,
+`CM_ZERO_PAIRS_SUBSET`), and on the explicit formula and the count of the zeros in rings of the
 files of von Koch's theorem, which serve as they stand. The divisor problem of Piltz stands on
 the bound `ZH_XI_OVER_S_BOUND` of `Extras/zeta_halfplane.ml` and on the general theorem
 `MF_PARTIAL_SUMS_HALFPLANE` of `Extras/mertens_function.ml`; Dirichlet's theorem stands on HOL
@@ -5839,6 +7058,44 @@ Kummer field and a field inside the complex numbers for every index (`KUMMER_SPL
 `KUMMER_COMPLEX_FIELD_EXISTS`), of which `KUMMER_SPLIT_COUNT` and `KUMMER_FIELD_EXISTS` are
 cases; and `Extras/artin_primitive_roots.ml` has the passage to the density as a general lemma
 (`ARTIN_DENSITY_LIMIT_GENERAL`), of which `ARTIN_DENSITY_LIMIT` is a case.
+Landau's formula and the explicit formula with the sharp cut stand on the proof of the Riemann
+hypothesis through the lemma `VK_XI_ZERO_HALF`, which `Extras/landau_formula.ml`,
+`Extras/zeta_logderiv_reflection.ml` and `Extras/explicit_formula.ml` cite, through the bound
+`LH_LD_BOUND` of the file of the Lindelof hypothesis, and through the lemmas of
+`Extras/zero_pair_sums.ml` that pass from the zeros to the ordinates (`CM_ZERO_SUM_ORDINATES`);
+their contour is the residue theorem of the files of von Koch's theorem (`VK_LD_RESIDUES`),
+which serves as it stands. Perron's formula with the sharp kernel stands on HOL Light's library
+alone, and the bound for the digamma function on that library and `Extras/gamma_argument.ml`.
+Selberg's theorem stands on the explicit formula, on the two sums over the pairs of the zeros
+(`ZLH_LOW_PAIRS`, `ZLH_HIGH_PAIRS`), whose file cites `VK_XI_ZERO_HALF`, and on lemmas of the
+two files of Cramer's mean value theorem. These two files are opened for it, and four lemmas of
+them have other statements than in the state before: `CM_MEAN_SQUARE` has the kernel
+1 / (1 + |g - h|)^2 with the constant 24, where it had 1 / (1 + |g - h|) with 4;
+`CM_RING_WEIGHT` is for any weight that is not negative and for the rings from M to N;
+`CM_SEGMENT_SQUARE` is for any interval; and `CM_MOVING_AVERAGE` is for a window of any length.
+No check file prints one of the four, and `CRAMER_MEAN_VALUE` and every other theorem of the two
+files keep name and statement. The zeros of xi stand on the Riemann hypothesis in the form
+`RH_XI_ZEROS` of the file of its two classical forms, which `Extras/xi_local_formula.ml` and
+`Extras/xi_hadamard_product.ml` cite, and on the local formula for the logarithmic derivative of
+the files of von Koch's theorem (`LOG_DERIVATIVE_LOCAL_DISC`); the values of the digamma
+function stand on HOL Light's library alone. Littlewood's theorems for Dirichlet L-functions
+stand on the forms of the generalized Riemann hypothesis through `GRH_LFUNCTION_ZERO_HALF`,
+which their two files do not name: it comes with `GCS_LFUNCTION_HYPOTHESES` of
+`Extras/grh_character_sums.ml` and with the lemmas of the file of the count of the zeros of
+Dirichlet L-functions; and they stand on the general lemmas of the files of Littlewood's
+theorems for zeta (`LWC_LOGDERIV_NEAR_LINE`, `LWC_MODULUS_NEAR_LINE`,
+`LWC_CRITICAL_LINE_GENERAL`, `RVM_COUNT_LITTLEWOOD_GENERAL`, `LWC_LOCAL_NEAR_LINE`), which serve
+as they stand. Two files are opened for them, and no statement of them is changed:
+`Extras/lfunction_zero_counting.ml` has the hypotheses of the general count for L(s, chi) as one
+lemma (`LZC_LFUNCTION_HYPOTHESES`) and the equality of the sums of its two theorems with the sum
+of the count as lemmas (`LZC_STRIP_SUM`, `LZC_LINE_SUM`), and `Extras/zero_gaps.ml` has the real
+analysis of the zeros in a window as a general lemma (`ZETA_ZERO_WINDOW_GENERAL`), of which the
+window for zeta (`ZETA_ZERO_WINDOW_BOUNDS`) is a case. The squarefree values of polynomials
+stand on the proof of abc through the bound of Langevin (`ABC_APP_LANGEVIN`), which is cited in
+`ABC_APP_SQUAREFREE_PAIR_BOUND` and nowhere else in `Extras/abc_app_squarefree_values.ml`; the
+two files of the sieve, and with them the theorem for the degrees up to 2, stand on HOL Light's
+library alone. The theorem of Mason and Stothers stands on HOL Light's library alone: its file
+reads no other file of this repository.
 
 **Sources.** The foundation and the proofs of the Riemann hypothesis, of the theorem for
 number fields, of abc and of Beal's conjecture were formalized in December 2026 from the
@@ -6009,6 +7266,26 @@ books: for the divisor problem of Piltz the pole of zeta^k is taken away by deri
 before the contour is moved, so that the contour meets no pole; and Hasse's densities are proved
 here from the count with the error term of the extended Riemann hypothesis, not by the theorem
 of Chebotarev, by which they need no hypothesis.
+Landau's formula, the explicit formula with the sharp cut, the theorem of Mason and Stothers,
+Littlewood's theorems for Dirichlet L-functions, Selberg's theorem, the zeros of xi with Li's
+criterion and the squarefree values of polynomials are proved by the routes that the heads of
+their files describe, with the literature that they name: for Landau's formula his paper in the
+Mathematische Annalen; for the explicit formula von Mangoldt (1895) and Davenport,
+Multiplicative number theory, chapter 17, and for the gamma function the chapter of that book on
+it; for the theorem of Mason and Stothers Stothers (1981), Mason (1984) and, for the proof,
+Snyder (2000); for Littlewood's theorems for L-functions Littlewood (1924) and Montgomery and
+Vaughan, Multiplicative number theory I, chapter 13; for Selberg's theorem Selberg (1943),
+Saffari and Vaughan (1977) and the same chapter; for the zeros of xi Hadamard (1893), von
+Mangoldt (1895) and the books of Titchmarsh and of Davenport, and for Li's numbers Li (1997),
+Keiper (1992), and Bombieri and Lagarias (1999); and for the squarefree values Granville (1998).
+They are not ports of a formal proof. The heads say where a route leaves the books: Landau's
+formula and the explicit formula are proved for the zeros on the critical line, with the Riemann
+hypothesis, where the books need none; the error term of the explicit formula is larger than
+that of the books, and so the range of Selberg's mean square is smaller than that of the
+literature; the partial fractions and the product for xi are limits over symmetric cuts, without
+the factors exp(s/rho) of the books; and the details of the proof of Granville's theorem (the
+pairs f(x) f(x + j M), the cut at n^(3/4), Bezout's identity in the place of the discriminant)
+are those of its file and are not said to be his.
 
 The classical number theory
 under the proofs is in HOL Light's library, in `Elliptic/` and `Modular/`, and in the files
@@ -6032,7 +7309,7 @@ their statements, and its notice says what was added.
 
 ## Independent re-checking
 
-`holtrace/` re-checks thirty-nine of the loads with [HOLTrace](https://holtrace.cr.yp.to/) (D. J.
+`holtrace/` re-checks forty-five of the loads with [HOLTrace](https://holtrace.cr.yp.to/) (D. J.
 Bernstein): `RH/check.ml`, `ABC/check.ml`, `H10/check.ml`, `H10/check_undecidability.ml`,
 `Extras/check_fermat.ml`, `Extras/check_catalan.ml`, `Extras/check_abc_consequences.ml`,
 `Extras/check_mazur.ml`, `Extras/check_von_koch.ml`, `Extras/check_rh_forms.ml`,
@@ -6046,11 +7323,14 @@ Bernstein): `RH/check.ml`, `ABC/check.ml`, `H10/check.ml`, `H10/check_undecidabi
 `Extras/check_lfunction_zeros.ml`, `Extras/check_landau_gronwall.ml`, `Extras/check_riesz.ml`,
 `Extras/check_squarefree.ml`, `Extras/check_littlewood.ml`, `Extras/check_abc_powers.ml`,
 `Extras/check_littlewood_critical.ml`, `Extras/check_zero_gaps.ml`, `Extras/check_cramer.ml`,
-`Extras/check_hasse.ml` and `Extras/check_piltz.ml`,
-that is 275 of the 278 theorems that `check.ml` prints and the three of
+`Extras/check_hasse.ml`, `Extras/check_piltz.ml`, `Extras/check_landau.ml`,
+`Extras/check_explicit_formula.ml`, `Extras/check_mason_stothers.ml`,
+`Extras/check_littlewood_lfunctions.ml`, `Extras/check_selberg.ml` and
+`Extras/check_li_criterion.ml`,
+that is 304 of the 307 theorems that `check.ml` prints and the three of
 the link to logic. For each load one session of HOL Light loads the proof while a tracer
-records the inferences of the kernel, cut into segments: in all 2,327 segments, 127.8 GB,
-4,229,758,888 inferences, 79 h 10 min of tracing (OCaml 5.4.0). HOLTrace's C checker, which is
+records the inferences of the kernel, cut into segments: in all 2,637 segments, 144.7 GB,
+4,793,373,294 inferences, 90 h 07 min of tracing (OCaml 5.4.0). HOLTrace's C checker, which is
 independent of HOL Light, verified every segment; one fresh session of HOL Light with its
 kernel unchanged replayed the segments of each run through that kernel and restored the
 theorems without hypotheses, with the three axioms only and with the statements of the traced
@@ -6117,14 +7397,21 @@ load and no check by HOLTrace: the trace of the finite searches of that proof wo
   Cramer's mean value theorem and the divisor problem of Piltz, with Dirichlet's theorem on the
   number of the divisors, which needs no hypothesis; and Hasse's densities, with the count and the
   error term of the extended Riemann hypothesis and with the degrees of the Kummer fields of prime
-  power index. The top files are `Extras/beal_fermat_direct.ml`, `Extras/catalan_conjecture.ml`,
-  `Extras/abc_consequences.ml`, `Extras/mazur_conjecture.ml`, `Extras/von_koch.ml`,
-  `Extras/riemann_hypothesis_forms.ml`, `Extras/abc_consequences_belyi.ml`,
-  `Extras/abc_app_szpiro.ml`, `Extras/lindelof_hypothesis.ml`, `Extras/mobius_series.ml`,
-  `Extras/prime_gaps.ml`, `Extras/least_prime_in_progression.ml`, `Extras/least_nonresidue.ml`,
-  `Extras/miller_test.ml`, `Extras/consecutive_fourfull.ml`, `Extras/least_prime_ideal.ml`,
-  `Extras/mobius_character_sums.ml`, `Extras/quadratic_field_primes.ml`,
-  `Extras/mertens_theorems.ml`, `Extras/liouville_function.ml`, `Extras/kummer_discriminant.ml`,
+  power index; and on the Riemann hypothesis Landau's formula, the explicit formula of von
+  Mangoldt with a sharp cut, Selberg's theorem on primes in almost all short intervals, and the
+  partial fractions and Hadamard's product for Riemann's function xi, with Li's criterion in the
+  direction from the hypothesis; on its generalized form Littlewood's bounds and counts for
+  Dirichlet L-functions; on the abc conjecture Granville's theorem on the squarefree values of
+  polynomials; and, without a hypothesis and from HOL Light's library alone, the theorem of Mason
+  and Stothers with Fermat's last theorem for polynomials. The top files are
+  `Extras/beal_fermat_direct.ml`, `Extras/catalan_conjecture.ml`, `Extras/abc_consequences.ml`,
+  `Extras/mazur_conjecture.ml`, `Extras/von_koch.ml`, `Extras/riemann_hypothesis_forms.ml`,
+  `Extras/abc_consequences_belyi.ml`, `Extras/abc_app_szpiro.ml`, `Extras/lindelof_hypothesis.ml`,
+  `Extras/mobius_series.ml`, `Extras/prime_gaps.ml`, `Extras/least_prime_in_progression.ml`,
+  `Extras/least_nonresidue.ml`, `Extras/miller_test.ml`, `Extras/consecutive_fourfull.ml`,
+  `Extras/least_prime_ideal.ml`, `Extras/mobius_character_sums.ml`,
+  `Extras/quadratic_field_primes.ml`, `Extras/mertens_theorems.ml`,
+  `Extras/liouville_function.ml`, `Extras/kummer_discriminant.ml`,
   `Extras/artin_primitive_roots.ml`, `Extras/prime_ideals_short.ml`, `Extras/frobenius_erh.ml`,
   `Extras/least_primitive_root.ml`, `Extras/zero_counting.ml`, `Extras/kummer_degree.ml`,
   `Extras/artin_conjecture.ml`, `Extras/redheffer_matrix.ml`, `Extras/mertens_constant.ml`,
@@ -6136,7 +7423,12 @@ load and no check by HOLTrace: the trace of the finite searches of that proof wo
   `Extras/mertens_littlewood.ml`, `Extras/zero_counting_littlewood.ml`, `Extras/zero_gaps.ml`,
   `Extras/zeta_strip_order.ml`, `Extras/primes_short_intervals.ml`, `Extras/baez_duarte.ml`,
   `Extras/cramer_mean_value.ml`, `Extras/kummer_prime_power.ml`, `Extras/hasse_density.ml`,
-  `Extras/piltz_divisor_problem.ml` and `Extras/dirichlet_divisor_problem.ml`.
+  `Extras/piltz_divisor_problem.ml`, `Extras/dirichlet_divisor_problem.ml`,
+  `Extras/landau_formula.ml`, `Extras/explicit_formula.ml`, `Extras/mason_stothers.ml`,
+  `Extras/littlewood_critical_lfunctions.ml`, `Extras/lfunction_zero_gaps.ml`,
+  `Extras/selberg_mean_square.ml`, `Extras/primes_almost_all_intervals.ml`,
+  `Extras/li_criterion.ml`, `Extras/xi_hadamard_product.ml`,
+  `Extras/zeta_zeros_inverse_squares.ml` and `Extras/abc_app_squarefree_values.ml`.
 - `H10/`: the integers are a Diophantine subset of the rationals. The top file is
   `H10/hilbert_tenth_over_q.ml`; `H10/undecidability.ml` is the top file of the optional link
   to logic.
@@ -6176,11 +7468,14 @@ load and no check by HOLTrace: the trace of the finite searches of that proof wo
   `Extras/check_lfunction_zeros.ml`, `Extras/check_landau_gronwall.ml`, `Extras/check_riesz.ml`,
   `Extras/check_squarefree.ml`, `Extras/check_littlewood.ml`, `Extras/check_abc_powers.ml`,
   `Extras/check_littlewood_critical.ml`, `Extras/check_zero_gaps.ml`, `Extras/check_cramer.ml`,
-  `Extras/check_hasse.ml` and `Extras/check_piltz.ml` load one proof each, and
+  `Extras/check_hasse.ml`, `Extras/check_piltz.ml`, `Extras/check_landau.ml`,
+  `Extras/check_explicit_formula.ml`, `Extras/check_mason_stothers.ml`,
+  `Extras/check_littlewood_lfunctions.ml`, `Extras/check_selberg.ml` and
+  `Extras/check_li_criterion.ml` load one proof each, and
   `H10/check_undecidability.ml` the optional link to logic.
 - `doc/`: `ROUTES.md` and the six route documents; `LAYOUT.md`, the directories and the
   groups of files; `timing.tsv` and `timing_sessions.tsv`, the times of the loads.
-- `holtrace/`: the scripts that re-check thirty-nine of the loads with HOLTrace, and the results of
+- `holtrace/`: the scripts that re-check forty-five of the loads with HOLTrace, and the results of
   our runs; see `holtrace/README.md`.
 
 ## Licence

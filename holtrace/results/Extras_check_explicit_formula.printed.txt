@@ -1,0 +1,25 @@
+EXPLICIT_FORMULA_CUT =
+  |- exists C.
+       forall x T.
+           &2 <= x /\ &2 <= T
+           ==> abs
+               (sum {n | 1 <= n /\ &n <= x} mangoldt - x +
+                Re
+                (vsum
+                 {t | abs t <= T /\
+                      riemann_zeta (Cx (&1 / &2) + ii * Cx t) = Cx (&0)}
+                (\t.
+                     Cx
+                     (&(minimal k.
+                            ~(higher_complex_derivative k riemann_zeta
+                              (Cx (&1 / &2) + ii * Cx t) =
+                              Cx (&0)))) *
+                     Cx x cpow (Cx (&1 / &2) + ii * Cx t) /
+                     (Cx (&1 / &2) + ii * Cx t)))) <=
+               C * (x / T + &1) * log (x * T) pow 2
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

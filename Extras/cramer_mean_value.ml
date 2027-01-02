@@ -78,25 +78,28 @@
 (*   that segment of                                                         *)
 (*       U(u) = sum of m(g) u^(1/2 + i g) / (1/2 + i g), |g| < Th,           *)
 (*   the function cm_zero_sum Th (CM_ZERO_SUM_AVERAGE): the zeros of Z in    *)
-(*   the half-plane Re s > 0 are the points 1/2 + i g (CM_ZEROS_ORDINATES    *)
-(*   of Extras/zero_pair_sums.ml).                                           *)
-(* - The inequality of Cauchy and Schwarz on a segment of length one: the    *)
-(*   square of the absolute value of the integral of f over the segment      *)
-(*   from x to x + 1 is at most the integral of |f|^2 over [x, x + 1]        *)
-(*   (CM_SEGMENT_SQUARE, from HOELDER_BOUND of Multivariate/lpspaces.ml of   *)
-(*   HOL Light).                                                             *)
+(*   the half-plane Re s > 0 are the points 1/2 + i g, and a sum over them   *)
+(*   is a sum over the ordinates (CM_ZERO_SUM_ORDINATES of                   *)
+(*   Extras/zero_pair_sums.ml).                                              *)
+(* - The inequality of Cauchy and Schwarz on an interval: the square of the  *)
+(*   absolute value of the integral of f over [a,b] is at most b - a times   *)
+(*   the integral of |f|^2 over [a,b] (CM_SEGMENT_SQUARE, from HOELDER_BOUND *)
+(*   of Multivariate/lpspaces.ml of HOL Light). It is used for the segment   *)
+(*   from x to x + 1, where b - a = 1.                                       *)
 (* - The integral of the averages. For a function q without negative         *)
-(*   values, the integral over x in [a,b] of the integral of q over          *)
-(*   [x, x + 1] is at most the integral of q over [a, b + 1]                 *)
-(*   (CM_MOVING_AVERAGE; by primitives, with no theorem on double            *)
-(*   integrals).                                                             *)
+(*   values and a window of length h >= 0, the integral over x in [a,b] of   *)
+(*   the integral of q over [x, x + h] is at most h times the integral of q  *)
+(*   over [a, b + h] (CM_MOVING_AVERAGE; by primitives, with no theorem on   *)
+(*   double integrals). It is used with h = 1.                               *)
 (* - The mean square of U. For 0 < X <= Y the integral of |U(y)|^2 over      *)
 (*   [X,Y] is at most C2 Y^2, whatever the height Th                         *)
 (*   (CM_ZERO_SUM_MEAN_SQUARE): by CM_MEAN_SQUARE of                         *)
-(*   Extras/zero_pair_sums.ml it is at most 4 Y^2 times the sum over the     *)
+(*   Extras/zero_pair_sums.ml it is at most 24 Y^2 times the sum over the    *)
 (*   pairs of ordinates g, h of                                              *)
-(*       m(g) m(h) / (|1/2 + i g| |1/2 + i h| (1 + |g - h|)),                *)
-(*   and these sums are bounded (CM_ZERO_PAIRS_SUBSET of that file).         *)
+(*       m(g) m(h) / (|1/2 + i g| |1/2 + i h| (1 + |g - h|)^2),              *)
+(*   each term is at most the term with 1 + |g - h| in the place of its      *)
+(*   square, and the sums of these are bounded (CM_ZERO_PAIRS_SUBSET of      *)
+(*   that file).                                                             *)
 (* - The theorem. Let X >= 2 and X <= x <= 2 X, and let s be the sum over    *)
 (*   the zeros. Then                                                         *)
 (*       |psi(x) - x| <= |s| + C1 sqrt x + log(x + 1) + 1/2                  *)
@@ -108,8 +111,9 @@
 (*   and the integral over [X, 2 X] of the right side is at most             *)
 (*       2 (integral of |U|^2 over [X, 2 X + 1]) + 4 (|C1| + 5)^2 X^2        *)
 (*         <= (18 |C2| + 4 (|C1| + 5)^2) X^2.                                *)
-(*   The left side is integrable, as psi does not decrease                   *)
-(*   (CM_PSI_SQUARE_INTEGRABLE).                                             *)
+(*   The left side is integrable (CM_PSI_SQUARE_INTEGRABLE): psi and x do    *)
+(*   not decrease (CM_PSI_MONOTONE), and the square of the difference of     *)
+(*   two such functions is integrable (CM_MONOTONE_SQUARE_INTEGRABLE).       *)
 (*                                                                           *)
 (* Lemmas:                                                                   *)
 (*   CM_SQRT_BOUNDS            for x >= 1: sqrt x >= 1,                      *)
@@ -124,23 +128,30 @@
 (*                             the interval [a, a + 1]                       *)
 (*   CM_KERNEL_PATH_INTEGRAL   z D(x,z) is the integral of u^z over the      *)
 (*                             segment from x to x + 1                       *)
-(*   CM_SEGMENT_SQUARE         the inequality of Cauchy and Schwarz on a     *)
-(*                             segment of length one                         *)
+(*   CM_SEGMENT_SQUARE         the inequality of Cauchy and Schwarz on an    *)
+(*                             interval [a,b]                                *)
 (*   CM_MOVING_AVERAGE         the integral over [a,b] of the integrals      *)
-(*                             over [x, x + 1] is at most the integral       *)
-(*                             over [a, b + 1]                               *)
+(*                             over [x, x + h] is at most h times the        *)
+(*                             integral over [a, b + h]                      *)
 (*   CM_ZERO_SUM_AVERAGE       the sum over the zeros of the explicit        *)
 (*                             formula is the integral of cm_zero_sum Th     *)
 (*                             over the segment from x to x + 1              *)
 (*   CM_ZERO_SUM_MEAN_SQUARE   the integral of |cm_zero_sum Th y|^2 over     *)
 (*                             [X,Y] is at most C Y^2                        *)
+(*   CM_PSI_MONOTONE           psi does not decrease                         *)
+(*   CM_MONOTONE_SQUARE_INTEGRABLE                                           *)
+(*                             the square of the difference of two           *)
+(*                             functions that do not decrease is integrable  *)
+(*                             over every interval                           *)
 (*   CM_PSI_SQUARE_INTEGRABLE  (psi(x) - x)^2 is integrable over every       *)
 (*                             interval                                      *)
+(* CM_SEGMENT_SQUARE and CM_MOVING_AVERAGE in these general forms,           *)
+(* CM_PSI_MONOTONE and CM_MONOTONE_SQUARE_INTEGRABLE are also cited by       *)
+(* Extras/selberg_mean_square.ml.                                            *)
 (*                                                                           *)
-(* Needs: Extras/zero_pair_sums.ml (CM_POWER_INTEGRAL, CM_ZEROS_ORDINATES,   *)
-(* CM_LINE_POINT, CM_ORDINATES_FINITE, CM_MEAN_SQUARE_INTEGRABLE,            *)
+(* Needs: Extras/zero_pair_sums.ml (CM_POWER_INTEGRAL,                       *)
+(* CM_ZERO_SUM_ORDINATES, CM_ORDINATES_FINITE, CM_MEAN_SQUARE_INTEGRABLE,    *)
 (* CM_MEAN_SQUARE, CM_ZERO_PAIRS_SUBSET) and, in its load,                   *)
-(* Extras/zero_counting.ml (RVM_ORDER_DERIVATIVE),                           *)
 (* Extras/von_koch_contour.ml (vk_kernel, VK_TRAPEZOID_SERIES,               *)
 (* VK_EXPLICIT_ZEROS, VK_LEFT_EDGE, VK_LOG_LE, VK_EXP_HALF_LOG),             *)
 (* Extras/von_koch_zeta.ml (VK_XI_LD_GOOD_HEIGHT), RH/rh_primes_zeta.ml      *)
@@ -164,14 +175,12 @@
 (* (INTERVAL_TRANSLATION), Multivariate/transcendentals.ml (log with         *)
 (* LOG_POS, LOG_LT_X and LOG_MONO_LE_IMP; rpow, RPOW_POW) and the core       *)
 (* (REAL_LE_LSQRT, REAL_LE_RSQRT, SQRT_POW_2, REAL_POW_LE2,                  *)
-(* SUM_SUBSET_SIMPLE).                                                       *)
+(* REAL_POW_MONO_INV, SUM_SUBSET_SIMPLE, SUM_LE).                            *)
 (* Priority: real.                                                           *)
 (* ========================================================================= *)
 
 type_invention_error := false;;
 needs "Extras/zero_pair_sums.ml";;
-type_invention_error := false;;
-needs "Extras/zero_counting.ml";;
 type_invention_error := false;;
 needs "Extras/von_koch_contour.ml";;
 type_invention_error := false;;
@@ -458,59 +467,63 @@ let CM_KERNEL_PATH_INTEGRAL = prove
   CONV_TAC COMPLEX_FIELD);;
 
 (* ------------------------------------------------------------------------- *)
-(* The inequality of Cauchy and Schwarz on a segment of length one: if i is  *)
-(* the integral of f over the segment from x to x + 1 of the real axis and   *)
-(* |f|^2 is integrable over [x, x + 1], then |i|^2 is at most the integral   *)
-(* of |f|^2. This is HOELDER_BOUND of Multivariate/lpspaces.ml of HOL Light  *)
-(* for the exponent 2 and the interval [x, x + 1], which has the measure 1:  *)
-(* the function f(t), t real, is measurable as it is integrable              *)
-(* (INTEGRABLE_IMP_MEASURABLE), and the real integral is the integral over   *)
-(* the interval (REAL_INTEGRAL).                                             *)
+(* The inequality of Cauchy and Schwarz on an interval: if i is the integral *)
+(* of a complex function f over [a,b] and |f|^2 is integrable over [a,b],    *)
+(* then |i|^2 is at most b - a times the integral of |f|^2. This is          *)
+(* HOELDER_BOUND of Multivariate/lpspaces.ml of HOL Light for the exponent 2 *)
+(* and the interval [a,b], which has the measure b - a: the function f is    *)
+(* measurable as it is integrable (INTEGRABLE_IMP_MEASURABLE), and the real  *)
+(* integral is the integral over the interval (REAL_INTEGRAL). For the       *)
+(* segment from x to x + 1 of the real axis the first hypothesis is a path   *)
+(* integral (CM_UNIT_SEGMENT_INTEGRAL), and the factor b - a is 1.           *)
 (* ------------------------------------------------------------------------- *)
 
 let CM_SEGMENT_SQUARE = prove
- (`!f i x. (f has_path_integral i) (linepath(Cx x,Cx(x + &1))) /\
-           (\y. norm(f(Cx y)) pow 2) real_integrable_on
-           real_interval[x,x + &1]
-           ==> norm i pow 2
-               <= real_integral (real_interval[x,x + &1])
-                                (\y. norm(f(Cx y)) pow 2)`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[CM_UNIT_SEGMENT_INTEGRAL] THEN
-  DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (fun th ->
+ (`!(f:real->complex) i a b.
+        a <= b /\
+        ((\t. f(drop t)) has_integral i) (interval[lift a,lift b]) /\
+        (\y. norm(f y) pow 2) real_integrable_on real_interval[a,b]
+        ==> norm i pow 2
+            <= (b - a) * real_integral (real_interval[a,b])
+                                       (\y. norm(f y) pow 2)`,
+  REPEAT GEN_TAC THEN
+  DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 ASSUME_TAC
+   (fun th ->
     SUBST1_TAC(MATCH_MP REAL_INTEGRAL th) THEN
     MP_TAC(MATCH_MP (REWRITE_RULE[IMP_CONJ] REAL_INTEGRAL_POS) th) THEN
     SUBST1_TAC(MATCH_MP REAL_INTEGRAL th) THEN
-    MP_TAC(REWRITE_RULE[REAL_INTEGRABLE_ON] th))) THEN
+    MP_TAC(REWRITE_RULE[REAL_INTEGRABLE_ON] th)))) THEN
   REWRITE_TAC[REAL_LE_POW_2; o_DEF; IMAGE_LIFT_REAL_INTERVAL] THEN
   DISCH_TAC THEN
+  DISCH_THEN(SUBST1_TAC o SYM o MATCH_MP
+   (REAL_ARITH `&0 <= d ==> abs d = d`)) THEN
   MP_TAC(ISPECL
-   [`\t. (f:complex->complex)(Cx(drop t))`;
-    `interval[lift x,lift(x + &1)]`; `&2`] HOELDER_BOUND) THEN
+   [`\t. (f:real->complex)(drop t)`;
+    `interval[lift a,lift b]`; `&2`] HOELDER_BOUND) THEN
   ASM_REWRITE_TAC[lspace; IN_ELIM_THM; RPOW_POW; MEASURABLE_INTERVAL;
-                  MEASURE_INTERVAL_1; LIFT_DROP; NORM_1;
-                  REAL_ARITH `x <= x + &1 /\ (x + &1) - x = &1`] THEN
+                  MEASURE_INTERVAL_1; LIFT_DROP; NORM_1] THEN
   CONV_TAC REAL_RAT_REDUCE_CONV THEN
-  REWRITE_TAC[RPOW_POW; REAL_POW_ONE; REAL_MUL_LID] THEN
+  REWRITE_TAC[RPOW_POW; REAL_POW_1] THEN
   FIRST_ASSUM(SUBST1_TAC o MATCH_MP INTEGRAL_UNIQUE) THEN
   ANTS_TAC THENL
    [ASM_MESON_TAC[INTEGRABLE_IMP_MEASURABLE; HAS_INTEGRAL_INTEGRABLE];
-    REAL_ARITH_TAC]);;
+    SIMP_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The integral of the averages. Let f be integrable over [a, b + 1] and     *)
-(* without negative values there. Then the integral of f over [x, x + 1] is  *)
-(* an integrable function of x on [a,b], and its integral over [a,b] is at   *)
-(* most the integral of f over [a, b + 1]. No theorem on double integrals    *)
-(* is used: let V(y) be the integral of f over [a,y], which is continuous,   *)
-(* does not decrease and is 0 at a, and let W(y) be the integral of V over   *)
-(* [a,y], which has the derivative V(y)                                      *)
-(* (REAL_INTEGRAL_HAS_REAL_DERIVATIVE). The integral of f over [x, x + 1]    *)
-(* is V(x + 1) - V(x), the derivative of W(x + 1) - W(x); so its integral    *)
-(* over [a,b] is                                                             *)
-(*   (W(b + 1) - W(b)) - (W(a + 1) - W(a))                                   *)
+(* The integral of the averages over a window of length h >= 0. Let f be     *)
+(* integrable over [a, b + h] and without negative values there. Then the    *)
+(* integral of f over [x, x + h] is an integrable function of x on [a,b],    *)
+(* and its integral over [a,b] is at most h times the integral of f over     *)
+(* [a, b + h]. No theorem on double integrals is used: let V(y) be the       *)
+(* integral of f over [a,y], which is continuous, does not decrease and is 0 *)
+(* at a, and let W(y) be the integral of V over [a,y], which has the         *)
+(* derivative V(y) (REAL_INTEGRAL_HAS_REAL_DERIVATIVE). The integral of f    *)
+(* over [x, x + h] is V(x + h) - V(x), the derivative of W(x + h) - W(x); so *)
+(* its integral over [a,b] is                                                *)
+(*   (W(b + h) - W(b)) - (W(a + h) - W(a))                                   *)
 (* (REAL_FUNDAMENTAL_THEOREM_OF_CALCULUS), the integral of V over            *)
-(* [b, b + 1], which is at most V(b + 1), minus the integral of V over       *)
-(* [a, a + 1], which is not negative. The lemma: the integrals of g over     *)
+(* [b, b + h], which is at most h V(b + h), minus the integral of V over     *)
+(* [a, a + h], which is not negative. The lemma: the integrals of g over     *)
 (* [a,d] and [a,c] differ by the integral over [c,d]                         *)
 (* (REAL_INTEGRAL_COMBINE).                                                  *)
 (* ------------------------------------------------------------------------- *)
@@ -536,23 +549,24 @@ let CM_MOVING_AVERAGE =
         REAL_INTEGRAL_COMBINE) THEN
       ASM_SIMP_TAC[REAL_LE_REFL] THEN REAL_ARITH_TAC]) in
   prove
-   (`!f a b. a <= b /\ f real_integrable_on real_interval[a,b + &1] /\
-             (!y. a <= y /\ y <= b + &1 ==> &0 <= f y)
-             ==> (\x. real_integral (real_interval[x,x + &1]) f)
-                 real_integrable_on real_interval[a,b] /\
-                 real_integral (real_interval[a,b])
-                               (\x. real_integral (real_interval[x,x + &1]) f)
-                 <= real_integral (real_interval[a,b + &1]) f`,
+   (`!f a b h.
+          a <= b /\ &0 <= h /\ f real_integrable_on real_interval[a,b + h] /\
+          (!y. a <= y /\ y <= b + h ==> &0 <= f y)
+          ==> (\x. real_integral (real_interval[x,x + h]) f)
+              real_integrable_on real_interval[a,b] /\
+              real_integral (real_interval[a,b])
+                            (\x. real_integral (real_interval[x,x + h]) f)
+              <= h * real_integral (real_interval[a,b + h]) f`,
     REPEAT GEN_TAC THEN STRIP_TAC THEN
     ABBREV_TAC `V = \y. real_integral (real_interval[a,y]) f` THEN
     SUBGOAL_THEN
-     `!c d. a <= c /\ c <= d /\ d <= b + &1
+     `!c d. a <= c /\ c <= d /\ d <= b + h
             ==> (V:real->real) d - V c =
                 real_integral (real_interval[c,d]) f /\
                 V c <= V d`
     (LABEL_TAC "V") THENL
      [REPEAT GEN_TAC THEN STRIP_TAC THEN
-      MP_TAC(ISPECL [`f:real->real`; `a:real`; `c:real`; `d:real`; `b + &1`]
+      MP_TAC(ISPECL [`f:real->real`; `a:real`; `c:real`; `d:real`; `b + h`]
         lemma) THEN
       ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
       MP_TAC(ISPECL [`f:real->real`; `real_interval[c:real,d]`]
@@ -562,7 +576,7 @@ let CM_MOVING_AVERAGE =
         ASM_REAL_ARITH_TAC;
         EXPAND_TAC "V" THEN ASM_REAL_ARITH_TAC];
       ALL_TAC] THEN
-    SUBGOAL_THEN `(V:real->real) real_continuous_on real_interval[a,b + &1]`
+    SUBGOAL_THEN `(V:real->real) real_continuous_on real_interval[a,b + h]`
     ASSUME_TAC THENL
      [EXPAND_TAC "V" THEN
       MATCH_MP_TAC REAL_INDEFINITE_INTEGRAL_CONTINUOUS_RIGHT THEN
@@ -570,77 +584,77 @@ let CM_MOVING_AVERAGE =
       ALL_TAC] THEN
     ABBREV_TAC `W = \y. real_integral (real_interval[a,y]) V` THEN
     SUBGOAL_THEN
-     `!c d. a <= c /\ c <= d /\ d <= b + &1
+     `!c d. a <= c /\ c <= d /\ d <= b + h
             ==> V real_integrable_on real_interval[c,d] /\
                 (W:real->real) d - W c =
                 real_integral (real_interval[c,d]) V`
     (LABEL_TAC "W") THENL
      [REPEAT GEN_TAC THEN STRIP_TAC THEN
-      MP_TAC(ISPECL [`V:real->real`; `a:real`; `c:real`; `d:real`; `b + &1`]
+      MP_TAC(ISPECL [`V:real->real`; `a:real`; `c:real`; `d:real`; `b + h`]
         lemma) THEN
       ASM_SIMP_TAC[REAL_INTEGRABLE_CONTINUOUS] THEN EXPAND_TAC "W" THEN
       SIMP_TAC[];
       ALL_TAC] THEN
     SUBGOAL_THEN
-     `!y. y IN real_interval[a,b + &1]
+     `!y. y IN real_interval[a,b + h]
           ==> ((W:real->real) has_real_derivative V y)
-              (atreal y within real_interval[a,b + &1])`
+              (atreal y within real_interval[a,b + h])`
     (LABEL_TAC "dW") THENL
      [EXPAND_TAC "W" THEN MATCH_MP_TAC REAL_INTEGRAL_HAS_REAL_DERIVATIVE THEN
       ASM_REWRITE_TAC[];
       ALL_TAC] THEN
     MP_TAC(ISPECL
-     [`\x. (W:real->real)(x + &1) - W x`; `\x. (V:real->real)(x + &1) - V x`;
+     [`\x. (W:real->real)(x + h) - W x`; `\x. (V:real->real)(x + h) - V x`;
       `a:real`; `b:real`] REAL_FUNDAMENTAL_THEOREM_OF_CALCULUS) THEN
     ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
      [X_GEN_TAC `x:real` THEN REWRITE_TAC[IN_REAL_INTERVAL] THEN STRIP_TAC THEN
       MATCH_MP_TAC HAS_REAL_DERIVATIVE_SUB THEN REWRITE_TAC[ETA_AX] THEN
       CONJ_TAC THENL
        [MP_TAC(ISPECL
-         [`\x:real. x + &1`; `W:real->real`; `&1`; `(V:real->real)(x + &1)`;
+         [`\x:real. x + h`; `W:real->real`; `&1`; `(V:real->real)(x + h)`;
           `x:real`; `real_interval[a,b]`] REAL_DIFF_CHAIN_WITHIN) THEN
         REWRITE_TAC[o_DEF; REAL_MUL_RID] THEN DISCH_THEN MATCH_MP_TAC THEN
         CONJ_TAC THENL [REAL_DIFF_TAC THEN REAL_ARITH_TAC; ALL_TAC];
         ALL_TAC] THEN
       MATCH_MP_TAC HAS_REAL_DERIVATIVE_WITHIN_SUBSET THEN
-      EXISTS_TAC `real_interval[a,b + &1]` THEN
+      EXISTS_TAC `real_interval[a,b + h]` THEN
       (CONJ_TAC THENL
         [USE_THEN "dW" MATCH_MP_TAC THEN REWRITE_TAC[IN_REAL_INTERVAL] THEN
          ASM_REAL_ARITH_TAC;
          REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_REAL_INTERVAL] THEN
-         REAL_ARITH_TAC]);
+         ASM_REAL_ARITH_TAC]);
       DISCH_TAC] THEN
     SUBGOAL_THEN
-     `((\x. real_integral (real_interval[x,x + &1]) f) has_real_integral
-       ((W:real->real)(b + &1) - W b) - (W(a + &1) - W a))
+     `((\x. real_integral (real_interval[x,x + h]) f) has_real_integral
+       ((W:real->real)(b + h) - W b) - (W(a + h) - W a))
       (real_interval[a,b])`
     ASSUME_TAC THENL
      [MATCH_MP_TAC HAS_REAL_INTEGRAL_EQ THEN
-      EXISTS_TAC `\x. (V:real->real)(x + &1) - V x` THEN
+      EXISTS_TAC `\x. (V:real->real)(x + h) - V x` THEN
       ASM_REWRITE_TAC[IN_REAL_INTERVAL] THEN REPEAT STRIP_TAC THEN
-      USE_THEN "V" (MP_TAC o SPECL [`x:real`; `x + &1`]) THEN
+      USE_THEN "V" (MP_TAC o SPECL [`x:real`; `x + h`]) THEN
       ANTS_TAC THENL [ASM_REAL_ARITH_TAC; SIMP_TAC[]];
       ALL_TAC] THEN
     CONJ_TAC THENL [ASM_MESON_TAC[real_integrable_on]; ALL_TAC] THEN
     FIRST_X_ASSUM(SUBST1_TAC o MATCH_MP REAL_INTEGRAL_UNIQUE) THEN
-    USE_THEN "W" (MP_TAC o SPECL [`a:real`; `a + &1`]) THEN
-    USE_THEN "W" (MP_TAC o SPECL [`b:real`; `b + &1`]) THEN
+    USE_THEN "W" (MP_TAC o SPECL [`a:real`; `a + h`]) THEN
+    USE_THEN "W" (MP_TAC o SPECL [`b:real`; `b + h`]) THEN
     REPEAT(ANTS_TAC THENL [ASM_REAL_ARITH_TAC; STRIP_TAC]) THEN
-    SUBGOAL_THEN `real_integral (real_interval[a,b + &1]) f = V(b + &1)`
+    SUBGOAL_THEN `real_integral (real_interval[a,b + h]) f = V(b + h)`
     SUBST1_TAC THENL [EXPAND_TAC "V" THEN REFL_TAC; ALL_TAC] THEN
     SUBGOAL_THEN
-     `&0 <= real_integral (real_interval[a,a + &1]) V /\
-      real_integral (real_interval[b,b + &1]) V
-      <= (V:real->real)(b + &1) * ((b + &1) - b)`
+     `&0 <= real_integral (real_interval[a,a + h]) V /\
+      real_integral (real_interval[b,b + h]) V
+      <= (V:real->real)(b + h) * ((b + h) - b)`
     MP_TAC THENL
      [CONJ_TAC THENL
        [MATCH_MP_TAC REAL_INTEGRAL_POS; MATCH_MP_TAC REAL_INTEGRAL_UBOUND] THEN
-      ASM_REWRITE_TAC[IN_REAL_INTERVAL; REAL_ARITH `b <= b + &1`] THEN
+      ASM_REWRITE_TAC[IN_REAL_INTERVAL; REAL_LE_ADDR] THEN
       X_GEN_TAC `y:real` THEN STRIP_TAC THENL
        [USE_THEN "V" (MP_TAC o SPECL [`a:real`; `y:real`]) THEN
         EXPAND_TAC "V" THEN REWRITE_TAC[REAL_INTEGRAL_REFL] THEN
         ASM_REAL_ARITH_TAC;
-        USE_THEN "V" (MP_TAC o SPECL [`y:real`; `b + &1`]) THEN
+        USE_THEN "V" (MP_TAC o SPECL [`y:real`; `b + h`]) THEN
         ASM_REAL_ARITH_TAC];
       ASM_REAL_ARITH_TAC]);;
 
@@ -650,13 +664,11 @@ let CM_MOVING_AVERAGE =
 (* where m(g) is the order of zeta at 1/2 + i g. For x > 0 its integral      *)
 (* over the segment from x to x + 1 is the sum of m(rho) vk_kernel x rho     *)
 (* over the zeros rho of Z in the half-plane Re s > 0 with |Im rho| < Th,    *)
-(* the sum of VK_EXPLICIT_ZEROS. For these zeros are the points 1/2 + i g    *)
-(* (CM_ZEROS_ORDINATES of Extras/zero_pair_sums.ml; the sum is carried over  *)
-(* by VSUM_IMAGE), the order rh_primes_zeta_order of Z at such a point,      *)
-(* which is not the point 1 (CM_LINE_POINT of that file), is m(g)            *)
-(* (RVM_ORDER_DERIVATIVE of Extras/zero_counting.ml), the ordinates are      *)
-(* finitely many (CM_ORDINATES_FINITE of Extras/zero_pair_sums.ml), and      *)
-(* each term has its integral by CM_KERNEL_PATH_INTEGRAL.                    *)
+(* the sum of VK_EXPLICIT_ZEROS. For that sum is the sum of                  *)
+(* m(g) vk_kernel x (1/2 + i g) over these ordinates (CM_ZERO_SUM_ORDINATES  *)
+(* of Extras/zero_pair_sums.ml), the ordinates are finitely many             *)
+(* (CM_ORDINATES_FINITE of that file), and each term has its integral by     *)
+(* CM_KERNEL_PATH_INTEGRAL.                                                  *)
 (* ------------------------------------------------------------------------- *)
 
 let cm_zero_sum = new_definition
@@ -677,12 +689,7 @@ let CM_ZERO_SUM_AVERAGE = prove
               (linepath(Cx x,Cx(x + &1)))`,
   REPEAT STRIP_TAC THEN
   REWRITE_TAC[REWRITE_RULE[]
-   (SPEC `\g:real. abs g < Th` CM_ZEROS_ORDINATES)] THEN
-  MP_TAC(ISPECL
-   [`\g. Cx(&1 / &2) + ii * Cx g`;
-    `\z. Cx(&(rh_primes_zeta_order z)) * vk_kernel x z`;
-    `{g | abs g < Th /\ riemann_zeta(Cx(&1 / &2) + ii * Cx g) = Cx(&0)}`]
-   VSUM_IMAGE) THEN
+   (ISPECL [`\g:real. abs g < Th`; `vk_kernel x`] CM_ZERO_SUM_ORDINATES)] THEN
   SUBGOAL_THEN
    `FINITE {g | abs g < Th /\
                 riemann_zeta(Cx(&1 / &2) + ii * Cx g) = Cx(&0)}`
@@ -693,12 +700,6 @@ let CM_ZERO_SUM_AVERAGE = prove
            riemann_zeta(Cx(&1 / &2) + ii * Cx g) = Cx(&0)}` THEN
     SIMP_TAC[CM_ORDINATES_FINITE; SUBSET; IN_ELIM_THM; REAL_LT_IMP_LE];
     ALL_TAC] THEN
-  ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
-   [REPEAT GEN_TAC THEN
-    DISCH_THEN(MP_TAC o AP_TERM `Im` o CONJUNCT2 o CONJUNCT2) THEN
-    REWRITE_TAC[IM_ADD; IM_CX; IM_MUL_II; RE_CX] THEN REAL_ARITH_TAC;
-    DISCH_THEN SUBST1_TAC] THEN
-  REWRITE_TAC[o_DEF] THEN
   GEN_REWRITE_TAC (RATOR_CONV o LAND_CONV) [GSYM ETA_AX] THEN
   REWRITE_TAC[cm_zero_sum] THEN
   MATCH_MP_TAC HAS_PATH_INTEGRAL_VSUM THEN ASM_REWRITE_TAC[] THEN
@@ -713,7 +714,7 @@ let CM_ZERO_SUM_AVERAGE = prove
     ALL_TAC] THEN
   MP_TAC(SPECL [`x:real`; `Cx(&1 / &2) + ii * Cx g`]
     CM_KERNEL_PATH_INTEGRAL) THEN
-  ASM_SIMP_TAC[RVM_ORDER_DERIVATIVE; CM_LINE_POINT] THEN
+  ASM_REWRITE_TAC[] THEN
   ABBREV_TAC
    `m = minimal k. ~(higher_complex_derivative k riemann_zeta
                        (Cx(&1 / &2) + ii * Cx g) = Cx(&0))` THEN
@@ -729,10 +730,12 @@ let CM_ZERO_SUM_AVERAGE = prove
 (* |cm_zero_sum Th y|^2 of the real variable y is integrable over [X,Y]      *)
 (* (CM_MEAN_SQUARE_INTEGRABLE of Extras/zero_pair_sums.ml), and its          *)
 (* integral is at most C Y^2, whatever the height Th: by CM_MEAN_SQUARE of   *)
-(* that file, with c(g) = m(g) / (1/2 + i g), it is at most 4 Y^2 times the  *)
+(* that file, with c(g) = m(g) / (1/2 + i g), it is at most 24 Y^2 times the *)
 (* sum over the pairs of ordinates g, h with |g|, |h| < Th of                *)
-(*   m(g) m(h) / (|1/2 + i g| |1/2 + i h| (1 + |g - h|)),                    *)
-(* and these sums are bounded (CM_ZERO_PAIRS_SUBSET of that file).           *)
+(*   m(g) m(h) / (|1/2 + i g| |1/2 + i h| (1 + |g - h|)^2).                  *)
+(* Each term is at most the term with 1 + |g - h| in the place of its        *)
+(* square, as 1 / (1 + |g - h|) <= 1, and the sums of these are bounded      *)
+(* (CM_ZERO_PAIRS_SUBSET of that file).                                      *)
 (* ------------------------------------------------------------------------- *)
 
 let CM_ZERO_SUM_MEAN_SQUARE = prove
@@ -742,7 +745,7 @@ let CM_ZERO_SUM_MEAN_SQUARE = prove
                     real_integral (real_interval[X,Y])
                                   (\y. norm(cm_zero_sum Th (Cx y)) pow 2)
                     <= C * Y pow 2`,
-  X_CHOOSE_TAC `C:real` CM_ZERO_PAIRS_SUBSET THEN EXISTS_TAC `&4 * C` THEN
+  X_CHOOSE_TAC `C:real` CM_ZERO_PAIRS_SUBSET THEN EXISTS_TAC `&24 * C` THEN
   REPEAT GEN_TAC THEN STRIP_TAC THEN REWRITE_TAC[cm_zero_sum] THEN
   ABBREV_TAC
    `S = {g | abs g < Th /\
@@ -771,37 +774,52 @@ let CM_ZERO_SUM_MEAN_SQUARE = prove
   ASM_REWRITE_TAC[COMPLEX_NORM_DIV; COMPLEX_NORM_CX; REAL_ABS_NUM; REAL_FIELD
    `(a / p) * (b / q) / d = a * b / (p * q * d)`] THEN
   MATCH_MP_TAC(REAL_ARITH
-   `y * s <= y * c ==> i <= &4 * y * s ==> i <= (&4 * c) * y`) THEN
+   `y * s <= y * c ==> i <= &24 * y * s ==> i <= (&24 * c) * y`) THEN
   MATCH_MP_TAC REAL_LE_LMUL THEN REWRITE_TAC[REAL_LE_POW_2] THEN
-  FIRST_X_ASSUM MATCH_MP_TAC THEN EXISTS_TAC `Th:real` THEN
-  ASM_REWRITE_TAC[]);;
+  FIRST_X_ASSUM(MP_TAC o SPECL [`Th:real`; `S:real->bool`]) THEN
+  ASM_REWRITE_TAC[] THEN
+  MATCH_MP_TAC(REAL_ARITH `s <= t ==> t <= c ==> s <= c`) THEN
+  MATCH_MP_TAC SUM_LE THEN ASM_REWRITE_TAC[] THEN
+  X_GEN_TAC `g:real` THEN DISCH_TAC THEN
+  MATCH_MP_TAC SUM_LE THEN ASM_REWRITE_TAC[] THEN
+  X_GEN_TAC `h:real` THEN DISCH_TAC THEN
+  REWRITE_TAC[real_div; REAL_INV_MUL; REAL_INV_POW] THEN
+  REPEAT(MATCH_MP_TAC REAL_LE_LMUL THEN
+         REWRITE_TAC[REAL_POS; REAL_LE_INV_EQ; NORM_POS_LE]) THEN
+  GEN_REWRITE_TAC RAND_CONV [GSYM REAL_POW_1] THEN
+  MATCH_MP_TAC REAL_POW_MONO_INV THEN
+  REWRITE_TAC[REAL_LE_INV_EQ; ARITH] THEN CONJ_TAC THENL
+   [REAL_ARITH_TAC; MATCH_MP_TAC REAL_INV_LE_1 THEN REAL_ARITH_TAC]);;
 
 (* ------------------------------------------------------------------------- *)
-(* The integrand of the theorem is integrable over every interval. psi does  *)
-(* not decrease, as Lambda has no negative value, so psi(x) - x is the       *)
-(* difference of two functions that do not decrease and is integrable        *)
-(* (REAL_INTEGRABLE_INCREASING); and                                         *)
-(*   (psi(x) - x)^2 = psi(x) (psi(x) - x) - x (psi(x) - x),                  *)
+(* psi does not decrease: for x <= y the n <= x are among the n <= y, and    *)
+(* Lambda has no negative value (MANGOLDT_POS_LE).                           *)
+(* ------------------------------------------------------------------------- *)
+
+let CM_PSI_MONOTONE = prove
+ (`!x y. x <= y
+         ==> sum {n | 1 <= n /\ &n <= x} mangoldt
+             <= sum {n | 1 <= n /\ &n <= y} mangoldt`,
+  REPEAT STRIP_TAC THEN MATCH_MP_TAC SUM_SUBSET_SIMPLE THEN
+  REWRITE_TAC[FINITE_NUM_RANGE_LE; MANGOLDT_POS_LE; SUBSET; IN_ELIM_THM] THEN
+  GEN_TAC THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC);;
+
+(* ------------------------------------------------------------------------- *)
+(* The square of the difference of two functions that do not decrease is     *)
+(* integrable over every interval. For f - g is integrable                   *)
+(* (REAL_INTEGRABLE_INCREASING), and                                         *)
+(*   (f - g)^2 = f (f - g) - g (f - g),                                      *)
 (* where both terms are the product of an integrable function and a          *)
 (* function that does not decrease (REAL_INTEGRABLE_INCREASING_PRODUCT).     *)
 (* ------------------------------------------------------------------------- *)
 
-let CM_PSI_SQUARE_INTEGRABLE = prove
- (`!a b. (\x. (sum {n | 1 <= n /\ &n <= x} mangoldt - x) pow 2)
-         real_integrable_on real_interval[a,b]`,
-  REPEAT GEN_TAC THEN
+let CM_MONOTONE_SQUARE_INTEGRABLE = prove
+ (`!(f:real->real) g a b.
+        (!x y. x <= y ==> f x <= f y) /\ (!x y. x <= y ==> g x <= g y)
+        ==> (\x. (f x - g x) pow 2) real_integrable_on real_interval[a,b]`,
+  REPEAT STRIP_TAC THEN
   SUBGOAL_THEN
-   `!x y. x <= y
-          ==> sum {n | 1 <= n /\ &n <= x} mangoldt
-              <= sum {n | 1 <= n /\ &n <= y} mangoldt`
-  ASSUME_TAC THENL
-   [REPEAT STRIP_TAC THEN MATCH_MP_TAC SUM_SUBSET_SIMPLE THEN
-    REWRITE_TAC[FINITE_NUM_RANGE_LE; MANGOLDT_POS_LE; SUBSET; IN_ELIM_THM] THEN
-    GEN_TAC THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC;
-    ALL_TAC] THEN
-  SUBGOAL_THEN
-   `(\x. sum {n | 1 <= n /\ &n <= x} mangoldt - x)
-    real_integrable_on real_interval[a,b]`
+   `(\x. (f:real->real) x - g x) real_integrable_on real_interval[a,b]`
   ASSUME_TAC THENL
    [MATCH_MP_TAC REAL_INTEGRABLE_SUB THEN CONJ_TAC THEN
     MATCH_MP_TAC REAL_INTEGRABLE_INCREASING THEN ASM_SIMP_TAC[];
@@ -811,14 +829,29 @@ let CM_PSI_SQUARE_INTEGRABLE = prove
   MATCH_MP_TAC REAL_INTEGRABLE_INCREASING_PRODUCT THEN ASM_SIMP_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
+(* The integrand of the theorem is integrable over every interval: the case  *)
+(* of the lemma above in which f is psi and g is the identity.               *)
+(* ------------------------------------------------------------------------- *)
+
+let CM_PSI_SQUARE_INTEGRABLE = prove
+ (`!a b. (\x. (sum {n | 1 <= n /\ &n <= x} mangoldt - x) pow 2)
+         real_integrable_on real_interval[a,b]`,
+  REPEAT GEN_TAC THEN
+  MP_TAC(ISPECL
+   [`\x. sum {n | 1 <= n /\ &n <= x} mangoldt`; `\x:real. x`;
+    `a:real`; `b:real`] CM_MONOTONE_SQUARE_INTEGRABLE) THEN
+  REWRITE_TAC[CM_PSI_MONOTONE]);;
+
+(* ------------------------------------------------------------------------- *)
 (* Cramer's mean value theorem. Let X >= 2, let Th be the height of          *)
 (* CM_EXPLICIT_AVERAGE and q(y) = |cm_zero_sum Th y|^2, which is integrable  *)
 (* over [X, 2 X + 1] with an integral of at most C2 (2 X + 1)^2 <= 9 C2 X^2  *)
 (* (CM_ZERO_SUM_MEAN_SQUARE). For X <= x <= 2 X let s be the sum over the    *)
 (* zeros of the explicit formula. It is the integral of cm_zero_sum Th over  *)
-(* the segment from x to x + 1 (CM_ZERO_SUM_AVERAGE), so |s|^2 is at most    *)
-(* the integral of q over [x, x + 1] (CM_SEGMENT_SQUARE). With               *)
-(* A = P(x + 1) - P(x),                                                      *)
+(* the segment from x to x + 1 (CM_ZERO_SUM_AVERAGE), which is an integral   *)
+(* over the interval [x, x + 1] (CM_UNIT_SEGMENT_INTEGRAL), so |s|^2 is at   *)
+(* most the integral of q over [x, x + 1] (CM_SEGMENT_SQUARE for an interval *)
+(* of length one). With A = P(x + 1) - P(x),                                 *)
 (*   |psi(x) - x| <= |psi(x) - A| + |A - (x + 1/2)| + 1/2                    *)
 (*                <= log(x + 1) + (C1 sqrt x + |s|) + 1/2                    *)
 (*                <= |s| + (|C1| + 5) sqrt x                                 *)
@@ -827,8 +860,8 @@ let CM_PSI_SQUARE_INTEGRABLE = prove
 (*   (psi(x) - x)^2 <= 2 (the integral of q over [x, x + 1])                 *)
 (*                     + 4 (|C1| + 5)^2 X.                                   *)
 (* The right side is integrable over [X, 2 X], and its integral is at most   *)
-(* twice the integral of q over [X, 2 X + 1] (CM_MOVING_AVERAGE) and         *)
-(* 4 (|C1| + 5)^2 X^2.                                                       *)
+(* twice the integral of q over [X, 2 X + 1] (CM_MOVING_AVERAGE for the      *)
+(* window of length one) and 4 (|C1| + 5)^2 X^2.                             *)
 (* ------------------------------------------------------------------------- *)
 
 let CRAMER_MEAN_VALUE = prove
@@ -849,8 +882,9 @@ let CRAMER_MEAN_VALUE = prove
   REMOVE_THEN "mean" (MP_TAC o SPECL [`X:real`; `&2 * X + &1`; `Th:real`]) THEN
   ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
   ABBREV_TAC `q = \y. norm(cm_zero_sum Th (Cx y)) pow 2` THEN STRIP_TAC THEN
-  MP_TAC(ISPECL [`q:real->real`; `X:real`; `&2 * X`] CM_MOVING_AVERAGE) THEN
-  ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
+  MP_TAC(ISPECL [`q:real->real`; `X:real`; `&2 * X`; `&1`]
+    CM_MOVING_AVERAGE) THEN
+  ASM_REWRITE_TAC[REAL_POS; REAL_MUL_LID] THEN ANTS_TAC THENL
    [CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN EXPAND_TAC "q" THEN
     REWRITE_TAC[REAL_LE_POW_2];
     STRIP_TAC] THEN
@@ -862,12 +896,14 @@ let CRAMER_MEAN_VALUE = prove
   ASSUME_TAC THENL
    [X_GEN_TAC `x:real` THEN REWRITE_TAC[IN_REAL_INTERVAL] THEN STRIP_TAC THEN
     MP_TAC(ISPECL
-     [`cm_zero_sum Th`;
+     [`\y. cm_zero_sum Th (Cx y)`;
       `vsum {z | rh_zeta_continuation z = Cx(&0) /\ &0 < Re z /\
                  abs(Im z) < Th}
             (\z. Cx(&(rh_primes_zeta_order z)) * vk_kernel x z)`;
-      `x:real`] CM_SEGMENT_SQUARE) THEN
-    ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
+      `x:real`; `x + &1`] CM_SEGMENT_SQUARE) THEN
+    ASM_REWRITE_TAC[GSYM CM_UNIT_SEGMENT_INTEGRAL; ETA_AX; REAL_MUL_LID;
+                    REAL_ARITH `x <= x + &1 /\ (x + &1) - x = &1`] THEN
+    ANTS_TAC THENL
      [CONJ_TAC THENL
        [MATCH_MP_TAC CM_ZERO_SUM_AVERAGE THEN ASM_REAL_ARITH_TAC;
         MATCH_MP_TAC REAL_INTEGRABLE_SUBINTERVAL THEN

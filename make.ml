@@ -50,6 +50,13 @@
 (*   Cramer's mean value theorem                                             *)
 (*   Hasse's densities of the primes by the order of a number                *)
 (*   the divisor problems of Piltz and of Dirichlet                          *)
+(*   Landau's formula for the zeros of the zeta function                     *)
+(*   the explicit formula of von Mangoldt with a sharp cut                   *)
+(*   the theorem of Mason and Stothers, and Fermat for polynomials           *)
+(*   Littlewood's bounds and counts for Dirichlet L-functions                *)
+(*   Selberg's theorem on primes in almost all short intervals               *)
+(*   the zeros of xi: partial fractions, Hadamard's product, Li's criterion  *)
+(*   squarefree values of polynomials                                        *)
 (*                                                                           *)
 (* Start HOL Light in the root directory of this repository and say          *)
 (*                                                                           *)
@@ -177,3 +184,23 @@ needs "Extras/hasse_density.ml";;
 needs "Extras/piltz_divisor_problem.ml";;
 
 needs "Extras/dirichlet_divisor_problem.ml";;
+
+needs "Extras/landau_formula.ml";;
+
+needs "Extras/explicit_formula.ml";;
+
+needs "Extras/mason_stothers.ml";;
+
+needs "Extras/littlewood_critical_lfunctions.ml";;
+
+needs "Extras/lfunction_zero_gaps.ml";;
+
+needs "Extras/primes_almost_all_intervals.ml";;
+
+needs "Extras/li_criterion.ml";;
+
+needs "Extras/xi_hadamard_product.ml";;
+
+needs "Extras/zeta_zeros_inverse_squares.ml";;
+
+needs "Extras/abc_app_squarefree_values.ml";;

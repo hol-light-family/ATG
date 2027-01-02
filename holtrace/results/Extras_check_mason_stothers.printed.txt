@@ -1,0 +1,40 @@
+MASON_STOTHERS =
+  |- forall a b c l m n.
+       ~(a l = Cx (&0)) /\
+       ~(b m = Cx (&0)) /\
+       ~(c n = Cx (&0)) /\
+       ~(l = 0 /\ m = 0 /\ n = 0) /\
+       (forall z.
+            vsum (0..l) (\i. a i * z pow i) + vsum (0..m) (\i. b i * z pow i) =
+            vsum (0..n) (\i. c i * z pow i)) /\
+       ~(exists z.
+             vsum (0..l) (\i. a i * z pow i) = Cx (&0) /\
+             vsum (0..m) (\i. b i * z pow i) = Cx (&0))
+       ==> MAX l (MAX m n) <
+           CARD
+           {z | vsum (0..l) (\i. a i * z pow i) *
+                vsum (0..m) (\i. b i * z pow i) *
+                vsum (0..n) (\i. c i * z pow i) =
+                Cx (&0)}
+hypotheses of the theorem: 0
+
+POLYNOMIAL_FERMAT =
+  |- forall x y z l m n k.
+       3 <= k /\
+       ~(x l = Cx (&0)) /\
+       ~(y m = Cx (&0)) /\
+       ~(z n = Cx (&0)) /\
+       ~(l = 0 /\ m = 0 /\ n = 0) /\
+       ~(exists w.
+             vsum (0..l) (\i. x i * w pow i) = Cx (&0) /\
+             vsum (0..m) (\i. y i * w pow i) = Cx (&0))
+       ==> ~(forall w.
+                 vsum (0..l) (\i. x i * w pow i) pow k +
+                 vsum (0..m) (\i. y i * w pow i) pow k =
+                 vsum (0..n) (\i. z i * w pow i) pow k)
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

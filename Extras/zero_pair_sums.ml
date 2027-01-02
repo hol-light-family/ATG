@@ -1,7 +1,7 @@
 (* ========================================================================= *)
-(* Two lemmas for Cramer's mean value theorem: the mean square of a sum of   *)
-(* powers y^(1/2 + i g), and the sum over the pairs of the zeros of the      *)
-(* Riemann zeta function.                                                    *)
+(* Two lemmas for the mean value theorems of Cramer and of Selberg: the mean *)
+(* square of a sum of powers y^(1/2 + i g), and the sum over the pairs of    *)
+(* the zeros of the Riemann zeta function.                                   *)
 (*                                                                           *)
 (*   CM_MEAN_SQUARE                                                          *)
 (*     |- !S c X Y.                                                          *)
@@ -11,9 +11,9 @@
 (*                                      Cx y cpow                            *)
 (*                                      (Cx(&1 / &2) + ii * Cx g)))          *)
 (*                     pow 2)                                                *)
-(*              <= &4 * Y pow 2 *                                            *)
+(*              <= &24 * Y pow 2 *                                           *)
 (*                 sum S (\g. sum S (\h. norm(c g) * norm(c h) /             *)
-(*                                       (&1 + abs(g - h))))                 *)
+(*                                       (&1 + abs(g - h)) pow 2))           *)
 (*   CM_ZERO_PAIRS                                                           *)
 (*     |- ?C. !T. sum {g | abs g <= T /\                                     *)
 (*                         riemann_zeta(Cx(&1 / &2) + ii * Cx g) = Cx(&0)}   *)
@@ -38,8 +38,8 @@
 (* In the usual notation. Let S be a finite set of real numbers, c a complex *)
 (* function on S and 0 < X <= Y. The integral over [X,Y] of                  *)
 (*   |U(y)|^2,   U(y) = the sum over g in S of c(g) y^(1/2 + i g),           *)
-(* is at most 4 Y^2 times the sum over the pairs g, h in S of                *)
-(*   |c(g)| |c(h)| / (1 + |g - h|).                                          *)
+(* is at most 24 Y^2 times the sum over the pairs g, h in S of               *)
+(*   |c(g)| |c(h)| / (1 + |g - h|)^2.                                        *)
 (* This is the first statement; there is no zeta function in it. For the     *)
 (* second, the real numbers g with zeta(1/2 + i g) = 0 are called ordinates, *)
 (* as in Extras/zero_ordinates.ml; rho = 1/2 + i g is the zero, and m(g) is  *)
@@ -53,12 +53,20 @@
 (* theorem, that the integral of (psi(x) - x)^2 over [X,2X] is O(X^2)        *)
 (* (Extras/cramer_mean_value.ml): psi(x) - x is, up to small terms, an       *)
 (* average of the sums of m(g) y^rho / rho over the zeros, and the first     *)
-(* lemma with c(g) = m(g) / rho bounds the mean square of such a sum by the  *)
-(* double sum of the second. See H. Cramer, "Ein Mittelwertsatz in der       *)
+(* lemma with c(g) = m(g) / rho bounds the mean square of such a sum by a    *)
+(* double sum that is, term by term, at most the double sum of the second.   *)
+(* The square of 1 + |g - h| in the first lemma is what the mean square of   *)
+(* psi(x + h) - psi(x) - h over [X,2X] needs (A. Selberg (1943);             *)
+(* Extras/selberg_mean_square.ml, with the sums over the pairs of the zeros  *)
+(* of Extras/zero_pairs_low_high.ml): with the first power of 1 + |g - h| a  *)
+(* logarithm would be lost there. See H. Cramer, "Ein Mittelwertsatz in der  *)
 (* Primzahltheorie", Mathematische Zeitschrift 12 (1922), 147-153, and       *)
 (* H. L. Montgomery and R. C. Vaughan, Multiplicative number theory I,       *)
-(* chapter 13. The constant 4 of the first lemma is not the best one, and    *)
-(* the second lemma says only that a constant exists.                        *)
+(* chapter 13; for the mean square of the primes in short intervals see      *)
+(* B. Saffari and R. C. Vaughan, "On the fractional parts of x/n and related *)
+(* sequences. II", Annales de l'Institut Fourier 27 (1977), no. 2, 1-30. The *)
+(* constant 24 of the first lemma is not the best one, and the second lemma  *)
+(* says only that a constant exists.                                         *)
 (*                                                                           *)
 (* The statements have no hypothesis. The first is analysis and uses none.   *)
 (* The second is about the zeros on the critical line; in the books it is a  *)
@@ -89,15 +97,28 @@
 (*                                                                           *)
 (* The mean square. The function y^w of y > 0 has the primitive              *)
 (* y^(w + 1) / (w + 1), for w other than -1 (CM_POWER_INTEGRAL). So for      *)
-(* 0 < X <= Y the integral of Re(a y^(1 + i u)) over [X,Y] is the real part  *)
-(* of a (Y^(2 + i u) - X^(2 + i u)) / (2 + i u), which is at most            *)
+(* 0 < X <= Y the integral of Re(a y^w) over [X,Y] is the real part of       *)
+(* a (Y^(w + 1) - X^(w + 1)) / (w + 1) (CM_POWER_MEAN_INTEGRAL); for         *)
+(* w = 1 + i u it is at most                                                 *)
 (*   |a| (Y^2 + X^2) / |2 + i u| <= 4 Y^2 |a| / (1 + |u|)                    *)
 (* in absolute value, as 2 |2 + i u| >= 2 + |u| (CM_POWER_MEAN). For y > 0   *)
 (* the square |U(y)|^2 is the double sum of                                  *)
 (* Re(c(g) cnj(c(h)) y^(1 + i (g - h))) (CM_SQUARE_EXPAND); its integral     *)
 (* over [X,Y] is the double sum of the integrals of these functions          *)
 (* (CM_MEAN_SQUARE_INTEGRAL), and it is integrable over every interval       *)
-(* [X,Y] with X > 0 (CM_MEAN_SQUARE_INTEGRABLE).                             *)
+(* [X,Y] with X > 0 (CM_MEAN_SQUARE_INTEGRABLE). This gives each pair g, h   *)
+(* the factor 1 / (1 + |g - h|) once. The second factor comes from an        *)
+(* average over the scale. For 1 <= v <= 2 the interval [X v / 2, Y v]       *)
+(* contains [X,Y] (CM_SCALE_INTERVAL), and |U|^2 is not negative: its        *)
+(* integral over [X,Y] is at most its integral F(v) over [X v / 2, Y v],     *)
+(* and so at most the integral of F over [1,2]. The integral of              *)
+(* Re(a y^(1 + i u)) over [X v / 2, Y v] is Re(a' v^(2 + i u)) with          *)
+(* a' = a (Y^(2 + i u) - (X/2)^(2 + i u)) / (2 + i u), and the integral of   *)
+(* this function of v over [1,2] is given by CM_POWER_MEAN_INTEGRAL once     *)
+(* more: it is at most                                                       *)
+(*   |a| ((5/4) Y^2 / |2 + i u|) (9 / |3 + i u|) <= 24 Y^2 |a| / (1 + |u|)^2 *)
+(* in absolute value (CM_POWER_DOUBLE_MEAN). No theorem on double integrals  *)
+(* is needed, as the inner integrals are known in closed form.               *)
 (*                                                                           *)
 (* The double series. The zeros are counted in the rings                     *)
 (* k <= |Im z| < k + 1, k = 0, 1, 2, ... Let f be an admissible function     *)
@@ -108,9 +129,12 @@
 (* a(n) = C0 (log K + (m + 1) log(n + 2)) (VK_LD_ZERO_RING). For z in the    *)
 (* ring k and w in the ring l, 1 + |k - l| <= 2 (1 + |Im z - Im w|)          *)
 (* (CM_RING_DISTANCE). Adding up the rings, first over w and then over z     *)
-(* (CM_RING_WEIGHT, on VK_LD_RING_SUM), the sum over the pairs z, w with     *)
-(* |Im z|, |Im w| < N of m(z) m(w) / (|z| |w| (1 + |Im z - Im w|)) is at     *)
-(* most twice                                                                *)
+(* (CM_RING_WEIGHT, on VK_LD_RING_SUM, and CM_RING_PAIRS; the two are stated *)
+(* for any weight on the zeros that is not negative in the place of          *)
+(* m(z) / |z|, for the rings from M to N, and for any power of               *)
+(* 1 + |Im z - Im w|, and so serve Extras/zero_pairs_low_high.ml too), the   *)
+(* sum over the pairs z, w with |Im z|, |Im w| < N of                        *)
+(* m(z) m(w) / (|z| |w| (1 + |Im z - Im w|)) is at most twice                *)
 (*   the sum over n, j = 1, ..., N of a(n) a(j) / (n j (1 + |n - j|)).       *)
 (* This double sum is bounded (CM_PAIR_SERIES). For a(n) a(j) is at most     *)
 (* (a(n)^2 + a(j)^2) / 2, and the two halves give the same sum, by the       *)
@@ -135,15 +159,32 @@
 (* on the height, the zeros z of Z in the half-plane Re s > 0 with P(Im z)   *)
 (* are the points 1/2 + i g for the ordinates g with P(g)                    *)
 (* (CM_ZEROS_ORDINATES; here the Riemann hypothesis enters once more, as     *)
-(* VK_XI_ZERO_HALF). The map g |-> 1/2 + i g is injective, so that the       *)
-(* double sum over a set of ordinates g with |g| <= T is at most the double  *)
-(* sum over the zeros z of Z with |Im z| < N, for a natural number N > T     *)
-(* (CM_PAIR_SUM_IMAGE, CM_ZERO_PAIRS_SUBSET).                                *)
+(* VK_XI_ZERO_HALF). The map g |-> 1/2 + i g is injective. So the sum of     *)
+(* m(z) f(z) over these zeros, for a complex function f and with the order   *)
+(* m(z) = rh_primes_zeta_order z of Z at z, is the sum of m(g) f(1/2 + i g)  *)
+(* over these ordinates (CM_ZERO_SUM_ORDINATES; Extras/cramer_mean_value.ml, *)
+(* Extras/landau_formula.ml and Extras/explicit_formula.ml pass from their   *)
+(* sums over the zeros of Z to sums over the ordinates by it). For pairs: if *)
+(* these zeros are finitely many and k >= 0 is a function of two complex     *)
+(* numbers, the sum of m(g) m(h) k(1/2 + i g, 1/2 + i h) over the pairs of a *)
+(* set of ordinates with P is at most the sum of m(z) m(w) k(z, w) over the  *)
+(* pairs of these zeros (CM_ZERO_PAIRS_ORDINATES, by CM_ZERO_SUM_ORDINATES   *)
+(* in the inner and in the outer sum and by CM_PAIR_SUM_IMAGE;               *)
+(* Extras/zero_pairs_low_high.ml passes from the pairs of the zeros of Z to  *)
+(* the pairs of ordinates by it). With the condition |y| < N, for a natural  *)
+(* number N > T, this gives the bound of CM_ZERO_PAIRS_ADMISSIBLE for every  *)
+(* set of ordinates g with |g| <= T (CM_ZERO_PAIRS_SUBSET).                  *)
 (*                                                                           *)
 (* Lemmas:                                                                   *)
 (*   CM_POWER_INTEGRAL          the integral of y^w over [X,Y]               *)
+(*   CM_POWER_MEAN_INTEGRAL     the integral of Re(a y^w) over [X,Y]         *)
 (*   CM_POWER_MEAN              the integral of Re(a y^(1 + i u)) over [X,Y] *)
 (*                              is at most 4 Y^2 |a| / (1 + |u|)             *)
+(*   CM_SCALE_INTERVAL          [X v / 2, Y v] lies in y > 0 and contains    *)
+(*                              [X,Y], for 1 <= v <= 2                       *)
+(*   CM_POWER_DOUBLE_MEAN       the integral over [1,2] of the integral of   *)
+(*                              Re(a y^(1 + i u)) over [X v / 2, Y v] is at  *)
+(*                              most 24 Y^2 |a| / (1 + |u|)^2                *)
 (*   CM_SQUARE_EXPAND           |U(y)|^2 as a double sum                     *)
 (*   CM_MEAN_SQUARE_INTEGRAL    the integral of |U|^2 over [X,Y] as a double *)
 (*                              sum                                          *)
@@ -161,8 +202,11 @@
 (*                              (log K + 11 (m + 1))^2 n^(1/4)               *)
 (*   CM_RING_DISTANCE           1 + |k - l| <= 2 (1 + |s - t|) for |s| in    *)
 (*                              [k, k + 1) and |t| in [l, l + 1)             *)
-(*   CM_RING_WEIGHT             a sum of m(z) p(z) / |z| over the zeros,     *)
-(*                              added up ring by ring                        *)
+(*   CM_RING_WEIGHT             a sum of w(z) p(z) over the zeros, added up  *)
+(*                              ring by ring                                 *)
+(*   CM_RING_PAIRS              a sum of w(z) w(v) / (1 + |Im z - Im v|)^e   *)
+(*                              over the pairs of the zeros, added up ring   *)
+(*                              by ring                                      *)
 (*   CM_ZERO_PAIRS_ADMISSIBLE   the pairs of the zeros of an admissible      *)
 (*                              function whose zeros lie on the line         *)
 (*   CM_PAIR_SUM_IMAGE          a double sum over a set is at most the       *)
@@ -172,6 +216,13 @@
 (*   CM_ZEROS_ORDINATES         the zeros of Z in the half-plane with a      *)
 (*                              condition on the height are the points       *)
 (*                              1/2 + i g for the ordinates g with it        *)
+(*   CM_ZERO_SUM_ORDINATES      a sum of m(z) f(z) over these zeros is the   *)
+(*                              sum of m(g) f(1/2 + i g) over these          *)
+(*                              ordinates                                    *)
+(*   CM_ZERO_PAIRS_ORDINATES    a sum of m(g) m(h) k(1/2 + i g, 1/2 + i h)   *)
+(*                              over the pairs of a set of these ordinates   *)
+(*                              is at most the sum of m(z) m(w) k(z, w) over *)
+(*                              the pairs of these zeros                     *)
 (*   CM_ORDINATES_FINITE        the ordinates g with |g| <= T are finitely   *)
 (*                              many                                         *)
 (*   CM_ZERO_PAIRS_SUBSET       the bound of CM_ZERO_PAIRS for every set of  *)
@@ -185,19 +236,21 @@
 (* RH/rh_rational.ml (rh_zeta_continuation); Extras/von_koch_smooth.ml       *)
 (* (VKS_CPOW_DERIV); Extras/log_power_bound.ml (LOG_POW_LE_RPOW), which      *)
 (* stands on HOL Light's library alone. Of HOL Light, all in the load of     *)
-(* Extras/zero_counting.ml: Multivariate/canal.ml                            *)
+(* Extras/zero_counting.ml: Sieve/nt.ml (REAL_LE_DIV_BOTH),                  *)
+(* Multivariate/canal.ml                                                     *)
 (* (HAS_VECTOR_DERIVATIVE_COMPLEX_RMUL, HAS_INTEGRAL_COMPLEX_LMUL),          *)
 (* Multivariate/transcendentals.ml (cpow and rpow with NORM_CPOW_REAL,       *)
-(* CNJ_CPOW, CPOW_ADD, RPOW_ADD, RPOW_LE2 and RPOW_SQRT; LOG_LT_X and        *)
-(* LOG_MUL),                                                                 *)
+(* CNJ_CPOW, CPOW_ADD, CPOW_MUL_REAL, RPOW_ADD, RPOW_LE2 and RPOW_SQRT;      *)
+(* LOG_LT_X and LOG_MUL),                                                    *)
 (* Multivariate/realanalysis.ml (HAS_REAL_INTEGRAL_RE_IM,                    *)
-(* HAS_REAL_INTEGRAL_SUM, HAS_REAL_INTEGRAL_EQ; REAL_INFSUM_ZETA_BOUNDS,     *)
+(* HAS_REAL_INTEGRAL_SUM, HAS_REAL_INTEGRAL_EQ, HAS_REAL_INTEGRAL_LE,        *)
+(* REAL_INTEGRAL_SUBSET_LE; REAL_INFSUM_ZETA_BOUNDS,                         *)
 (* REAL_PARTIAL_SUMS_LE_INFSUM_GEN, REAL_SUMMABLE_ZETA),                     *)
 (* Multivariate/integration.ml (FUNDAMENTAL_THEOREM_OF_CALCULUS),            *)
-(* Multivariate/complex_algebra.ml (DOT_COMPLEX_MUL_CNJ),                    *)
-(* Multivariate/vectors.ml (NORM_POW_2, DOT_LSUM, DOT_RSUM) and the core     *)
-(* (SUM_IMAGE, SUM_CASES, SUM_SWAP_NUMSEG, SUM_SUBSET_SIMPLE,                *)
-(* FINITE_IMAGE_INJ_EQ).                                                     *)
+(* Multivariate/complex_algebra.ml (DOT_COMPLEX_MUL_CNJ, VSUM_CX),           *)
+(* Multivariate/vectors.ml (NORM_POW_2, DOT_LSUM, DOT_RSUM; vsum by its      *)
+(* definition) and the core (SUM_IMAGE, SUM_EQ, SUM_CASES, SUM_SWAP_NUMSEG,  *)
+(* SUM_SUBSET_SIMPLE, SUM_LMUL, FINITE_IMAGE_INJ_EQ).                        *)
 (* Priority: real.                                                           *)
 (* ========================================================================= *)
 
@@ -215,6 +268,8 @@ type_invention_error := false;;
 needs "RH/rh_rational.ml";;
 type_invention_error := false;;
 needs "Extras/log_power_bound.ml";;
+type_invention_error := false;;
+needs "Sieve/nt.ml";;
 type_invention_error := false;;
 needs "Multivariate/canal.ml";;
 type_invention_error := false;;
@@ -257,12 +312,36 @@ let CM_POWER_INTEGRAL = prove
     REWRITE_TAC[complex_div; COMPLEX_SUB_RDISTRIB]]);;
 
 (* ------------------------------------------------------------------------- *)
+(* The real part of a multiple of a power. For complex numbers a and w, w    *)
+(* other than -1, and 0 < X <= Y the function Re(a y^w) of the real variable *)
+(* y has the integral Re(a (Y^(w + 1) - X^(w + 1)) / (w + 1)) over [X,Y]:    *)
+(* the real part of a times the integral of CM_POWER_INTEGRAL                *)
+(* (HAS_INTEGRAL_COMPLEX_LMUL, HAS_REAL_INTEGRAL_RE_IM).                     *)
+(* ------------------------------------------------------------------------- *)
+
+let CM_POWER_MEAN_INTEGRAL = prove
+ (`!a w X Y.
+        &0 < X /\ X <= Y /\ ~(w + Cx(&1) = Cx(&0))
+        ==> ((\y. Re(a * Cx y cpow w)) has_real_integral
+             Re(a * (Cx Y cpow (w + Cx(&1)) - Cx X cpow (w + Cx(&1))) /
+                    (w + Cx(&1))))
+            (real_interval[X,Y])`,
+  REPEAT STRIP_TAC THEN
+  MP_TAC(SPECL [`w:complex`; `X:real`; `Y:real`] CM_POWER_INTEGRAL) THEN
+  ASM_REWRITE_TAC[] THEN
+  DISCH_THEN(MP_TAC o SPEC `a:complex` o
+    MATCH_MP HAS_INTEGRAL_COMPLEX_LMUL) THEN
+  REWRITE_TAC[GSYM IMAGE_LIFT_REAL_INTERVAL] THEN
+  DISCH_THEN(MP_TAC o CONJUNCT1 o MATCH_MP HAS_REAL_INTEGRAL_RE_IM) THEN
+  REWRITE_TAC[LIFT_DROP]);;
+
+(* ------------------------------------------------------------------------- *)
 (* The mean of y^(1 + i u). For a complex number a, a real number u and      *)
 (* 0 < X <= Y the function Re(a y^(1 + i u)) is integrable over [X,Y], and   *)
 (* its integral is at most 4 Y^2 |a| / (1 + |u|) in absolute value: it is    *)
-(* the real part of a (Y^(2 + i u) - X^(2 + i u)) / (2 + i u), where         *)
-(* |Y^(2 + i u)| = Y^2, |X^(2 + i u)| = X^2 <= Y^2 and                       *)
-(* 2 |2 + i u| >= 2 + |u|.                                                   *)
+(* the real part of a (Y^(2 + i u) - X^(2 + i u)) / (2 + i u)                *)
+(* (CM_POWER_MEAN_INTEGRAL), where |Y^(2 + i u)| = Y^2,                      *)
+(* |X^(2 + i u)| = X^2 <= Y^2 and 2 |2 + i u| >= 2 + |u|.                    *)
 (* ------------------------------------------------------------------------- *)
 
 let CM_POWER_MEAN = prove
@@ -274,8 +353,8 @@ let CM_POWER_MEAN = prove
                   (\y. Re(a * Cx y cpow (Cx(&1) + ii * Cx u))))
             <= &4 * Y pow 2 * norm a / (&1 + abs u)`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN
-  MP_TAC(SPECL [`Cx(&1) + ii * Cx u`; `X:real`; `Y:real`]
-    CM_POWER_INTEGRAL) THEN
+  MP_TAC(SPECL [`a:complex`; `Cx(&1) + ii * Cx u`; `X:real`; `Y:real`]
+    CM_POWER_MEAN_INTEGRAL) THEN
   ASM_REWRITE_TAC[COMPLEX_RING
    `(Cx(&1) + ii * u) + Cx(&1) = Cx(&2) + ii * u`] THEN
   ABBREV_TAC `d = Cx(&2) + ii * Cx u` THEN
@@ -289,11 +368,7 @@ let CM_POWER_MEAN = prove
    [DISCH_THEN SUBST_ALL_TAC THEN POP_ASSUM_LIST(MP_TAC o end_itlist CONJ) THEN
     REWRITE_TAC[COMPLEX_NORM_0] THEN REAL_ARITH_TAC;
     ALL_TAC] THEN
-  DISCH_THEN(MP_TAC o SPEC `a:complex` o
-    MATCH_MP HAS_INTEGRAL_COMPLEX_LMUL) THEN
-  REWRITE_TAC[GSYM IMAGE_LIFT_REAL_INTERVAL] THEN
-  DISCH_THEN(MP_TAC o CONJUNCT1 o MATCH_MP HAS_REAL_INTEGRAL_RE_IM) THEN
-  REWRITE_TAC[LIFT_DROP; HAS_REAL_INTEGRAL_INTEGRABLE_INTEGRAL] THEN
+  REWRITE_TAC[HAS_REAL_INTEGRAL_INTEGRABLE_INTEGRAL] THEN
   DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC SUBST1_TAC) THEN
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN
@@ -326,6 +401,173 @@ let CM_POWER_MEAN = prove
                  REAL_ABS_POS] THEN
     REWRITE_TAC[REAL_ARITH `inv d * x = x / d`] THEN
     ASM_SIMP_TAC[REAL_LE_LDIV_EQ] THEN ASM_REAL_ARITH_TAC]);;
+
+(* ------------------------------------------------------------------------- *)
+(* The scale. For 0 < X <= Y and 1 <= v <= 2 the interval [X v / 2, Y v] is  *)
+(* not empty, lies in the half-line y > 0 and contains the interval [X,Y].   *)
+(* ------------------------------------------------------------------------- *)
+
+let CM_SCALE_INTERVAL = prove
+ (`!X Y v. &0 < X /\ X <= Y /\ &1 <= v /\ v <= &2
+           ==> &0 < X * v / &2 /\ X * v / &2 <= Y * v /\
+               X * v / &2 <= X /\ Y <= Y * v`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  MP_TAC(SPECL [`X:real`; `v / &2`] REAL_LT_MUL) THEN
+  MP_TAC(SPECL [`X:real`; `&1 - v / &2`] REAL_LE_MUL) THEN
+  MP_TAC(SPECL [`Y:real`; `v - &1`] REAL_LE_MUL) THEN
+  ASM_REAL_ARITH_TAC);;
+
+(* ------------------------------------------------------------------------- *)
+(* The mean of y^(1 + i u) over the scale. For a complex number a, a real    *)
+(* number u and 0 < X <= Y, the integral of Re(a y^(1 + i u)) over the       *)
+(* interval [X v / 2, Y v], as a function of v, has over [1,2] the integral  *)
+(*   Re(a (Y^d - (X/2)^d) / d (2^(d + 1) - 1) / (d + 1)),   d = 2 + i u,     *)
+(* and this is at most 24 Y^2 |a| / (1 + |u|)^2 in absolute value. For the   *)
+(* integral over [X v / 2, Y v] is Re(a ((Y v)^d - (X v / 2)^d) / d)         *)
+(* (CM_POWER_MEAN_INTEGRAL), that is Re(a' v^d) with                         *)
+(* a' = a (Y^d - (X/2)^d) / d (CPOW_MUL_REAL), and the integral of this over *)
+(* [1,2] is given by CM_POWER_MEAN_INTEGRAL again. And                       *)
+(*   |Y^d - (X/2)^d| <= (5/4) Y^2,   |2^(d + 1) - 1| <= 9,                   *)
+(*   |d| >= (2/3) (1 + |u|),   |d + 1| >= (3/4) (1 + |u|),                   *)
+(* so that the absolute value is at most (45/2) Y^2 |a| / (1 + |u|)^2        *)
+(* (REAL_LE_DIV_BOTH of Sieve/nt.ml of HOL Light for the two quotients). The *)
+(* second integration gives the second factor 1 / (1 + |u|).                 *)
+(* ------------------------------------------------------------------------- *)
+
+let CM_POWER_DOUBLE_MEAN = prove
+ (`!a u X Y.
+        &0 < X /\ X <= Y
+        ==> ((\v. real_integral (real_interval[X * v / &2,Y * v])
+                                (\y. Re(a * Cx y cpow (Cx(&1) + ii * Cx u))))
+             has_real_integral
+             Re(a * (Cx Y cpow (Cx(&2) + ii * Cx u) -
+                     Cx(X / &2) cpow (Cx(&2) + ii * Cx u)) /
+                    (Cx(&2) + ii * Cx u) *
+                    (Cx(&2) cpow (Cx(&3) + ii * Cx u) - Cx(&1)) /
+                    (Cx(&3) + ii * Cx u)))
+            (real_interval[&1,&2]) /\
+            abs(Re(a * (Cx Y cpow (Cx(&2) + ii * Cx u) -
+                        Cx(X / &2) cpow (Cx(&2) + ii * Cx u)) /
+                       (Cx(&2) + ii * Cx u) *
+                       (Cx(&2) cpow (Cx(&3) + ii * Cx u) - Cx(&1)) /
+                       (Cx(&3) + ii * Cx u)))
+            <= &24 * Y pow 2 * norm a / (&1 + abs u) pow 2`,
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  ABBREV_TAC `d = Cx(&2) + ii * Cx u` THEN
+  SUBGOAL_THEN
+   `Cx(&3) + ii * Cx u = d + Cx(&1) /\
+    (Cx(&1) + ii * Cx u) + Cx(&1) = d`
+   (CONJUNCTS_THEN2 SUBST1_TAC ASSUME_TAC)
+  THENL
+   [EXPAND_TAC "d" THEN CONJ_TAC THEN CONV_TAC COMPLEX_RING; ALL_TAC] THEN
+  SUBGOAL_THEN
+   `&2 <= norm(d:complex) /\ abs u <= norm d /\
+    &3 <= norm(d + Cx(&1)) /\ abs u <= norm(d + Cx(&1)) /\
+    Re d = &2 /\ Re(d + Cx(&1)) = &3`
+  STRIP_ASSUME_TAC THENL
+   [MP_TAC(SPEC `d:complex` COMPLEX_NORM_GE_RE_IM) THEN
+    MP_TAC(SPEC `d + Cx(&1)` COMPLEX_NORM_GE_RE_IM) THEN EXPAND_TAC "d" THEN
+    REWRITE_TAC[RE_ADD; IM_ADD; RE_CX; IM_CX; RE_MUL_II; IM_MUL_II] THEN
+    REAL_ARITH_TAC;
+    ALL_TAC] THEN
+  SUBGOAL_THEN `~(d = Cx(&0)) /\ ~(d + Cx(&1) = Cx(&0))`
+  STRIP_ASSUME_TAC THENL
+   [CONJ_TAC THEN DISCH_THEN(MP_TAC o AP_TERM `norm:complex->real`) THEN
+    REWRITE_TAC[COMPLEX_NORM_0] THEN ASM_REAL_ARITH_TAC;
+    ALL_TAC] THEN
+  ABBREV_TAC `a' = a * (Cx Y cpow d - Cx(X / &2) cpow d) / d` THEN
+  SUBGOAL_THEN
+   `a * (Cx Y cpow d - Cx(X / &2) cpow d) / d *
+    (Cx(&2) cpow (d + Cx(&1)) - Cx(&1)) / (d + Cx(&1)) =
+    a' * (Cx(&2) cpow (d + Cx(&1)) - Cx(&1)) / (d + Cx(&1))`
+  SUBST1_TAC THENL
+   [EXPAND_TAC "a'" THEN REWRITE_TAC[COMPLEX_MUL_ASSOC]; ALL_TAC] THEN
+  CONJ_TAC THENL
+   [MATCH_MP_TAC HAS_REAL_INTEGRAL_EQ THEN
+    EXISTS_TAC `\v. Re(a' * Cx v cpow d)` THEN CONJ_TAC THENL
+     [X_GEN_TAC `v:real` THEN REWRITE_TAC[IN_REAL_INTERVAL] THEN
+      STRIP_TAC THEN
+      CONV_TAC SYM_CONV THEN MATCH_MP_TAC REAL_INTEGRAL_UNIQUE THEN
+      MP_TAC(SPECL [`X:real`; `Y:real`; `v:real`] CM_SCALE_INTERVAL) THEN
+      ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
+      MP_TAC(SPECL [`a:complex`; `Cx(&1) + ii * Cx u`; `X * v / &2`; `Y * v`]
+        CM_POWER_MEAN_INTEGRAL) THEN
+      ASM_REWRITE_TAC[] THEN
+      MATCH_MP_TAC EQ_IMP THEN AP_THM_TAC THEN AP_TERM_TAC THEN
+      AP_TERM_TAC THEN EXPAND_TAC "a'" THEN
+      SUBGOAL_THEN
+       `Cx(Y * v) cpow d = Cx Y cpow d * Cx v cpow d /\
+        Cx(X * v / &2) cpow d = Cx(X / &2) cpow d * Cx v cpow d`
+       (CONJUNCTS_THEN SUBST1_TAC)
+      THENL
+       [REWRITE_TAC[REAL_ARITH `X * v / &2 = X / &2 * v`] THEN
+        REWRITE_TAC[CX_MUL] THEN
+        CONJ_TAC THEN MATCH_MP_TAC CPOW_MUL_REAL THEN
+        REWRITE_TAC[REAL_CX; RE_CX] THEN ASM_REAL_ARITH_TAC;
+        UNDISCH_TAC `~(d = Cx(&0))` THEN CONV_TAC COMPLEX_FIELD];
+      MP_TAC(SPECL [`a':complex`; `d:complex`; `&1`; `&2`]
+        CM_POWER_MEAN_INTEGRAL) THEN
+      ASM_REWRITE_TAC[CPOW_1] THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN
+      REWRITE_TAC[]];
+    ALL_TAC] THEN
+  TRANS_TAC REAL_LE_TRANS
+   `norm(a' * (Cx(&2) cpow (d + Cx(&1)) - Cx(&1)) / (d + Cx(&1)))` THEN
+  REWRITE_TAC[COMPLEX_NORM_GE_RE_IM] THEN EXPAND_TAC "a'" THEN
+  REWRITE_TAC[COMPLEX_NORM_MUL; COMPLEX_NORM_DIV] THEN
+  SUBGOAL_THEN
+   `norm(Cx Y cpow d) = Y pow 2 /\
+    norm(Cx(X / &2) cpow d) = (X / &2) pow 2 /\
+    norm(Cx(&2) cpow (d + Cx(&1))) = &8`
+  STRIP_ASSUME_TAC THENL
+   [ASM_SIMP_TAC[NORM_CPOW_REAL; REAL_CX; RE_CX; REAL_EXP_N; EXP_LOG;
+                 REAL_ARITH `&0 < X /\ X <= Y ==> &0 < Y`;
+                 REAL_ARITH `&0 < X ==> &0 < X / &2`;
+                 REAL_ARITH `&0 < &2`] THEN
+    CONV_TAC REAL_RAT_REDUCE_CONV;
+    ALL_TAC] THEN
+  SUBGOAL_THEN
+   `norm(Cx Y cpow d - Cx(X / &2) cpow d) / norm(d:complex)
+    <= (&5 / &4 * Y pow 2) / (&2 / &3 * (&1 + abs u)) /\
+    norm(Cx(&2) cpow (d + Cx(&1)) - Cx(&1)) / norm(d + Cx(&1))
+    <= &9 / (&3 / &4 * (&1 + abs u)) /\
+    &0 <= norm(Cx Y cpow d - Cx(X / &2) cpow d) / norm(d:complex) /\
+    &0 <= norm(Cx(&2) cpow (d + Cx(&1)) - Cx(&1)) / norm(d + Cx(&1))`
+  STRIP_ASSUME_TAC THENL
+   [SIMP_TAC[REAL_LE_DIV; NORM_POS_LE] THEN CONJ_TAC THEN
+    MATCH_MP_TAC REAL_LE_DIV_BOTH THEN REWRITE_TAC[NORM_POS_LE] THENL
+     [MP_TAC(ISPECL [`Cx Y cpow d`; `Cx(X / &2) cpow d`]
+       (NORM_ARITH `!p q:complex. norm(p - q) <= norm p + norm q`)) THEN
+      ASM_REWRITE_TAC[] THEN
+      MP_TAC(SPECL [`2`; `X / &2`; `Y / &2`] REAL_POW_LE2) THEN
+      REWRITE_TAC[REAL_ARITH `(Y / &2) pow 2 = Y pow 2 / &4`] THEN
+      ASM_REAL_ARITH_TAC;
+      MP_TAC(ISPECL [`Cx(&2) cpow (d + Cx(&1))`; `Cx(&1)`]
+       (NORM_ARITH `!p q:complex. norm(p - q) <= norm p + norm q`)) THEN
+      ASM_REWRITE_TAC[COMPLEX_NORM_CX] THEN ASM_REAL_ARITH_TAC];
+    ALL_TAC] THEN
+  REWRITE_TAC[GSYM REAL_MUL_ASSOC] THEN
+  MP_TAC(ISPECL
+   [`norm(Cx Y cpow d - Cx(X / &2) cpow d) / norm(d:complex)`;
+    `(&5 / &4 * Y pow 2) / (&2 / &3 * (&1 + abs u))`;
+    `norm(Cx(&2) cpow (d + Cx(&1)) - Cx(&1)) / norm(d + Cx(&1))`;
+    `&9 / (&3 / &4 * (&1 + abs u))`] REAL_LE_MUL2) THEN
+  ASM_REWRITE_TAC[] THEN
+  DISCH_THEN(MP_TAC o SPEC `norm(a:complex)` o MATCH_MP
+   (REWRITE_RULE[IMP_CONJ_ALT] REAL_LE_LMUL)) THEN
+  REWRITE_TAC[NORM_POS_LE] THEN
+  MATCH_MP_TAC(REAL_ARITH `y <= z ==> x <= y ==> x <= z`) THEN
+  SUBGOAL_THEN
+   `norm(a:complex) *
+    (&5 / &4 * Y pow 2) / (&2 / &3 * (&1 + abs u)) *
+    &9 / (&3 / &4 * (&1 + abs u)) =
+    &45 / &2 * Y pow 2 * norm a / (&1 + abs u) pow 2`
+  SUBST1_TAC THENL
+   [MP_TAC(REAL_ARITH `&0 < &1 + abs u`) THEN CONV_TAC REAL_FIELD;
+    ALL_TAC] THEN
+  REWRITE_TAC[REAL_MUL_ASSOC] THEN MATCH_MP_TAC REAL_LE_RMUL THEN
+  CONJ_TAC THENL
+   [MP_TAC(SPEC `Y:real` REAL_LE_POW_2) THEN REAL_ARITH_TAC;
+    MATCH_MP_TAC REAL_LE_DIV THEN REWRITE_TAC[NORM_POS_LE; REAL_LE_POW_2]]);;
 
 (* ------------------------------------------------------------------------- *)
 (* The square of a sum of powers. Let S be a finite set of real numbers, c a *)
@@ -412,10 +654,17 @@ let CM_MEAN_SQUARE_INTEGRABLE = prove
 
 (* ------------------------------------------------------------------------- *)
 (* The mean value lemma. Let S be a finite set of real numbers, c a complex  *)
-(* function on it and 0 < X <= Y. The integral over [X,Y] of the square of   *)
-(* the absolute value of the sum of c(g) y^(1/2 + i g) is the double sum of  *)
-(* CM_MEAN_SQUARE_INTEGRAL, each term of which is at most                    *)
-(* 4 Y^2 |c(g)| |c(h)| / (1 + |g - h|) by CM_POWER_MEAN.                     *)
+(* function on it and 0 < X <= Y, and let q(y) be the square of the absolute *)
+(* value of the sum of c(g) y^(1/2 + i g). For 1 <= v <= 2 the interval      *)
+(* [X v / 2, Y v] contains [X,Y] (CM_SCALE_INTERVAL), and q >= 0, so that    *)
+(* the integral of q over [X,Y] is at most its integral F(v) over            *)
+(* [X v / 2, Y v], for each such v, and so at most the integral of F over    *)
+(* [1,2]. Now F(v) is the double sum of the integrals over [X v / 2, Y v] of *)
+(* Re(c(g) cnj(c(h)) y^(1 + i (g - h))) (CM_MEAN_SQUARE_INTEGRAL), and the   *)
+(* integral over [1,2] of each of these is at most                           *)
+(* 24 Y^2 |c(g)| |c(h)| / (1 + |g - h|)^2 in absolute value                  *)
+(* (CM_POWER_DOUBLE_MEAN). No theorem on double integrals is used: the inner *)
+(* integrals are known in closed form.                                       *)
 (* ------------------------------------------------------------------------- *)
 
 let CM_MEAN_SQUARE = prove
@@ -424,21 +673,82 @@ let CM_MEAN_SQUARE = prove
       ==> real_integral (real_interval[X,Y])
             (\y. norm(vsum S (\g. c g * Cx y cpow (Cx(&1 / &2) + ii * Cx g)))
                  pow 2)
-          <= &4 * Y pow 2 *
+          <= &24 * Y pow 2 *
              sum S (\g. sum S (\h. norm(c g) * norm(c h) /
-                                   (&1 + abs(g - h))))`,
+                                   (&1 + abs(g - h)) pow 2))`,
   REPEAT STRIP_TAC THEN
-  MP_TAC(SPEC_ALL CM_MEAN_SQUARE_INTEGRAL) THEN ASM_REWRITE_TAC[] THEN
-  DISCH_THEN(SUBST1_TAC o MATCH_MP REAL_INTEGRAL_UNIQUE) THEN
+  ABBREV_TAC
+   `q = \y. norm(vsum S (\g. c g * Cx y cpow (Cx(&1 / &2) + ii * Cx g)))
+            pow 2` THEN
+  SUBGOAL_THEN
+   `!A B. &0 < A ==> (q:real->real) real_integrable_on real_interval[A,B]`
+  ASSUME_TAC THENL
+   [EXPAND_TAC "q" THEN ASM_SIMP_TAC[CM_MEAN_SQUARE_INTEGRABLE]; ALL_TAC] THEN
+  SUBGOAL_THEN `!y. &0 <= (q:real->real) y` ASSUME_TAC THENL
+   [EXPAND_TAC "q" THEN REWRITE_TAC[REAL_LE_POW_2]; ALL_TAC] THEN
+  ABBREV_TAC
+   `J = \g h. Re((c g * cnj(c h)) *
+                 (Cx Y cpow (Cx(&2) + ii * Cx(g - h)) -
+                  Cx(X / &2) cpow (Cx(&2) + ii * Cx(g - h))) /
+                 (Cx(&2) + ii * Cx(g - h)) *
+                 (Cx(&2) cpow (Cx(&3) + ii * Cx(g - h)) - Cx(&1)) /
+                 (Cx(&3) + ii * Cx(g - h)))` THEN
+  SUBGOAL_THEN
+   `((\v. real_integral (real_interval[X * v / &2,Y * v]) q)
+     has_real_integral
+     sum S (\g. sum S (\h. (J:real->real->real) g h)))
+    (real_interval[&1,&2])`
+  ASSUME_TAC THENL
+   [MATCH_MP_TAC HAS_REAL_INTEGRAL_EQ THEN
+    EXISTS_TAC
+     `\v. sum S (\g. sum S (\h.
+            real_integral (real_interval[X * v / &2,Y * v])
+              (\y. Re((c g * cnj(c h)) *
+                      Cx y cpow (Cx(&1) + ii * Cx(g - h))))))` THEN
+    CONJ_TAC THENL
+     [X_GEN_TAC `v:real` THEN REWRITE_TAC[IN_REAL_INTERVAL] THEN
+      STRIP_TAC THEN
+      CONV_TAC SYM_CONV THEN MATCH_MP_TAC REAL_INTEGRAL_UNIQUE THEN
+      EXPAND_TAC "q" THEN MATCH_MP_TAC CM_MEAN_SQUARE_INTEGRAL THEN
+      ASM_REWRITE_TAC[] THEN
+      MP_TAC(SPECL [`X:real`; `Y:real`; `v:real`] CM_SCALE_INTERVAL) THEN
+      ASM_REWRITE_TAC[] THEN SIMP_TAC[];
+      MATCH_MP_TAC HAS_REAL_INTEGRAL_SUM THEN ASM_REWRITE_TAC[] THEN
+      X_GEN_TAC `g:real` THEN DISCH_TAC THEN
+      MATCH_MP_TAC HAS_REAL_INTEGRAL_SUM THEN ASM_REWRITE_TAC[] THEN
+      X_GEN_TAC `h:real` THEN DISCH_TAC THEN EXPAND_TAC "J" THEN
+      REWRITE_TAC[] THEN ASM_SIMP_TAC[CM_POWER_DOUBLE_MEAN]];
+    ALL_TAC] THEN
+  SUBGOAL_THEN
+   `real_integral (real_interval[X,Y]) q * (&2 - &1)
+    <= sum S (\g. sum S (\h. (J:real->real->real) g h))`
+  MP_TAC THENL
+   [MATCH_MP_TAC HAS_REAL_INTEGRAL_LE THEN
+    MAP_EVERY EXISTS_TAC
+     [`\v:real. real_integral (real_interval[X,Y]) q`;
+      `\v. real_integral (real_interval[X * v / &2,Y * v]) q`;
+      `real_interval[&1,&2]`] THEN
+    ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
+     [MATCH_MP_TAC HAS_REAL_INTEGRAL_CONST THEN REAL_ARITH_TAC;
+      X_GEN_TAC `v:real` THEN REWRITE_TAC[IN_REAL_INTERVAL] THEN
+      STRIP_TAC THEN MATCH_MP_TAC REAL_INTEGRAL_SUBSET_LE THEN
+      MP_TAC(SPECL [`X:real`; `Y:real`; `v:real`] CM_SCALE_INTERVAL) THEN
+      ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
+      ASM_SIMP_TAC[SUBSET_REAL_INTERVAL] THEN ASM_REAL_ARITH_TAC];
+    ALL_TAC] THEN
+  REWRITE_TAC[REAL_ARITH `x * (&2 - &1) = x`] THEN
+  MATCH_MP_TAC(REAL_ARITH `s <= b ==> i <= s ==> i <= b`) THEN
   REWRITE_TAC[GSYM SUM_LMUL] THEN
   MATCH_MP_TAC SUM_LE THEN ASM_REWRITE_TAC[] THEN
   X_GEN_TAC `g:real` THEN DISCH_TAC THEN
   MATCH_MP_TAC SUM_LE THEN ASM_REWRITE_TAC[] THEN
-  X_GEN_TAC `h:real` THEN DISCH_TAC THEN
+  X_GEN_TAC `h:real` THEN DISCH_TAC THEN EXPAND_TAC "J" THEN
+  REWRITE_TAC[] THEN
   MP_TAC(SPECL
    [`c(g:real) * cnj(c(h:real))`; `g - h:real`; `X:real`; `Y:real`]
-   CM_POWER_MEAN) THEN
+   CM_POWER_DOUBLE_MEAN) THEN
   ASM_REWRITE_TAC[COMPLEX_NORM_MUL; COMPLEX_NORM_CNJ] THEN
+  DISCH_THEN(MP_TAC o CONJUNCT2) THEN
   REWRITE_TAC[real_div; REAL_MUL_ASSOC] THEN REAL_ARITH_TAC);;
 
 (* ------------------------------------------------------------------------- *)
@@ -746,47 +1056,115 @@ let CM_RING_DISTANCE = prove
     REWRITE_TAC[REAL_INV_DIV; real_div; REAL_LE_REFL]]);;
 
 (* ------------------------------------------------------------------------- *)
-(* Adding up the rings. Let the sum of m(z) / |z| over the zeros z of f with *)
-(* Re z > 0 in the ring k <= |Im z| < k + 1 be at most a(k + 1), and let a   *)
-(* function p of these zeros be at most b(k + 1) >= 0 on the ring k, for     *)
-(* every k < N. Then the sum of m(z) p(z) / |z| over the zeros with          *)
-(* |Im z| < N is at most the sum of a(n) b(n) over n = 1, ..., N             *)
-(* (VK_LD_RING_SUM of Extras/von_koch_contour.ml).                           *)
+(* Adding up the rings. Let w >= 0 be a weight on the complex numbers, let   *)
+(* the sum of w(z) over the zeros z of f with Re z > 0 in the ring           *)
+(* k <= |Im z| < k + 1 be at most a(k + 1), and let a function p be at most  *)
+(* b(k + 1) >= 0 on the ring k, for every k with M <= k < N. Then the sum of *)
+(* w(z) p(z) over the zeros with M <= |Im z| < N is at most the sum of       *)
+(* a(n) b(n) over n = M + 1, ..., N (VK_LD_RING_SUM of                       *)
+(* Extras/von_koch_contour.ml).                                              *)
 (* ------------------------------------------------------------------------- *)
 
 let CM_RING_WEIGHT = prove
- (`!f a b (p:complex->real) N.
-        (!k. k < N
+ (`!f (w:complex->real) a b (p:complex->real) M N.
+        (!z. &0 <= w z) /\
+        (!k. M <= k /\ k < N
              ==> FINITE {z | f z = Cx(&0) /\ &0 < Re z /\
                              &k <= abs(Im z) /\ abs(Im z) < &k + &1} /\
                  sum {z | f z = Cx(&0) /\ &0 < Re z /\
-                          &k <= abs(Im z) /\ abs(Im z) < &k + &1}
-                     (\z. &(vk_order f z) / norm z) <= a(k + 1) /\
+                          &k <= abs(Im z) /\ abs(Im z) < &k + &1} w
+                 <= a(k + 1) /\
                  &0 <= b(k + 1) /\
                  (!z. &k <= abs(Im z) /\ abs(Im z) < &k + &1
                       ==> p z <= b(k + 1)))
-        ==> sum {z | f z = Cx(&0) /\ &0 < Re z /\ abs(Im z) < &N}
-                (\z. &(vk_order f z) / norm z * p z)
-            <= sum(1..N) (\n. a n * b n)`,
+        ==> sum {z | f z = Cx(&0) /\ &0 < Re z /\
+                     &M <= abs(Im z) /\ abs(Im z) < &N}
+                (\z. w z * p z)
+            <= sum(M + 1..N) (\n. a n * b n)`,
   REPEAT STRIP_TAC THEN
   MP_TAC(ISPECL
-   [`f:complex->complex`; `\z:complex. &(vk_order f z) / norm z * p z`;
-    `\n:num. (a:num->real) n * b n`; `0`; `N:num`] VK_LD_RING_SUM) THEN
-  REWRITE_TAC[LE_0; REAL_ABS_POS; ADD_CLAUSES] THEN
-  ANTS_TAC THENL [ALL_TAC; SIMP_TAC[]] THEN
-  X_GEN_TAC `k:num` THEN DISCH_TAC THEN
+   [`f:complex->complex`; `\z:complex. (w:complex->real) z * p z`;
+    `\n:num. (a:num->real) n * b n`; `M:num`; `N:num`] VK_LD_RING_SUM) THEN
+  REWRITE_TAC[] THEN ANTS_TAC THENL [ALL_TAC; SIMP_TAC[]] THEN
+  X_GEN_TAC `k:num` THEN STRIP_TAC THEN
   FIRST_X_ASSUM(MP_TAC o SPEC `k:num`) THEN ASM_REWRITE_TAC[] THEN
   STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
   TRANS_TAC REAL_LE_TRANS
    `sum {z | f z = Cx(&0) /\ &0 < Re z /\
              &k <= abs(Im z) /\ abs(Im z) < &k + &1}
-        (\z. &(vk_order f z) / norm z * b(k + 1))` THEN
+        (\z. (w:complex->real) z * b(k + 1))` THEN
   CONJ_TAC THENL
    [MATCH_MP_TAC SUM_LE THEN ASM_REWRITE_TAC[IN_ELIM_THM] THEN
     REPEAT STRIP_TAC THEN MATCH_MP_TAC REAL_LE_LMUL THEN
-    ASM_SIMP_TAC[REAL_LE_DIV; REAL_POS; NORM_POS_LE];
+    ASM_SIMP_TAC[];
     REWRITE_TAC[SUM_RMUL] THEN MATCH_MP_TAC REAL_LE_RMUL THEN
     ASM_REWRITE_TAC[]]);;
+
+(* ------------------------------------------------------------------------- *)
+(* The pairs of the rings. Let w >= 0 be a weight on the complex numbers and *)
+(* let the sum of w(z) over the zeros z of f with Re z > 0 in the ring       *)
+(* k <= |Im z| < k + 1 be at most a(k + 1), for every k with M <= k < N,     *)
+(* where a(n) >= 0 for all n. Then, for every natural number e, the sum over *)
+(* the pairs z, v of the zeros with M <= |Im z|, |Im v| < N of               *)
+(*   w(z) w(v) / (1 + |Im z - Im v|)^e                                       *)
+(* is at most the sum over n, j = M + 1, ..., N of                           *)
+(*   a(n) a(j) 2^e / (1 + |n - j|)^e.                                        *)
+(* For z in the ring k and v in the ring l the number                        *)
+(* 1 / (1 + |Im z - Im v|) is at most 2 / (1 + |k - l|) (CM_RING_DISTANCE),  *)
+(* and the rings add up by CM_RING_WEIGHT, first over v and then over z.     *)
+(* ------------------------------------------------------------------------- *)
+
+let CM_RING_PAIRS = prove
+ (`!f (w:complex->real) a e M N.
+        (!z. &0 <= w z) /\ (!n. &0 <= a n) /\
+        (!k. M <= k /\ k < N
+             ==> FINITE {z | f z = Cx(&0) /\ &0 < Re z /\
+                             &k <= abs(Im z) /\ abs(Im z) < &k + &1} /\
+                 sum {z | f z = Cx(&0) /\ &0 < Re z /\
+                          &k <= abs(Im z) /\ abs(Im z) < &k + &1} w
+                 <= a(k + 1))
+        ==> sum {z | f z = Cx(&0) /\ &0 < Re z /\
+                     &M <= abs(Im z) /\ abs(Im z) < &N}
+                (\z. sum {v | f v = Cx(&0) /\ &0 < Re v /\
+                              &M <= abs(Im v) /\ abs(Im v) < &N}
+                         (\v. w z * w v *
+                              inv(&1 + abs(Im z - Im v)) pow e))
+            <= sum(M + 1..N)
+                (\n. a n * sum(M + 1..N)
+                       (\j. a j * &2 pow e *
+                            inv(&1 + abs(&n - &j)) pow e))`,
+  REPEAT STRIP_TAC THEN
+  SUBGOAL_THEN `!x. &0 <= &2 pow e * inv(&1 + abs x) pow e` ASSUME_TAC THENL
+   [GEN_TAC THEN MATCH_MP_TAC REAL_LE_MUL THEN CONJ_TAC THEN
+    MATCH_MP_TAC REAL_POW_LE THEN REWRITE_TAC[REAL_LE_INV_EQ] THEN
+    REAL_ARITH_TAC;
+    ALL_TAC] THEN
+  SUBGOAL_THEN
+   `!k z. &k <= abs(Im z) /\ abs(Im z) < &k + &1
+          ==> sum {v | f v = Cx(&0) /\ &0 < Re v /\
+                       &M <= abs(Im v) /\ abs(Im v) < &N}
+                  (\v. (w:complex->real) v *
+                       inv(&1 + abs(Im z - Im v)) pow e)
+              <= sum(M + 1..N)
+                  (\j. a j * &2 pow e *
+                       inv(&1 + abs(&(k + 1) - &j)) pow e)`
+  ASSUME_TAC THENL
+   [REPEAT STRIP_TAC THEN MATCH_MP_TAC CM_RING_WEIGHT THEN
+    ASM_REWRITE_TAC[] THEN X_GEN_TAC `l:num` THEN STRIP_TAC THEN
+    ASM_SIMP_TAC[] THEN
+    REWRITE_TAC[GSYM REAL_OF_NUM_ADD;
+                REAL_ARITH `(k + &1) - (l + &1) = k - l`] THEN
+    X_GEN_TAC `v:complex` THEN STRIP_TAC THEN
+    REWRITE_TAC[GSYM REAL_POW_MUL] THEN MATCH_MP_TAC REAL_POW_LE2 THEN
+    REWRITE_TAC[REAL_LE_INV_EQ] THEN CONJ_TAC THENL
+     [REAL_ARITH_TAC;
+      MATCH_MP_TAC CM_RING_DISTANCE THEN ASM_REWRITE_TAC[]];
+    ALL_TAC] THEN
+  REWRITE_TAC[SUM_LMUL] THEN MATCH_MP_TAC CM_RING_WEIGHT THEN
+  ASM_REWRITE_TAC[] THEN X_GEN_TAC `k:num` THEN STRIP_TAC THEN
+  ASM_SIMP_TAC[] THEN MATCH_MP_TAC SUM_POS_LE_NUMSEG THEN
+  REPEAT STRIP_TAC THEN REWRITE_TAC[] THEN MATCH_MP_TAC REAL_LE_MUL THEN
+  ASM_REWRITE_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
 (* The pairs of the zeros of an admissible function f (vk_admissible of      *)
@@ -796,10 +1174,9 @@ let CM_RING_WEIGHT = prove
 (* orders m = vk_order f, is at most C (log K + m + 1)^2, whatever N is.     *)
 (* For the zeros z with k <= |Im z| < k + 1 the sum of m(z) / |z| is at most *)
 (* a(k + 1) / (k + 1), a(n) = C0 (log K + (m + 1) log(n + 2))                *)
-(* (VK_LD_ZERO_RING of Extras/von_koch_contour.ml). For z in the ring k and  *)
-(* w in the ring l the last factor is at most 2 / (1 + |k - l|)              *)
-(* (CM_RING_DISTANCE). So the rings add up (CM_RING_WEIGHT, first over w and *)
-(* then over z) to twice the double sum of CM_PAIR_SERIES, and               *)
+(* (VK_LD_ZERO_RING of Extras/von_koch_contour.ml). So the rings add up      *)
+(* (CM_RING_PAIRS with the weight m(z) / |z|, e = 1 and M = 0) to twice the  *)
+(* double sum of CM_PAIR_SERIES, and                                         *)
 (* a(n)^2 <= C0^2 (log K + 11 (m + 1))^2 n^(1/4) by CM_RING_LOG.             *)
 (* ------------------------------------------------------------------------- *)
 
@@ -851,50 +1228,23 @@ let CM_ZERO_PAIRS_ADMISSIBLE = prove
     MATCH_MP_TAC REAL_LE_LMUL THEN ASM_REWRITE_TAC[REAL_LE_POW_2];
     ALL_TAC] THEN
   SUBGOAL_THEN
-   `!n j. &0 <= a j / &j * &2 * inv(&1 + abs(&n - &j))`
-  ASSUME_TAC THENL
-   [REPEAT GEN_TAC THEN ASM_CASES_TAC `j = 0` THENL
-     [ASM_REWRITE_TAC[real_div; REAL_INV_0; REAL_MUL_RZERO; REAL_MUL_LZERO;
-                      REAL_LE_REFL];
-      ALL_TAC] THEN
-    REPEAT(MATCH_MP_TAC REAL_LE_MUL THEN CONJ_TAC) THEN
-    ASM_SIMP_TAC[REAL_LE_DIV; REAL_POS; LE_1; REAL_LE_INV_EQ] THEN
-    REAL_ARITH_TAC;
+   `!z w. &(vk_order f z) * &(vk_order f w) /
+          (norm z * norm w * (&1 + abs(Im z - Im w))) =
+          &(vk_order f z) / norm z *
+          &(vk_order f w) / norm w * inv(&1 + abs(Im z - Im w))`
+   (fun th -> REWRITE_TAC[th])
+  THENL [REWRITE_TAC[real_div; REAL_INV_MUL; REAL_MUL_AC]; ALL_TAC] THEN
+  MP_TAC(ISPECL
+   [`f:complex->complex`; `\z:complex. &(vk_order f z) / norm z`;
+    `\n:num. (a:num->real) n / &n`; `1`; `0`; `N:num`] CM_RING_PAIRS) THEN
+  ASM_REWRITE_TAC[LE_0; REAL_ABS_POS; ADD_CLAUSES; REAL_POW_1] THEN
+  ANTS_TAC THENL
+   [SIMP_TAC[REAL_LE_DIV; REAL_POS; NORM_POS_LE] THEN
+    X_GEN_TAC `n:num` THEN ASM_CASES_TAC `n = 0` THENL
+     [ASM_REWRITE_TAC[real_div; REAL_INV_0; REAL_MUL_RZERO; REAL_LE_REFL];
+      ASM_SIMP_TAC[REAL_LE_DIV; REAL_POS; LE_1]];
     ALL_TAC] THEN
-  SUBGOAL_THEN
-   `!k z. &k <= abs(Im z) /\ abs(Im z) < &k + &1
-          ==> sum {w | f w = Cx(&0) /\ &0 < Re w /\ abs(Im w) < &N}
-                  (\w. &(vk_order f w) / norm w *
-                       inv(&1 + abs(Im z - Im w)))
-              <= sum(1..N)
-                  (\j. a j / &j * &2 * inv(&1 + abs(&(k + 1) - &j)))`
-  ASSUME_TAC THENL
-   [REPEAT STRIP_TAC THEN MATCH_MP_TAC CM_RING_WEIGHT THEN
-    X_GEN_TAC `l:num` THEN DISCH_TAC THEN ASM_REWRITE_TAC[] THEN
-    CONJ_TAC THENL
-     [MATCH_MP_TAC REAL_LE_MUL THEN REWRITE_TAC[REAL_LE_INV_EQ] THEN
-      REAL_ARITH_TAC;
-      REWRITE_TAC[GSYM REAL_OF_NUM_ADD;
-                  REAL_ARITH `(k + &1) - (l + &1) = k - l`] THEN
-      REPEAT STRIP_TAC THEN MATCH_MP_TAC CM_RING_DISTANCE THEN
-      ASM_REWRITE_TAC[]];
-    ALL_TAC] THEN
-  TRANS_TAC REAL_LE_TRANS
-   `sum(1..N)
-     (\n. a n / &n *
-          sum(1..N) (\j. a j / &j * &2 * inv(&1 + abs(&n - &j))))` THEN
-  CONJ_TAC THENL
-   [SUBGOAL_THEN
-     `!z w. &(vk_order f z) * &(vk_order f w) /
-            (norm z * norm w * (&1 + abs(Im z - Im w))) =
-            &(vk_order f z) / norm z *
-            &(vk_order f w) / norm w * inv(&1 + abs(Im z - Im w))`
-     (fun th -> REWRITE_TAC[th])
-    THENL [REWRITE_TAC[real_div; REAL_INV_MUL; REAL_MUL_AC]; ALL_TAC] THEN
-    REWRITE_TAC[SUM_LMUL] THEN MATCH_MP_TAC CM_RING_WEIGHT THEN
-    X_GEN_TAC `k:num` THEN DISCH_TAC THEN ASM_REWRITE_TAC[] THEN
-    MATCH_MP_TAC SUM_POS_LE_NUMSEG THEN ASM_REWRITE_TAC[];
-    ALL_TAC] THEN
+  MATCH_MP_TAC(REAL_ARITH `b <= c ==> a <= b ==> a <= c`) THEN
   SUBGOAL_THEN
    `sum(1..N)
      (\n. a n / &n *
@@ -1002,6 +1352,99 @@ let CM_ZEROS_ORDINATES = prove
     CONV_TAC REAL_RAT_REDUCE_CONV]);;
 
 (* ------------------------------------------------------------------------- *)
+(* The same for a sum with a weight. For every condition P on the height and *)
+(* every complex function f, the sum of m(z) f(z) over the zeros z of Z in   *)
+(* the half-plane Re s > 0 with P(Im z), where m(z) = rh_primes_zeta_order z *)
+(* is the order of Z at z (RH/rh_primes_zeta.ml), is the sum of              *)
+(* m(g) f(1/2 + i g) over the ordinates g with P(g), where m(g) is the least *)
+(* k such that the k-th derivative of zeta at 1/2 + i g is not 0. The zeros  *)
+(* are the points 1/2 + i g (CM_ZEROS_ORDINATES), the map g |-> 1/2 + i g is *)
+(* injective (SUM_IMAGE, in each component of the sum; no finiteness is      *)
+(* needed), and the two orders agree off the point 1 (RVM_ORDER_DERIVATIVE   *)
+(* of Extras/zero_counting.ml, CM_LINE_POINT).                               *)
+(* ------------------------------------------------------------------------- *)
+
+let CM_ZERO_SUM_ORDINATES = prove
+ (`!P f. vsum {z | rh_zeta_continuation z = Cx(&0) /\ &0 < Re z /\ P(Im z)}
+              (\z. Cx(&(rh_primes_zeta_order z)) * f z) =
+         vsum {g | P g /\ riemann_zeta(Cx(&1 / &2) + ii * Cx g) = Cx(&0)}
+              (\g. Cx(&(minimal k. ~(higher_complex_derivative k
+                                       riemann_zeta
+                                       (Cx(&1 / &2) + ii * Cx g) =
+                                     Cx(&0)))) *
+                   f(Cx(&1 / &2) + ii * Cx g))`,
+  REPEAT GEN_TAC THEN REWRITE_TAC[CM_ZEROS_ORDINATES; vsum] THEN
+  AP_TERM_TAC THEN REWRITE_TAC[FUN_EQ_THM] THEN X_GEN_TAC `i:num` THEN
+  W(MP_TAC o PART_MATCH (lhand o rand) SUM_IMAGE o lhand o snd) THEN
+  ANTS_TAC THENL
+   [REPEAT GEN_TAC THEN
+    DISCH_THEN(MP_TAC o AP_TERM `Im` o CONJUNCT2 o CONJUNCT2) THEN
+    REWRITE_TAC[IM_ADD; IM_CX; IM_MUL_II; RE_CX] THEN REAL_ARITH_TAC;
+    DISCH_THEN SUBST1_TAC] THEN
+  MATCH_MP_TAC SUM_EQ THEN REWRITE_TAC[o_THM] THEN
+  SIMP_TAC[RVM_ORDER_DERIVATIVE; CM_LINE_POINT]);;
+
+(* ------------------------------------------------------------------------- *)
+(* The same for a sum over pairs, with an inequality. For every condition P  *)
+(* on the height such that the zeros z of Z in the half-plane Re s > 0 with  *)
+(* P(Im z) are finitely many, every function k >= 0 of two complex numbers   *)
+(* and every set S of ordinates g with P(g), the sum over the pairs g, h in  *)
+(* S of m(g) m(h) k(1/2 + i g, 1/2 + i h) is at most the sum over the pairs  *)
+(* z, w of these zeros of m(z) m(w) k(z, w), with the orders of Z. For the   *)
+(* latter sum is the sum of m(g) m(h) k(1/2 + i g, 1/2 + i h) over the pairs *)
+(* of all the ordinates with P (CM_ZERO_SUM_ORDINATES for real functions,    *)
+(* first in the inner and then in the outer sum); these ordinates are        *)
+(* finitely many (CM_ZEROS_ORDINATES; g |-> 1/2 + i g is injective), S is a  *)
+(* set of them, and no term is negative (CM_PAIR_SUM_IMAGE with the identity *)
+(* map).                                                                     *)
+(* ------------------------------------------------------------------------- *)
+
+let CM_ZERO_PAIRS_ORDINATES = prove
+ (`!P (k:complex->complex->real) S.
+        FINITE {z | rh_zeta_continuation z = Cx(&0) /\ &0 < Re z /\
+                    P(Im z)} /\
+        (!z w. &0 <= k z w) /\
+        S SUBSET {g | P g /\ riemann_zeta(Cx(&1 / &2) + ii * Cx g) = Cx(&0)}
+        ==> sum S
+             (\g. sum S
+                   (\h. &(minimal k. ~(higher_complex_derivative k
+                                         riemann_zeta
+                                         (Cx(&1 / &2) + ii * Cx g) =
+                                       Cx(&0))) *
+                        &(minimal k. ~(higher_complex_derivative k
+                                         riemann_zeta
+                                         (Cx(&1 / &2) + ii * Cx h) =
+                                       Cx(&0))) *
+                        k (Cx(&1 / &2) + ii * Cx g)
+                          (Cx(&1 / &2) + ii * Cx h)))
+            <= sum {z | rh_zeta_continuation z = Cx(&0) /\ &0 < Re z /\
+                        P(Im z)}
+                   (\z. sum {w | rh_zeta_continuation w = Cx(&0) /\
+                                 &0 < Re w /\ P(Im w)}
+                            (\w. &(rh_primes_zeta_order z) *
+                                 &(rh_primes_zeta_order w) * k z w))`,
+  REPEAT STRIP_TAC THEN
+  SUBGOAL_THEN
+   `FINITE {g | P g /\ riemann_zeta(Cx(&1 / &2) + ii * Cx g) = Cx(&0)}`
+  ASSUME_TAC THENL
+   [FIRST_X_ASSUM(MP_TAC o
+      GEN_REWRITE_RULE RAND_CONV [CM_ZEROS_ORDINATES]) THEN
+    MATCH_MP_TAC EQ_IMP THEN MATCH_MP_TAC FINITE_IMAGE_INJ_EQ THEN
+    REPEAT GEN_TAC THEN
+    DISCH_THEN(MP_TAC o AP_TERM `Im` o CONJUNCT2 o CONJUNCT2) THEN
+    REWRITE_TAC[IM_ADD; IM_CX; IM_MUL_II; RE_CX] THEN REAL_ARITH_TAC;
+    ALL_TAC] THEN
+  MP_TAC(GEN `f:complex->real` (ISPECL
+   [`P:real->bool`; `\z:complex. Cx(f z)`] CM_ZERO_SUM_ORDINATES)) THEN
+  REWRITE_TAC[GSYM CX_MUL; VSUM_CX; CX_INJ] THEN
+  DISCH_THEN(fun th -> REWRITE_TAC[SUM_LMUL; th]) THEN
+  REWRITE_TAC[GSYM SUM_LMUL] THEN
+  MATCH_MP_TAC(REWRITE_RULE[] (ISPEC `\g:real. g` CM_PAIR_SUM_IMAGE)) THEN
+  ASM_REWRITE_TAC[GSYM SUBSET] THEN SIMP_TAC[] THEN REPEAT STRIP_TAC THEN
+  REPEAT(MATCH_MP_TAC REAL_LE_MUL THEN CONJ_TAC) THEN
+  ASM_REWRITE_TAC[REAL_POS]);;
+
+(* ------------------------------------------------------------------------- *)
 (* The ordinates g with |g| <= T are finitely many: the zeros of Z in the    *)
 (* half-plane Re s > 0 with |Im s| <= T are finitely many (RVM_ZEROS_FINITE  *)
 (* of Extras/zero_counting.ml), they are the points 1/2 + i g for these      *)
@@ -1025,11 +1468,11 @@ let CM_ORDINATES_FINITE = prove
 (* The pairs of the zeros of the Riemann zeta function, for every set S of   *)
 (* ordinates g with |g| <= T: CM_ZERO_PAIRS_ADMISSIBLE for the function Z,   *)
 (* which is admissible and whose zeros in the half-plane lie on the line     *)
-(* (VK_XI_ADMISSIBLE, VK_XI_ZERO_HALF). An ordinate g with |g| <= T gives    *)
-(* the zero 1/2 + i g of Z with |Im| < N, for a natural number N > T         *)
-(* (CM_ZEROS_ORDINATES); the orders are those of Z (RVM_ORDER_DERIVATIVE     *)
-(* with CM_LINE_POINT, VK_XI_ORDER), and g |-> 1/2 + i g is injective        *)
-(* (CM_PAIR_SUM_IMAGE). The constant does not depend on T.                   *)
+(* (VK_XI_ADMISSIBLE, VK_XI_ZERO_HALF), with the orders of Z (VK_XI_ORDER),  *)
+(* and CM_ZERO_PAIRS_ORDINATES for the condition |y| < N, with a natural     *)
+(* number N > T, and the function 1 / (|z| |w| (1 + |Im z - Im w|)) of z and *)
+(* w; the zeros of Z with |Im z| < N are finitely many (VK_ZEROS_FINITE).    *)
+(* The constant does not depend on T.                                        *)
 (* ------------------------------------------------------------------------- *)
 
 let CM_ZERO_PAIRS_SUBSET = prove
@@ -1055,37 +1498,24 @@ let CM_ZERO_PAIRS_SUBSET = prove
    CM_ZERO_PAIRS_ADMISSIBLE THEN
   REWRITE_TAC[VK_XI_ADMISSIBLE; VK_XI_ZERO_HALF; GSYM VK_XI_ORDER] THEN
   DISCH_TAC THEN EXISTS_TAC `C * (log(&12) + &2 + &1) pow 2` THEN
-  MAP_EVERY X_GEN_TAC [`t:real`; `S:real->bool`] THEN
-  REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN DISCH_TAC THEN
+  MAP_EVERY X_GEN_TAC [`t:real`; `S:real->bool`] THEN DISCH_TAC THEN
   X_CHOOSE_TAC `N:num` (SPEC `t:real` REAL_ARCH_LT) THEN
   FIRST_X_ASSUM(MP_TAC o SPEC `N:num`) THEN
   MATCH_MP_TAC(REAL_ARITH `a <= b ==> b <= c ==> a <= c`) THEN
-  REWRITE_TAC[GSYM(MATCH_MP RVM_ORDER_DERIVATIVE
-                    (SPEC_ALL CM_LINE_POINT))] THEN
   MP_TAC(ISPECL
-   [`\g. Cx(&1 / &2) + ii * Cx g`;
-    `\z w. &(rh_primes_zeta_order z) * &(rh_primes_zeta_order w) /
-           (norm z * norm w * (&1 + abs(Im z - Im w)))`;
-    `S:real->bool`;
-    `{z | rh_zeta_continuation z = Cx(&0) /\ &0 < Re z /\ abs(Im z) < &N}`]
-   CM_PAIR_SUM_IMAGE) THEN
-  REWRITE_TAC[IM_ADD; IM_CX; IM_MUL_II; RE_CX; REAL_ADD_LID] THEN
-  DISCH_THEN MATCH_MP_TAC THEN
-  REWRITE_TAC[VK_ZEROS_FINITE] THEN REPEAT CONJ_TAC THENL
-   [X_GEN_TAC `g:real` THEN
-    DISCH_THEN(ANTE_RES_THEN STRIP_ASSUME_TAC) THEN
-    REWRITE_TAC[BETA_RULE(ISPEC `\g:real. abs g < &N`
-      CM_ZEROS_ORDINATES)] THEN
-    REWRITE_TAC[IN_IMAGE; IN_ELIM_THM] THEN EXISTS_TAC `g:real` THEN
-    ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC;
-    REPEAT GEN_TAC THEN
-    DISCH_THEN(MP_TAC o AP_TERM `Im` o CONJUNCT2 o CONJUNCT2) THEN
-    REWRITE_TAC[IM_ADD; IM_CX; IM_MUL_II; RE_CX] THEN REAL_ARITH_TAC;
-    REPEAT STRIP_TAC THEN MATCH_MP_TAC REAL_LE_MUL THEN
-    REWRITE_TAC[REAL_POS] THEN MATCH_MP_TAC REAL_LE_DIV THEN
-    REWRITE_TAC[REAL_POS] THEN
+   [`\y:real. abs y < &N`;
+    `\z w. inv(norm z * norm w * (&1 + abs(Im z - Im w)))`;
+    `S:real->bool`] CM_ZERO_PAIRS_ORDINATES) THEN
+  REWRITE_TAC[VK_ZEROS_FINITE; GSYM real_div; REAL_LE_INV_EQ; IM_ADD; IM_CX;
+              IM_MUL_II; RE_CX; REAL_ADD_LID] THEN
+  DISCH_THEN MATCH_MP_TAC THEN CONJ_TAC THENL
+   [REPEAT GEN_TAC THEN
     REPEAT(MATCH_MP_TAC REAL_LE_MUL THEN CONJ_TAC) THEN
-    REWRITE_TAC[NORM_POS_LE] THEN REAL_ARITH_TAC]);;
+    REWRITE_TAC[NORM_POS_LE] THEN REAL_ARITH_TAC;
+    FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP
+     (REWRITE_RULE[IMP_CONJ] SUBSET_TRANS)) THEN
+    REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN GEN_TAC THEN STRIP_TAC THEN
+    ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC]);;
 
 (* ------------------------------------------------------------------------- *)
 (* The pairs of the zeros of the Riemann zeta function: the set of all the   *)

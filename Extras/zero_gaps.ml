@@ -54,10 +54,10 @@
 (* Riemann zeta-function, chapter XIV, and H. L. Montgomery and R. C.        *)
 (* Vaughan, Multiplicative number theory I, chapter 13. The constants C are  *)
 (* only said to exist. Without the hypothesis Littlewood proved that the     *)
-(* gaps tend to 0, with log log log T in the place of log log T              *)
-(* (Titchmarsh, chapter IX); that theorem is not proved here, and neither    *)
-(* are the three statements for the zeros of the L-functions of the          *)
-(* Dirichlet characters.                                                     *)
+(* gaps tend to 0, with log log log T in the place of log log T (Titchmarsh, *)
+(* chapter IX); that theorem is not proved here. The three statements for    *)
+(* the zeros of the L-functions of the Dirichlet characters are in           *)
+(* Extras/lfunction_zero_gaps.ml.                                            *)
 (*                                                                           *)
 (* The Riemann hypothesis is a theorem of this repository                    *)
 (* (RH_MAIN_RIEMANN_HYPOTHESIS, RH/riemann_hypothesis.ml), so the statements *)
@@ -97,15 +97,25 @@
 (* bounded by twice another one by VK_LOG_LE of                              *)
 (* Extras/von_koch_contour.ml, both times).                                  *)
 (*                                                                           *)
-(* The window. Let 3 <= a <= b <= 2 a. The sum of the orders over the        *)
-(* ordinates in (a, b] is N(b) - N(a) (ZETA_ZERO_COUNT_WINDOW of             *)
-(* Extras/zero_ordinates.ml), which differs from F(b) - F(a) by at most      *)
-(* |A| (phi(a) + phi(b)) <= 3 |A| phi(a). The function x log x - x lies      *)
-(* above its tangents (ZETA_ZERO_MAIN_TERM_STEP of the same file), here at   *)
-(* the points a / 2 pi and b / 2 pi:                                         *)
-(*   ((b - a) / 2 pi) log(a / 2 pi) <= F(b) - F(a)                           *)
-(*                                  <= ((b - a) / 2 pi) log(b / 2 pi),       *)
-(* and log(b / 2 pi) <= log a, as b <= 2 a <= 2 pi a. So with B = 3 |A|      *)
+(* The window. This step is real analysis on two values of a count with a    *)
+(* remainder, and it is made for a main term with two parameters             *)
+(* (ZETA_ZERO_WINDOW_GENERAL), so that it serves the zeros of the Dirichlet  *)
+(* L-functions as well (Extras/lfunction_zero_gaps.ml). Let p > 0, Q > 0,    *)
+(*   M(T) = (T / p) log(Q T / 2 pi) - T / p,                                 *)
+(* and let Q a >= 3 and a <= b <= 2 a. If two numbers na and nb differ from  *)
+(* M(a) and M(b) by at most A phi(Q a) and A phi(Q b), then nb - na differs  *)
+(* from M(b) - M(a) by at most |A| (phi(Q a) + phi(Q b)) <= 3 |A| phi(Q a).  *)
+(* The function x log x - x lies above its tangents                          *)
+(* (ZETA_ZERO_MAIN_TERM_STEP of Extras/zero_ordinates.ml), here at the       *)
+(* points a and b:                                                           *)
+(*   ((b - a) / p) log(Q a / 2 pi) <= M(b) - M(a)                            *)
+(*                                 <= ((b - a) / p) log(Q b / 2 pi),         *)
+(* and log(Q b / 2 pi) <= log(Q a), as b <= 2 a <= 2 pi a. So                *)
+(*   ((b - a) / p) (log(Q a) - log 2 pi) - 3 |A| phi(Q a)                    *)
+(*     <= nb - na <= ((b - a) / p) log(Q a) + 3 |A| phi(Q a).                *)
+(* For zeta, p = 2 pi and Q = 1: then M = F, and for 3 <= a <= b <= 2 a the  *)
+(* sum of the orders over the ordinates in (a, b] is N(b) - N(a)             *)
+(* (ZETA_ZERO_COUNT_WINDOW of Extras/zero_ordinates.ml). So with B = 3 |A|   *)
 (*   ((b - a) / 2 pi) (log a - log 2 pi) - B phi(a)                          *)
 (*     <= N(b) - N(a) <= ((b - a) / 2 pi) log a + B phi(a)                   *)
 (* (ZETA_ZERO_WINDOW_BOUNDS).                                                *)
@@ -143,6 +153,9 @@
 (*                                 t >= 9; log log t >= 1 for t >= 27        *)
 (*   ZETA_ZERO_LOG_LOG_COMPARE     log t / log log t at two heights a and b  *)
 (*                                 with 3 <= a <= b <= 2 a                   *)
+(*   ZETA_ZERO_WINDOW_GENERAL      two values of a count with the remainder  *)
+(*                                 A log(Q T) / log log(Q T), at a and b     *)
+(*                                 with Q a >= 3 and a <= b <= 2 a           *)
 (*   ZETA_ZERO_WINDOW_BOUNDS       the zeros with ordinate in (a, b], for    *)
 (*                                 3 <= a <= b <= 2 a                        *)
 (*   ZETA_ZERO_COUNT_TERM          a term of a sum over the ordinates in     *)
@@ -157,9 +170,9 @@
 (* ZETA_ZERO_GAP_LOG_BOUNDS) and Extras/von_koch_contour.ml (VK_LOG_LE). Of  *)
 (* HOL Light, all in that load: ANT/algmisc.ml (REAL_LE_LMUL_ABS),           *)
 (* Sieve/nt.ml (LOG_3_LOWER), Multivariate/transcendentals.ml (log with      *)
-(* LOG_MONO_LE_IMP, LOG_LT_X, LOG_LE_STRONG, LOG_POW and LOG_DIV;            *)
-(* PI_APPROX_32) and the core                                                *)
-(* (SUM_POS_BOUND, SUM_CLAUSES, MINIMAL_UBOUND, RAT_LEMMA4, REAL_LE_MUL2).   *)
+(* LOG_MONO_LE_IMP, LOG_LT_X, LOG_LE_STRONG, LOG_POW, LOG_MUL and LOG_DIV;   *)
+(* PI_APPROX_32) and the core (SUM_POS_BOUND, SUM_CLAUSES, MINIMAL_UBOUND,   *)
+(* RAT_LEMMA4, REAL_LE_MUL2).                                                *)
 (* Priority: real.                                                           *)
 (* ========================================================================= *)
 
@@ -250,18 +263,100 @@ let ZETA_ZERO_LOG_LOG_COMPARE = prove
   ASM_REAL_ARITH_TAC);;
 
 (* ------------------------------------------------------------------------- *)
+(* Two values of a count with a remainder, for a main term with two          *)
+(* parameters: let p > 0, Q > 0,                                             *)
+(*   M(T) = (T / p) log(Q T / 2 pi) - T / p   and                            *)
+(*   phi(T) = log T / log log T,                                             *)
+(* and let Q a >= 3 and a <= b <= 2 a. If the numbers na and nb differ from  *)
+(* M(a) and M(b) by at most A phi(Q a) and A phi(Q b), then                  *)
+(*   ((b - a) / p) (log(Q a) - log 2 pi) - 3 |A| phi(Q a) <= nb - na         *)
+(*     <= ((b - a) / p) log(Q a) + 3 |A| phi(Q a).                           *)
+(* For zeta, p = 2 pi and Q = 1; the zeros of the L-function of a character  *)
+(* modulo q are counted with p = pi and Q = q                                *)
+(* (Extras/lfunction_zero_gaps.ml).                                          *)
+(*                                                                           *)
+(* The two remainders are together at most 3 |A| phi(Q a), as                *)
+(* phi(Q b) <= 2 phi(Q a) (ZETA_ZERO_LOG_LOG_COMPARE; REAL_LE_LMUL_ABS of    *)
+(* ANT/algmisc.ml). With log(Q T / 2 pi) = log Q + log T - log 2 pi          *)
+(* (LOG_MUL, LOG_DIV),                                                       *)
+(*   p (M(b) - M(a)) = (b log b - b) - (a log a - a)                         *)
+(*                     + (b - a) (log Q - log 2 pi).                         *)
+(* By ZETA_ZERO_MAIN_TERM_STEP of Extras/zero_ordinates.ml at x = a and      *)
+(* y = b, and with x and y exchanged,                                        *)
+(*   (b - a) log a <= (b log b - b) - (a log a - a) <= (b - a) log b,        *)
+(* and log b <= log a + log 2 pi, because b <= 2 a <= 2 pi a.                *)
+(* ------------------------------------------------------------------------- *)
+
+let ZETA_ZERO_WINDOW_GENERAL = prove
+ (`!p Q A a b na nb.
+        &0 < p /\ &0 < Q /\ &3 <= Q * a /\ a <= b /\ b <= &2 * a /\
+        abs(na - (a / p * log(Q * a / (&2 * pi)) - a / p))
+        <= A * log(Q * a) / log(log(Q * a)) /\
+        abs(nb - (b / p * log(Q * b / (&2 * pi)) - b / p))
+        <= A * log(Q * b) / log(log(Q * b))
+        ==> (b - a) / p * (log(Q * a) - log(&2 * pi)) -
+            &3 * abs A * log(Q * a) / log(log(Q * a)) <= nb - na /\
+            nb - na
+            <= (b - a) / p * log(Q * a) +
+               &3 * abs A * log(Q * a) / log(log(Q * a))`,
+  REWRITE_TAC[IMP_CONJ] THEN REPEAT GEN_TAC THEN REPLICATE_TAC 5 DISCH_TAC THEN
+  SUBGOAL_THEN `&0 < a /\ &0 < b` STRIP_ASSUME_TAC THENL
+   [MP_TAC(SPECL [`Q:real`; `--a`] REAL_LE_MUL) THEN ASM_REAL_ARITH_TAC;
+    ALL_TAC] THEN
+  SUBGOAL_THEN
+   `Q * a <= Q * b /\ Q * b <= &2 * Q * a /\ &3 <= Q * b`
+  STRIP_ASSUME_TAC THENL
+   [MP_TAC(SPECL [`Q:real`; `a:real`; `b:real`] REAL_LE_LMUL) THEN
+    MP_TAC(SPECL [`Q:real`; `b:real`; `&2 * a`] REAL_LE_LMUL) THEN
+    ASM_REAL_ARITH_TAC;
+    ALL_TAC] THEN
+  SUBGOAL_THEN
+   `&0 <= log(Q * a) / log(log(Q * a)) /\
+    &0 <= log(Q * b) / log(log(Q * b)) /\
+    log(Q * b) / log(log(Q * b)) <= &2 * log(Q * a) / log(log(Q * a))`
+  STRIP_ASSUME_TAC THENL
+   [MP_TAC(SPECL [`Q * a`; `Q * b`] ZETA_ZERO_LOG_LOG_COMPARE) THEN
+    MP_TAC(SPEC `Q * a` ZETA_ZERO_LOG_LOG_BOUNDS) THEN
+    MP_TAC(SPEC `Q * b` ZETA_ZERO_LOG_LOG_BOUNDS) THEN
+    ASM_REWRITE_TAC[] THEN REAL_ARITH_TAC;
+    ALL_TAC] THEN
+  ABBREV_TAC `fa = log(Q * a) / log(log(Q * a))` THEN
+  ABBREV_TAC `fb = log(Q * b) / log(log(Q * b))` THEN
+  SUBGOAL_THEN `&0 < &2 * pi /\ &2 <= &2 * pi` STRIP_ASSUME_TAC THENL
+   [MP_TAC PI_APPROX_32 THEN REAL_ARITH_TAC; ALL_TAC] THEN
+  ABBREV_TAC `r = &2 * pi` THEN
+  SUBGOAL_THEN
+   `log(Q * a / r) = log Q + log a - log r /\
+    log(Q * b / r) = log Q + log b - log r /\
+    log(Q * a) = log Q + log a`
+  (REPEAT_TCL CONJUNCTS_THEN SUBST1_TAC) THENL
+   [ASM_SIMP_TAC[LOG_MUL; LOG_DIV; REAL_LT_DIV]; ALL_TAC] THEN
+  SUBGOAL_THEN `log b - log r <= log a` ASSUME_TAC THENL
+   [REWRITE_TAC[REAL_LE_SUB_RADD] THEN ASM_SIMP_TAC[GSYM LOG_MUL] THEN
+    MATCH_MP_TAC LOG_MONO_LE_IMP THEN
+    MP_TAC(SPECL [`a:real`; `&2`; `r:real`] REAL_LE_LMUL) THEN
+    ASM_REAL_ARITH_TAC;
+    ALL_TAC] THEN
+  MP_TAC(SPECL [`(b - a) * inv p`; `log b - log r`; `log a`] REAL_LE_LMUL) THEN
+  MP_TAC(SPECL [`inv p`; `(b - a) * log a`;
+                `(b * log b - b) - (a * log a - a)`] REAL_LE_LMUL) THEN
+  MP_TAC(SPECL [`inv p`; `(a - b) * log b`;
+                `(a * log a - a) - (b * log b - b)`] REAL_LE_LMUL) THEN
+  MP_TAC(SPECL [`A:real`; `fa:real`; `fa:real`] REAL_LE_LMUL_ABS) THEN
+  MP_TAC(SPECL [`A:real`; `fb:real`; `&2 * fa`] REAL_LE_LMUL_ABS) THEN
+  ASM_SIMP_TAC[ZETA_ZERO_MAIN_TERM_STEP; REAL_LE_INV_EQ; REAL_LT_IMP_LE;
+               REAL_LE_MUL; REAL_SUB_LE; REAL_LE_REFL] THEN
+  REWRITE_TAC[real_div] THEN REAL_ARITH_TAC);;
+
+(* ------------------------------------------------------------------------- *)
 (* The zeros with ordinate in (a, b], counted with their orders, for         *)
 (* 3 <= a <= b <= 2 a. Let A be a constant of                                *)
 (* RIEMANN_VON_MANGOLDT_LITTLEWOOD_LINE,                                     *)
 (* F(T) = (T / 2 pi) log(T / 2 pi) - T / 2 pi and                            *)
 (* phi(T) = log T / log log T. The sum is N(b) - N(a)                        *)
-(* (ZETA_ZERO_COUNT_WINDOW), where |N(a) - F(a)| <= |A| phi(a) and           *)
-(* |N(b) - F(b)| <= |A| phi(b) <= 2 |A| phi(a) (ZETA_ZERO_LOG_LOG_COMPARE;   *)
-(* REAL_LE_LMUL_ABS of ANT/algmisc.ml). By ZETA_ZERO_MAIN_TERM_STEP at       *)
-(* x = a / 2 pi and y = b / 2 pi, and with x and y exchanged,                *)
-(*   (y - x) log x <= F(b) - F(a) <= (y - x) log y,                          *)
-(* where log x = log a - log 2 pi (LOG_DIV) and log y <= log a, because      *)
-(* b / 2 pi <= a (as b <= 2 a and 2 <= 2 pi). So B = 3 |A| serves.           *)
+(* (ZETA_ZERO_COUNT_WINDOW), where |N(a) - F(a)| <= A phi(a) and             *)
+(* |N(b) - F(b)| <= A phi(b): this is ZETA_ZERO_WINDOW_GENERAL with          *)
+(* p = 2 pi and Q = 1. So B = 3 |A| serves.                                  *)
 (* ------------------------------------------------------------------------- *)
 
 let ZETA_ZERO_WINDOW_BOUNDS = prove
@@ -285,42 +380,17 @@ let ZETA_ZERO_WINDOW_BOUNDS = prove
   X_CHOOSE_TAC `A:real` RIEMANN_VON_MANGOLDT_LITTLEWOOD_LINE THEN
   EXISTS_TAC `&3 * abs A` THEN CONJ_TAC THENL [REAL_ARITH_TAC; ALL_TAC] THEN
   MAP_EVERY X_GEN_TAC [`a:real`; `b:real`] THEN STRIP_TAC THEN
-  SUBGOAL_THEN `&3 <= b /\ &0 < a /\ &0 < b` STRIP_ASSUME_TAC THENL
-   [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-  SUBGOAL_THEN
-   `&0 <= log a / log(log a) /\ &0 <= log b / log(log b) /\
-    log b / log(log b) <= &2 * log a / log(log a)`
-  STRIP_ASSUME_TAC THENL
-   [ASM_SMT_TAC[ZETA_ZERO_LOG_LOG_COMPARE; ZETA_ZERO_LOG_LOG_BOUNDS];
-    ALL_TAC] THEN
   MP_TAC(ISPECL
    [`\t. &(minimal k. ~(higher_complex_derivative k riemann_zeta
                           (Cx(&1 / &2) + ii * Cx t) = Cx(&0)))`;
     `a:real`; `b:real`] ZETA_ZERO_COUNT_WINDOW) THEN
   ANTS_TAC THENL [ASM_REAL_ARITH_TAC; DISCH_THEN SUBST1_TAC] THEN
-  FIRST_X_ASSUM(fun th ->
-    MP_TAC(SPEC `b:real` th) THEN MP_TAC(SPEC `a:real` th)) THEN
-  ASM_REWRITE_TAC[] THEN
-  SUBGOAL_THEN `&0 < &2 * pi /\ &2 <= &2 * pi` STRIP_ASSUME_TAC THENL
-   [MP_TAC PI_APPROX_32 THEN REAL_ARITH_TAC; ALL_TAC] THEN
-  ABBREV_TAC `p = &2 * pi` THEN
-  SUBGOAL_THEN `log(b / p) <= log a` ASSUME_TAC THENL
-   [MATCH_MP_TAC LOG_MONO_LE_IMP THEN
-    ASM_SIMP_TAC[REAL_LT_DIV; REAL_LE_LDIV_EQ] THEN
-    MP_TAC(SPECL [`a:real`; `&2`; `p:real`] REAL_LE_LMUL) THEN
-    ASM_REAL_ARITH_TAC;
-    ALL_TAC] THEN
-  MP_TAC(SPECL [`b / p - a / p`; `log(b / p)`; `log a`] REAL_LE_LMUL) THEN
-  ANTS_TAC THENL
-   [ASM_SIMP_TAC[REAL_SUB_LE; REAL_LE_DIV2_EQ]; ALL_TAC] THEN
-  MP_TAC(SPECL [`a / p`; `b / p`] ZETA_ZERO_MAIN_TERM_STEP) THEN
-  MP_TAC(SPECL [`b / p`; `a / p`] ZETA_ZERO_MAIN_TERM_STEP) THEN
-  MP_TAC(SPECL [`A:real`; `log a / log(log a)`; `log a / log(log a)`]
-    REAL_LE_LMUL_ABS) THEN
-  MP_TAC(SPECL [`A:real`; `log b / log(log b)`; `&2 * log a / log(log a)`]
-    REAL_LE_LMUL_ABS) THEN
-  ASM_SIMP_TAC[LOG_DIV; REAL_LT_DIV; REAL_LE_REFL] THEN
-  REWRITE_TAC[real_div] THEN REAL_ARITH_TAC);;
+  REWRITE_TAC[GSYM REAL_MUL_ASSOC] THEN
+  MATCH_MP_TAC(REWRITE_RULE[REAL_MUL_LID]
+   (SPECL [`&2 * pi`; `&1`] ZETA_ZERO_WINDOW_GENERAL)) THEN
+  ASM_REWRITE_TAC[REAL_LT_01] THEN
+  CONJ_TAC THENL [MP_TAC PI_POS THEN REAL_ARITH_TAC; ALL_TAC] THEN
+  CONJ_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC);;
 
 (* ------------------------------------------------------------------------- *)
 (* The zeros with ordinate in (T, T + h] for T >= 3 and 0 <= h <= 1. Let B   *)

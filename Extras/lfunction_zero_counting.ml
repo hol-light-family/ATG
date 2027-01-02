@@ -111,15 +111,16 @@
 (* Extras/grh_character_sums.ml: a zero of the L-function of a character     *)
 (* other than chi_0 q in the half-plane Re s > 0 has the real part 1/2. It   *)
 (* enters                                                                    *)
-(* - in the count (LZC_COUNT_ORDER): the general theorem RVM_COUNT_GENERAL   *)
-(*   of Extras/zero_counting.ml is stated for two functions whose zeros in   *)
-(*   the half-plane Re s > 0 lie on the line Re s = 1/2, here L(s, chi)      *)
-(*   and the L-function of the conjugate character (the head of that file    *)
-(*   says where its proof uses this);                                        *)
-(* - in the passage to the zeros of the strip (LZC_ZERO_STRIP): a zero in    *)
-(*   the half-plane Re s > 0 has the real part 1/2 < 1;                      *)
+(* - in the count (LZC_LFUNCTION_HYPOTHESES, LZC_COUNT_ORDER): the general   *)
+(*   theorem RVM_COUNT_GENERAL of Extras/zero_counting.ml is stated for two  *)
+(*   functions whose zeros in the half-plane Re s > 0 lie on the line        *)
+(*   Re s = 1/2, here L(s, chi) and the L-function of the conjugate          *)
+(*   character (the head of that file says where its proof uses this);       *)
+(* - in the passage to the zeros of the strip (LZC_ZERO_STRIP,               *)
+(*   LZC_STRIP_SUM): a zero in the half-plane Re s > 0 has the real part     *)
+(*   1/2 < 1;                                                                *)
 (* - in the second theorem, which is the first with the zeros written as     *)
-(*   1/2 + i t;                                                              *)
+(*   1/2 + i t (LZC_LINE_SUM);                                               *)
 (* - in the finiteness of the sets and in the upper bound                    *)
 (*   (LZC_ZEROS_FINITE, GRH_LFUNCTION_ZERO_UPPER): VK_LD_ZEROS_FINITE and    *)
 (*   VK_LD_ZERO_COUNT of Extras/von_koch_contour.ml are stated for a         *)
@@ -175,19 +176,33 @@
 (*                   = (t/2) log(q |t| / (2 pi)) - t/2 + O(1),               *)
 (*   with one constant for all q, a, x and t. So Q = q, and B is an          *)
 (*   absolute constant.                                                      *)
-(* - The count (LZC_COUNT_ORDER). The general theorem gives the formula      *)
-(*   for the zeros of L(s, chi) with Re z > 0 and |Im z| <= T with an        *)
-(*   error of at most C (log(11 q) + 3 log T + log q + B + 1). This is at    *)
-(*   most (6 + 2 B) |C| log(q T): log(11 q) <= 5 log q, as 11 <= 2^4 and     *)
-(*   q >= 2 (GCS_LOG_SCALE of Extras/grh_character_sums.ml), and             *)
-(*   log T >= 1/2. The modulus q enters by K = 11 q and Q = q alone, and     *)
-(*   the general theorem has one constant for all K and Q: so the constant   *)
-(*   here does not depend on q or on chi.                                    *)
+(* - The hypotheses (LZC_LFUNCTION_HYPOTHESES). So for a primitive character *)
+(*   chi modulo q > 1 there are a and w such that f = L(s, chi),             *)
+(*   g = L(s, conjugate chi), m = 2, K = 11 q, e = 0 for both, A, w, Q = q   *)
+(*   and an absolute constant B satisfy the hypotheses of the general        *)
+(*   theorem. The lemma has them in one statement, with q >= 2 and with the  *)
+(*   bound for the imaginary part of A on every line Re s = x, 0 < x <= 1.   *)
+(*   So it serves every theorem that asks for that bound on some of these    *)
+(*   lines: also RVM_COUNT_LITTLEWOOD_GENERAL of                             *)
+(*   Extras/zero_counting_littlewood.ml, from which                          *)
+(*   Extras/lfunction_zero_gaps.ml has the formula with the remainder        *)
+(*   O(log(q T) / log log(q T)).                                             *)
+(* - The count (LZC_COUNT_ORDER). The general theorem gives the formula for  *)
+(*   the zeros of L(s, chi) with Re z > 0 and |Im z| <= T with an error of   *)
+(*   at most C (log(11 q) + 3 log T + log q + B + 1). This is at most        *)
+(*   (6 + 2 B) |C| log(q T): log(11 q) <= 5 log q, as 11 <= 2^4 and q >= 2   *)
+(*   (GCS_LOG_SCALE of Extras/grh_character_sums.ml), and log T >= 1/2. The  *)
+(*   modulus q enters by K = 11 q and Q = q alone, and the general theorem   *)
+(*   has one constant for all K and Q: so the constant here does not depend  *)
+(*   on q or on chi.                                                         *)
 (* - The theorems. The zeros of the count are the zeros of the strip         *)
-(*   (LZC_ZERO_STRIP), their orders are written by derivatives               *)
-(*   (RVM_ORDER_ENTIRE), and the main term with the number e                 *)
+(*   (LZC_ZERO_STRIP), and their orders are written by derivatives           *)
+(*   (RVM_ORDER_ENTIRE): so the sum of the first theorem is that of the      *)
+(*   count (LZC_STRIP_SUM), and its main term is written with the number e   *)
 (*   (LZC_MAIN_TERM). On the critical line, t |-> 1/2 + i t is one-to-one    *)
-(*   from the set of the second theorem onto the set of the first.           *)
+(*   from the set of the second theorem onto the set of the first, so that   *)
+(*   the two sums are equal (LZC_LINE_SUM). The two lemmas on the sums are   *)
+(*   for every character other than chi_0 q.                                 *)
 (* - The upper bound. For an admissible function f whose zeros in the        *)
 (*   half-plane Re s > 0 lie on the line Re s = 1/2, the zeros there with    *)
 (*   |Im z| < N are finitely many, and their orders add up to at most        *)
@@ -202,12 +217,18 @@
 (*   LZC_GAMMA_LOG_EXP           exp(A) = G in the half-plane Re s > 0       *)
 (*   LZC_GAMMA_LOG_HOLOMORPHIC   A is holomorphic there                      *)
 (*   LZC_GAMMA_FACTOR_IM         the imaginary part of A on vertical lines   *)
+(*   LZC_LFUNCTION_HYPOTHESES    the hypotheses of the general theorem for   *)
+(*                               f = L(s, chi) and g = L(s, conjugate chi)   *)
 (*   LZC_COUNT_ORDER             the formula for the zeros in the            *)
 (*                               half-plane Re s > 0, with the orders as     *)
 (*                               they are defined in Extras/von_koch_zeta.ml *)
 (*   LZC_ZERO_STRIP              the zeros in the strip and those in the     *)
 (*                               half-plane Re s > 0                         *)
 (*   LZC_MAIN_TERM               the main term as one logarithm              *)
+(*   LZC_STRIP_SUM               the sum of the first theorem is the sum of  *)
+(*                               the orders over the zeros of the count      *)
+(*   LZC_LINE_SUM                the sum of the second theorem is the sum of *)
+(*                               the first                                   *)
 (*   LZC_ZEROS_FINITE            the zeros up to a height are finitely many  *)
 (*                                                                           *)
 (* Needs: Extras/grh_character_sums.ml (GRH_LFUNCTION_ADMISSIBLE,            *)
@@ -431,23 +452,116 @@ let LZC_GAMMA_FACTOR_IM = prove
     REAL_ARITH_TAC]);;
 
 (* ------------------------------------------------------------------------- *)
+(* The hypotheses of the count for the L-function of a primitive character   *)
+(* c modulo q > 1. With an absolute constant B >= 0 there are a number a and *)
+(* a complex number w such that                                              *)
+(*   f = L(s, c), g = L(s, cnj c), m = 2, K = 11 q, e = 0 for both,          *)
+(*   the sequences cnj(c(n)) Lambda(n) for g and c(n) Lambda(n) for f,       *)
+(*   A(s) = ((s + a)/2) log(q/pi) + lgamma((s + a)/2), w, Q = q and B        *)
+(* satisfy the hypotheses of RVM_COUNT_GENERAL of Extras/zero_counting.ml,   *)
+(* in its order, with q >= 2 in the place of Q >= 1 and with the bound for   *)
+(* the imaginary part of A on every vertical line Re s = x, 0 < x <= 1. So   *)
+(* they satisfy those of every theorem that asks for that bound on some of   *)
+(* these lines. The character cnj c is primitive modulo q                    *)
+(* (PRIMITIVE_CHARACTER_CNJ) and so, as q > 1, not principal                 *)
+(* (PRIMITIVE_CHARACTER_NONPRINCIPAL). The hypotheses on f and g are         *)
+(* GCS_LFUNCTION_HYPOTHESES of Extras/grh_character_sums.ml for c and for    *)
+(* cnj c, among them the generalized Riemann hypothesis; those on A are      *)
+(* LZC_FUNCTIONAL_EQUATION with LZC_GAMMA_LOG_EXP, LZC_GAMMA_LOG_HOLOMORPHIC *)
+(* and LZC_GAMMA_FACTOR_IM, whose constant C1 gives B = |C1|.                *)
+(* ------------------------------------------------------------------------- *)
+
+let LZC_LFUNCTION_HYPOTHESES = prove
+ (`?B. &0 <= B /\
+       !q c. primitive_character q c /\ ~(c = chi_0 q)
+             ==> ?a w.
+                   vk_admissible 2 (&11 * &q) (dirichlet_lfunction q c) /\
+                   vk_admissible 2 (&11 * &q)
+                     (dirichlet_lfunction q (\n. cnj(c n))) /\
+                   (!s. dirichlet_lfunction q c s = Cx(&0) /\ &0 < Re s
+                        ==> Re s = &1 / &2) /\
+                   (!s. dirichlet_lfunction q (\n. cnj(c n)) s = Cx(&0) /\
+                        &0 < Re s
+                        ==> Re s = &1 / &2) /\
+                   (!n. 1 <= n
+                        ==> norm(cnj(c n) * Cx(mangoldt n)) <= mangoldt n) /\
+                   (!s. &1 < Re s
+                        ==> Cx(&0) / (s - Cx(&1)) -
+                            complex_derivative
+                              (dirichlet_lfunction q (\n. cnj(c n))) s /
+                            dirichlet_lfunction q (\n. cnj(c n)) s =
+                            dseries (\n. cnj(c n) * Cx(mangoldt n)) s) /\
+                   (\s. (s + Cx(&a)) / Cx(&2) * Cx(log(&q / pi)) +
+                        lgamma((s + Cx(&a)) / Cx(&2)))
+                   holomorphic_on {s | Re s > &0} /\
+                   ~(w = Cx(&0)) /\
+                   (!s. &0 < Re s /\ Re s < &1
+                        ==> cexp((s + Cx(&a)) / Cx(&2) * Cx(log(&q / pi)) +
+                                 lgamma((s + Cx(&a)) / Cx(&2))) *
+                            dirichlet_lfunction q c s =
+                            w *
+                            cexp((Cx(&1) - s + Cx(&a)) / Cx(&2) *
+                                 Cx(log(&q / pi)) +
+                                 lgamma((Cx(&1) - s + Cx(&a)) / Cx(&2))) *
+                            dirichlet_lfunction q (\n. cnj(c n))
+                              (Cx(&1) - s)) /\
+                   &2 <= &q /\
+                   (!x t. &0 < x /\ x <= &1 /\ &2 <= abs t
+                          ==> abs(Im(((Cx x + ii * Cx t) + Cx(&a)) / Cx(&2) *
+                                     Cx(log(&q / pi)) +
+                                     lgamma(((Cx x + ii * Cx t) + Cx(&a)) /
+                                            Cx(&2))) -
+                                  (t / &2 * log(&q * abs t / (&2 * pi)) -
+                                   t / &2))
+                              <= B) /\
+                   (!n. 1 <= n
+                        ==> norm(c n * Cx(mangoldt n)) <= mangoldt n) /\
+                   (!s. &1 < Re s
+                        ==> Cx(&0) / (s - Cx(&1)) -
+                            complex_derivative (dirichlet_lfunction q c) s /
+                            dirichlet_lfunction q c s =
+                            dseries (\n. c n * Cx(mangoldt n)) s)`,
+  X_CHOOSE_THEN `C1:real` (LABEL_TAC "H") LZC_GAMMA_FACTOR_IM THEN
+  EXISTS_TAC `abs C1` THEN REWRITE_TAC[REAL_ABS_POS] THEN
+  REPEAT STRIP_TAC THEN
+  FIRST_ASSUM(ASSUME_TAC o CONJUNCT1 o
+    GEN_REWRITE_RULE I [primitive_character]) THEN
+  MP_TAC(SPECL [`q:num`; `c:num->complex`]
+    DIRICHLET_CHARACTER_NONPRINCIPAL_NONTRIVIAL) THEN
+  ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
+  SUBGOAL_THEN `1 <= q /\ &2 <= &q` STRIP_ASSUME_TAC THENL
+   [REWRITE_TAC[REAL_OF_NUM_LE] THEN ASM_ARITH_TAC; ALL_TAC] THEN
+  FIRST_ASSUM(ASSUME_TAC o MATCH_MP PRIMITIVE_CHARACTER_CNJ) THEN
+  MP_TAC(SPECL [`q:num`; `\n:num. cnj(c n)`]
+    PRIMITIVE_CHARACTER_NONPRINCIPAL) THEN
+  ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
+  MP_TAC(SPECL [`q:num`; `c:num->complex`] LZC_FUNCTIONAL_EQUATION) THEN
+  ASM_REWRITE_TAC[] THEN MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `a:num` THEN
+  MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `w:complex` THEN STRIP_TAC THEN
+  FIRST_ASSUM(ASSUME_TAC o MATCH_MP DIRICHLET_CHARACTER_CNJ) THEN
+  MP_TAC(SPECL [`q:num`; `c:num->complex`] GCS_LFUNCTION_HYPOTHESES) THEN
+  MP_TAC(SPECL [`q:num`; `\n:num. cnj(c n)`] GCS_LFUNCTION_HYPOTHESES) THEN
+  ASM_REWRITE_TAC[] THEN
+  DISCH_THEN STRIP_ASSUME_TAC THEN DISCH_THEN STRIP_ASSUME_TAC THEN
+  ASM_REWRITE_TAC[vk_admissible; LZC_GAMMA_LOG_HOLOMORPHIC] THEN
+  CONJ_TAC THENL
+   [X_GEN_TAC `s:complex` THEN STRIP_TAC THEN
+    SUBGOAL_THEN `&0 < Re(Cx(&1) - s)` ASSUME_TAC THENL
+     [REWRITE_TAC[RE_SUB; RE_CX] THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
+    ASM_SIMP_TAC[LZC_GAMMA_LOG_EXP];
+    REPEAT STRIP_TAC THEN REWRITE_TAC[GSYM COMPLEX_ADD_ASSOC] THEN
+    MATCH_MP_TAC(REAL_ARITH `x <= c ==> x <= abs c`) THEN
+    USE_THEN "H" MATCH_MP_TAC THEN ASM_REWRITE_TAC[]]);;
+
+(* ------------------------------------------------------------------------- *)
 (* The count of the zeros of the L-function of a primitive character c       *)
 (* modulo q > 1 in the half-plane Re s > 0, with the orders as vk_order of   *)
 (* Extras/von_koch_zeta.ml has them: the general theorem RVM_COUNT_GENERAL   *)
-(* of Extras/zero_counting.ml for                                            *)
-(*   f = L(s, c), g = L(s, cnj c), m = 2, K = 11 q, e = 0 for both,          *)
-(*   the sequences cnj(c(n)) Lambda(n) for g and c(n) Lambda(n) for f,       *)
-(*   A as above, w of the functional equation, Q = q and B = |C1|,           *)
-(* where C1 is the constant of LZC_GAMMA_FACTOR_IM. The character cnj c is   *)
-(* primitive modulo q (PRIMITIVE_CHARACTER_CNJ) and so, as q > 1, not        *)
-(* principal (PRIMITIVE_CHARACTER_NONPRINCIPAL). The hypotheses on f and g   *)
-(* are GCS_LFUNCTION_HYPOTHESES of Extras/grh_character_sums.ml for c and    *)
-(* for cnj c, among them the generalized Riemann hypothesis; those on A      *)
-(* are LZC_FUNCTIONAL_EQUATION with LZC_GAMMA_LOG_EXP,                       *)
-(* LZC_GAMMA_LOG_HOLOMORPHIC and LZC_GAMMA_FACTOR_IM. The theorem gives the  *)
+(* of Extras/zero_counting.ml, whose hypotheses are                          *)
+(* LZC_LFUNCTION_HYPOTHESES with its constant B. The theorem gives the       *)
 (* error                                                                     *)
-(*   C0 (log(11 q) + 3 log T + log q + |C1| + 1),                            *)
-(* which is at most |C0| (6 + 2 |C1|) log(q T): log(11 q) <= 5 log q         *)
+(*   C0 (log(11 q) + 3 log T + log q + B + 1),                               *)
+(* which is at most |C0| (6 + 2 B) log(q T): log(11 q) <= 5 log q            *)
 (* (GCS_LOG_SCALE, as 11 <= 2^4 and q >= 2), log(q T) = log q + log T,       *)
 (* and log T >= log 2 >= 1/2.                                                *)
 (* ------------------------------------------------------------------------- *)
@@ -461,28 +575,14 @@ let LZC_COUNT_ORDER = prove
                 (T / pi * log(&q * T / (&2 * pi)) - T / pi))
             <= C * log(&q * T)`,
   X_CHOOSE_THEN `C0:real` (LABEL_TAC "G") RVM_COUNT_GENERAL THEN
-  X_CHOOSE_THEN `C1:real` (LABEL_TAC "H") LZC_GAMMA_FACTOR_IM THEN
-  EXISTS_TAC `abs C0 * (&6 + &2 * abs C1)` THEN
+  X_CHOOSE_THEN `B:real` (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "H"))
+    LZC_LFUNCTION_HYPOTHESES THEN
+  EXISTS_TAC `abs C0 * (&6 + &2 * B)` THEN
   MAP_EVERY X_GEN_TAC [`q:num`; `c:num->complex`; `b:real`] THEN STRIP_TAC THEN
-  FIRST_ASSUM(ASSUME_TAC o CONJUNCT1 o
-    GEN_REWRITE_RULE I [primitive_character]) THEN
-  MP_TAC(SPECL [`q:num`; `c:num->complex`]
-    DIRICHLET_CHARACTER_NONPRINCIPAL_NONTRIVIAL) THEN
-  ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
-  SUBGOAL_THEN `1 <= q /\ &2 <= &q` STRIP_ASSUME_TAC THENL
-   [REWRITE_TAC[REAL_OF_NUM_LE] THEN ASM_ARITH_TAC; ALL_TAC] THEN
-  FIRST_ASSUM(ASSUME_TAC o MATCH_MP PRIMITIVE_CHARACTER_CNJ) THEN
-  MP_TAC(SPECL [`q:num`; `\n:num. cnj(c n)`]
-    PRIMITIVE_CHARACTER_NONPRINCIPAL) THEN
-  ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
-  MP_TAC(SPECL [`q:num`; `c:num->complex`] LZC_FUNCTIONAL_EQUATION) THEN
+  REMOVE_THEN "H" (MP_TAC o SPECL [`q:num`; `c:num->complex`]) THEN
   ASM_REWRITE_TAC[] THEN
   DISCH_THEN(X_CHOOSE_THEN `a:num` (X_CHOOSE_THEN `w:complex`
     STRIP_ASSUME_TAC)) THEN
-  MP_TAC(SPECL [`q:num`; `c:num->complex`] GCS_LFUNCTION_HYPOTHESES) THEN
-  MP_TAC(SPECL [`q:num`; `\n:num. cnj(c n)`] GCS_LFUNCTION_HYPOTHESES) THEN
-  ASM_SIMP_TAC[DIRICHLET_CHARACTER_CNJ] THEN
-  DISCH_THEN STRIP_ASSUME_TAC THEN DISCH_THEN STRIP_ASSUME_TAC THEN
   REMOVE_THEN "G" (MP_TAC o SPECL
    [`2`; `&11 * &q`; `dirichlet_lfunction q c`;
     `dirichlet_lfunction q (\n. cnj(c n))`;
@@ -490,21 +590,11 @@ let LZC_COUNT_ORDER = prove
     `&0`; `\n:num. c n * Cx(mangoldt n)`;
     `\s. (s + Cx(&a)) / Cx(&2) * Cx(log(&q / pi)) +
          lgamma((s + Cx(&a)) / Cx(&2))`;
-    `w:complex`; `&q`; `abs C1`]) THEN
-  ASM_REWRITE_TAC[vk_admissible; LZC_GAMMA_LOG_HOLOMORPHIC;
-                  REAL_OF_NUM_LE] THEN
+    `w:complex`; `&q`; `B:real`]) THEN
+  ASM_REWRITE_TAC[REAL_ABS_NUM; REAL_POS] THEN
   ANTS_TAC THENL
-   [CONJ_TAC THENL
-     [X_GEN_TAC `s:complex` THEN STRIP_TAC THEN
-      SUBGOAL_THEN `&0 < Re(Cx(&1) - s)` ASSUME_TAC THENL
-       [REWRITE_TAC[RE_SUB; RE_CX] THEN ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-      ASM_SIMP_TAC[LZC_GAMMA_LOG_EXP];
-      MAP_EVERY X_GEN_TAC [`x:real`; `t:real`] THEN
-      DISCH_THEN(CONJUNCTS_THEN2 (DISJ_CASES_THEN SUBST1_TAC) ASSUME_TAC) THEN
-      REWRITE_TAC[GSYM COMPLEX_ADD_ASSOC] THEN
-      MATCH_MP_TAC(REAL_ARITH `x <= c ==> x <= abs c`) THEN
-      USE_THEN "H" MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
-      CONV_TAC REAL_RAT_REDUCE_CONV];
+   [CONJ_TAC THENL [ASM_REAL_ARITH_TAC; REPEAT STRIP_TAC] THEN
+    FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REAL_ARITH_TAC;
     ALL_TAC] THEN
   DISCH_THEN(MP_TAC o SPEC `b:real`) THEN ASM_REWRITE_TAC[] THEN
   MATCH_MP_TAC(REAL_ARITH `x <= y ==> a <= x ==> a <= y`) THEN
@@ -520,8 +610,8 @@ let LZC_COUNT_ORDER = prove
       MATCH_MP_TAC LOG_MONO_LE_IMP THEN ASM_REAL_ARITH_TAC];
     ALL_TAC] THEN
   REWRITE_TAC[GSYM REAL_MUL_ASSOC] THEN MATCH_MP_TAC REAL_LE_LMUL_ABS THEN
-  MP_TAC(SPECL [`abs C1`; `log(&q)`] REAL_LE_MUL) THEN
-  MP_TAC(SPECL [`abs C1`; `&2 * log b - &1`] REAL_LE_MUL) THEN
+  MP_TAC(SPECL [`B:real`; `log(&q)`] REAL_LE_MUL) THEN
+  MP_TAC(SPECL [`B:real`; `&2 * log b - &1`] REAL_LE_MUL) THEN
   ASM_REAL_ARITH_TAC);;
 
 (* ------------------------------------------------------------------------- *)
@@ -563,67 +653,53 @@ let LZC_MAIN_TERM = prove
   ASM_SIMP_TAC[LOG_DIV; REAL_EXP_POS_LT; LOG_EXP] THEN REAL_ARITH_TAC);;
 
 (* ------------------------------------------------------------------------- *)
-(* The Riemann-von Mangoldt formula for the L-function of a primitive        *)
-(* character c modulo q > 1: the number of its zeros in the critical strip   *)
-(* with |Im z| <= T, each counted with its order, is                         *)
-(* (T / pi) log(q T / (2 pi e)) + O(log(q T)). The order of LZC_COUNT_ORDER  *)
-(* at a point z is the least k such that the k-th derivative at z is not 0   *)
+(* The sums of the two theorems, for every character c other than chi_0 q.   *)
+(* The sum, over the zeros z of L(s, c) in the critical strip with           *)
+(* |Im z| <= t, of the least k such that the k-th derivative of L(s, c) at z *)
+(* is not 0 is the sum of the orders over the zeros in the half-plane        *)
+(* Re s > 0 with |Im z| <= t (LZC_STRIP_SUM): the two sets are equal         *)
+(* (LZC_ZERO_STRIP), and the order vk_order at a point is that least k       *)
 (* (RVM_ORDER_ENTIRE of Extras/zero_counting.ml, for an admissible           *)
-(* function).                                                                *)
-(* ------------------------------------------------------------------------- *)
-
-let GRH_LFUNCTION_ZERO_COUNT = prove
- (`?C. !q c T.
-        primitive_character q c /\ ~(c = chi_0 q) /\ &2 <= T
-        ==> abs(sum {z | dirichlet_lfunction q c z = Cx(&0) /\ &0 < Re z /\
-                         Re z < &1 /\ abs(Im z) <= T}
-                    (\z. &(minimal k. ~(higher_complex_derivative k
-                                         (dirichlet_lfunction q c) z =
-                                        Cx(&0)))) -
-                T / pi * log(&q * T / (&2 * pi * exp(&1))))
-            <= C * log(&q * T)`,
-  MP_TAC LZC_COUNT_ORDER THEN MATCH_MP_TAC MONO_EXISTS THEN
-  X_GEN_TAC `C:real` THEN DISCH_TAC THEN
-  MAP_EVERY X_GEN_TAC [`q:num`; `c:num->complex`; `b:real`] THEN STRIP_TAC THEN
-  FIRST_X_ASSUM(MP_TAC o SPECL [`q:num`; `c:num->complex`; `b:real`]) THEN
-  FIRST_ASSUM(ASSUME_TAC o CONJUNCT1 o
-    GEN_REWRITE_RULE I [primitive_character]) THEN
-  MP_TAC(SPECL [`q:num`; `c:num->complex`]
-    DIRICHLET_CHARACTER_NONPRINCIPAL_NONTRIVIAL) THEN
-  MP_TAC(SPECL [`q:num`; `c:num->complex`] GRH_LFUNCTION_ADMISSIBLE) THEN
-  ASM_REWRITE_TAC[] THEN
-  DISCH_THEN(fun th -> REWRITE_TAC[MATCH_MP RVM_ORDER_ENTIRE th]) THEN
-  STRIP_TAC THEN
-  ASM_SIMP_TAC[LZC_ZERO_STRIP; LZC_MAIN_TERM;
-               ARITH_RULE `1 <= q <=> ~(q = 0)`;
-               REAL_ARITH `&2 <= b ==> &0 < b`]);;
-
-(* ------------------------------------------------------------------------- *)
-(* The same for the zeros 1/2 + i t on the critical line, |t| <= T: by the   *)
-(* generalized Riemann hypothesis (GRH_LFUNCTION_ZERO_HALF) these are all    *)
-(* the zeros of the strip with |Im z| <= T, and t |-> 1/2 + i t is           *)
+(* function). It is also the sum of the same numbers over the ordinates t    *)
+(* in [-b,b] of the zeros 1/2 + i t on the critical line (LZC_LINE_SUM): by  *)
+(* the generalized Riemann hypothesis (GRH_LFUNCTION_ZERO_HALF) these are    *)
+(* all the zeros of the strip with |Im z| <= b, and t |-> 1/2 + i t is       *)
 (* injective (SUM_IMAGE).                                                    *)
 (* ------------------------------------------------------------------------- *)
 
-let GRH_LFUNCTION_ZERO_COUNT_LINE = prove
- (`?C. !q c T.
-        primitive_character q c /\ ~(c = chi_0 q) /\ &2 <= T
-        ==> abs(sum {t | abs t <= T /\
-                         dirichlet_lfunction q c (Cx(&1 / &2) + ii * Cx t) =
-                         Cx(&0)}
-                    (\t. &(minimal k. ~(higher_complex_derivative k
-                                         (dirichlet_lfunction q c)
-                                         (Cx(&1 / &2) + ii * Cx t) =
-                                        Cx(&0)))) -
-                T / pi * log(&q * T / (&2 * pi * exp(&1))))
-            <= C * log(&q * T)`,
-  MP_TAC GRH_LFUNCTION_ZERO_COUNT THEN MATCH_MP_TAC MONO_EXISTS THEN
-  X_GEN_TAC `C:real` THEN DISCH_TAC THEN
-  MAP_EVERY X_GEN_TAC [`q:num`; `c:num->complex`; `b:real`] THEN STRIP_TAC THEN
-  FIRST_X_ASSUM(MP_TAC o SPECL [`q:num`; `c:num->complex`; `b:real`]) THEN
+let LZC_STRIP_SUM = prove
+ (`!q c t.
+        dirichlet_character q c /\ ~(c = chi_0 q)
+        ==> sum {z | dirichlet_lfunction q c z = Cx(&0) /\ &0 < Re z /\
+                     Re z < &1 /\ abs(Im z) <= t}
+                (\z. &(minimal k. ~(higher_complex_derivative k
+                                     (dirichlet_lfunction q c) z =
+                                    Cx(&0)))) =
+            sum {z | dirichlet_lfunction q c z = Cx(&0) /\ &0 < Re z /\
+                     abs(Im z) <= t}
+                (\z. &(vk_order (dirichlet_lfunction q c) z))`,
+  REPEAT STRIP_TAC THEN
+  MP_TAC(SPECL [`q:num`; `c:num->complex`] GRH_LFUNCTION_ADMISSIBLE) THEN
   ASM_REWRITE_TAC[] THEN
-  MATCH_MP_TAC(REAL_ARITH
-   `s' = s ==> abs(s - m) <= c ==> abs(s' - m) <= c`) THEN
+  DISCH_THEN(fun th -> REWRITE_TAC[MATCH_MP RVM_ORDER_ENTIRE th]) THEN
+  ASM_SIMP_TAC[LZC_ZERO_STRIP]);;
+
+let LZC_LINE_SUM = prove
+ (`!q c b.
+        dirichlet_character q c /\ ~(c = chi_0 q)
+        ==> sum {t | abs t <= b /\
+                     dirichlet_lfunction q c (Cx(&1 / &2) + ii * Cx t) =
+                     Cx(&0)}
+                (\t. &(minimal k. ~(higher_complex_derivative k
+                                     (dirichlet_lfunction q c)
+                                     (Cx(&1 / &2) + ii * Cx t) =
+                                    Cx(&0)))) =
+            sum {z | dirichlet_lfunction q c z = Cx(&0) /\ &0 < Re z /\
+                     Re z < &1 /\ abs(Im z) <= b}
+                (\z. &(minimal k. ~(higher_complex_derivative k
+                                     (dirichlet_lfunction q c) z =
+                                    Cx(&0))))`,
+  REPEAT STRIP_TAC THEN
   MP_TAC(ISPECL
    [`\t. Cx(&1 / &2) + ii * Cx t`;
     `\z. &(minimal k. ~(higher_complex_derivative k
@@ -650,7 +726,62 @@ let GRH_LFUNCTION_ZERO_COUNT_LINE = prove
     AP_THM_TAC THEN AP_TERM_TAC THEN AP_TERM_TAC THEN
     CONV_TAC SYM_CONV THEN MATCH_MP_TAC GRH_LFUNCTION_ZERO_HALF THEN
     MAP_EVERY EXISTS_TAC [`q:num`; `c:num->complex`] THEN
-    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[primitive_character]]);;
+    ASM_REWRITE_TAC[]]);;
+
+(* ------------------------------------------------------------------------- *)
+(* The Riemann-von Mangoldt formula for the L-function of a primitive        *)
+(* character c modulo q > 1: the number of its zeros in the critical strip   *)
+(* with |Im z| <= T, each counted with its order, is                         *)
+(* (T / pi) log(q T / (2 pi e)) + O(log(q T)). This is LZC_COUNT_ORDER with  *)
+(* the sum written as in LZC_STRIP_SUM and the main term as in               *)
+(* LZC_MAIN_TERM; the modulus of a primitive character is not 0              *)
+(* (PRIMITIVE_CHARACTER_IMP_NZ).                                             *)
+(* ------------------------------------------------------------------------- *)
+
+let GRH_LFUNCTION_ZERO_COUNT = prove
+ (`?C. !q c T.
+        primitive_character q c /\ ~(c = chi_0 q) /\ &2 <= T
+        ==> abs(sum {z | dirichlet_lfunction q c z = Cx(&0) /\ &0 < Re z /\
+                         Re z < &1 /\ abs(Im z) <= T}
+                    (\z. &(minimal k. ~(higher_complex_derivative k
+                                         (dirichlet_lfunction q c) z =
+                                        Cx(&0)))) -
+                T / pi * log(&q * T / (&2 * pi * exp(&1))))
+            <= C * log(&q * T)`,
+  MP_TAC LZC_COUNT_ORDER THEN MATCH_MP_TAC MONO_EXISTS THEN
+  X_GEN_TAC `C:real` THEN DISCH_TAC THEN
+  MAP_EVERY X_GEN_TAC [`q:num`; `c:num->complex`; `b:real`] THEN STRIP_TAC THEN
+  FIRST_X_ASSUM(MP_TAC o SPECL [`q:num`; `c:num->complex`; `b:real`]) THEN
+  FIRST_ASSUM(ASSUME_TAC o CONJUNCT1 o
+    GEN_REWRITE_RULE I [primitive_character]) THEN
+  FIRST_ASSUM(ASSUME_TAC o MATCH_MP PRIMITIVE_CHARACTER_IMP_NZ) THEN
+  ASM_SIMP_TAC[LZC_STRIP_SUM; LZC_MAIN_TERM; LE_1;
+               REAL_ARITH `&2 <= b ==> &0 < b`]);;
+
+(* ------------------------------------------------------------------------- *)
+(* The same for the zeros 1/2 + i t on the critical line, |t| <= T: the sum  *)
+(* is that of the first theorem (LZC_LINE_SUM).                              *)
+(* ------------------------------------------------------------------------- *)
+
+let GRH_LFUNCTION_ZERO_COUNT_LINE = prove
+ (`?C. !q c T.
+        primitive_character q c /\ ~(c = chi_0 q) /\ &2 <= T
+        ==> abs(sum {t | abs t <= T /\
+                         dirichlet_lfunction q c (Cx(&1 / &2) + ii * Cx t) =
+                         Cx(&0)}
+                    (\t. &(minimal k. ~(higher_complex_derivative k
+                                         (dirichlet_lfunction q c)
+                                         (Cx(&1 / &2) + ii * Cx t) =
+                                        Cx(&0)))) -
+                T / pi * log(&q * T / (&2 * pi * exp(&1))))
+            <= C * log(&q * T)`,
+  MP_TAC GRH_LFUNCTION_ZERO_COUNT THEN MATCH_MP_TAC MONO_EXISTS THEN
+  X_GEN_TAC `C:real` THEN DISCH_TAC THEN
+  MAP_EVERY X_GEN_TAC [`q:num`; `c:num->complex`; `b:real`] THEN STRIP_TAC THEN
+  FIRST_X_ASSUM(MP_TAC o SPECL [`q:num`; `c:num->complex`; `b:real`]) THEN
+  FIRST_ASSUM(ASSUME_TAC o CONJUNCT1 o
+    GEN_REWRITE_RULE I [primitive_character]) THEN
+  ASM_SIMP_TAC[LZC_LINE_SUM]);;
 
 (* ------------------------------------------------------------------------- *)
 (* The zeros of the L-function of a character c other than chi_0 q in the    *)

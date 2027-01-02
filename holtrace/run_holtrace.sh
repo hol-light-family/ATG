@@ -35,6 +35,12 @@
 #                  Extras/check_cramer.ml
 #                  Extras/check_hasse.ml
 #                  Extras/check_piltz.ml
+#                  Extras/check_landau.ml
+#                  Extras/check_explicit_formula.ml
+#                  Extras/check_mason_stothers.ml
+#                  Extras/check_littlewood_lfunctions.ml
+#                  Extras/check_selberg.ml
+#                  Extras/check_li_criterion.ml
 #                  Beal/check.ml, and check.ml, which loads it, are REFUSED: the finite searches
 #                  of Beal's conjecture are not re-checked with HOLTrace (README.md, "What is
 #                  re-checked and what is not")
@@ -98,6 +104,12 @@ LOADS="$LOADS Extras/check_zero_gaps.ml"
 LOADS="$LOADS Extras/check_cramer.ml"
 LOADS="$LOADS Extras/check_hasse.ml"
 LOADS="$LOADS Extras/check_piltz.ml"
+LOADS="$LOADS Extras/check_landau.ml"
+LOADS="$LOADS Extras/check_explicit_formula.ml"
+LOADS="$LOADS Extras/check_mason_stothers.ml"
+LOADS="$LOADS Extras/check_littlewood_lfunctions.ml"
+LOADS="$LOADS Extras/check_selberg.ml"
+LOADS="$LOADS Extras/check_li_criterion.ml"
 [ $# -eq 3 ] || { [ $# -eq 2 ] && [ -n "$SETUP_ONLY" ]; } ||
   { echo "usage: $0 HOL_LIGHT_DIR WORK_DIR CHECK_FILE" >&2
     echo "  CHECK_FILE: one of $LOADS" >&2; exit 2; }

@@ -1,0 +1,71 @@
+SELBERG_MEAN_SQUARE =
+  |- exists C.
+       forall X h.
+           &2 <= X /\ log X pow 2 <= h /\ h <= X
+           ==> (\x. (sum {n | x < &n /\ &n <= x + h} mangoldt - h) pow 2) real_integrable_on
+               real_interval [X,&2 * X] /\
+               real_integral (real_interval [X,&2 * X])
+               (\x. (sum {n | x < &n /\ &n <= x + h} mangoldt - h) pow 2) <=
+               C * h * X * log (&2 * X / h) pow 2
+hypotheses of the theorem: 0
+
+SELBERG_PRIME_FREE_MEASURE =
+  |- exists C.
+       forall X h.
+           &2 <= X /\ &0 < h /\ h <= X
+           ==> real_measurable
+               {x | X <= x /\
+                    x <= &2 * X /\
+                    ~(exists p. prime p /\ x < &p /\ &p <= x + h)} /\
+               real_measure
+               {x | X <= x /\
+                    x <= &2 * X /\
+                    ~(exists p. prime p /\ x < &p /\ &p <= x + h)} <=
+               C * X * log X pow 2 / h
+hypotheses of the theorem: 0
+
+SELBERG_SHORT_INTERVAL_COUNT =
+  |- exists C.
+       forall X h e.
+           &2 <= X /\ &0 < h /\ h <= sqrt X /\ &0 < e /\ e <= &1
+           ==> real_measurable
+               {x | X <= x /\
+                    x <= &2 * X /\
+                    e * h <
+                    abs
+                    (&(CARD {p | prime p /\ x < &p /\ &p <= x + h}) * log x -
+                     h)} /\
+               real_measure
+               {x | X <= x /\
+                    x <= &2 * X /\
+                    e * h <
+                    abs
+                    (&(CARD {p | prime p /\ x < &p /\ &p <= x + h}) * log x -
+                     h)} <=
+               C * X * log X pow 2 / (e pow 2 * h)
+hypotheses of the theorem: 0
+
+SELBERG_ALMOST_ALL_INTERVALS =
+  |- forall f.
+       (forall B. exists x0. forall x. x0 <= x ==> B <= f x)
+       ==> (forall e.
+                &0 < e
+                ==> (exists X0.
+                         forall X.
+                             X0 <= X
+                             ==> (exists E.
+                                      real_measurable E /\
+                                      real_measure E <= e * X /\
+                                      (forall x.
+                                           X <= x /\ x <= &2 * X /\ ~(x IN E)
+                                           ==> (exists p.
+                                                    prime p /\
+                                                    x < &p /\
+                                                    &p <=
+                                                    x + f x * log x pow 2)))))
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t

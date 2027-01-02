@@ -1,0 +1,139 @@
+GRH_LITTLEWOOD_NEAR_LINE =
+  |- exists C.
+       forall q c s.
+           dirichlet_character q c /\
+           ~(c = chi_0 q) /\
+           &1 / &2 + &2 / log (log (&q * (abs (Im s) + &2))) <= Re s
+           ==> exp
+               (--(C *
+                   log (&q * (abs (Im s) + &2)) /
+                   log (log (&q * (abs (Im s) + &2))))) <=
+               norm (dirichlet_lfunction q c s) /\
+               norm (dirichlet_lfunction q c s) <=
+               exp
+               (C *
+                log (&q * (abs (Im s) + &2)) /
+                log (log (&q * (abs (Im s) + &2))))
+hypotheses of the theorem: 0
+
+GRH_LITTLEWOOD_LOGDERIV_NEAR_LINE =
+  |- exists C.
+       forall q c s.
+           dirichlet_character q c /\
+           ~(c = chi_0 q) /\
+           &1 / &2 + &2 / log (log (&q * (abs (Im s) + &2))) <= Re s
+           ==> norm
+               (complex_derivative (dirichlet_lfunction q c) s /
+                dirichlet_lfunction q c s) <=
+               C * log (&q * (abs (Im s) + &2))
+hypotheses of the theorem: 0
+
+GRH_LITTLEWOOD_CRITICAL_LINE =
+  |- exists C.
+       forall q c t.
+           dirichlet_character q c /\ ~(c = chi_0 q)
+           ==> norm (dirichlet_lfunction q c (Cx (&1 / &2) + ii * Cx t)) <=
+               exp
+               (C * log (&q * (abs t + &2)) / log (log (&q * (abs t + &2))))
+hypotheses of the theorem: 0
+
+GRH_LITTLEWOOD_HALFPLANE =
+  |- exists C.
+       forall q c s.
+           dirichlet_character q c /\ ~(c = chi_0 q) /\ &1 / &2 <= Re s
+           ==> norm (dirichlet_lfunction q c s) <=
+               exp
+               (C *
+                log (&q * (abs (Im s) + &2)) /
+                log (log (&q * (abs (Im s) + &2))))
+hypotheses of the theorem: 0
+
+GRH_LFUNCTION_ZERO_COUNT_LITTLEWOOD =
+  |- exists C.
+       forall q c T.
+           primitive_character q c /\ ~(c = chi_0 q) /\ &2 <= T
+           ==> abs
+               (sum
+                {z | dirichlet_lfunction q c z = Cx (&0) /\
+                     &0 < Re z /\
+                     Re z < &1 /\
+                     abs (Im z) <= T}
+                (\z.
+                     &(minimal k.
+                           ~(higher_complex_derivative k
+                             (dirichlet_lfunction q c)
+                             z =
+                             Cx (&0)))) -
+                T / pi * log (&q * T / (&2 * pi * exp (&1)))) <=
+               C * log (&q * T) / log (log (&q * T))
+hypotheses of the theorem: 0
+
+GRH_LFUNCTION_ZERO_LINE_LITTLEWOOD =
+  |- exists C.
+       forall q c T.
+           primitive_character q c /\ ~(c = chi_0 q) /\ &2 <= T
+           ==> abs
+               (sum
+                {t | abs t <= T /\
+                     dirichlet_lfunction q c (Cx (&1 / &2) + ii * Cx t) =
+                     Cx (&0)}
+                (\t.
+                     &(minimal k.
+                           ~(higher_complex_derivative k
+                             (dirichlet_lfunction q c)
+                             (Cx (&1 / &2) + ii * Cx t) =
+                             Cx (&0)))) -
+                T / pi * log (&q * T / (&2 * pi * exp (&1)))) <=
+               C * log (&q * T) / log (log (&q * T))
+hypotheses of the theorem: 0
+
+GRH_LFUNCTION_ZEROS_SHORT_INTERVAL =
+  |- exists C.
+       forall q c T h.
+           primitive_character q c /\
+           ~(c = chi_0 q) /\
+           &2 <= T /\
+           &0 <= h /\
+           h <= &1
+           ==> abs
+               (sum
+                {t | T < abs t /\
+                     abs t <= T + h /\
+                     dirichlet_lfunction q c (Cx (&1 / &2) + ii * Cx t) =
+                     Cx (&0)}
+                (\t.
+                     &(minimal k.
+                           ~(higher_complex_derivative k
+                             (dirichlet_lfunction q c)
+                             (Cx (&1 / &2) + ii * Cx t) =
+                             Cx (&0)))) -
+                h / pi * log (&q * T)) <=
+               C * log (&q * T) / log (log (&q * T))
+hypotheses of the theorem: 0
+
+GRH_LFUNCTION_ZERO_GAP_LITTLEWOOD =
+  |- exists C.
+       forall q c T.
+           primitive_character q c /\ ~(c = chi_0 q) /\ C <= T
+           ==> (exists t.
+                    T < abs t /\
+                    abs t <= T + C / log (log (&q * T)) /\
+                    dirichlet_lfunction q c (Cx (&1 / &2) + ii * Cx t) =
+                    Cx (&0))
+hypotheses of the theorem: 0
+
+GRH_LFUNCTION_ZERO_ORDER_LITTLEWOOD =
+  |- exists C.
+       forall q c t.
+           dirichlet_character q c /\ ~(c = chi_0 q)
+           ==> &(minimal k.
+                     ~(higher_complex_derivative k (dirichlet_lfunction q c)
+                       (Cx (&1 / &2) + ii * Cx t) =
+                       Cx (&0))) <=
+               C * log (&q * (abs t + &2)) / log (log (&q * (abs t + &2)))
+hypotheses of the theorem: 0
+
+axioms of the session: 3
+  |- exists f. ONE_ONE f /\ ~ONTO f
+  |- forall P x. P x ==> P ((@) P)
+  |- forall t. (\x. t x) = t
