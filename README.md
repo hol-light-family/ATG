@@ -255,6 +255,8 @@ Every theorem named below has no hypothesis, and each proof assumes nothing beyo
 axioms of HOL Light (`ETA_AX`, `SELECT_AX`, `INFINITY_AX`): no axiom is added and no theorem
 is taken on trust.
 
+<a href="https://hol-light.github.io/benchmark-results/"><img src="https://img.shields.io/badge/hol%20light%20benchmark-8A2BE2" alt="Proofs are continuously checked by HOL Light Benchmarks" /></a>
+
 ## The theorems
 
 The statements are shown as HOL Light prints them at the end of a load.
